@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10I1 IGCSE Learning Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: một trò chơi phiêu lưu tươi sáng, ấm áp, như màn hình chính của game nhập vai dành cho học sinh
+   IDEA: đấu trường học tập trên các hòn đảo nổi, mỗi môn một đảo có linh vật riêng, con đường tuần dẫn tới kỳ thi
+   PICTURE: cảnh thung lũng với núi tuyết, lâu đài, thác nước, hoa anh đào, pha lê trung tâm và bốn đảo nổi
+   COLOUR and TYPE: bảng điều khiển xanh navy viền vàng, nền giấy kem; màu môn: xanh dương, tím, đỏ, xanh lá; Baloo 2 + Nunito
+   LAYOUT: thanh HUD trên, menu trái (điện thoại: thanh dưới), nội dung giữa tối đa 1180px */
+:root{color-scheme:light;--navy:#1d2b53;--navy2:#2a3d72;--gold:#f5c443;--gold2:#d99a1e;--cream:#fff8e6;--paper:#fffdf7;--ink:#1f2540;--mut:#5b6283;--good:#2fa45a;--bad:#d9434b;--math:#2f6fde;--sci:#8a4fd8;--eng:#e0484f;--bus:#2fa45a}
+*{box-sizing:border-box;min-width:0}
+html{background:linear-gradient(#bfe6fb,#e8f6ff 40%,#fdf3e3) fixed;min-height:100%}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3.6vw,34px)}h3{font-size:20px}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{display:block}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-areas:"hud hud" "side main";gap:14px;max-width:1240px;margin:0 auto;padding:12px 14px 40px}
+.hud{grid-area:hud;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.me{display:flex;align-items:center;gap:10px;background:var(--cream);border:3px solid var(--gold);border-radius:40px 18px 18px 40px;padding:4px 16px 4px 4px;box-shadow:0 4px 0 #c99a3b55}
+.ava{width:58px;height:58px;border-radius:50%;background:#cfeaff;border:3px solid #fff;overflow:hidden;flex:none}
+.me b{font:800 20px 'Baloo 2',sans-serif;display:block;line-height:1.1}
+.lv{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900}
+.crown{background:var(--gold);color:#5a3b00;border-radius:8px;padding:1px 7px}
+.xp{position:relative;width:120px;height:16px;background:#3b3b4f;border-radius:9px;overflow:hidden}
+.xp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ffd96a,#f0a91c);border-radius:9px}
+.xp em{position:relative;font-style:normal;color:#fff;font-size:11px;display:block;text-align:center;line-height:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;font-weight:900;border-radius:99px;padding:5px 14px 5px 8px;box-shadow:inset 0 -3px 0 #0003;white-space:nowrap}
+.chip svg{width:24px;height:24px}
+.sync{font-size:12px;color:var(--mut);background:#ffffffc8;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.sync.warn{color:#8a3d00;background:#ffe2c2}
+.side{grid-area:side;display:flex;flex-direction:column;gap:8px;background:linear-gradient(#a8743a,#8a5a28);border-radius:20px;padding:10px;border:3px solid #6f4519;align-self:start;position:sticky;top:12px}
+.nav{display:flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:9px 12px;min-height:48px;background:var(--navy);color:#fff;font:800 15px Nunito,sans-serif;text-align:left;box-shadow:inset 0 -3px 0 #0004}
+.nav svg{width:26px;height:26px;flex:none}
+.nav.on{background:linear-gradient(#ffe48a,#f5c443);color:#4a3000}
+main{grid-area:main;min-width:0}
+@media(max-width:860px){
+ .layout{grid-template-columns:1fr;grid-template-areas:"hud" "main";padding-bottom:90px}
+ .side{position:fixed;left:0;right:0;bottom:0;top:auto;flex-direction:row;border-radius:18px 18px 0 0;padding:6px;z-index:20;overflow-x:auto;gap:4px;border-width:3px 0 0}
+ .nav{flex:1 1 0;min-width:54px;flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;text-align:center;min-height:56px}
+ .nav svg{width:24px;height:24px}
+ .xp{width:90px}
+}
+.banner{display:flex;flex-direction:column;align-items:center;margin:0 auto 10px;text-align:center}
+.banner .cls{font:800 clamp(24px,4vw,36px)/1 'Baloo 2',sans-serif;color:#fff;background:var(--navy);border:3px solid var(--gold);border-radius:18px 18px 6px 6px;padding:6px 26px 2px}
+.banner b{font:800 clamp(20px,3.4vw,32px)/1.1 'Baloo 2',sans-serif;color:#fff;background:linear-gradient(#b8343a,#8e2128);border:3px solid var(--gold);border-radius:12px;padding:6px 24px;text-shadow:0 2px 0 #0005;box-shadow:0 5px 0 #6a1a1f}
+.scene{position:relative;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 30px #1d2b5333}
+.scene>svg{width:100%;height:auto}
+.plate{position:absolute;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:16px;padding:4px 16px 6px;color:#fff;text-align:center;min-width:150px;box-shadow:0 5px 0 #0003,0 8px 18px #0003;line-height:1.1}
+.plate b{display:block;font:800 clamp(18px,2.4vw,28px) 'Baloo 2',sans-serif;text-shadow:0 2px 0 #0004}
+.plate small{display:inline-block;background:#fff;color:var(--ink);border-radius:8px;padding:1px 8px;font-weight:900;font-size:13px;margin-top:2px}
+.plate.off{filter:saturate(.5);opacity:.85}
+@media(max-width:700px){.plate{display:none}}
+.isles{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:700px){.isles{display:grid}}
+.isle{border:0;border-radius:18px;padding:10px;color:#fff;display:flex;align-items:center;gap:8px;text-align:left;box-shadow:0 4px 0 #0003;min-height:72px}
+.isle b{font:800 18px 'Baloo 2',sans-serif;display:block}.isle small{font-size:12px;opacity:.9}
+.isle svg{width:48px;height:48px;flex:none}
+.path{display:flex;gap:10px;overflow-x:auto;padding:16px 6px 12px;scroll-snap-type:x mandatory;position:relative}
+.node{flex:none;scroll-snap-align:center;width:82px;height:82px;border-radius:50%;border:4px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 15px 'Baloo 2',sans-serif;color:#fff;background:#7d8096;box-shadow:0 5px 0 #0003;line-height:1}
+.node svg{width:22px;height:22px;margin-top:3px}
+.node small{font:700 11px Nunito,sans-serif;opacity:.9;margin-top:2px}
+.node.done{background:radial-gradient(circle at 40% 35%,#5fcf6c,#238a37)}
+.node.open{background:radial-gradient(circle at 40% 35%,#6aa0ff,#2f5fcf)}
+.node.cur{background:radial-gradient(circle at 40% 35%,#ffd45a,#e08a12);width:92px;height:92px;box-shadow:0 0 0 5px #ffe9a8,0 6px 0 #0003}
+.bottom{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){.bottom{grid-template-columns:1fr}}
+.panel{background:var(--cream);border:3px solid #e9cf8f;border-radius:20px;padding:14px;box-shadow:0 5px 0 #d8b86a66}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:480px){.counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.count{border:2px solid;border-radius:14px;padding:8px;text-align:center;background:#fff;font-weight:900}
+.count b{display:block;font:800 22px 'Baloo 2',sans-serif}
+.reward{display:flex;align-items:center;gap:10px}
+.reward svg{width:84px;height:84px;flex:none}
+.meter{height:18px;border-radius:10px;background:#3b3b4f;overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ffd96a,#f0a91c)}
+.meter em{position:relative;display:block;text-align:center;color:#fff;font:900 12px/18px Nunito,sans-serif;font-style:normal}
+.btn{min-height:46px;border:0;border-radius:14px;padding:10px 18px;background:linear-gradient(#ffe48a,#f5c443);color:#4a3000;font-weight:900;box-shadow:0 4px 0 var(--gold2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold2)}
+.btn.navy{background:var(--navy);color:#fff;box-shadow:0 4px 0 #0b1430}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.back{border:0;background:#fff;border-radius:12px;color:var(--navy);font-weight:900;min-height:44px;padding:0 14px;box-shadow:0 3px 0 #0001}
+.card{background:var(--paper);border-radius:20px;box-shadow:0 4px 0 #1d2b5314,0 10px 26px #1d2b5314;padding:16px}
+.note{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.unithead{border-radius:22px;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;margin:10px 0 14px;box-shadow:0 5px 0 #0002}
+.unithead svg{width:84px;height:84px;flex:none}
+.unithead h2{color:#fff}
+.acts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-bottom:14px}
+.act{display:flex;flex-direction:column;gap:6px}
+.act .art{height:80px;border-radius:14px;overflow:hidden}
+.act .art svg{width:100%;height:100%}
+.act .btn{margin-top:auto}
+.bar{height:10px;border-radius:9px;background:#e6e8f2;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--good)}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 10px;align-items:center;margin:8px 0}
+.topic .bar{grid-column:1/-1}.topic em{font-style:normal;text-align:right;font-weight:900}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:900;color:var(--mut);font-size:14px;margin:8px 0}
+.stage{position:relative;border-radius:22px;overflow:hidden;margin:10px 0}
+.passage{white-space:pre-line;background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;max-height:260px;overflow:auto;font-size:15px}
+details.pass{margin:10px 0}
+details.pass summary{cursor:pointer;font-weight:900;color:var(--navy);min-height:40px;display:flex;align-items:center}
+.audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eef3ff;border-radius:14px;padding:10px 12px;margin:10px 0}
+.qt{font-size:clamp(18px,2.4vw,21px);font-weight:900;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{border:2px solid #dde1ee;background:#fff;border-radius:14px;min-height:52px;padding:10px 14px;text-align:left;font-weight:800;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--navy2)}
+.opt.sel{border-color:var(--navy);background:#eef1fb}
+.opt.ok{border-color:var(--good);background:#e2f5e7}.opt.no{border-color:var(--bad);background:#fde6e7}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px}
+.fb.ok{background:#e2f5e7}.fb.no{background:#fde9e9}
+.fb .en{margin:4px 0 0}.fb .vi{margin:2px 0 8px;color:#41476a}
+.fb .vi:before{content:"VI · ";font-weight:900;color:var(--mut)}.fb .en:before{content:"EN · ";font-weight:900;color:var(--mut)}
+.plots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:14px;background:linear-gradient(#cdeeff,#e6f7d8 45%,#a8d98a 46%,#8cc970)}
+.river{height:300px;background:linear-gradient(90deg,#8cc970 0 9%,transparent 9% 91%,#8cc970 91%),repeating-linear-gradient(170deg,#7cc3e6 0 18px,#8fd0ee 18px 36px);position:relative}
+.trail{position:absolute;left:11%;right:11%;top:24px;height:40px}
+.trail span{position:absolute;top:16px;width:22px;height:12px;border-radius:50%;background:#e2dccd;transform:translateX(-50%)}
+.trail span.done{background:var(--gold)}
+.walker{position:absolute;top:-38px;transform:translateX(-50%);transition:left .6s cubic-bezier(.3,1.6,.6,1)}
+.stones{position:absolute;inset:92px 11% 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stone{border:0!important;border-radius:48% 52% 45% 55%/55% 45% 55% 45%!important;background:radial-gradient(circle at 35% 30%,#fbf8ef,#d4ccb8)!important;box-shadow:0 6px 0 #5a9ebb77;font-size:15px!important;text-align:center!important;padding:6px 10px!important}
+.stone.ok{background:radial-gradient(circle at 35% 30%,#e9f9e2,#93d483)!important}.stone.no{background:radial-gradient(circle at 35% 30%,#fdeaea,#ec9c9c)!important;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sling{height:380px;background:linear-gradient(#a9dcf7,#e8f6ff)}
+.sling canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;background:#ffffffd8;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:800;pointer-events:none;white-space:nowrap}
+.quick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--mut)}
+.quick .opt{min-height:44px;font-size:15px;padding:6px 12px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.dots button{width:36px;height:36px;border-radius:50%;border:2px solid #dde1ee;background:#fff;font-weight:900;font-size:13px}
+.dots button.wide{width:auto;padding:0 12px;border-radius:18px}.dots button.has{background:#e2f5e7;border-color:var(--good)}.dots button.cur{box-shadow:0 0 0 3px var(--navy)}
+.big{font:800 clamp(44px,9vw,72px)/1 'Baloo 2',sans-serif;color:var(--navy)}
+.review{border-top:1px solid #e6e8f2;padding:10px 0}
+.review small{display:block;color:var(--mut)}
+.review .vi{color:#41476a}
+textarea{width:100%;min-height:240px;font:16px/1.6 Nunito,sans-serif;border:2px solid #dde1ee;border-radius:14px;padding:12px;background:#fff;color:var(--ink);resize:vertical}
+.prompt{border:2px solid #dde1ee;border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.prompt.doneP{border-color:var(--good)}
+.prompt h3{font-size:17px;font-family:Nunito,sans-serif;font-weight:900}
+.rec{display:inline-flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--bad);animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
+.score{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:2px 10px;font-weight:900}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e6e8f2;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tab{border:0;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:900;background:#fff}
+.tab.on{color:#fff}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{border-radius:16px;padding:12px;text-align:center;background:#fff;border:2px solid #eee}
+.badge svg{width:56px;height:56px;margin:0 auto 6px}
+.badge.off{filter:grayscale(1);opacity:.5}
+.lb td:first-child{font:800 20px 'Baloo 2',sans-serif;width:44px}
+.lb tr.mine{background:#fff4cc}
+.lb .who{display:flex;align-items:center;gap:8px}.lb .who svg{width:36px;height:36px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;z-index:50;max-width:90vw;box-shadow:0 8px 20px #0004}
+.login{max-width:460px;margin:-70px auto 0;position:relative;display:grid;gap:12px}
+select{font:16px Nunito,sans-serif;min-height:48px;width:100%;border-radius:14px;border:2px solid #dde1ee;padding:8px 12px;background:#fff;color:var(--ink)}
+.float{animation:fl 3.2s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}
+.petal{animation:petal 9s linear infinite}@keyframes petal{to{transform:translate(-120px,620px) rotate(360deg)}}
+.glow{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:800}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p class="note" style="padding:20px">Đang mở Learning Arena…</p></div>
+<script>
+var UNITS = {};
+function ADD(u){ Object.assign(UNITS, u); }
+function q(t, o, c, tp, en, vi, x){ return Object.assign({t:t, o:o.split('|'), c:c, tp:tp, ex:[en, vi]}, x || {}); }
+</script>
+<script>
+/* ===== LỘ TRÌNH 24 TUẦN (30/11/2026 → thi tháng 5/2027) =====
+   Mỗi mục: [tiêu đề tiếng Anh, mô tả tiếng Việt]. Chia theo bố cục syllabus/đề thi và thứ tự chương trong sách. */
+const EXAMS = {
+  math: { code:'0580', name:'Maths', papers:'Paper 2 (không máy tính, 2h, 100 điểm) · Paper 4 (có máy tính, 2h, 100 điểm)', link:'https://pastpapers.papacambridge.com/papers/caie/igcse-mathematics-0580' },
+  sci:  { code:'0654', name:'Science', papers:'Paper 2 trắc nghiệm 40 câu (45 phút) · Paper 4 tự luận (2h, 120 điểm) · Paper 6 thực hành viết (1h30, 60 điểm)', link:'https://pastpapers.papacambridge.com/papers/caie/igcse-sciences-0654' },
+  eng:  { code:'0510', name:'ESL', papers:'Paper 1 Reading & Writing (2h, 4 bài đọc + email + essay) · Paper 2 Listening (~50 phút, trắc nghiệm) · Speaking (thẻ chủ đề)', link:'https://pastpapers.papacambridge.com/papers/caie/igcse-english-0510' },
+  bus:  { code:'0264', name:'Business', papers:'Paper 1 Short answer & data response (80 điểm) · Paper 2 Case study (80 điểm). 0264 thay 0450 từ 2027, đề 0450 vẫn dùng để luyện', link:'https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450' }
+};
+const PLAN = {
+ math: [
+  ['Number I','Phân số, phần trăm, dạng chuẩn, làm tròn & cận'],
+  ['Number II','Tỉ lệ, lãi kép, % ngược, tốc độ, lũy thừa & căn'],
+  ['Algebra I','Khai triển, phân tích nhân tử, hệ phương trình'],
+  ['Algebra II','Phương trình bậc hai, bất phương trình'],
+  ['Algebra III','Dãy số, hàm số (hợp, ngược), biến thiên'],
+  ['Graphs','Đường thẳng, toạ độ, đồ thị hàm số'],
+  ['Geometry I','Góc, đa giác, định lí đường tròn'],
+  ['Geometry II','Đồng dạng, bằng nhau, dựng hình & quỹ tích'],
+  ['Mensuration','Chu vi, diện tích, cung & quạt, thể tích'],
+  ['Trigonometry I','Pythagoras, SOHCAHTOA, phương vị'],
+  ['Tết review','Ôn nhẹ Số học & Đại số'],
+  ['Trigonometry II','Định lí sin, cos, ½ab sinC, lượng giác 3D'],
+  ['Transformations & vectors','Phép biến hình, vectơ'],
+  ['Probability','Xác suất, cây xác suất, biểu đồ Venn'],
+  ['Statistics','Trung bình, tần suất tích luỹ, histogram'],
+  ['Calculus & curves','Độ dốc đường cong, đạo hàm'],
+  ['Paper 2 practice I','Luyện đề không máy tính'],
+  ['Paper 4 practice I','Luyện đề có máy tính'],
+  ['Paper 2 practice II','Luyện đề không máy tính'],
+  ['Paper 4 practice II','Luyện đề có máy tính'],
+  ['Weak-topic clinic','Ôn chủ đề yếu của từng em'],
+  ['Paper 2 & 4 mixed','Đề tổng hợp'],
+  ['Final mock I','Thi thử bấm giờ'],
+  ['Final mock II','Thi thử bấm giờ, chốt kiến thức']],
+ sci: [
+  ['Cells · States of matter · Motion','Sinh: đặc điểm sống & tế bào · Hoá: trạng thái chất · Lí: chuyển động'],
+  ['Diffusion · Atoms & bonding · Density','Sinh: vận chuyển qua màng · Hoá: nguyên tử, liên kết · Lí: khối lượng, trọng lượng, khối lượng riêng'],
+  ['Enzymes · Moles · Forces','Sinh: phân tử sinh học & enzyme · Hoá: hoá học lượng (mol) · Lí: lực, động lượng'],
+  ['Photosynthesis · Electrolysis · Energy','Sinh: dinh dưỡng thực vật · Hoá: điện phân · Lí: năng lượng, công, công suất'],
+  ['Human nutrition · Energetics · Pressure','Sinh: dinh dưỡng người · Hoá: năng lượng hoá học · Lí: áp suất & mô hình động học'],
+  ['Plant transport · Rates · Thermal','Sinh: vận chuyển ở cây · Hoá: tốc độ phản ứng · Lí: truyền nhiệt'],
+  ['Circulation · Equilibrium & redox · Waves','Sinh: tuần hoàn · Hoá: cân bằng, oxi hoá khử · Lí: sóng, âm'],
+  ['Disease · Acids & salts · Light','Sinh: bệnh & miễn dịch · Hoá: axit, bazơ, muối · Lí: ánh sáng, thấu kính'],
+  ['Respiration · Periodic table · EM spectrum','Sinh: trao đổi khí & hô hấp · Hoá: bảng tuần hoàn · Lí: phổ điện từ'],
+  ['Coordination · Metals · Electricity','Sinh: điều hoà & cảm ứng · Hoá: kim loại · Lí: từ, đại lượng điện'],
+  ['Tết review','Ôn nhẹ trắc nghiệm tổng hợp'],
+  ['Reproduction · Air & water · Circuits','Sinh: sinh sản · Hoá: không khí & nước · Lí: mạch điện'],
+  ['Inheritance · Organic I · EM effects','Sinh: di truyền · Hoá: hữu cơ I · Lí: cảm ứng điện từ'],
+  ['Variation · Organic II · Nuclear','Sinh: biến dị & chọn lọc · Hoá: hữu cơ II, polime · Lí: hạt nhân'],
+  ['Ecology · Analysis · Space','Sinh: sinh thái & con người · Hoá: kĩ thuật thí nghiệm · Lí: vũ trụ'],
+  ['Paper 6 skills','Biến, bảng, đồ thị, an toàn, cải tiến thí nghiệm'],
+  ['Paper 2 practice I','Trắc nghiệm 40 câu'],
+  ['Paper 4 practice I','Câu hỏi tự luận ngắn'],
+  ['Paper 2 practice II','Trắc nghiệm 40 câu'],
+  ['Paper 4 & 6 practice','Tự luận + thực hành viết'],
+  ['Weak-topic clinic','Ôn chủ đề yếu'],
+  ['Mixed papers','Đề tổng hợp'],
+  ['Final mock I','Thi thử bấm giờ'],
+  ['Final mock II','Thi thử bấm giờ']],
+ eng: [
+  ['Free time & hobbies','Đọc tìm chi tiết · Nghe đoạn ngắn · Email thân mật'],
+  ['School & learning','Multiple matching · Nghe phỏng vấn · Essay ý kiến'],
+  ['Travel & tourism','Ghi chú (note-making) · Nghe hội thoại · Email trang trọng'],
+  ['Food & health','Đọc hiểu suy luận · Nghe bài nói · Essay'],
+  ['Technology','Multiple matching · Nghe thảo luận · Email'],
+  ['Environment','Ghi chú · Nghe đoạn ngắn · Essay'],
+  ['Work & careers','Đọc tìm chi tiết · Nghe phỏng vấn · Email trang trọng'],
+  ['Family & friends','Multiple matching · Nghe hội thoại · Essay'],
+  ['Sport & fitness','Ghi chú · Nghe bài nói · Email'],
+  ['Arts & entertainment','Đọc suy luận · Nghe thảo luận · Essay'],
+  ['Tết: festivals & traditions','Ôn nhẹ, nói về Tết'],
+  ['Shopping & money','Multiple matching · Nghe đoạn ngắn · Email'],
+  ['Science & discovery','Ghi chú · Nghe bài nói · Essay'],
+  ['City & countryside','Đọc tìm chi tiết · Nghe hội thoại · Email'],
+  ['Volunteering & community','Multiple matching · Nghe phỏng vấn · Essay'],
+  ['Media & news','Đọc suy luận · Nghe thảo luận · Email trang trọng'],
+  ['Paper 1 practice I','Luyện 4 bài đọc'],
+  ['Paper 2 practice I','Luyện đủ 6 phần nghe'],
+  ['Writing clinic','Email + essay, AI chấm chi tiết'],
+  ['Speaking clinic','Thẻ chủ đề, luyện mở rộng ý'],
+  ['Paper 1 practice II','Đề đọc viết tổng hợp'],
+  ['Paper 2 practice II','Đề nghe tổng hợp'],
+  ['Final mock I','Thi thử'],
+  ['Final mock II','Thi thử, chốt chiến lược']],
+ bus: [
+  ['Business activity','Nhu cầu, khan hiếm, chi phí cơ hội, chuyên môn hoá, giá trị gia tăng, các khu vực kinh tế'],
+  ['Enterprise & business size','Doanh nhân, quy mô, tăng trưởng, loại hình doanh nghiệp'],
+  ['Objectives & stakeholders','Mục tiêu doanh nghiệp, các bên liên quan'],
+  ['Motivation & organisation','Động lực (Maslow, Herzberg, Taylor), cơ cấu tổ chức, quản lí'],
+  ['Recruitment & communication','Tuyển dụng, đào tạo, giao tiếp nội bộ'],
+  ['Marketing & market research','Vai trò marketing, nghiên cứu thị trường'],
+  ['Marketing mix I','Sản phẩm, giá'],
+  ['Marketing mix II','Phân phối, xúc tiến, chiến lược marketing'],
+  ['Production & costs','Sản xuất, chi phí, quy mô, điểm hoà vốn'],
+  ['Quality & location','Chất lượng, chọn địa điểm'],
+  ['Tết review','Ôn nhẹ chương 1–2'],
+  ['Business finance','Nhu cầu và nguồn vốn'],
+  ['Cash flow','Dự báo dòng tiền, vốn lưu động'],
+  ['Financial statements','Báo cáo kết quả kinh doanh, bảng cân đối'],
+  ['Ratio analysis','Phân tích tỉ số tài chính'],
+  ['External influences','Chính phủ, môi trường, đạo đức, toàn cầu hoá, tỉ giá'],
+  ['Paper 1 practice I','Câu ngắn & phân tích dữ liệu'],
+  ['Paper 2 practice I','Case study'],
+  ['Paper 1 practice II','Câu ngắn & phân tích dữ liệu'],
+  ['Paper 2 practice II','Case study, bắt đầu tự luận'],
+  ['Essay clinic','Tự luận phân tích/đánh giá, AI chấm'],
+  ['Mixed papers','Đề tổng hợp'],
+  ['Final mock I','Thi thử'],
+  ['Final mock II','Thi thử']]
+};
+</script>
+<script>
+ADD({
+ 'math-1': { s:'math', w:1,
+  topics:{F:'Fractions & percentages', S:'Standard form & rounding', E:'Expressions & equations'},
+  acts:[
+  {id:'g1', type:'farm', name:'Vườn mầm', sub:'Fractions & percentages', qs:[
+   q('3/4 + 2/5 = ?','5/9|23/20|6/20|8/5',1,'F','Common denominator 20: 15/20 + 8/20 = 23/20.','Quy đồng mẫu 20: 15/20 + 8/20 = 23/20.'),
+   q('Find 25% of 360.','80|72|90|100',2,'F','25% = 1/4, and 360 ÷ 4 = 90.','25% = 1/4, và 360 ÷ 4 = 90.'),
+   q('Increase 80 by 15%.','92|95|68|88',0,'F','Multiplier 1.15: 80 × 1.15 = 92.','Hệ số nhân 1.15: 80 × 1.15 = 92.'),
+   q('Find 2/3 of 45.','15|30|35|27',1,'F','45 ÷ 3 × 2 = 30.','45 ÷ 3 × 2 = 30.'),
+   q('Write 0.35 as a fraction in its simplest form.','35/10|3/5|7/20|7/2',2,'F','0.35 = 35/100 = 7/20.','0.35 = 35/100 = 7/20.'),
+   q('A price falls from $50 to $40. Find the percentage decrease.','10%|25%|20%|40%',2,'F','Decrease ÷ original = 10 ÷ 50 = 20%.','Phần giảm ÷ giá gốc = 10 ÷ 50 = 20%.'),
+   q('1 1/2 × 2/3 = ?','1|1 1/3|2/3|3/4',0,'F','1 1/2 = 3/2, and 3/2 × 2/3 = 1.','1 1/2 = 3/2, và 3/2 × 2/3 = 1.'),
+   q('Write 3/8 as a percentage.','38%|37.5%|0.375%|26.7%',1,'F','3 ÷ 8 = 0.375 = 37.5%.','3 ÷ 8 = 0.375 = 37.5%.'),
+   q('5/6 − 1/4 = ?','4/2|1/2|7/12|2/3',2,'F','Common denominator 12: 10/12 − 3/12 = 7/12.','Quy đồng mẫu 12: 10/12 − 3/12 = 7/12.'),
+   q('After a 20% increase, a price is $72. Find the original price.','$57.60|$52|$86.40|$60',3,'F','Original × 1.2 = 72, so original = 72 ÷ 1.2 = 60. Do not subtract 20% of 72.','Giá gốc × 1.2 = 72, nên giá gốc = 72 ÷ 1.2 = 60. Không lấy 72 trừ đi 20%.')]},
+  {id:'g2', type:'stones', name:'Suối đá', sub:'Standard form & rounding', qs:[
+   q('Write 45 000 in standard form.','45 × 10³|4.5 × 10⁴|4.5 × 10³|0.45 × 10⁵',1,'S','Standard form is A × 10ⁿ with 1 ≤ A < 10: 4.5 × 10⁴.','Dạng chuẩn là A × 10ⁿ với 1 ≤ A < 10: 4.5 × 10⁴.'),
+   q('Write 0.000 72 in standard form.','7.2 × 10⁻⁴|7.2 × 10⁻³|72 × 10⁻⁵|7.2 × 10⁴',0,'S','Move the decimal point 4 places right: 7.2 × 10⁻⁴.','Dời dấu phẩy 4 chữ số sang phải: 7.2 × 10⁻⁴.'),
+   q('(3 × 10⁵) × (4 × 10³) = ?','12 × 10⁸|1.2 × 10⁸|1.2 × 10⁹|7 × 10⁸',2,'S','3 × 4 = 12 and 10⁵ × 10³ = 10⁸, so 12 × 10⁸ = 1.2 × 10⁹.','3 × 4 = 12 và 10⁵ × 10³ = 10⁸, nên 12 × 10⁸ = 1.2 × 10⁹.'),
+   q('Round 3.4567 to 3 significant figures.','3.45|3.457|3.46|3.5',2,'S','Keep 3.45; the next digit is 6, so round up to 3.46.','Giữ 3.45, chữ số tiếp theo là 6 nên làm tròn lên 3.46.'),
+   q('Round 0.050 38 to 2 significant figures.','0.05|0.050|0.051|0.0504',1,'S','Leading zeros do not count. The 2 s.f. are 5 and 0, giving 0.050.','Số 0 đứng đầu không tính. Hai chữ số có nghĩa là 5 và 0, nên 0.050.'),
+   q('(6 × 10⁸) ÷ (2 × 10³) = ?','3 × 10⁵|3 × 10¹¹|4 × 10⁵|3 × 10⁻⁵',0,'S','6 ÷ 2 = 3 and 10⁸ ÷ 10³ = 10⁵.','6 ÷ 2 = 3 và 10⁸ ÷ 10³ = 10⁵.'),
+   q('Round 7.849 to 1 decimal place.','7.9|7.85|7.8|8.0',2,'S','The second decimal digit is 4 (less than 5), so keep 7.8.','Chữ số thứ hai sau dấu phẩy là 4 (nhỏ hơn 5) nên giữ 7.8.'),
+   q('A length is 12 cm, correct to the nearest cm. Find the lower bound.','11|11.5|11.95|12.5',1,'S','Nearest cm means ± 0.5 cm, so the lower bound is 11.5.','Làm tròn đến 1 cm thì sai số ± 0.5 cm, cận dưới là 11.5.'),
+   q('Write 2.5 × 10⁻³ as an ordinary number.','0.025|0.00025|2500|0.0025',3,'S','Move the decimal point 3 places left: 0.0025.','Dời dấu phẩy 3 chữ số sang trái: 0.0025.'),
+   q('Round 63 812 to 2 significant figures.','63 000|64 000|63 800|64',1,'S','Keep 63; the next digit is 8, so round up to 64 000.','Giữ 63, chữ số tiếp theo là 8 nên làm tròn lên 64 000.')]},
+  {id:'g3', type:'sling', name:'Ná hạt dẻ', sub:'Expressions & equations', qs:[
+   q('Simplify 3x + 5y − x + 2y.','2x + 7y|4x + 7y|2x + 3y|9xy',0,'E','Collect like terms: (3x − x) + (5y + 2y).','Gom hạng tử đồng dạng: (3x − x) + (5y + 2y).'),
+   q('Expand 4(2x − 3).','8x − 3|8x − 12|6x − 7|8x + 12',1,'E','Multiply each term by 4: 4 × 2x − 4 × 3.','Nhân 4 với từng hạng tử: 4 × 2x − 4 × 3.'),
+   q('Solve 5x − 7 = 18.','x = 2.2|x = 25|x = 5|x = 11',2,'E','5x = 25, so x = 5.','5x = 25, nên x = 5.'),
+   q('Solve 3(x + 2) = 27.','x = 7|x = 9|x = 8.3|x = 25',0,'E','Divide both sides by 3: x + 2 = 9, so x = 7.','Chia hai vế cho 3: x + 2 = 9, nên x = 7.'),
+   q('Find 2a² − b when a = 3 and b = −2.','34|16|20|38',2,'E','2 × 9 − (−2) = 18 + 2 = 20.','2 × 9 − (−2) = 18 + 2 = 20.'),
+   q('Factorise 6x + 9.','6(x + 9)|3(2x + 3)|3(2x + 9)|9(x + 1)',1,'E','The highest common factor of 6 and 9 is 3.','Ước chung lớn nhất của 6 và 9 là 3.'),
+   q('Solve x/4 + 3 = 8.','x = 20|x = 2|x = 44|x = 5',0,'E','x/4 = 5, so x = 20.','x/4 = 5, nên x = 20.'),
+   q('Expand and simplify 2(x + 5) − 3(x − 1).','−x + 7|5x + 7|−x + 13|−x + 11',2,'E','2x + 10 − 3x + 3 = −x + 13. Note (−3) × (−1) = +3.','2x + 10 − 3x + 3 = −x + 13. Chú ý (−3) × (−1) = +3.'),
+   q('Solve 7 − 2x = 1.','x = −3|x = 4|x = 3|x = −4',2,'E','−2x = −6, so x = 3.','−2x = −6, nên x = 3.'),
+   q('Make x the subject of y = 3x − 4.','x = (y − 4)/3|x = y/3 + 4|x = 3y + 4|x = (y + 4)/3',3,'E','Add 4 to both sides: y + 4 = 3x, then divide by 3.','Cộng 4 vào hai vế: y + 4 = 3x, rồi chia cho 3.')]},
+  {id:'mock', type:'mock', name:'Mini mock', sub:'20 câu tổng hợp · 30 phút', mins:30, qs:[
+   q('2/5 ÷ 4/15 = ?','8/75|3/2|2/3|6/5',1,'F','Multiply by the reciprocal: 2/5 × 15/4 = 30/20 = 3/2.','Nhân với nghịch đảo: 2/5 × 15/4 = 30/20 = 3/2.'),
+   q('Write 12 out of 48 as a percentage.','12%|36%|25%|4%',2,'F','12/48 = 1/4 = 25%.','12/48 = 1/4 = 25%.'),
+   q('Find 0.6 of 85.','51|14.17|50.6|53',0,'F','0.6 × 85 = 51.','0.6 × 85 = 51.'),
+   q('Find the simple interest on $500 at 4% per year for 3 years.','$20|$60|$62.43|$560',1,'F','500 × 0.04 × 3 = 60.','500 × 0.04 × 3 = 60.'),
+   q('Write 7/9 as a decimal, correct to 3 decimal places.','0.777|0.79|0.778|0.7',2,'F','7 ÷ 9 = 0.7777…, which rounds to 0.778.','7 ÷ 9 = 0.7777…, làm tròn thành 0.778.'),
+   q('Which is the largest?','0.65|2/3|64%|13/20',1,'F','2/3 ≈ 0.667, larger than 0.65 = 13/20 and 0.64.','2/3 ≈ 0.667, lớn hơn 0.65 = 13/20 và 0.64.'),
+   q('Estimate 19.8 × 3.1 ÷ 0.49.','30|60|120|1200',2,'S','Round to 1 s.f.: 20 × 3 ÷ 0.5 = 120.','Làm tròn 1 chữ số có nghĩa: 20 × 3 ÷ 0.5 = 120.'),
+   q('A length is 8.4 m, correct to 1 decimal place. Find the upper bound.','8.5|8.45|8.41|8.49',1,'S','Error is ± 0.05, so the upper bound is 8.45.','Sai số ± 0.05, cận trên là 8.45.'),
+   q('(5.2 × 10³) + (4 × 10²) = ?','9.2 × 10³|5.6 × 10⁵|5.6 × 10³|9.2 × 10⁵',2,'S','5200 + 400 = 5600 = 5.6 × 10³.','5200 + 400 = 5600 = 5.6 × 10³.'),
+   q('Write 0.4 × 10⁵ correctly in standard form.','4 × 10⁴|4 × 10⁶|0.4 × 10⁵|40 × 10³',0,'S','0.4 × 10⁵ = 40 000 = 4 × 10⁴.','0.4 × 10⁵ = 40 000 = 4 × 10⁴.'),
+   q('Round 0.9963 to 2 decimal places.','0.99|1.0|1.00|0.996',2,'S','It rounds up to 1.00; keep both decimal places.','Làm tròn lên thành 1.00, phải giữ đủ 2 chữ số thập phân.'),
+   q('Solve 4x + 3 = 2x + 11.','x = 4|x = 7|x = 2|x = 14/6',0,'E','2x = 8, so x = 4.','2x = 8, nên x = 4.'),
+   q('Simplify x³ × x⁴.','x¹²|2x⁷|x⁷|x',2,'E','Same base: add the powers, 3 + 4 = 7.','Nhân lũy thừa cùng cơ số thì cộng số mũ: 3 + 4 = 7.'),
+   q('Factorise x² + 5x.','x(x + 5)|5x(x + 1)|x²(1 + 5x)|(x + 5)²',0,'E','Take out the common factor x.','Đặt x làm nhân tử chung.'),
+   q('Solve (x − 1)/3 = 4.','x = 11|x = 13|x = 5/3|x = 12',1,'E','x − 1 = 12, so x = 13.','x − 1 = 12, nên x = 13.'),
+   q('Expand (x + 3)(x + 2).','x² + 6|x² + 5x + 5|x² + 6x + 5|x² + 5x + 6',3,'E','x² + 2x + 3x + 6 = x² + 5x + 6.','x² + 2x + 3x + 6 = x² + 5x + 6.'),
+   q('Solve 2(3x − 1) = 4x + 6.','x = 2.5|x = 4|x = 3.5|x = 0.8',1,'E','6x − 2 = 4x + 6, so 2x = 8 and x = 4.','6x − 2 = 4x + 6, nên 2x = 8 và x = 4.'),
+   q('Solve 5(x − 2) = 3x.','x = 5|x = 1.25|x = −5|x = 2',0,'E','5x − 10 = 3x, so 2x = 10 and x = 5.','5x − 10 = 3x, nên 2x = 10 và x = 5.'),
+   q('Simplify 12x²y ÷ 4xy.','3xy|3x|8x|3x²',1,'E','12 ÷ 4 = 3, x² ÷ x = x, y ÷ y = 1.','12 ÷ 4 = 3, x² ÷ x = x, y ÷ y = 1.'),
+   q('Find the nth term of 5, 8, 11, 14, …','n + 3|3n + 5|5n + 3|3n + 2',3,'E','The difference is 3, so 3n; first term 5 = 3 × 1 + 2.','Mỗi lần tăng 3 nên có 3n; số hạng đầu 5 = 3 × 1 + 2.')]}
+ ]}
+});
+</script>
+<script>
+ADD({
+ 'sci-1': { s:'sci', w:1,
+  topics:{B:'Biology: characteristics & cells', C:'Chemistry: states of matter', P:'Physics: motion'},
+  acts:[
+  {id:'g1', type:'farm', name:'Vườn tế bào', sub:'Biology: characteristics & cells', qs:[
+   q('Which is NOT a characteristic of ALL living organisms?','Respiration|Excretion|Photosynthesis|Sensitivity',2,'B','The seven characteristics are movement, respiration, sensitivity, growth, reproduction, excretion and nutrition. Only plants and some other organisms photosynthesise.','Bảy đặc điểm sống: vận động, hô hấp, cảm ứng, sinh trưởng, sinh sản, bài tiết, dinh dưỡng. Chỉ thực vật và một số sinh vật mới quang hợp.'),
+   q('Which structure is found in plant cells but NOT in animal cells?','Cell membrane|Cell wall|Nucleus|Mitochondria',1,'B','Plant cells have a cellulose cell wall; animal cells do not.','Tế bào thực vật có thành xenlulozơ, tế bào động vật thì không.'),
+   q('Where does aerobic respiration mainly take place?','Ribosomes|Vacuole|Mitochondria|Chloroplasts',2,'B','Mitochondria are the site of most aerobic respiration, releasing energy.','Hô hấp hiếu khí chủ yếu diễn ra ở ti thể, giải phóng năng lượng.'),
+   q('What is the function of ribosomes?','Protein synthesis|Photosynthesis|Controlling what enters the cell|Storing cell sap',0,'B','Ribosomes join amino acids to make proteins.','Ribôxôm liên kết các axit amin để tổng hợp prôtêin.'),
+   q('A drawing of a cell is 60 mm long. The real cell is 0.03 mm long. What is the magnification?','× 20|× 200|× 2000|× 1800',2,'B','Magnification = image size ÷ actual size = 60 ÷ 0.03 = 2000.','Độ phóng đại = kích thước ảnh ÷ kích thước thật = 60 ÷ 0.03 = 2000.'),
+   q('How many micrometres (µm) are in 1 millimetre?','10|100|1000|1 000 000',2,'B','1 mm = 1000 µm. Convert to the same unit before calculating magnification.','1 mm = 1000 µm. Đổi về cùng đơn vị trước khi tính độ phóng đại.'),
+   q('Which cell is specialised to absorb water and mineral ions?','Palisade mesophyll cell|Root hair cell|Ciliated cell|Red blood cell',1,'B','Root hair cells have a long extension that increases surface area for absorption.','Tế bào lông hút có phần kéo dài làm tăng diện tích bề mặt hấp thụ.'),
+   q('A group of similar cells working together to perform a function is called…','an organ|an organ system|a tissue|an organism',2,'B','Cells → tissues → organs → organ systems → organism.','Tế bào → mô → cơ quan → hệ cơ quan → cơ thể.'),
+   q('What is the function of the cell membrane?','Controls movement of substances in and out|Makes proteins|Gives the cell a fixed shape|Contains the genetic material',0,'B','The membrane is partially permeable and controls what enters and leaves the cell.','Màng tế bào bán thấm, kiểm soát chất ra vào tế bào.'),
+   q('Which statement about bacterial cells is correct?','They have a nucleus and mitochondria|They have plasmids and a cell wall but no nucleus|They have chloroplasts and a large vacuole|Their cell wall is made of cellulose',1,'B','Bacteria have no nucleus; their DNA is a circular chromosome plus plasmids. Their wall is not cellulose.','Vi khuẩn không có nhân; ADN là nhiễm sắc thể vòng và plasmid. Thành tế bào không phải xenlulozơ.')]},
+  {id:'g2', type:'stones', name:'Suối hạt', sub:'Chemistry: states of matter', qs:[
+   q('In which state are particles closely packed in a regular arrangement?','Solid|Liquid|Gas|All three states',0,'C','In a solid, particles are close together in a regular lattice and only vibrate.','Ở thể rắn, các hạt xếp sát nhau, có trật tự và chỉ dao động tại chỗ.'),
+   q('The change from gas to liquid is called…','evaporation|condensation|sublimation|melting',1,'C','Condensation: gas → liquid when it is cooled.','Ngưng tụ: khí → lỏng khi làm lạnh.'),
+   q('A substance melts at −7 °C and boils at 59 °C. What is its state at 25 °C?','Solid|Liquid|Gas|Cannot be decided',1,'C','25 °C is above the melting point but below the boiling point, so it is a liquid.','25 °C cao hơn nhiệt độ nóng chảy nhưng thấp hơn nhiệt độ sôi nên chất ở thể lỏng.'),
+   q('A gas is heated in a sealed container. Why does the pressure increase?','Particles get bigger|Particles move faster and hit the walls more often|Particles become heavier|Particles attract each other more',1,'C','Faster particles collide with the walls more often and with more force.','Hạt chuyển động nhanh hơn nên va chạm vào thành bình nhiều hơn và mạnh hơn.'),
+   q('Which gas diffuses fastest at the same temperature?','Cl₂ (Mr = 71)|CO₂ (Mr = 44)|NH₃ (Mr = 17)|HCl (Mr = 36.5)',2,'C','Lower relative molecular mass means faster diffusion. NH₃ has the lowest Mr.','Khối lượng phân tử càng nhỏ thì khuếch tán càng nhanh. NH₃ có Mr nhỏ nhất.'),
+   q('Why does the temperature stay constant while a solid is melting?','Energy is used to overcome forces between particles|Particles stop moving|Heat is lost to the air|Particles get smaller',0,'C','The energy supplied breaks the forces of attraction instead of raising the temperature.','Năng lượng cung cấp dùng để phá lực hút giữa các hạt chứ không làm tăng nhiệt độ.'),
+   q('What happens to the rate of diffusion of a gas when temperature increases?','It decreases|It increases|It stays the same|Diffusion stops',1,'C','Particles have more kinetic energy and move faster.','Các hạt có động năng lớn hơn nên chuyển động nhanh hơn.'),
+   q('Cotton wool with ammonia is at one end of a tube and hydrochloric acid at the other. Where does the white ring form?','In the exact middle|Nearer the HCl end|Nearer the NH₃ end|At both ends',1,'C','NH₃ (Mr 17) moves faster than HCl (Mr 36.5), so they meet nearer the HCl end.','NH₃ (Mr 17) đi nhanh hơn HCl (Mr 36.5) nên hai khí gặp nhau gần đầu HCl.'),
+   q('A gas is compressed at constant temperature. What happens?','Its volume increases|Its volume decreases|Its particles speed up|Its mass increases',1,'C','Higher pressure at constant temperature pushes particles closer: volume decreases.','Tăng áp suất ở nhiệt độ không đổi làm các hạt sát nhau hơn: thể tích giảm.'),
+   q('Which describes the particles in a liquid?','Close together, random, move around each other|Far apart, random, move fast|Close together, regular, only vibrate|Far apart, regular arrangement',0,'C','Liquid particles are close but irregular and can slide past each other.','Hạt chất lỏng gần nhau nhưng không trật tự và có thể trượt qua nhau.')]},
+  {id:'g3', type:'sling', name:'Ná vận tốc', sub:'Physics: motion', qs:[
+   q('A car travels 150 m in 6 s. What is its average speed?','25 m/s|900 m/s|0.04 m/s|156 m/s',0,'P','Speed = distance ÷ time = 150 ÷ 6 = 25 m/s.','Tốc độ = quãng đường ÷ thời gian = 150 ÷ 6 = 25 m/s.'),
+   q('A car goes from rest to 20 m/s in 4 s. What is its acceleration?','80 m/s²|5 m/s²|0.2 m/s²|24 m/s²',1,'P','a = change in velocity ÷ time = 20 ÷ 4 = 5 m/s².','a = độ thay đổi vận tốc ÷ thời gian = 20 ÷ 4 = 5 m/s².'),
+   q('On a distance–time graph, a horizontal line means the object is…','moving steadily|at rest|accelerating|decelerating',1,'P','Distance is not changing, so the object is stationary.','Quãng đường không đổi nên vật đứng yên.'),
+   q('On a speed–time graph, the area under the line gives the…','acceleration|distance|speed|force',1,'P','Area under a speed–time graph = distance travelled.','Diện tích dưới đồ thị tốc độ–thời gian = quãng đường đi được.'),
+   q('The gradient of a speed–time graph gives the…','acceleration|distance|time|mass',0,'P','Gradient = change in speed ÷ time = acceleration.','Độ dốc = độ thay đổi tốc độ ÷ thời gian = gia tốc.'),
+   q('Which of these is a vector quantity?','speed|distance|velocity|time',2,'P','Velocity has size and direction; the others have size only.','Vận tốc có độ lớn và hướng; các đại lượng còn lại chỉ có độ lớn.'),
+   q('A cyclist slows uniformly from 10 m/s to rest in 5 s. How far does she travel?','25 m|50 m|2 m|15 m',0,'P','Area of the triangle = ½ × 10 × 5 = 25 m.','Diện tích tam giác = ½ × 10 × 5 = 25 m.'),
+   q('Acceleration of free fall near the Earth is about…','1 m/s²|9.8 m/s²|98 m/s²|0.98 m/s²',1,'P','g ≈ 9.8 m/s² (often rounded to 10 m/s²).','g ≈ 9.8 m/s² (thường làm tròn 10 m/s²).'),
+   q('A skydiver reaches terminal velocity when…','weight > drag|drag = weight|drag > weight|there are no forces',1,'P','Forces are balanced, so the resultant force is zero and speed is constant.','Hai lực cân bằng, hợp lực bằng 0 nên tốc độ không đổi.'),
+   q('A ball falls from rest for 3 s (g = 10 m/s²). What is its speed?','3 m/s|13 m/s|30 m/s|0.3 m/s',2,'P','v = u + at = 0 + 10 × 3 = 30 m/s.','v = u + at = 0 + 10 × 3 = 30 m/s.')]},
+  {id:'mock', type:'mock', name:'Mini mock', sub:'20 câu kiểu Paper 2 · 25 phút', mins:25, qs:[
+   q('Which organelle contains chlorophyll?','Nucleus|Chloroplast|Ribosome|Vacuole',1,'B','Chloroplasts contain chlorophyll, which absorbs light for photosynthesis.','Lục lạp chứa diệp lục, hấp thụ ánh sáng để quang hợp.'),
+   q('Which shows increasing level of organisation?','cell → tissue → organ → organ system|tissue → cell → organ → organ system|cell → organ → tissue → organ system|organ → tissue → cell → organ system',0,'B','Cells form tissues, tissues form organs, organs form organ systems.','Tế bào tạo mô, mô tạo cơ quan, cơ quan tạo hệ cơ quan.'),
+   q('“Removal of waste products of metabolism and substances in excess” describes…','egestion|excretion|respiration|nutrition',1,'B','This is the definition of excretion. Egestion is removing undigested food.','Đây là định nghĩa bài tiết. Thải phân (egestion) là loại bỏ thức ăn không tiêu hoá.'),
+   q('How is a red blood cell adapted to carry oxygen?','No nucleus and a biconcave shape|Many mitochondria and cilia|A cell wall|Long thin extensions',0,'B','No nucleus leaves more room for haemoglobin; the biconcave shape increases surface area.','Không có nhân nên chứa được nhiều hemoglobin; hình đĩa lõm hai mặt tăng diện tích bề mặt.'),
+   q('An image is 12 mm long at magnification × 400. What is the actual size?','4800 mm|0.03 mm|30 mm|0.3 mm',1,'B','Actual size = image ÷ magnification = 12 ÷ 400 = 0.03 mm.','Kích thước thật = ảnh ÷ độ phóng đại = 12 ÷ 400 = 0.03 mm.'),
+   q('Which pair is found in BOTH plant and animal cells?','Cell wall and chloroplast|Nucleus and cell membrane|Large vacuole and cell wall|Chloroplast and nucleus',1,'B','Nucleus, cytoplasm, membrane, ribosomes and mitochondria are in both.','Nhân, tế bào chất, màng, ribôxôm, ti thể có ở cả hai loại tế bào.'),
+   q('What is the role of rough endoplasmic reticulum?','It carries ribosomes and transports proteins|It stores starch|It carries out photosynthesis|It controls all cell activities',0,'B','Ribosomes on the rough ER make proteins, which the ER then transports.','Ribôxôm trên lưới nội chất hạt tổng hợp prôtêin, lưới nội chất vận chuyển chúng.'),
+   q('When a solid is heated, its particles…','vibrate more|stop moving|get larger|lose mass',0,'C','Particles gain kinetic energy and vibrate more strongly.','Các hạt nhận thêm động năng và dao động mạnh hơn.'),
+   q('Evaporation happens…','only at 100 °C|at the surface, below the boiling point|throughout the liquid at the boiling point|only in gases',1,'C','Evaporation occurs at the surface at any temperature; boiling happens throughout the liquid.','Bay hơi xảy ra ở bề mặt ở mọi nhiệt độ; sôi xảy ra trong toàn bộ chất lỏng.'),
+   q('In which state are the forces between particles strongest?','Solid|Liquid|Gas|All the same',0,'C','Solid particles are held tightly in fixed positions.','Hạt chất rắn bị giữ chặt ở vị trí cố định.'),
+   q('A gas is cooled at constant pressure. What happens to its volume?','It increases|It decreases|It does not change|It becomes zero',1,'C','Slower particles need less space at the same pressure.','Hạt chậm hơn cần ít không gian hơn ở cùng áp suất.'),
+   q('Diffusion is…','movement from low to high concentration|net movement from high to low concentration by random motion|movement that happens only in solids|movement that needs energy from respiration',1,'C','Diffusion is the net movement of particles down a concentration gradient due to random movement.','Khuếch tán là sự di chuyển thực của hạt từ nơi nồng độ cao đến thấp nhờ chuyển động hỗn loạn.'),
+   q('A substance melts at 801 °C and boils at 1413 °C. What is its state at 1000 °C?','Solid|Liquid|Gas|Solid and gas',1,'C','1000 °C lies between the melting and boiling points.','1000 °C nằm giữa nhiệt độ nóng chảy và nhiệt độ sôi.'),
+   q('Which gas diffuses most slowly?','H₂ (Mr = 2)|He (Mr = 4)|O₂ (Mr = 32)|CO₂ (Mr = 44)',3,'C','Highest Mr means slowest diffusion.','Mr lớn nhất thì khuếch tán chậm nhất.'),
+   q('A train travels 240 km in 3 hours. What is its average speed?','80 km/h|720 km/h|0.0125 km/h|243 km/h',0,'P','240 ÷ 3 = 80 km/h.','240 ÷ 3 = 80 km/h.'),
+   q('A car moving at 5 m/s accelerates at 2 m/s² for 6 s. What is its final speed?','12 m/s|17 m/s|11 m/s|7 m/s',1,'P','v = u + at = 5 + 2 × 6 = 17 m/s.','v = u + at = 5 + 2 × 6 = 17 m/s.'),
+   q('A distance–time graph curves upwards and gets steeper. This shows…','decreasing speed|increasing speed|constant speed|the object is at rest',1,'P','A steeper gradient means a greater speed, so it is accelerating.','Độ dốc tăng nghĩa là tốc độ tăng, vật đang tăng tốc.'),
+   q('An object moves at a constant 8 m/s for 10 s. How far does it travel?','80 m|18 m|0.8 m|1.25 m',0,'P','Distance = speed × time = 8 × 10 = 80 m.','Quãng đường = tốc độ × thời gian = 8 × 10 = 80 m.'),
+   q('An object falls with no air resistance. Its acceleration…','increases|decreases|stays constant|is zero',2,'P','Only weight acts, so acceleration stays at g.','Chỉ có trọng lực tác dụng nên gia tốc luôn bằng g.'),
+   q('Velocity is different from speed because velocity…','has a direction|is always larger|has no unit|is a scalar',0,'P','Velocity is speed in a given direction (a vector).','Vận tốc là tốc độ theo một hướng xác định (đại lượng vectơ).')]}
+ ]}
+});
+</script>
+<script>
+ADD({
+ 'eng-1': { s:'eng', w:1,
+  topics:{R:'Reading', L:'Listening', G:'Grammar & vocabulary', W:'Writing', S:'Speaking'},
+  acts:[
+  {id:'g1', type:'farm', name:'Vườn đọc', sub:'Reading · Free time & hobbies',
+   passages:{A:'My hobby, my headspace — by Lan, 16\nWhen I started Year 10, I thought I would have to give up everything except studying. My timetable was full, and my parents were worried about my exams. But my form tutor, Mr Hale, gave us some surprising advice: “Protect one hour a day for something you love.”\nI chose pottery. A community centre near my flat runs a class every Tuesday and Saturday, and the first month was free for students. At first, everything I made collapsed. My bowls looked more like pancakes! The teacher, a retired engineer called Mrs Okafor, told me that clay rewards patience, not speed.\nAfter three months, I noticed changes outside the studio too. I used to panic before tests, but now I can calm myself by focusing on one small task at a time, just like centring clay on the wheel. My friend Duc, who joined in January, says the class is the only place where he forgets about his phone.\nThere are downsides. The class costs 300,000 dong a month after the free period, and the studio is noisy on Saturdays when younger children attend. I have also learned that hobbies can become stressful if you turn them into competitions — I entered a craft fair in March and spent more time worrying about sales than enjoying the work.\nNext year, I want to try glazing techniques and maybe sell a few cups online. But my main goal is simple: keep my one hour.'},
+   qs:[
+   q('What advice did Mr Hale give?','Study for one extra hour every day|Keep one hour a day for an activity you love|Give up hobbies in Year 10|Join a pottery class',1,'R','He said “Protect one hour a day for something you love.”','Thầy nói “Hãy giữ một giờ mỗi ngày cho điều em yêu thích.”',{p:'A'}),
+   q('Why did Lan’s first pieces fail?','They collapsed|The teacher broke them|The clay was too expensive|She missed classes',0,'R','“At first, everything I made collapsed.”','“Lúc đầu, mọi thứ mình làm đều bị sụp.”',{p:'A'}),
+   q('“My bowls looked more like pancakes” suggests the bowls were…','too flat|too colourful|too heavy|too small',0,'R','Pancakes are flat, so the bowls had no proper sides.','Bánh kếp thì dẹt, nên những chiếc bát không đứng thành được.',{p:'A'}),
+   q('What was Mrs Okafor’s job before?','An engineer|A form tutor|A shop owner|A student',0,'R','She is “a retired engineer”.','Cô ấy là “một kỹ sư đã nghỉ hưu”.',{p:'A'}),
+   q('How has pottery helped Lan with tests?','She revises in the studio|She can calm herself by focusing on one task at a time|She has more free time|Duc helps her revise',1,'R','She focuses on one small task at a time, like centring clay.','Bạn ấy tập trung vào từng việc nhỏ, giống như căn giữa đất sét trên bàn xoay.',{p:'A'}),
+   q('What does Duc say about the class?','It helps him forget about his phone|It is too noisy|It is too expensive|It is better on Saturdays',0,'R','It is “the only place where he forgets about his phone”.','Đó là “nơi duy nhất cậu ấy quên điện thoại”.',{p:'A'}),
+   q('How much did the class cost in the first month?','300,000 dong|Nothing|150,000 dong|The text does not say',1,'R','“The first month was free for students.” 300,000 dong is the price AFTER that.','“Tháng đầu miễn phí cho học sinh.” 300.000 đồng là giá SAU tháng đầu.',{p:'A'}),
+   q('Why is the studio noisy on Saturdays?','Younger children attend|There is a craft fair|Machines are used|Adults chat',0,'R','“…noisy on Saturdays when younger children attend.”','“…ồn vào thứ Bảy khi các em nhỏ đến học.”',{p:'A'}),
+   q('What did Lan learn from the craft fair?','Competition can make a hobby stressful|She is good at selling|She should enter more fairs|Glazing is difficult',0,'R','She worried about sales more than enjoying the work.','Bạn ấy lo chuyện bán hàng nhiều hơn là tận hưởng công việc.',{p:'A'}),
+   q('What is Lan’s main goal?','To sell cups online|To keep her one hour for her hobby|To win a competition|To become a teacher',1,'R','“My main goal is simple: keep my one hour.” Selling online is only a “maybe”.','“Mục tiêu chính rất đơn giản: giữ một giờ của mình.” Bán online chỉ là “có thể”.',{p:'A'})]},
+  {id:'g2', type:'stones', name:'Suối nghe', sub:'Listening · 3 đoạn ghi âm',
+   audios:{
+    L1:[['Coach','F','Hi Sam, it’s Coach Rivera from the climbing club. Just a reminder that this Saturday’s session has moved from the indoor wall to Hillside Park. We’ll meet at the main gate at half past eight, not nine as usual, because the park gets busy later. Bring a packed lunch and plenty of water. There’s no café there. And don’t forget your helmet. We can lend you shoes, but not helmets. See you then!']],
+    L2:[['Mia','F','Jack, have you signed up for an after-school club yet?'],['Jack','M','Not yet. I was thinking about the photography club, but you need your own camera, and mine broke last month.'],['Mia','F','Can’t you use your phone?'],['Jack','M','The teacher says phones are fine for beginners, actually. But the club meets on Thursdays, and that’s when I have football.'],['Mia','F','What about the cooking club? It’s on Wednesdays.'],['Jack','M','I’d love that, but it’s already full. There’s a waiting list of about ten people.'],['Mia','F','Then why not try the drama club with me? It’s on Mondays, and they need people to help with lighting and sound, not just actors.'],['Jack','M','Oh, that sounds more like me. I’m terrible at remembering lines! OK, I’ll come along next Monday.']],
+    L3:[['Daniel','M','Good morning. I’m Daniel Kim, and I run weekend camps for teenagers who want a break from screens. When we started in 2019, we had just twelve campers. Last summer we welcomed over two hundred. People often assume the hardest part is giving up phones, but most campers tell us it’s actually the first evening, when there’s nothing planned and they have to make their own fun. By the second day, they’re inventing games, writing songs and talking to people they’ve never met. Parents notice the biggest difference in sleep. Campers go to bed about an hour earlier. My advice if you can’t come to a camp? Start small. Choose one meal a day without a screen, and build from there.']]},
+   qs:[
+   q('Where will Saturday’s session take place?','At the indoor wall|At Hillside Park|In a café|At the sports centre',1,'L','“…moved from the indoor wall to Hillside Park.”','“…chuyển từ tường leo trong nhà sang công viên Hillside.”',{au:'L1'}),
+   q('What time should Sam arrive?','8:00|8:30|9:00|9:30',1,'L','“Half past eight, not nine as usual.”','“Tám giờ rưỡi, không phải chín giờ như mọi khi.”',{au:'L1'}),
+   q('What must Sam bring?','Climbing shoes|A helmet|Money for the café|A rope',1,'L','The club can lend shoes, but not helmets.','Câu lạc bộ cho mượn giày nhưng không cho mượn mũ bảo hiểm.',{au:'L1'}),
+   q('Why can’t Jack join the photography club?','His camera is broken|Phones are not allowed|It clashes with football|It is full',2,'L','Phones are fine, so the real problem is Thursday football. This is a typical distractor.','Điện thoại vẫn dùng được, vấn đề thật là trùng lịch bóng đá thứ Năm. Đây là bẫy thường gặp.',{au:'L2'}),
+   q('What is the problem with the cooking club?','It is full|It is on Thursdays|It is too expensive|You need a camera',0,'L','“It’s already full. There’s a waiting list.”','“Lớp đã đủ người, có danh sách chờ.”',{au:'L2'}),
+   q('When does the drama club meet?','Monday|Wednesday|Thursday|Friday',0,'L','“It’s on Mondays.”','“Câu lạc bộ họp vào thứ Hai.”',{au:'L2'}),
+   q('What will Jack probably do in the drama club?','Act in the main role|Help with lighting and sound|Write the script|Design costumes',1,'L','He is terrible at remembering lines, and lighting and sound “sounds more like me”.','Cậu ấy rất kém nhớ lời thoại, và việc ánh sáng, âm thanh “hợp với mình hơn”.',{au:'L2'}),
+   q('How many campers were there in the first year?','12|20|200|2019',0,'L','“In 2019, we had just twelve campers.”','“Năm 2019, chỉ có mười hai trại viên.”',{au:'L3'}),
+   q('What do campers say is the hardest part?','Giving up phones|The first evening with nothing planned|The second day|Sleeping in tents',1,'L','People assume phones, but campers say it is the first evening.','Mọi người tưởng là bỏ điện thoại, nhưng trại viên nói khó nhất là buổi tối đầu tiên.',{au:'L3'}),
+   q('What change do parents notice most?','Better sleep|Better marks|More friends|Fewer arguments',0,'L','“The biggest difference in sleep”: an hour earlier to bed.','“Thay đổi lớn nhất là giấc ngủ”: đi ngủ sớm hơn một tiếng.',{au:'L3'})]},
+  {id:'g3', type:'sling', name:'Ná từ vựng', sub:'Grammar & vocabulary', qs:[
+   q('I’ve been playing the piano ___ I was six.','since|for|from|during',0,'G','Use “since” with a starting point in time.','Dùng “since” với mốc thời gian bắt đầu.'),
+   q('She’s really keen ___ photography.','on|in|at|of',0,'G','The fixed phrase is “keen on”.','Cụm cố định là “keen on”.'),
+   q('If I ___ more free time, I would learn to dance.','had|have|will have|would have',0,'G','Second conditional: if + past simple, would + verb.','Câu điều kiện loại 2: if + quá khứ đơn, would + động từ.'),
+   q('To “take up” a hobby means to…','start it|stop it|teach it|buy it',0,'G','“Take up” = begin a new activity.','“Take up” = bắt đầu một hoạt động mới.'),
+   q('He is interested in ___ guitars.','making|make|to make|made',0,'G','After a preposition, use the -ing form.','Sau giới từ dùng động từ dạng -ing.'),
+   q('Rock climbing is ___ but rewarding.','challenging|challenged|challenge|challenges',0,'G','An -ing adjective describes the activity itself.','Tính từ đuôi -ing mô tả bản chất của hoạt động.'),
+   q('We ___ to the cinema last weekend.','went|have gone|go|were going',0,'G','Finished time (“last weekend”) needs the past simple.','Thời gian đã kết thúc (“last weekend”) dùng quá khứ đơn.'),
+   q('Which is the opposite of “relaxing”?','stressful|calm|peaceful|restful',0,'G','The other three are synonyms of relaxing.','Ba từ còn lại đồng nghĩa với relaxing.'),
+   q('I’m used to ___ up early for training.','getting|get|got|gets',0,'G','“Be used to” + -ing = be accustomed to.','“Be used to” + -ing = đã quen với việc gì.'),
+   q('Which opening is most formal?','I would be grateful if…|Can you…|Gimme…|Wanna…',0,'G','“I would be grateful if…” suits formal emails.','“I would be grateful if…” phù hợp với email trang trọng.')]},
+  {id:'write', type:'write', name:'Thư gửi bạn', sub:'Writing · Email thân mật', words:[120,160],
+   task:'You have recently started a new hobby. Write an email to a friend.',
+   bullets:['say what the hobby is and how you started','explain what you enjoy most about it','invite your friend to try it with you'],
+   vi:'Em vừa bắt đầu một sở thích mới. Viết email cho một người bạn: kể sở thích là gì và em bắt đầu thế nào, điều em thích nhất, và rủ bạn thử cùng.'},
+  {id:'speak', type:'speak', name:'Thẻ nói', sub:'Speaking · 5 câu ghi âm', card:'Hobbies and free time',
+   prompts:['Describe a hobby or activity you enjoy in your free time.','Talk about how you first became interested in it.','Discuss whether teenagers today have enough free time.','Consider the idea that hobbies should be useful for a future career.','Discuss the suggestion that technology has made free time less relaxing.']},
+  {id:'mock', type:'mock', name:'Mini mock', sub:'Đủ 4 kỹ năng · 30 phút', mins:30,
+   write:{words:[60,80], task:'Your friend wants to join the Riverside Library Summer Reading Challenge. Write a short message to your friend.', bullets:['explain what the challenge is','tell them one rule they must follow','say why you think they would enjoy it'], vi:'Bạn em muốn tham gia thử thách đọc sách hè của thư viện Riverside. Viết tin nhắn ngắn: giải thích thử thách là gì, nhắc một quy định phải làm theo, và nói vì sao bạn ấy sẽ thích.'},
+   speak:{card:'Books, films and free time', prompts:['Tell me about a book, film or video you enjoyed recently.','Do you think reading is still important for teenagers today? Why or why not?']},
+   passages:{B:'Riverside Library Summer Reading Challenge — ages 13–18\nRead six books between 1 July and 31 August and collect a free cinema ticket. Any kind of book counts, including graphic novels and audiobooks, but school textbooks do not. Register at the front desk or online and you will receive a reading log. After each book, write a short review (50 words or more) in your log, and library staff will stamp it.\nReaders who finish by 15 August can also enter a creative writing competition judged by local author Nina Brooks. The winner’s story will be printed in the Riverside Weekly newspaper.\nNew this year: a monthly book swap on the first Saturday of each month, 10 a.m.–12 p.m., in the library garden (in the hall if it rains).'},
+   audios:{L4:[['Host','M','Today I’m talking to Hana, who makes short animated films in her bedroom. Hana, how did it start?'],['Hana','F','During a long summer holiday when I was thirteen. I found my dad’s old camera and some modelling clay, and I just started experimenting.'],['Host','M','How long does one film take?'],['Hana','F','A thirty-second clip can take me two whole weekends. You need twelve photos for every second of film.'],['Host','M','That sounds exhausting!'],['Hana','F','It can be, but the most frustrating part isn’t the time. It’s the lighting. If the sun goes behind a cloud, the colours change and the film flickers. So now I work at night with lamps.'],['Host','M','And you’ve won a prize recently?'],['Hana','F','Yes, second place in a national youth competition. The prize was a week-long course at an animation studio, which I’ll do in December.']]},
+   qs:[
+   q('How many books must you read to complete the challenge?','5|6|8|31',1,'R','“Read six books between 1 July and 31 August.”','“Đọc sáu cuốn sách từ 1/7 đến 31/8.”',{p:'B'}),
+   q('Which does NOT count for the challenge?','Graphic novels|Audiobooks|School textbooks|Novels',2,'R','“…but school textbooks do not.”','“…nhưng sách giáo khoa thì không tính.”',{p:'B'}),
+   q('What must you do after each book?','Write a review of at least 50 words|Write a newspaper summary|Write to the author|Nothing',0,'R','“Write a short review (50 words or more) in your log.”','“Viết nhận xét ngắn (từ 50 từ) vào sổ.”',{p:'B'}),
+   q('What is the deadline to be able to enter the writing competition?','1 July|15 August|31 August|The first Saturday',1,'R','“Readers who finish by 15 August can also enter…”','“Ai hoàn thành trước 15/8 mới được dự thi…”',{p:'B'}),
+   q('What will the competition winner receive?','Their story printed in a newspaper|A free cinema ticket|A meeting with Nina Brooks|Free books',0,'R','The cinema ticket is for completing the challenge, not for winning the competition.','Vé xem phim là phần thưởng hoàn thành thử thách, không phải giải cuộc thi viết.',{p:'B'}),
+   q('Where is the book swap if it rains?','In the hall|In the garden|At the front desk|At the cinema',0,'R','“…in the library garden (in the hall if it rains).”','“…ở vườn thư viện (trong hội trường nếu trời mưa).”',{p:'B'}),
+   q('How did Hana start making films?','She found her dad’s old camera during a holiday|She took a course|It was a school project|A friend taught her',0,'L','“I found my dad’s old camera and some modelling clay.”','“Mình tìm thấy chiếc máy ảnh cũ của bố và ít đất nặn.”',{au:'L4'}),
+   q('How many photos are needed for each second of film?','2|12|30|13',1,'L','“Twelve photos for every second of film.”','“Mười hai bức ảnh cho mỗi giây phim.”',{au:'L4'}),
+   q('What does Hana find most frustrating?','The time it takes|The lighting|The clay|The camera',1,'L','“The most frustrating part isn’t the time. It’s the lighting.”','“Điều bực mình nhất không phải thời gian mà là ánh sáng.”',{au:'L4'}),
+   q('What was Hana’s prize?','A course at an animation studio|Money|A new camera|A first-place trophy',0,'L','She came second; the prize was a week-long course.','Bạn ấy đạt giải nhì, phần thưởng là khoá học một tuần.',{au:'L4'}),
+   q('When will Hana do the animation course?','In December|Next summer|Last weekend|In January',0,'L','“…a week-long course at an animation studio, which I’ll do in December.”','“…khoá học một tuần ở xưởng hoạt hình, mình sẽ học vào tháng 12.”',{au:'L4'}),
+   q('Why does Hana now work at night?','So the light stays the same|Because she is busy at school|Because her camera is old|So her family can help',0,'L','Sunlight changes when clouds pass, so she uses lamps at night for steady light.','Ánh nắng thay đổi khi mây che, nên bạn ấy làm ban đêm với đèn để ánh sáng ổn định.',{au:'L4'})]}
+ ]}
+});
+</script>
+<script>
+ADD({
+ 'bus-1': { s:'bus', w:1,
+  topics:{N:'Needs, wants & opportunity cost', S:'Specialisation & added value', P:'Purpose & sectors of business'},
+  acts:[
+  {id:'g1', type:'farm', name:'Vườn nhu cầu', sub:'Needs, wants & opportunity cost', qs:[
+   q('What is a “need”?','A good or service essential for survival|A good or service people would like to have|A luxury item|Something only rich people buy',0,'N','Needs are essential for survival: food, water, shelter, clothing.','Nhu cầu thiết yếu là thứ cần để sống: thức ăn, nước, nơi ở, quần áo.'),
+   q('Which of these is a WANT rather than a need?','Clean water|A smartphone|Basic shelter|Food',1,'N','A smartphone is desirable but not essential for survival.','Điện thoại thông minh là mong muốn, không thiết yếu để sống.'),
+   q('What causes the basic economic problem?','Unlimited wants and limited resources|Too much money|Too many businesses|Limited wants',0,'N','Resources are scarce but wants are unlimited, so choices must be made.','Nguồn lực khan hiếm nhưng mong muốn vô hạn nên phải lựa chọn.'),
+   q('Which list shows the four factors of production?','Land, labour, capital, enterprise|Land, money, shares, profit|Labour, wages, rent, interest|Capital, sales, costs, profit',0,'N','The factors of production are land, labour, capital and enterprise.','Bốn yếu tố sản xuất: đất đai, lao động, vốn, doanh nhân.'),
+   q('Which is an example of CAPITAL?','Workers in a factory|Machinery used to produce goods|Oil under the ground|The owner’s ideas',1,'N','Capital means man-made goods used in production, such as machines and tools.','Vốn (capital) là hàng hoá do con người làm ra để sản xuất, như máy móc, công cụ.'),
+   q('What is opportunity cost?','The money price of a product|The next best alternative given up when making a choice|The total cost of production|The profit a business loses',1,'N','Opportunity cost is the benefit of the next best option that you give up.','Chi phí cơ hội là lợi ích của phương án tốt nhất tiếp theo bị bỏ qua.'),
+   q('A government spends $10m on a hospital instead of a new school. What is the opportunity cost?','The hospital|The new school|$10m|The doctors',1,'N','The school is the alternative given up.','Ngôi trường là phương án bị bỏ qua.'),
+   q('What does “enterprise” mean as a factor of production?','The skill and risk-taking of the person who combines resources|Land used by a business|Machinery|Workers’ wages',0,'N','Entrepreneurs organise the other factors and take the risk.','Doanh nhân tổ chức các yếu tố khác và chấp nhận rủi ro.'),
+   q('What does scarcity mean?','There are not enough resources to satisfy all wants|Goods are very cheap|Businesses make losses|People have no needs',0,'N','Scarcity is the lack of resources compared with wants.','Khan hiếm là thiếu nguồn lực so với mong muốn.'),
+   q('Linh has 2 hours. She can study or work in a café for $10 per hour. She studies. What is her opportunity cost?','The $20 she could have earned|Her test score|2 hours of study|$10',0,'N','She gives up 2 × $10 = $20 of earnings.','Bạn ấy bỏ qua 2 × $10 = $20 tiền công.')]},
+  {id:'g2', type:'stones', name:'Suối giá trị', sub:'Specialisation & added value', qs:[
+   q('What is specialisation?','People or businesses concentrate on what they do best|One worker does every job|A business sells many products|A business closes down',0,'S','Specialisation means focusing on the activities you are best at.','Chuyên môn hoá là tập trung vào việc mình làm tốt nhất.'),
+   q('What is the division of labour?','Production is split into tasks done by different workers|Workers are paid different wages|Workers are replaced by machines|Workers are grouped by age',0,'S','Each worker does one part of the production process.','Mỗi công nhân làm một công đoạn của quá trình sản xuất.'),
+   q('Which is an ADVANTAGE of division of labour for a business?','Workers become more efficient so output rises|Workers get bored|Training costs rise|Production stops if one worker is absent',0,'S','Repeating one task builds skill and speed.','Lặp lại một việc giúp công nhân thành thạo và nhanh hơn.'),
+   q('Which is a DISADVANTAGE of division of labour?','Workers may get bored doing the same task|Output increases|Workers become skilled|Costs per unit fall',0,'S','Repetitive work can lower motivation and quality.','Công việc lặp lại có thể làm giảm động lực và chất lượng.'),
+   q('Added value is…','selling price minus the cost of bought-in materials|selling price minus all costs|profit plus tax|revenue minus wages',0,'S','Added value = selling price − cost of bought-in materials and components.','Giá trị gia tăng = giá bán − chi phí nguyên vật liệu mua vào.'),
+   q('A café buys ingredients for $1.50 and sells a coffee for $4.00. What is the added value?','$5.50|$2.50|$1.50|$4.00',1,'S','$4.00 − $1.50 = $2.50.','$4.00 − $1.50 = $2.50.'),
+   q('Which action would INCREASE added value?','Using cheaper materials and keeping the price the same|Paying more for materials|Only lowering the price|Removing the brand name',0,'S','Lower material cost at the same price widens the gap.','Chi phí nguyên liệu giảm mà giá giữ nguyên thì chênh lệch tăng.'),
+   q('How does a strong brand image add value?','Customers are willing to pay a higher price|Costs fall to zero|There are no competitors|Tax is lower',0,'S','A trusted brand lets the business charge more than the cost of materials.','Thương hiệu uy tín giúp bán giá cao hơn nhiều so với chi phí nguyên liệu.'),
+   q('Why is added value NOT the same as profit?','Other costs, such as wages and rent, must still be paid|Profit already includes materials|Added value includes tax|They are exactly the same',0,'S','Profit is what is left after ALL costs; added value only deducts bought-in materials.','Lợi nhuận là phần còn lại sau MỌI chi phí; giá trị gia tăng chỉ trừ nguyên liệu mua vào.'),
+   q('Which is adding value through CONVENIENCE?','Delivering meals to customers’ homes|Selling lower quality at a lower price|Reducing opening hours|Removing packaging',0,'S','Customers pay extra for convenience such as home delivery.','Khách hàng sẵn sàng trả thêm cho sự tiện lợi như giao tận nhà.')]},
+  {id:'g3', type:'sling', name:'Ná khu vực', sub:'Purpose & sectors of business', qs:[
+   q('Fishing is in which sector?','Primary|Secondary|Tertiary|Public',0,'P','Primary sector: extracting natural resources (farming, fishing, mining).','Khu vực I: khai thác tài nguyên thiên nhiên (nông nghiệp, đánh cá, khai mỏ).'),
+   q('A car factory is in which sector?','Primary|Secondary|Tertiary|Quaternary',1,'P','Secondary sector: manufacturing and processing.','Khu vực II: chế biến, chế tạo.'),
+   q('A bank is in which sector?','Primary|Secondary|Tertiary|Mining',2,'P','Tertiary sector: providing services.','Khu vực III: cung cấp dịch vụ.'),
+   q('Which is a SECONDARY sector business?','Rice farm|Bakery|Hair salon|Oil well',1,'P','A bakery turns raw materials (flour) into products (bread).','Tiệm bánh biến nguyên liệu (bột) thành sản phẩm (bánh mì).'),
+   q('As a country develops, its tertiary sector usually…','grows|shrinks|disappears|stays the same',0,'P','Richer economies spend more on services, so the tertiary sector grows.','Nền kinh tế phát triển chi nhiều cho dịch vụ nên khu vực III tăng.'),
+   q('De-industrialisation means the…','secondary falls|primary grows|tertiary falls|no change',0,'P','De-industrialisation is the decline of the secondary (manufacturing) sector.','Phi công nghiệp hoá là sự suy giảm của khu vực II (chế tạo).'),
+   q('The public sector is owned by the…','government|shareholders|sole traders|banks',0,'P','Public sector organisations are owned or controlled by the government.','Khu vực công do nhà nước sở hữu hoặc kiểm soát.'),
+   q('A mixed economy has…','private + public|only private|only public|no sectors',0,'P','Both private businesses and the government provide goods and services.','Cả doanh nghiệp tư nhân và nhà nước cùng cung cấp hàng hoá, dịch vụ.'),
+   q('Which is a TERTIARY activity?','Mining coal|Building houses|Teaching|Making steel',2,'P','Teaching is a service.','Dạy học là dịch vụ.'),
+   q('The main purpose of business activity is to…','satisfy wants|pay taxes|use land|hire workers',0,'P','Businesses combine factors of production to make goods and services that satisfy needs and wants.','Doanh nghiệp kết hợp các yếu tố sản xuất để tạo hàng hoá, dịch vụ đáp ứng nhu cầu.')]},
+  {id:'mock', type:'mock', name:'Mini mock', sub:'2 case study · 20 câu · 30 phút', mins:30,
+   passages:{
+    A:'Case study 1 — Fresh Bloom\nMai owns Fresh Bloom, a small flower farm in Đà Lạt. She grows roses and sells them to flower shops in Hồ Chí Minh City. Last year Mai started making bouquets herself. Each bouquet sells for 250 000 VND. The flowers and wrapping for one bouquet cost 90 000 VND. Mai has saved 200 million VND. She must choose between building a greenhouse to grow more flowers or buying a van to deliver bouquets directly to customers.',
+    B:'Case study 2 — TechFix\nKhoa runs TechFix, a phone repair shop in Hà Nội with four workers. Each worker focuses on one job: screens, batteries, software or customer service. A screen repair costs customers 1 200 000 VND; the new screen part costs TechFix 700 000 VND. Khoa now offers a free 6-month warranty on every repair. He also wants to build a website, but the same money could pay for training his workers.'},
+   qs:[
+   q('Growing roses puts Fresh Bloom in which sector?','Primary|Secondary|Tertiary|Public',0,'P','Growing crops is a primary sector activity.','Trồng trọt là hoạt động khu vực I.',{p:'A'}),
+   q('Making bouquets is which type of activity?','Primary|Secondary|Tertiary|None of these',1,'P','Turning flowers into a finished product is processing: secondary.','Biến hoa thành sản phẩm hoàn chỉnh là chế biến: khu vực II.',{p:'A'}),
+   q('Delivering bouquets to customers would be…','Primary|Secondary|Tertiary|Quaternary',2,'P','Delivery is a service: tertiary.','Giao hàng là dịch vụ: khu vực III.',{p:'A'}),
+   q('What is the added value of one bouquet?','340 000 VND|160 000 VND|90 000 VND|250 000 VND',1,'S','250 000 − 90 000 = 160 000 VND.','250 000 − 90 000 = 160 000 VND.',{p:'A'}),
+   q('If Mai builds the greenhouse, what is the opportunity cost?','The greenhouse|The delivery van|200 million VND|The roses',1,'N','The van is the next best alternative given up.','Chiếc xe tải là phương án tốt nhất tiếp theo bị bỏ qua.',{p:'A'}),
+   q('Which is LAND for Fresh Bloom?','The farm’s soil and water|Mai’s ideas|The delivery van|The workers',0,'N','Land includes all natural resources.','Đất đai gồm mọi tài nguyên thiên nhiên.',{p:'A'}),
+   q('Which would best increase Fresh Bloom’s added value?','Selling premium gift bouquets with a strong brand|Buying dearer wrapping at the same price|Lowering the price|Stopping deliveries',0,'S','Branding and premium design allow a higher price.','Thương hiệu và thiết kế cao cấp cho phép bán giá cao hơn.',{p:'A'}),
+   q('Mai organises the business and takes the risks. This is…','enterprise|labour|capital|land',0,'N','Taking risks and combining resources is enterprise.','Chấp nhận rủi ro và kết hợp nguồn lực là yếu tố doanh nhân.',{p:'A'}),
+   q('The delivery van would be an example of…','capital|land|labour|enterprise',0,'N','A van is a man-made good used in production.','Xe tải là hàng hoá do con người làm ra dùng cho sản xuất.',{p:'A'}),
+   q('Why must Mai choose between the greenhouse and the van?','Her money is limited|Her wants are limited|The government decides|Flowers are free',0,'N','Scarcity: limited resources force a choice.','Khan hiếm: nguồn lực có hạn buộc phải lựa chọn.',{p:'A'}),
+   q('Each TechFix worker focuses on one job. This is…','division of labour|opportunity cost|added value|scarcity',0,'S','Splitting the work into separate tasks is division of labour.','Chia công việc thành các công đoạn riêng là phân công lao động.',{p:'B'}),
+   q('What is a likely benefit of this for TechFix?','Faster, more efficient repairs|Bored workers|Higher training costs|Dependence on one worker',0,'S','Specialised workers become quicker and more skilled.','Công nhân chuyên môn hoá làm nhanh và giỏi hơn.',{p:'B'}),
+   q('What could happen if the screen specialist is ill?','Screen repairs slow down or stop|Revenue rises|Added value increases|Nothing changes',0,'S','Over-dependence on one worker is a risk of specialisation.','Phụ thuộc vào một người là rủi ro của chuyên môn hoá.',{p:'B'}),
+   q('TechFix is in which sector?','Tertiary|Primary|Secondary|Public',0,'P','Repairing phones is a service.','Sửa điện thoại là dịch vụ.',{p:'B'}),
+   q('What is the added value of one screen repair?','500 000 VND|1 900 000 VND|700 000 VND|1 200 000 VND',0,'S','1 200 000 − 700 000 = 500 000 VND.','1 200 000 − 700 000 = 500 000 VND.',{p:'B'}),
+   q('How does the free warranty add value?','It makes the service more attractive, so customers will pay more|It reduces the cost of parts|It removes competitors|It lowers wages',0,'S','Extra benefits increase what customers are willing to pay.','Lợi ích thêm làm khách sẵn sàng trả nhiều hơn.',{p:'B'}),
+   q('Khoa must choose between a website and staff training. This is an example of…','opportunity cost|specialisation|a sector|a need',0,'N','Choosing one means giving up the other.','Chọn cái này nghĩa là bỏ qua cái kia.',{p:'B'}),
+   q('A disadvantage of specialisation for TechFix workers is…','repetitive work may lower motivation|higher skill|faster work|lower costs',0,'S','Doing the same task all day can become boring.','Làm một việc cả ngày dễ gây nhàm chán.',{p:'B'}),
+   q('Which is LABOUR at TechFix?','The four workers|The shop|The repair tools|Khoa’s savings',0,'N','Labour is the human effort used in production.','Lao động là sức người dùng trong sản xuất.',{p:'B'}),
+   q('Added value is not profit because TechFix must also pay…','rent and wages|nothing else|only parts|its customers',0,'S','Other costs are paid out of added value before profit is left.','Các chi phí khác được trả từ giá trị gia tăng, phần còn lại mới là lợi nhuận.',{p:'B'})]}
+ ]}
+});
+</script>
+
+<script>
+{
+/* ================= CẤU HÌNH ================= */
+const START_DATE = '2026-11-30';   // Thứ Hai của Tuần 1
+const TOTAL_WEEKS = 24;
+const SYNC_MS = 30000;
+const WEEK_GOAL = 120;             // số sao để mở rương tuần
+const CLASS = '10I1';
+const SUBJ = [
+  {id:'math', name:'Maths', vi:'Toán', code:'0580', col:'#2f6fde'},
+  {id:'sci',  name:'Science', vi:'Khoa học', code:'0654', col:'#8a4fd8'},
+  {id:'eng',  name:'ESL', vi:'Tiếng Anh', code:'0510', col:'#e0484f'},
+  {id:'bus',  name:'Business', vi:'Kinh doanh', code:'0264', col:'#2fa45a'}
+];
+const SAMPLE_NAMES = ['Thomas', 'Jota', 'Tabby', 'Danny', 'Halley', 'Cherry', 'Henry D', 'Henry L', 'Miley', 'Jackie', 'Vivian', 'Owen', 'Simon', 'Ted', 'Victor', 'Vincent'];
+
+/* ================= TIỆN ÍCH ================= */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWOPJHoXbmLlvKinj7kshlvzaPBdLrpcVDc1Stt-m9OYwo5/exec';   // link /exec của Apps Script khi trang đặt trên Vercel
+const GS = !!(window.google && google.script && google.script.run);
+const REMOTE = /^https:\/\//.test(API_URL);
+const LIVE = GS || REMOTE;
+const call = (fn, ...a) => REMOTE
+  ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
+      .then(r => { if (!r.ok) throw new Error('Máy chủ lỗi ' + r.status); return r.json(); })
+      .then(j => { if (!j.ok) throw new Error(j.error || 'Lỗi máy chủ'); return j.data; })
+  : new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const subj = id => SUBJ.find(s => s.id === id);
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+function order(qq){ const o = qq.o.map((_, i) => i); let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+const DAY = 864e5;
+const weekStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + (w - 1) * 7 * DAY);
+const isOpen = w => (!LIVE && w === 1) || Date.now() >= weekStart(w).getTime();
+const dmy = d => d.toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'});
+const curWeek = () => Math.max(1, Math.min(TOTAL_WEEKS, Math.floor((Date.now() - weekStart(1)) / (7 * DAY)) + 1));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+const blobToB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(b); });
+
+/* ================= MÁY CHỦ ================= */
+const API = {
+  students: () => LIVE ? call('getStudents') : Promise.resolve(SAMPLE_NAMES),
+  load: n => LIVE ? call('loadProgress', n) : Promise.resolve(store.get('ar-remote-' + n) || {}),
+  save: (n, uid, json, sum) => {
+    if (LIVE) return call('saveProgress', n, uid, json, sum);
+    const r = store.get('ar-remote-' + n) || {}; r[uid] = json; store.set('ar-remote-' + n, r); return Promise.resolve(Date.now());
+  },
+  board: () => LIVE ? call('getLeaderboard') : Promise.resolve(null),
+  gradeWriting: (n, uid, task, text) => call('gradeWriting', n, uid, task, text),
+  gradeSpeaking: (n, uid, i, prompt, b64, mime) => call('gradeSpeaking', n, uid, i, prompt, b64, mime)
+};
+
+/* ================= TRẠNG THÁI ================= */
+let S = {name:null, units:{}};
+const dirty = new Set();
+let events = [], lastSync = null, syncing = false, syncErr = false, stop = () => {}, selWeek = curWeek();
+const U = uid => (S.units[uid] = S.units[uid] || {});
+const A = (uid, aid) => { const u = U(uid); return (u[aid] = u[aid] || {i:0, a:[], done:false, fin:false, best:null, ba:null, tries:0, t:0}); };
+const P = () => { const p = U('profile'); p.days = p.days || []; p.claimed = p.claimed || {}; return p; };
+function touch(uid){
+  U(uid)._upd = Date.now(); dirty.add(uid);
+  const p = P(), d = today(); if (p.days[p.days.length - 1] !== d) { p.days.push(d); if (p.days.length > 400) p.days.shift(); }
+  p._upd = Date.now(); dirty.add('profile');
+  store.set('ar-local-' + S.name, S.units); showSync();
+}
+function showSync(msg){
+  const el = $('#sync'); if (!el) return;
+  el.classList.toggle('warn', syncErr);
+  el.textContent = (LIVE ? '' : 'Xem thử · ') + (msg || (syncErr ? 'Mất kết nối, sẽ thử lại' : dirty.size ? 'Đã lưu trên máy, chờ gửi' : lastSync ? 'Đã lưu ' + lastSync.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'}) : 'Đã lưu'));
+}
+async function sync(){
+  if (syncing || !S.name || !dirty.size) return;
+  syncing = true; showSync('Đang lưu…');
+  const ids = [...dirty]; dirty.clear();
+  try {
+    for (const uid of ids) {
+      const ev = events.filter(e => e.uid === uid);
+      const sum = uid === 'profile' ? profileSummary() : UNITS[uid] ? summary(uid, ev) : null;
+      if (!sum) continue;
+      await API.save(S.name, uid, JSON.stringify(U(uid)), sum);
+      events = events.filter(e => !ev.includes(e));
+    }
+    lastSync = new Date(); syncErr = false;
+  } catch(e) { ids.forEach(i => dirty.add(i)); syncErr = true; }
+  syncing = false; showSync();
+}
+setInterval(sync, SYNC_MS);
+document.addEventListener('visibilitychange', () => { if (document.hidden) sync(); });
+
+async function enter(name){
+  S.name = name; store.set('ar-last-name', name);
+  app.innerHTML = '<p class="note" style="padding:20px">Đang tìm lại tiến độ của ' + esc(name) + '…</p>';
+  let remote = {};
+  try { remote = await API.load(name) || {}; } catch(e) { syncErr = true; }
+  const local = store.get('ar-local-' + name) || {};
+  S.units = {};
+  new Set([...Object.keys(remote), ...Object.keys(local)]).forEach(uid => {
+    let r = null; try { r = remote[uid] ? JSON.parse(remote[uid]) : null; } catch(e){}
+    const l = local[uid];
+    if (l && (!r || (l._upd || 0) > (r._upd || 0))) { S.units[uid] = l; dirty.add(uid); } else if (r) S.units[uid] = r;
+  });
+  store.set('ar-local-' + name, S.units);
+  selWeek = curWeek();
+  renderHome();
+}
+
+/* ================= ĐIỂM, SAO, HUY HIỆU ================= */
+const isQ = act => act.type === 'farm' || act.type === 'stones' || act.type === 'sling' || act.type === 'mock';
+const nQ = act => isQ(act) ? act.qs.length : 10;
+const isMixed = act => act.type === 'mock' && !!(act.write || act.speak);
+function mixedParts(act, st){
+  const n = act.qs.length, sc = score(act, st.a), r = {mcq: sc, n, w: null, s: null};
+  if (act.write && st.wai && st.wai.score != null) r.w = +st.wai.score;
+  if (act.speak) { const g = (st.sp || []).filter(x => x && x.score != null).map(x => +x.score); if (LIVE || g.length) r.s = Math.round(g.reduce((a, b) => a + b, 0) / act.speak.prompts.length * 10) / 10; }
+  const parts = [sc / n * 10]; if (r.w != null) parts.push(r.w); if (r.s != null) parts.push(r.s);
+  r.total = Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 10) / 10;
+  return r;
+}
+const score = (act, arr) => (arr || []).reduce((s, x, i) => s + (x === act.qs[i].c ? 1 : 0), 0);
+const answered = st => (st.a || []).filter(x => x != null).length;
+const fmtScore = (act, st) => st.best == null ? 'Đã nộp' : (isQ(act) && !isMixed(act) ? st.best + '/' + nQ(act) : (Math.round(st.best * 10) / 10) + '/10');
+function topicStats(uid){
+  const un = UNITS[uid], u = U(uid), tp = {};
+  Object.keys(un.topics).forEach(k => tp[k] = [0, 0]);
+  un.acts.forEach(act => {
+    const st = u[act.id]; if (!st) return;
+    if (!isQ(act)) { const k = act.type === 'write' ? 'W' : 'S'; if (tp[k] && st.best != null) { tp[k][0] += st.best; tp[k][1] += 10; } return; }
+    if (isMixed(act) && st.done) {
+      if (tp.W && st.bw && st.bw.score != null) { tp.W[0] += +st.bw.score; tp.W[1] += 10; }
+      const g = (st.bs || []).filter(x => x && x.score != null); if (tp.S && g.length) { tp.S[0] += g.reduce((a, x) => a + +x.score, 0) / g.length; tp.S[1] += 10; }
+    }
+    const arr = st.ba || (act.type !== 'mock' ? st.a : null); if (!arr) return;
+    arr.forEach((x, i) => { if (x == null) return; const qq = act.qs[i]; if (!tp[qq.tp]) return; tp[qq.tp][1]++; if (x === qq.c) tp[qq.tp][0]++; });
+  });
+  return tp;
+}
+const weakTopics = uid => { const tp = topicStats(uid), un = UNITS[uid]; return Object.keys(tp).filter(k => tp[k][1] >= 3 && tp[k][0] / tp[k][1] < 0.6).map(k => un.topics[k]); };
+function unitPct(uid){ let c = 0, t = 0; Object.values(topicStats(uid)).forEach(([a, b]) => { c += a; t += b; }); return t ? Math.round(c / t * 100) : null; }
+function actStars(act, st){
+  if (!st) return 0;
+  let s = isMixed(act) ? (st.best != null ? Math.round(st.best * 2) : 0) : isQ(act) ? score(act, st.ba || (act.type !== 'mock' ? st.a : null)) : (st.best != null ? Math.round(st.best) : 0);
+  return s + (st.done ? 5 : 0);
+}
+const unitStars = uid => UNITS[uid] ? UNITS[uid].acts.reduce((s, a) => s + actStars(a, U(uid)[a.id]), 0) : 0;
+const totalStars = () => Object.keys(S.units).reduce((s, uid) => s + unitStars(uid), 0);
+const weekStars = w => SUBJ.reduce((s, x) => s + (S.units[x.id + '-' + w] ? unitStars(x.id + '-' + w) : 0), 0);
+const level = () => 1 + Math.floor(totalStars() / 100);
+function streak(){
+  const d = new Set(P().days); let n = 0; const t = new Date();
+  if (!d.has(today())) t.setDate(t.getDate() - 1);
+  while (true) { const k = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); if (!d.has(k)) break; n++; t.setDate(t.getDate() - 1); }
+  return n;
+}
+const unitActsDone = uid => UNITS[uid] ? UNITS[uid].acts.filter(a => U(uid)[a.id] && U(uid)[a.id].done).length : 0;
+function allActs(){ const r = []; Object.keys(UNITS).forEach(uid => UNITS[uid].acts.forEach(a => r.push([uid, a, (S.units[uid] || {})[a.id]]))); return r; }
+function badges(){
+  const acts = allActs(), done = acts.filter(x => x[2] && x[2].done), st = totalStars(), sk = streak();
+  const subjDone = new Set(done.map(x => UNITS[x[0]].s));
+  return [
+    {k:'seed', n:'Hạt mầm đầu tiên', d:'Hoàn thành hoạt động đầu tiên', ok: done.length >= 1, c:'#2fa45a'},
+    {k:'s3', n:'Lửa 3 ngày', d:'Học 3 ngày liên tiếp', ok: sk >= 3, c:'#f07a1a'},
+    {k:'s7', n:'Lửa 7 ngày', d:'Học 7 ngày liên tiếp', ok: sk >= 7, c:'#e0484f'},
+    {k:'perfect', n:'Hoàn hảo', d:'Đạt điểm tối đa một game', ok: done.some(x => isQ(x[1]) && x[2].best === nQ(x[1])), c:'#f5c443'},
+    {k:'explorer', n:'Nhà thám hiểm', d:'Hoàn thành hoạt động ở cả 4 đảo', ok: subjDone.size === 4, c:'#2f6fde'},
+    {k:'voice', n:'Giọng nói vàng', d:'Hoàn thành một thẻ Speaking', ok: done.some(x => x[1].type === 'speak'), c:'#e0484f'},
+    {k:'pen', n:'Ngòi bút', d:'Nộp một bài Writing', ok: done.some(x => x[1].type === 'write'), c:'#8a4fd8'},
+    {k:'mock4', n:'Chiến binh Mock', d:'Hoàn thành 4 bài mock', ok: done.filter(x => x[1].type === 'mock').length >= 4, c:'#1d2b53'},
+    {k:'st100', n:'100 sao', d:'Thu thập 100 sao', ok: st >= 100, c:'#f5c443'},
+    {k:'st500', n:'500 sao', d:'Thu thập 500 sao', ok: st >= 500, c:'#d99a1e'}
+  ];
+}
+function summary(uid, ev){
+  const un = UNITS[uid], u = U(uid);
+  let cur = '', lastDone = '', lastT = 0, done = 0;
+  const scores = un.acts.map(act => {
+    const st = u[act.id]; if (!st) return '';
+    if (st.done) done++;
+    if ((st.doneAt || 0) > lastT) { lastT = st.doneAt; lastDone = act.name; }
+    const n = answered(st);
+    if (!st.fin && isQ(act) && n > 0 && !cur) cur = act.name + ' (' + n + '/' + nQ(act) + ')';
+    if (st.done) return act.name + ' ' + fmtScore(act, st);
+    return isQ(act) && n ? act.name + ': đang làm ' + n + '/' + nQ(act) : '';
+  });
+  const weak = weakTopics(uid);
+  const todo = un.acts.filter(a => !(u[a.id] && u[a.id].done)).map(a => a.name);
+  if (weak.length) todo.push('Luyện thêm: ' + weak.join(', '));
+  const p = unitPct(uid);
+  return { subject: subj(un.s).vi, week: un.w, current: cur, lastDone, doneCount: done + '/' + un.acts.length,
+    scores, pct: p == null ? '' : p, weak: weak.join(', '), todo: todo.join('; '), stars: unitStars(uid),
+    events: ev.map(e => [e.name, e.score, e.note || '']) };
+}
+const profileSummary = () => ({ type:'profile', stars: totalStars(), week: weekStars(curWeek()), streak: streak(), level: level(), badges: badges().filter(b => b.ok).length });
+
+/* ================= HÌNH VẼ ================= */
+const ICON = {
+  flame:'<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff8a1f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1.5-2.5.2 1 .8 1.5 1.5 1.5 0-1.5-.5-2.5 0-4z" fill="#ffd34d"/></svg>',
+  star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#ffc928" stroke="#e09a00" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+  gem:'<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4fc3f7" stroke="#1e88c7" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 18 3-18" stroke="#1e88c7" stroke-width="1" fill="none"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="#e85a4f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#e85a4f"/><path d="M7 14l2 2 4-4M14 16h4" stroke="#2fa45a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffc928"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" stroke="#ffc928" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#e09a00"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#a86b00"/></svg>',
+  chart:'<svg viewBox="0 0 24 24"><rect x="3" y="13" width="4" height="8" rx="1" fill="#ffc928"/><rect x="10" y="8" width="4" height="13" rx="1" fill="#4fc3f7"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#5fcf6c"/></svg>',
+  gift:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e85a4f"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#ff7b6e"/><path d="M12 7v14" stroke="#ffc928" stroke-width="3"/><path d="M12 7c-2-4-6-3-5 0zM12 7c2-4 6-3 5 0z" fill="#ffc928"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M2 5c4-1 7 0 10 2v13c-3-2-6-3-10-2z" fill="#fff"/><path d="M22 5c-4-1-7 0-10 2v13c3-2 6-3 10-2z" fill="#ffe7b0"/><path d="M5 9h4M5 12h4M15 9h4M15 12h4" stroke="#c98a2b" stroke-width="1.2"/></svg>',
+  lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#fff"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="12" cy="15" r="1.6" fill="#7d8096"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>'
+};
+function fluffPath(cx, cy, r, n, amp){
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * Math.PI * 2, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+    if (!i) { d += 'M' + x.toFixed(1) + ' ' + y.toFixed(1); continue; }
+    const m = (i - 0.5) / n * Math.PI * 2;
+    d += ' Q' + (cx + Math.cos(m) * (r + amp)).toFixed(1) + ' ' + (cy + Math.sin(m) * (r + amp)).toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1);
+  }
+  return d + 'Z';
+}
+const BODY = fluffPath(60, 70, 38, 18, 6), CAP = fluffPath(60, 46, 22, 10, 4);
+function mascot(s, sz){
+  const acc = {
+    math: '<path d="M38 36 L64 -4 L84 36Z" fill="#2f4fae"/><path d="M44 34 Q61 40 80 34" stroke="#ffc928" stroke-width="4" fill="none"/><path d="M62 12l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#ffc928"/><g transform="translate(84 70) rotate(12)"><rect width="22" height="28" rx="4" fill="#2f6fde" stroke="#173f99" stroke-width="2"/><rect x="4" y="4" width="14" height="6" rx="1" fill="#c9f2d4"/><g fill="#fff"><rect x="4" y="13" width="4" height="4" rx="1"/><rect x="10" y="13" width="4" height="4" rx="1"/><rect x="4" y="19" width="4" height="4" rx="1"/><rect x="10" y="19" width="4" height="4" rx="1"/><rect x="16" y="13" width="3" height="10" rx="1"/></g></g>',
+    sci: '<rect x="30" y="40" width="60" height="7" rx="3" fill="#6b4a2f"/><circle cx="47" cy="44" r="10" fill="#bfe9ff" stroke="#a87a3c" stroke-width="4"/><circle cx="73" cy="44" r="10" fill="#bfe9ff" stroke="#a87a3c" stroke-width="4"/><circle cx="44" cy="41" r="3" fill="#fff"/><circle cx="70" cy="41" r="3" fill="#fff"/><g transform="translate(88 64)"><path d="M6 0h10v10l9 18a4 4 0 0 1-4 6H1a4 4 0 0 1-4-6l9-18z" fill="#fff" stroke="#8a4fd8" stroke-width="2.5"/><path d="M-1 24h22l2 4a3 3 0 0 1-3 4H0a3 3 0 0 1-3-4z" fill="#b57bff"/><circle cx="12" cy="20" r="2" fill="#d6b4ff"/></g>',
+    eng: '<path d="M26 66 Q26 22 60 22 Q94 22 94 66" stroke="#3a3f5c" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="18" y="58" width="16" height="24" rx="8" fill="#5a6fd6" stroke="#3a3f5c" stroke-width="3"/><rect x="86" y="58" width="16" height="24" rx="8" fill="#5a6fd6" stroke="#3a3f5c" stroke-width="3"/><g transform="translate(86 6)"><path d="M0 8a10 10 0 0 1 10-10h14a10 10 0 0 1 10 10v4a10 10 0 0 1-10 10H12l-8 6 2-6a10 10 0 0 1-6-8z" fill="#7b8cff"/><circle cx="10" cy="10" r="2.4" fill="#fff"/><circle cx="17" cy="10" r="2.4" fill="#fff"/><circle cx="24" cy="10" r="2.4" fill="#fff"/></g>',
+    bus: '<path d="M54 92 L60 86 L66 92 L60 110Z" fill="#d9434b"/><g transform="translate(-6 78)"><rect width="28" height="20" rx="3" fill="#8a5a2b" stroke="#5e3a17" stroke-width="2"/><path d="M9 0v-4h10v4" stroke="#5e3a17" stroke-width="3" fill="none"/><rect x="12" y="8" width="4" height="4" fill="#ffc928"/></g>'
+  }[s] || '';
+  const eyes = s === 'bus'
+    ? '<circle cx="48" cy="66" r="3.4" fill="#2b2420"/><circle cx="72" cy="66" r="3.4" fill="#2b2420"/><circle cx="48" cy="66" r="10" fill="none" stroke="#3a2a20" stroke-width="3"/><circle cx="72" cy="66" r="10" fill="none" stroke="#3a2a20" stroke-width="3"/><path d="M58 66h4" stroke="#3a2a20" stroke-width="3"/>'
+    : '<path d="M42 67 Q48 60 54 67M66 67 Q72 60 78 67" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  return `<svg viewBox="-10 -10 140 130" width="${sz}" height="${sz}" aria-hidden="true"><ellipse cx="60" cy="112" rx="30" ry="5" fill="#0002"/><g class="float"><circle cx="32" cy="38" r="9" fill="#e9b47e"/><circle cx="88" cy="38" r="9" fill="#e9b47e"/><circle cx="32" cy="38" r="4.5" fill="#f7c4bd"/><circle cx="88" cy="38" r="4.5" fill="#f7c4bd"/><path d="${BODY}" fill="#fffaf3" stroke="#eadbc8" stroke-width="2"/><path d="${CAP}" fill="#eab47c"/>${eyes}<ellipse cx="40" cy="78" rx="6" ry="4" fill="#f7a6a0" opacity=".75"/><ellipse cx="80" cy="78" rx="6" ry="4" fill="#f7a6a0" opacity=".75"/><path d="M54 78 q3 4 6 0 q3 4 6 0" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="88" rx="8" ry="6" fill="#fffaf3" stroke="#eadbc8" stroke-width="2"/><ellipse cx="90" cy="88" rx="8" ry="6" fill="#fffaf3" stroke="#eadbc8" stroke-width="2"/>${acc}</g></svg>`;
+}
+const nest = (s, x, y, w) => mascot(s, w).replace('<svg ', `<svg x="${x}" y="${y}" `);
+const tree = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 C-6 -40 10 -70 -4 -110" stroke="#7a4b2a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-4 -80 C20 -100 40 -100 60 -120M-2 -60 C-30 -80 -50 -80 -70 -100" stroke="#7a4b2a" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#f8b9d4"><circle cx="-10" cy="-130" r="40"/><circle cx="40" cy="-130" r="34"/><circle cx="-60" cy="-110" r="30"/><circle cx="60" cy="-100" r="26"/><circle cx="10" cy="-160" r="30"/></g><g fill="#fcd6e6"><circle cx="-20" cy="-145" r="18"/><circle cx="35" cy="-145" r="14"/><circle cx="-55" cy="-120" r="12"/></g></g>`;
+const island = (x, y, col, s) => `<g transform="translate(${x} ${y})"><path d="M-130 0 Q-110 90 -30 130 Q0 150 30 130 Q110 90 130 0Z" fill="#b5aca2"/><path d="M0 0 L130 0 Q110 90 30 130 Q0 150 0 140Z" fill="#9a9189"/><path d="M-60 40 L-40 90 M30 30 L50 100 M-10 60 L0 120" stroke="#8a8178" stroke-width="3"/><ellipse cx="0" cy="0" rx="132" ry="34" fill="#d9d3c8"/><ellipse cx="0" cy="-4" rx="120" ry="28" fill="#89c96b"/><ellipse cx="0" cy="-6" rx="70" ry="16" fill="${col}" opacity=".55" class="glow"/>${nest(s, -78, -158, 156)}</g>`;
+const SCENE = `<svg viewBox="0 0 1200 640" role="img" aria-label="Đấu trường học tập với bốn đảo nổi: Maths, Science, ESL và Business">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec8f2"/><stop offset=".6" stop-color="#d7f0ff"/><stop offset="1" stop-color="#f3fbff"/></linearGradient>
+<radialGradient id="cry" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c4"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>
+<linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f8ff"/><stop offset="1" stop-color="#9fdcf5"/></linearGradient></defs>
+<rect width="1200" height="640" fill="url(#sky)"/>
+<g fill="#fff" opacity=".9"><ellipse cx="180" cy="90" rx="70" ry="22"/><ellipse cx="215" cy="74" rx="40" ry="22"/><ellipse cx="980" cy="70" rx="80" ry="22"/><ellipse cx="1020" cy="54" rx="44" ry="22"/></g>
+<path d="M0 300 L120 170 L210 250 L330 120 L450 260 L560 190 L640 250 L760 130 L880 240 L1000 150 L1120 230 L1200 180 V420 H0Z" fill="#a9c3e3"/>
+<path d="M330 120 L360 160 L345 158 L330 175 L312 158 L300 160Z M760 130 L790 170 L772 168 L760 182 L746 168 L732 170Z M1000 150 L1026 185 L1012 183 L1000 196 L988 183 L976 185Z M120 170 L144 200 L130 198 L120 210 L110 198 L98 200Z" fill="#fff"/>
+<path d="M0 360 Q200 280 400 330 T800 320 T1200 330 V640 H0Z" fill="#8fcf7a"/>
+<g transform="translate(600 40)"><rect x="-70" y="60" width="140" height="80" fill="#f4efe6"/><rect x="-100" y="30" width="34" height="110" fill="#ece5d9"/><rect x="66" y="30" width="34" height="110" fill="#ece5d9"/><rect x="-22" y="0" width="44" height="140" fill="#f7f3eb"/><path d="M-104 30 L-83 -14 L-62 30Z M62 30 L83 -14 L104 30Z" fill="#5d7fd8"/><path d="M-26 0 L0 -50 L26 0Z" fill="#e85a7a"/><path d="M0 -50 V-70 L16 -64 L0 -58" fill="#e85a4f" stroke="#7a4b2a" stroke-width="2"/><rect x="-10" y="100" width="20" height="40" rx="10" fill="#8a6a4a"/><g fill="#7ab8e8"><rect x="-90" y="60" width="12" height="16" rx="6"/><rect x="78" y="60" width="12" height="16" rx="6"/><rect x="-6" y="30" width="12" height="16" rx="6"/></g></g>
+<rect x="250" y="250" width="26" height="160" fill="url(#fall)" opacity=".9"/><rect x="930" y="250" width="22" height="150" fill="url(#fall)" opacity=".9"/>
+<path d="M440 640 L500 420 L700 420 L760 640Z" fill="#e8e0d2"/><g stroke="#cfc4b2" stroke-width="3"><path d="M490 460 H710 M478 500 H722 M466 540 H734 M454 580 H746 M446 620 H754"/></g>
+<ellipse cx="600" cy="420" rx="110" ry="28" fill="#d8cfbf"/><ellipse cx="600" cy="414" rx="90" ry="20" fill="#f1d27a"/>
+<circle cx="600" cy="330" r="110" fill="url(#cry)" class="glow"/>
+<path d="M600 250 L640 320 L600 410 L560 320Z" fill="#9a6cff"/><path d="M600 250 L640 320 L600 330Z" fill="#c7a8ff"/><path d="M600 250 L560 320 L600 330Z" fill="#7d4fe6"/>
+<g transform="translate(600 210)"><path d="M-60 0 Q-30 -20 0 0 Q30 -20 60 0 L60 30 Q30 12 0 30 Q-30 12 -60 30Z" fill="#fff5d6" stroke="#e0a82e" stroke-width="3"/><path d="M0 0 V30" stroke="#e0a82e" stroke-width="3"/></g>
+${island(300, 240, '#2f6fde', 'math')}${island(900, 240, '#8a4fd8', 'sci')}${island(290, 470, '#e0484f', 'eng')}${island(910, 470, '#2fa45a', 'bus')}
+${tree(80, 620, 1.1)}${tree(1130, 640, 1.2)}
+<g fill="#f8b9d4"><ellipse class="petal" cx="900" cy="20" rx="5" ry="3"/><ellipse class="petal" cx="500" cy="-20" rx="5" ry="3" style="animation-delay:-3s"/><ellipse class="petal" cx="1150" cy="40" rx="5" ry="3" style="animation-delay:-6s"/><ellipse class="petal" cx="300" cy="-10" rx="5" ry="3" style="animation-delay:-4.5s"/></g>
+<g><circle cx="200" cy="625" r="10" fill="#9b8cf0"/><circle cx="215" cy="618" r="9" fill="#b6a9ff"/><circle cx="1000" cy="628" r="10" fill="#f78fb3"/><circle cx="1016" cy="620" r="8" fill="#ffd0e0"/><circle cx="380" cy="630" r="8" fill="#ffd34d"/><circle cx="820" cy="630" r="8" fill="#ffd34d"/></g>
+</svg>`;
+const PLATES = {math:[25, 46], sci:[75, 46], eng:[24, 82], bus:[76, 82]};
+
+function plotSvg(state){
+  const plant = {
+    seed: '<circle cx="30" cy="40" r="3.5" fill="#7a5a3a"/><path d="M30 26 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2z" fill="#ffc928" class="glow"/>',
+    ok: '<path d="M30 42 Q29 30 30 20" stroke="#3f7f3a" stroke-width="3" fill="none"/><path d="M30 33 Q20 28 18 32 Q24 37 30 33Z M30 29 Q40 24 42 28 Q36 33 30 29Z" fill="#6fbf5a"/><g transform="translate(30 17)"><circle r="5" cy="-6" fill="#f78fb3"/><circle r="5" cx="6" fill="#f78fb3"/><circle r="5" cy="6" fill="#f78fb3"/><circle r="5" cx="-6" fill="#f78fb3"/><circle r="4" fill="#ffd34d"/></g>',
+    no: '<path d="M30 42 Q31 33 36 30 Q40 30 41 35" stroke="#9a8a62" stroke-width="3" fill="none"/><path d="M33 34 Q26 33 25 37 Q30 39 33 34Z" fill="#b8a77a"/>',
+    none: ''
+  }[state];
+  return `<svg viewBox="0 0 60 56" aria-hidden="true"><ellipse cx="30" cy="44" rx="25" ry="9" fill="#8a6a4a"/><ellipse cx="30" cy="42" rx="22" ry="7" fill="#a5805a"/>${plant}</svg>`;
+}
+const ART = (type, col) => {
+  const bg = `<rect width="240" height="80" fill="${col}22"/>`;
+  return '<svg viewBox="0 0 240 80" preserveAspectRatio="xMidYMid slice">' + bg + ({
+    farm: '<path d="M0 50 Q120 32 240 48 V80H0Z" fill="#8cc970"/><g fill="#a5805a"><ellipse cx="60" cy="62" rx="22" ry="7"/><ellipse cx="120" cy="60" rx="22" ry="7"/><ellipse cx="180" cy="62" rx="22" ry="7"/></g><g stroke="#3f7f3a" stroke-width="3"><path d="M60 60V42M120 58V36M180 60V46"/></g><g fill="#f78fb3"><circle cx="60" cy="39" r="7"/><circle cx="120" cy="33" r="8"/></g>',
+    stones: '<rect x="40" width="160" height="80" fill="#8fd0ee"/><g fill="#efe9da"><ellipse cx="80" cy="54" rx="16" ry="9"/><ellipse cx="120" cy="36" rx="16" ry="9"/><ellipse cx="160" cy="56" rx="16" ry="9"/></g>',
+    sling: '<path d="M0 68 Q80 56 240 70 V80H0Z" fill="#8cc970"/><path d="M40 70V50M40 50L30 36M40 50L50 36" stroke="#7a4b2a" stroke-width="5" stroke-linecap="round" fill="none"/><g fill="#ffb347"><rect x="140" y="16" width="36" height="22" rx="8"/><rect x="186" y="42" width="36" height="22" rx="8"/></g><ellipse cx="96" cy="32" rx="7" ry="8" fill="#9a6a3a"/>',
+    mock: '<rect x="90" y="12" width="60" height="58" rx="8" fill="#fff"/><g stroke="#dde1ee" stroke-width="4" stroke-linecap="round"><path d="M102 28H138M102 40H138M102 52H126"/></g><circle cx="150" cy="64" r="12" fill="#f5c443"/><path d="M150 57V64L155 67" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+    write: '<rect x="70" y="14" width="100" height="56" rx="6" fill="#fff"/><path d="M80 30H160M80 42H160M80 54H130" stroke="#dde1ee" stroke-width="4" stroke-linecap="round"/><path d="M150 60 L180 20 L188 26 L158 66Z" fill="#f5c443"/>',
+    speak: '<rect x="106" y="12" width="28" height="40" rx="14" fill="#1d2b53"/><path d="M96 38a24 24 0 0 0 48 0M120 62v10" stroke="#1d2b53" stroke-width="4" fill="none"/><path d="M160 24q10 16 0 32M172 16q16 24 0 48" stroke="' + col + '" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  }[type] || '') + '</svg>';
+};
+const CHEST = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="90" rx="38" ry="6" fill="#0002"/><path d="M14 44 Q14 18 50 18 Q86 18 86 44Z" fill="#8a4fd8" stroke="#5a2ea0" stroke-width="3"/><rect x="14" y="44" width="72" height="40" rx="4" fill="#9b5fe6" stroke="#5a2ea0" stroke-width="3"/><rect x="10" y="40" width="80" height="10" rx="3" fill="#f5c443" stroke="#b07a10" stroke-width="2"/><rect x="42" y="44" width="16" height="18" rx="3" fill="#f5c443" stroke="#b07a10" stroke-width="2"/><path d="M26 22v62M74 22v62" stroke="#f5c443" stroke-width="5"/><circle cx="50" cy="54" r="3" fill="#7a4b00"/></svg>';
+const badgeSvg = c => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l7 6 9-1 2 9 8 5-4 8 4 8-8 5-2 9-9-1-7 6-7-6-9 1-2-9-8-5 4-8-4-8 8-5 2-9 9 1z" fill="${c}"/><circle cx="30" cy="30" r="13" fill="#fff8"/><path d="M30 21l3 6 6 .8-4.4 4.2 1 6-5.6-3-5.6 3 1-6-4.4-4.2 6-.8z" fill="#fff"/></svg>`;
+
+/* ================= KHUNG TRANG ================= */
+const NAV = [['home','Trang chủ','home'],['chal','Thử thách tuần','cal'],['board','Bảng xếp hạng','trophy'],['prog','Tiến độ','chart'],['rew','Phần thưởng','gift'],['guide','Lộ trình','book']];
+const ROUTES = {home:() => renderHome(), chal:() => renderChallenges(), board:() => renderBoard(), prog:() => renderProgress(), rew:() => renderRewards(), guide:() => renderGuide()};
+function favSubj(){ let b = 'math', m = -1; SUBJ.forEach(s => { let n = 0; Object.keys(S.units).forEach(u => { if (u.indexOf(s.id + '-') === 0) n += unitStars(u); }); if (n > m) { m = n; b = s.id; } }); return b; }
+function shell(main, nav){
+  stop();
+  const st = totalStars();
+  app.innerHTML = `<div class="layout">
+  <header class="hud"><div class="me"><div class="ava">${mascot(favSubj(), 58)}</div><div><b>${esc(S.name)}</b><div class="lv"><span class="crown">Lv. ${level()}</span><span class="xp"><i style="width:${st % 100}%"></i><em>${st % 100}/100</em></span></div></div></div>
+  <div class="chips"><span class="chip" title="Chuỗi ngày học liên tiếp">${ICON.flame}${streak()} ngày</span><span class="chip" title="Tổng số sao">${ICON.star}${st}</span><span class="chip" title="Huy hiệu">${ICON.gem}${badges().filter(b => b.ok).length}</span><span class="sync" id="sync"></span></div></header>
+  <nav class="side" aria-label="Menu">${NAV.map(([k, l, ic]) => `<button class="nav${k === nav ? ' on' : ''}" data-nav="${k}">${ICON[ic]}<span>${l}</span></button>`).join('')}</nav>
+  <main id="main">${main}</main></div>`;
+  app.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => ROUTES[b.dataset.nav]());
+  showSync(); window.scrollTo(0, 0);
+}
+
+/* ================= ĐĂNG NHẬP ================= */
+async function renderLogin(){
+  stop();
+  app.innerHTML = `<div style="max-width:1000px;margin:0 auto;padding:14px"><div class="banner"><span class="cls">${CLASS}</span><b>IGCSE Learning Arena</b></div><div class="scene">${SCENE}</div>
+  <div class="card login"><h2>Chào mừng đến Learning Arena</h2><p>Chọn tên của em để vào đấu trường. Tiến độ được lưu tự động, lần sau vào sẽ làm tiếp đúng chỗ đang dừng.</p>
+  <label for="nm" class="note">Tên của em</label><select id="nm"><option>Đang tải danh sách lớp…</option></select>
+  <button class="btn" id="go" disabled>Vào đấu trường</button>${LIVE ? '' : '<p class="note">Bản xem thử: tiến độ chỉ lưu trong trình duyệt này.</p>'}</div></div>`;
+  let names = []; try { names = await API.students(); } catch(e) {}
+  const sel = $('#nm'), last = store.get('ar-last-name');
+  sel.innerHTML = '<option value="">Chọn tên…</option>' + names.map(n => `<option${n === last ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const go = $('#go'); go.disabled = !sel.value;
+  sel.onchange = () => go.disabled = !sel.value;
+  go.onclick = () => sel.value && enter(sel.value);
+}
+
+/* ================= TRANG CHỦ ================= */
+function weekState(w){
+  const uids = SUBJ.map(s => s.id + '-' + w).filter(u => UNITS[u]);
+  if (!isOpen(w)) return 'lock';
+  if (uids.length && uids.every(u => unitActsDone(u) === UNITS[u].acts.length)) return 'done';
+  return 'open';
+}
+function goUnit(sid, w){
+  const uid = sid + '-' + w;
+  if (!isOpen(w)) return toast('Tuần ' + w + ' mở ngày ' + dmy(weekStart(w)));
+  if (!UNITS[uid]) return toast('Nội dung ' + subj(sid).name + ' tuần ' + w + ' đang được cập nhật');
+  renderUnit(uid);
+}
+function renderHome(){
+  const w = selWeek;
+  const plates = SUBJ.map(s => { const [x, y] = PLATES[s.id], ok = isOpen(w) && UNITS[s.id + '-' + w];
+    return `<button class="plate${ok ? '' : ' off'}" data-s="${s.id}" style="left:${x}%;top:${y}%;background:${s.col}"><b>${s.name}</b><small>IGCSE (${s.code})</small></button>`; }).join('');
+  const isles = SUBJ.map(s => `<button class="isle" data-s="${s.id}" style="background:${s.col}">${mascot(s.id, 48)}<span><b>${s.name}</b><small>IGCSE ${s.code} · ${s.vi}</small></span></button>`).join('');
+  const nodes = Array.from({length: TOTAL_WEEKS}, (_, k) => k + 1).map(n => { const st = weekState(n);
+    return `<button class="node ${st}${n === w ? ' cur' : ''}" data-w="${n}" aria-label="Tuần ${n}">Week ${n}${n === w && st !== 'lock' ? ICON.play : st === 'done' ? ICON.check : st === 'lock' ? ICON.lock : ''}<small>${dmy(weekStart(n))}</small></button>`; }).join('');
+  const counts = SUBJ.map(s => { const uid = s.id + '-' + w, un = UNITS[uid];
+    return `<div class="count" style="border-color:${s.col};color:${s.col}">${s.name}<b>${un ? unitActsDone(uid) + '/' + un.acts.length : '–'}</b></div>`; }).join('');
+  const ws = weekStars(w), claimed = P().claimed['w' + w];
+  shell(`<div class="banner"><span class="cls">${CLASS}</span><b>IGCSE Learning Arena</b></div>
+  <div class="scene">${SCENE}${plates}</div><div class="isles">${isles}</div>
+  <div class="path" id="path">${nodes}</div>
+  <div class="bottom"><div class="panel"><h3>Thử thách tuần ${w}</h3><p class="note">Bấm vào một đảo để bắt đầu. Mỗi đảo có game ôn chủ đề và một bài mini mock.</p><div class="counts">${counts}</div></div>
+  <div class="panel"><h3>Rương tuần</h3><div class="reward">${CHEST}<div style="flex:1"><div class="meter"><i style="width:${Math.min(100, ws / WEEK_GOAL * 100)}%"></i><em>${Math.min(ws, WEEK_GOAL)} / ${WEEK_GOAL} sao</em></div>
+  <p class="note">${claimed ? 'Đã mở rương tuần này!' : ws >= WEEK_GOAL ? 'Đủ sao rồi, mở rương thôi!' : 'Gom ' + WEEK_GOAL + ' sao trong tuần để mở rương.'}</p>${!claimed && ws >= WEEK_GOAL ? '<button class="btn" id="claim">Mở rương</button>' : ''}</div></div></div></div>`, 'home');
+  app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => goUnit(b.dataset.s, w));
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { selWeek = +b.dataset.w; renderHome(); });
+  const cur = app.querySelector('.node.cur'); if (cur) cur.scrollIntoView({inline:'center', block:'nearest'});
+  const c = $('#claim'); if (c) c.onclick = () => { P().claimed['w' + w] = Date.now(); touch('profile'); sync(); toast('Chúc mừng! Em nhận huy hiệu Rương tuần ' + w); renderHome(); };
+}
+
+/* ================= THỬ THÁCH TUẦN ================= */
+function actStatus(act, st){
+  if (!st || (!st.done && !answered(st) && !st.text && !(st.res || []).some(Boolean))) return ['Chưa bắt đầu', 0, 'Bắt đầu'];
+  if (st.fin) return ['Hoàn thành · ' + (st.done && st.best != null ? 'tốt nhất ' + fmtScore(act, st) : 'đã nộp'), 100, 'Xem kết quả'];
+  const n = isQ(act) ? answered(st) : act.type === 'speak' ? (st.res || []).filter(Boolean).length : 0, tot = act.type === 'speak' ? act.prompts.length : nQ(act);
+  const p = act.type === 'write' ? 30 : Math.round(n / tot * 100);
+  return [(st.done ? 'Đang luyện lại · tốt nhất ' + fmtScore(act, st) : act.type === 'write' ? 'Đang viết nháp' : 'Đang làm ' + n + '/' + tot), p, 'Làm tiếp'];
+}
+function renderChallenges(){
+  const w = selWeek;
+  const blocks = SUBJ.map(s => { const uid = s.id + '-' + w, un = UNITS[uid];
+    const body = !isOpen(w) ? `<p class="note">Mở ngày ${dmy(weekStart(w))}.</p>` : !un ? '<p class="note">Nội dung đang được cập nhật.</p>' :
+      '<table class="stack"><thead><tr><th>Hoạt động</th><th>Trạng thái</th><th></th></tr></thead><tbody>' + un.acts.map(a => { const [t] = actStatus(a, U(uid)[a.id]);
+        return `<tr><td><b>${esc(a.name)}</b><br><span class="note">${esc(a.sub)}</span></td><td>${esc(t)}</td><td><button class="btn navy" data-u="${uid}" data-a="${a.id}">Mở</button></td></tr>`; }).join('') + '</tbody></table>';
+    return `<div class="card" style="margin-bottom:12px;border-top:6px solid ${s.col}"><div class="row">${mascot(s.id, 52)}<h3>${s.name} · ${esc((PLAN[s.id][w - 1] || [''])[0])}</h3></div>${body}</div>`; }).join('');
+  shell(`<h2>Thử thách tuần ${w}</h2><p class="note">Từ ${dmy(weekStart(w))} đến ${dmy(new Date(weekStart(w).getTime() + 6 * DAY))}. Đổi tuần ở con đường trên Trang chủ.</p>${blocks}`, 'chal');
+  app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => openAct(b.dataset.u, b.dataset.a));
+}
+
+/* ================= BẢNG XẾP HẠNG ================= */
+async function renderBoard(){
+  shell('<h2>Bảng xếp hạng</h2><p class="note">Đang tải…</p>', 'board');
+  sync();
+  let rows = null; try { rows = await API.board(); } catch(e) {}
+  let note = '';
+  if (!rows) {
+    note = '<p class="note">Bản xem thử: điểm của các bạn khác là số mẫu. Khi chạy thật, bảng lấy điểm của cả lớp từ Google Sheet.</p>';
+    rows = SAMPLE_NAMES.filter(n => n !== S.name).slice(0, 6).map((n, i) => ({name:n, week: 96 - i * 13, stars: 210 - i * 24, streak: 6 - i}));
+  }
+  rows = rows.filter(r => r.name !== S.name).concat([{name:S.name, week: weekStars(curWeek()), stars: totalStars(), streak: streak()}]).sort((a, b) => b.week - a.week || b.stars - a.stars);
+  const subs = ['math', 'sci', 'eng', 'bus'];
+  const main = `<h2>Bảng xếp hạng tuần ${curWeek()}</h2>${note}<div class="card scroll"><table class="lb"><thead><tr><th>#</th><th>Học sinh</th><th>Sao tuần</th><th>Tổng sao</th><th>Chuỗi</th></tr></thead><tbody>${rows.map((r, i) =>
+    `<tr class="${r.name === S.name ? 'mine' : ''}"><td>${i + 1}</td><td><span class="who">${mascot(subs[hash(r.name) % 4], 36)}${esc(r.name)}</span></td><td>${+r.week || 0}</td><td>${+r.stars || 0}</td><td>${+r.streak || 0} ngày</td></tr>`).join('')}</tbody></table></div>`;
+  $('#main').innerHTML = main;
+}
+
+/* ================= TIẾN ĐỘ ================= */
+function renderProgress(){
+  const cards = SUBJ.map(s => {
+    const uids = Object.keys(UNITS).filter(u => UNITS[u].s === s.id).sort((a, b) => UNITS[a].w - UNITS[b].w);
+    const rows = uids.map(u => { const p = unitPct(u), d = unitActsDone(u), n = UNITS[u].acts.length;
+      return `<div class="topic"><b>Tuần ${UNITS[u].w} · ${esc(PLAN[s.id][UNITS[u].w - 1][0])}</b><em>${p == null ? '—' : p + '%'}</em><div class="bar"><i style="width:${p || 0}%;background:${p != null && p < 60 ? 'var(--bad)' : s.col}"></i></div><span class="note">${d}/${n} hoạt động</span></div>`; }).join('');
+    const weak = [...new Set(uids.flatMap(u => weakTopics(u)))];
+    return `<div class="card" style="border-top:6px solid ${s.col}"><div class="row">${mascot(s.id, 48)}<h3>${s.name}</h3></div>${rows || '<p class="note">Chưa có dữ liệu.</p>'}<p class="note">${weak.length ? 'Cần cải thiện: ' + esc(weak.join(', ')) : 'Chưa phát hiện chủ đề yếu.'}</p></div>`;
+  }).join('');
+  const acts = allActs(), done = acts.filter(x => x[2] && x[2].done).length;
+  shell(`<h2>Tiến độ của em</h2><div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Hoạt động xong<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Chuỗi ngày<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
+  <div class="acts">${cards}</div>`, 'prog');
+}
+
+/* ================= PHẦN THƯỞNG ================= */
+function renderRewards(){
+  const b = badges(), cl = P().claimed;
+  const chests = Array.from({length: TOTAL_WEEKS}, (_, k) => k + 1).filter(w => cl['w' + w]);
+  shell(`<h2>Phần thưởng</h2><div class="card" style="margin:10px 0 14px"><div class="reward">${CHEST}<div><h3>Rương tuần đã mở: ${chests.length}</h3><p class="note">${chests.length ? 'Tuần ' + chests.join(', ') : 'Gom ' + WEEK_GOAL + ' sao trong một tuần để mở rương đầu tiên.'}</p></div></div></div>
+  <h3 style="margin-bottom:8px">Huy hiệu</h3><div class="badges">${b.map(x => `<div class="badge${x.ok ? '' : ' off'}">${badgeSvg(x.c)}<b>${x.n}</b><p class="note">${x.d}</p></div>`).join('')}</div>`, 'rew');
+}
+
+/* ================= LỘ TRÌNH ================= */
+let guideSubj = 'math';
+function renderGuide(){
+  const s = subj(guideSubj), ex = EXAMS[guideSubj];
+  const rows = PLAN[guideSubj].map(([en, vi], k) => { const w = k + 1, has = !!UNITS[guideSubj + '-' + w];
+    return `<tr${w === curWeek() ? ' style="background:#fff4cc"' : ''}><td><b>Tuần ${w}</b><br><span class="note">${dmy(weekStart(w))}</span></td><td><b>${esc(en)}</b><br>${esc(vi)}</td><td>${!isOpen(w) ? 'Mở ' + dmy(weekStart(w)) : has ? '<button class="btn navy" data-w="' + w + '">Vào học</button>' : 'Đang cập nhật'}</td></tr>`; }).join('');
+  shell(`<h2>Lộ trình ôn thi đến tháng 5</h2><div class="tabs">${SUBJ.map(x => `<button class="tab${x.id === guideSubj ? ' on' : ''}" data-g="${x.id}" style="${x.id === guideSubj ? 'background:' + x.col : ''}">${x.name} ${x.code}</button>`).join('')}</div>
+  <div class="card" style="margin-bottom:12px;border-top:6px solid ${s.col}"><h3>Cấu trúc đề IGCSE ${ex.code}</h3><p>${esc(ex.papers)}</p><p><a href="${ex.link}" target="_blank" rel="noopener">Đề thi các năm (PapaCambridge)</a></p></div>
+  <div class="card"><table class="stack"><thead><tr><th>Tuần</th><th>Chủ đề</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`, 'guide');
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { guideSubj = b.dataset.g; renderGuide(); });
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => goUnit(guideSubj, +b.dataset.w));
+}
+
+/* ================= TRANG ĐẢO (MÔN × TUẦN) ================= */
+function renderUnit(uid){
+  const un = UNITS[uid], s = subj(un.s), u = U(uid), pl = PLAN[un.s][un.w - 1];
+  const cards = un.acts.map(act => { const [txt, p, cta] = actStatus(act, u[act.id]);
+    return `<div class="card act"><div class="art">${ART(act.type, s.col)}</div><h3>${esc(act.name)}</h3><span class="note">${esc(act.sub)}${isQ(act) ? ' · ' + nQ(act) + ' câu' : ''}</span>
+    <div class="bar"><i style="width:${p}%;background:${s.col}"></i></div><span class="note">${esc(txt)}</span><button class="btn${act.type === 'mock' ? '' : ' navy'}" data-a="${act.id}">${cta}</button></div>`; }).join('');
+  const tp = topicStats(uid), weak = weakTopics(uid);
+  const topics = Object.keys(un.topics).map(k => { const [c, t] = tp[k], p = t ? Math.round(c / t * 100) : null;
+    return `<div class="topic"><b>${esc(un.topics[k])}</b><em>${p == null ? '—' : p + '%'}</em><div class="bar"><i style="width:${p || 0}%;background:${p != null && p < 60 ? 'var(--bad)' : s.col}"></i></div></div>`; }).join('');
+  shell(`<button class="back" id="bk">← Đấu trường</button>
+  <div class="unithead" style="background:${s.col}">${mascot(s.id, 84)}<div><span>${s.name} · IGCSE ${s.code} · Tuần ${un.w}</span><h2>${esc(pl[0])}</h2><p>${esc(pl[1])}</p></div></div>
+  <div class="acts">${cards}</div>
+  <div class="card"><h3>Chủ đề tuần này</h3>${topics}<p class="note">${weak.length ? 'Gợi ý: luyện lại phần ' + esc(weak.join(', ')) + ' bằng nút Luyện lại ở hoạt động tương ứng.' : 'Làm xong các hoạt động để biết em cần ôn thêm phần nào.'}</p></div>`, 'home');
+  $('#bk').onclick = renderHome;
+  app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => openAct(uid, b.dataset.a));
+}
+function openAct(uid, aid){
+  const act = UNITS[uid].acts.find(a => a.id === aid), st = A(uid, aid);
+  if (act.type === 'mock' && st.a.length !== nQ(act)) st.a = Array(nQ(act)).fill(null);
+  if (st.fin) return renderResult(uid, act);
+  ({farm: renderGame, stones: renderGame, sling: renderGame, mock: renderMock, write: renderWrite, speak: renderSpeak})[act.type](uid, act);
+}
+
+/* ---------- Đoạn văn & ghi âm ---------- */
+const TTS = {ok: 'speechSynthesis' in window, voices: []};
+const loadVoices = () => { try { TTS.voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); } catch(e) {} };
+if (TTS.ok) { loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch(e) {} }
+function pickVoice(g){
+  const v = TTS.voices; if (!v.length) return null;
+  const fem = /female|samantha|victoria|karen|moira|tessa|serena|libby|sonia|jenny|aria|zira|hazel|susan|fiona|kate|emma/i, mal = /male|daniel|alex|fred|george|ryan|guy|david|mark|james|oliver|thomas|arthur/i;
+  const gb = v.filter(x => /GB|AU|IE|NZ/i.test(x.lang)), pool = gb.length ? gb : v;
+  return pool.find(x => g === 'F' ? fem.test(x.name) : (mal.test(x.name) && !fem.test(x.name))) || pool[g === 'F' ? 0 : Math.min(1, pool.length - 1)];
+}
+function speakLines(lines, onEnd){
+  speechSynthesis.cancel();
+  lines.forEach(([, g, t], i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = pickVoice(g); if (v) u.voice = v; u.pitch = g === 'F' ? 1.1 : 0.85; u.rate = 0.92; if (i === lines.length - 1) { u.onend = onEnd; u.onerror = onEnd; } speechSynthesis.speak(u); });
+}
+const PLAYS = {};
+const transcript = lines => lines.map(([n, , t]) => `<p><b>${esc(n)}:</b> ${esc(t)}</p>`).join('');
+function mediaHtml(act, qq){
+  let h = '';
+  if (qq.p && act.passages) h += `<details class="pass" open><summary>Đoạn đọc / Case study</summary><div class="passage">${esc(act.passages[qq.p])}</div></details>`;
+  if (qq.au && act.audios) h += TTS.ok ? `<div class="audio"><button class="btn navy" id="playau" data-au="${qq.au}">Nghe đoạn ghi âm</button><span class="note" id="plays"></span></div>`
+    : `<details class="pass" open><summary>Trình duyệt không phát được âm thanh, em đọc lời thoại</summary><div class="passage">${act.audios[qq.au].map(l => l[0] + ': ' + l[2]).join('\n')}</div></details>`;
+  return h;
+}
+function bindAudio(uid, act, st){
+  const b = $('#playau'); if (!b) return;
+  const id = b.dataset.au, key = uid + act.id + id + st.tries, left = () => 2 - (PLAYS[key] || 0);
+  const lab = () => { $('#plays').textContent = left() > 0 ? 'Còn ' + left() + ' lượt nghe (như phòng thi)' : 'Đã hết lượt nghe'; b.disabled = left() <= 0; };
+  lab();
+  b.onclick = () => { if (left() <= 0) return; PLAYS[key] = (PLAYS[key] || 0) + 1; b.disabled = true; b.textContent = 'Đang phát…'; speakLines(act.audios[id], () => { b.textContent = 'Nghe lại'; lab(); }); lab(); };
+}
+const exHtml = qq => `<p class="en">${esc(qq.ex[0])}</p><p class="vi">${esc(qq.ex[1])}</p>`;
+
+/* ---------- Game ---------- */
+function renderGame(uid, act){
+  const st = A(uid, act.id), n = nQ(act), qq = act.qs[st.i], s = subj(UNITS[uid].s);
+  if (!qq) return renderResult(uid, act);
+  const ord = order(qq);
+  let stage = '';
+  if (act.type === 'farm') stage = `<div class="plots">${act.qs.map((x, k) => plotSvg(k < st.i ? (st.a[k] === x.c ? 'ok' : 'no') : k === st.i ? 'seed' : 'none')).join('')}</div>`;
+  else if (act.type === 'stones') stage = `<div class="river"><div class="trail">${act.qs.map((x, k) => `<span class="${k < st.i ? 'done' : ''}" style="left:${(k + 1) / n * 100}%"></span>`).join('')}<div class="walker" id="wk" style="left:${st.i / n * 100}%">${mascot(s.id, 54)}</div></div><div class="stones">${ord.map(k => `<button class="stone opt" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div></div>`;
+  else stage = `<div class="sling"><canvas id="cv" aria-label="Kéo hạt dẻ ra sau rồi thả để bắn vào đèn lồng có đáp án đúng"></canvas><span class="hint" id="hint">Kéo hạt dẻ ra sau rồi thả tay</span></div>`;
+  const opts = act.type === 'farm' ? `<div class="opts">${ord.map(k => `<button class="opt" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>`
+    : act.type === 'sling' ? `<div class="quick">Hoặc chọn nhanh: ${ord.map(k => `<button class="opt" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>` : '';
+  shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
+  <div class="meta"><span>${esc(act.name)} · ${esc(act.sub)}</span><span>Câu ${st.i + 1}/${n} · đúng ${score(act, st.a)}</span></div>
+  ${mediaHtml(act, qq)}<div class="stage">${stage}</div>
+  <div class="card"><div class="qt">${esc(qq.t)}</div>${opts}<div id="fb"></div></div>`, 'home');
+  $('#bk').onclick = () => renderUnit(uid);
+  bindAudio(uid, act, st);
+  let picked = false, slingCtl = null;
+  const pick = k => {
+    if (picked) return; picked = true;
+    const ok = k === qq.c; st.a[st.i] = k; st.i++;
+    const last = st.i >= n;
+    if (last) complete(uid, act, st); else touch(uid);
+    app.querySelectorAll('[data-k]').forEach(b => { b.disabled = true; const j = +b.dataset.k; if (j === qq.c) b.classList.add('ok'); else if (j === k) b.classList.add('no'); });
+    if (act.type === 'stones' && ok) { const wk = $('#wk'); if (wk) wk.style.left = (st.i / n * 100) + '%'; }
+    if (act.type === 'farm') { const p = app.querySelectorAll('.plots svg')[st.i - 1]; if (p) p.outerHTML = plotSvg(ok ? 'ok' : 'no'); }
+    if (slingCtl) slingCtl.mark(k, qq.c);
+    const tr = qq.au && act.audios ? `<details class="pass"><summary>Xem lời thoại</summary><div class="passage">${transcript(act.audios[qq.au])}</div></details>` : '';
+    $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Chính xác! +1 sao' : 'Chưa đúng. Đáp án: ' + esc(qq.o[qq.c])}</b>${exHtml(qq)}${tr}<button class="btn" id="nx">${last ? 'Xem kết quả' : 'Câu tiếp →'}</button></div>`;
+    $('#nx').onclick = () => last ? renderResult(uid, act) : renderGame(uid, act);
+    $('#nx').focus({preventScroll:true});
+  };
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => pick(+b.dataset.k));
+  if (act.type === 'sling') slingCtl = slingGame($('#cv'), ord.map(k => ({t: qq.o[k], k})), pick);
+}
+function complete(uid, act, st, note){
+  const mixed = isMixed(act), q = isQ(act) && !mixed;
+  const s = q ? score(act, st.a) : mixed ? mixedParts(act, st).total : st.best;
+  st.tries++; st.fin = true; st.doneAt = Date.now();
+  if (q && (st.best == null || s >= st.best)) { st.best = s; st.ba = st.a.slice(); }
+  st.done = true;
+  events.push({uid, name: act.name, score: s == null ? 'Đã nộp' : (q ? s + '/' + nQ(act) : (Math.round(s * 10) / 10) + '/10'), note: note || ''});
+  touch(uid); sync();
+}
+
+/* ---------- Ná bắn đèn lồng ---------- */
+function slingGame(cv, opts, onPick){
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, anchor = {x:0, y:0}, ball = {x:0, y:0}, vx = 0, vy = 0, drag = false, fly = false, hit = null, right = null, alive = true, last = 0, tick = 0;
+  const L = opts.map((o, i) => ({t:o.t, k:o.k, w:60, h:46, x:0, y:0, cy:0, ph:i * 1.7}));
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+  function size(){
+    const dpr = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    anchor = {x: Math.max(56, W * 0.13), y: H - 92};
+    if (!fly && !drag) ball = {x: anchor.x, y: anchor.y};
+    ctx.font = '800 16px Nunito, sans-serif';
+    const xs = [0.62, 0.84, 0.6, 0.84], ys = [0.1, 0.3, 0.5, 0.7];
+    L.forEach((l, k) => { l.w = Math.max(70, ctx.measureText(l.t).width + 28); l.x = Math.max(anchor.x + 70 + l.w / 2, Math.min(W - l.w / 2 - 10, W * xs[k])); l.y = H * ys[k]; });
+  }
+  const ro = new ResizeObserver(size); ro.observe(cv); size();
+  const pt = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  const hint = t => { const h = $('#hint'); if (h) h.textContent = t; };
+  cv.onpointerdown = e => { if (fly || hit != null) return; const p = pt(e); if (Math.hypot(p.x - ball.x, p.y - ball.y) < 48) { drag = true; cv.setPointerCapture(e.pointerId); } };
+  cv.onpointermove = e => { if (!drag) return; const p = pt(e); let dx = p.x - anchor.x, dy = p.y - anchor.y; const d = Math.hypot(dx, dy), m = 92; if (d > m) { dx *= m / d; dy *= m / d; } ball = {x: anchor.x + dx, y: anchor.y + dy}; };
+  cv.onpointerup = () => { if (!drag) return; drag = false; vx = (anchor.x - ball.x) * 0.2; vy = (anchor.y - ball.y) * 0.2; if (Math.hypot(vx, vy) < 2) { ball = {...anchor}; return; } fly = true; hint('Bay nào!'); };
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#8cc970'; ctx.beginPath(); ctx.moveTo(0, H - 40); ctx.quadraticCurveTo(W * 0.4, H - 70, W, H - 36); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+    L.forEach(l => {
+      const y = l.y + Math.sin(tick / 40 + l.ph) * 5; l.cy = y;
+      ctx.strokeStyle = '#7a4b2a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(l.x, y - l.h / 2); ctx.lineTo(l.x, y - l.h / 2 - 16); ctx.stroke();
+      ctx.fillStyle = l.k === right ? '#8fd47f' : (l.k === hit ? '#ef9c9c' : '#ffb347');
+      ctx.shadowColor = '#ffb34799'; ctx.shadowBlur = 14; rr(l.x - l.w / 2, y - l.h / 2, l.w, l.h, 14); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#3a2410'; ctx.font = '800 16px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(l.t, l.x, y + 1);
+    });
+    ctx.strokeStyle = '#7a4b2a'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(anchor.x, H - 30); ctx.lineTo(anchor.x, anchor.y + 24); ctx.lineTo(anchor.x - 16, anchor.y - 4); ctx.moveTo(anchor.x, anchor.y + 24); ctx.lineTo(anchor.x + 16, anchor.y - 4); ctx.stroke();
+    if (drag) {
+      ctx.strokeStyle = '#5a3d22'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(anchor.x - 16, anchor.y - 4); ctx.lineTo(ball.x, ball.y); ctx.lineTo(anchor.x + 16, anchor.y - 4); ctx.stroke();
+      let x = ball.x, y = ball.y, tx = (anchor.x - ball.x) * 0.2, ty = (anchor.y - ball.y) * 0.2; ctx.fillStyle = '#ffffffcc';
+      for (let k = 0; k < 40; k++) { ty += 0.35; x += tx; y += ty; if (k % 3 === 2) { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); } }
+    }
+    ctx.fillStyle = '#9a6a3a'; ctx.beginPath(); ctx.ellipse(ball.x, ball.y + 2, 11, 12, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#6b4626'; ctx.beginPath(); ctx.ellipse(ball.x, ball.y - 7, 12, 6, 0, 0, 7); ctx.fill();
+  }
+  function loop(ts){
+    if (!alive) return;
+    const k = last ? Math.min(2, (ts - last) / 16.7) : 1; last = ts; tick += k;
+    if (fly) {
+      vy += 0.35 * k; ball.x += vx * k; ball.y += vy * k;
+      for (const l of L) if (Math.abs(ball.x - l.x) < l.w / 2 + 8 && Math.abs(ball.y - l.cy) < l.h / 2 + 8) { fly = false; hit = l.k; onPick(l.k); break; }
+      if (fly && (ball.x > W + 30 || ball.y > H + 30 || ball.x < -30)) { fly = false; ball = {...anchor}; hint('Trượt rồi! Kéo lại và thử lần nữa nhé'); }
+    }
+    draw(); requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  stop = () => { alive = false; ro.disconnect(); stop = () => {}; };
+  return { mark(k, c){ hit = k; right = c; fly = false; hint(k === c ? 'Trúng đèn lồng đúng!' : 'Đèn lồng xanh mới là đáp án đúng'); } };
+}
+
+/* ---------- Mini mock ---------- */
+function renderMock(uid, act){
+  const st = A(uid, act.id), n = act.qs.length, lim = act.mins * 60, s = subj(UNITS[uid].s);
+  const extra = []; if (act.write) extra.push('W'); if (act.speak) extra.push('S');
+  const total = n + extra.length; st.sp = st.sp || [];
+  if (st.i >= total) st.i = 0;
+  const part = st.i < n ? 'Q' : extra[st.i - n];
+  const left = () => { const x = Math.max(0, lim - st.t); return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+  const wDone = () => !act.write || words(st.wt || '') >= 20, sDone = () => !act.speak || act.speak.prompts.every((_, i) => st.sp[i]);
+  const has = k => k < n ? st.a[k] != null : extra[k - n] === 'W' ? wDone() : sDone();
+  const lab = k => k < n ? String(k + 1) : extra[k - n] === 'W' ? 'Viết' : 'Nói';
+  const missing = () => st.a.filter(x => x == null).length + (wDone() ? 0 : 1) + (act.speak ? act.speak.prompts.filter((_, i) => !st.sp[i]).length : 0);
+  let body = '';
+  if (part === 'Q') {
+    const qq = act.qs[st.i], ord = order(qq);
+    body = `${mediaHtml(act, qq)}<div class="card"><span class="note">Câu ${st.i + 1}/${n} · ${esc(UNITS[uid].topics[qq.tp])}</span><div class="qt">${esc(qq.t)}</div>
+    <div class="opts">${ord.map(k => `<button class="opt${st.a[st.i] === k ? ' sel' : ''}" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>`;
+  } else if (part === 'W') {
+    const w = act.write;
+    body = `<div class="card"><span class="note">Phần Viết · khoảng ${w.words[0]}–${w.words[1]} từ · AI chấm khi nộp bài</span><h3 style="margin:4px 0 8px">${esc(w.task)}</h3><ul>${w.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+    <details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(w.vi)}</p></details><textarea id="tx" spellcheck="false" style="min-height:170px">${esc(st.wt || '')}</textarea><p class="note" id="wc"></p>`;
+  } else {
+    const sp = act.speak;
+    body = `<div class="card"><span class="note">Phần Nói · ${sp.prompts.length} câu · mỗi câu khoảng 1 phút</span><h3 style="margin:4px 0">${esc(sp.card)}</h3>${sp.prompts.map((p, i) => `<div class="prompt${st.sp[i] ? ' doneP' : ''}"><h3>${i + 1}. ${esc(p)}</h3>${st.sp[i] ? '<p class="note">Đã nộp câu này.</p>' : ''}
+    <div class="row" style="margin-top:6px">${navigator.mediaDevices && window.MediaRecorder ? `<button class="btn navy" data-rec="${i}">${st.sp[i] ? 'Ghi âm lại' : 'Ghi âm'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Tải file ghi âm<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}"></span></div><div data-prev="${i}"></div></div>`).join('')}`;
+  }
+  const head = isMixed(act) ? `Mock 4 kỹ năng · Đọc & Nghe ${n} câu${act.write ? ' · Viết' : ''}${act.speak ? ' · Nói' : ''}` : `Mini mock · ${n} câu · đáp án hiện sau khi nộp`;
+  shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
+  <div class="meta"><span>${head}</span><span>Còn <span id="tm">${left()}</span></span></div>
+  <div class="dots">${Array.from({length: total}, (_, k) => `<button class="${has(k) ? 'has' : ''}${k === st.i ? ' cur' : ''}${k >= n ? ' wide' : ''}" data-j="${k}" aria-label="${k < n ? 'Câu ' + (k + 1) : lab(k)}">${lab(k)}</button>`).join('')}</div>
+  ${body}
+  <div class="row" style="margin-top:14px;justify-content:space-between"><div class="row"><button class="btn ghost" id="pv"${st.i ? '' : ' disabled'}>← Trước</button><button class="btn ghost" id="nx"${st.i < total - 1 ? '' : ' disabled'}>Tiếp →</button></div><button class="btn" id="sb">Nộp bài</button></div>
+  <p class="note" id="sbn">${missing() ? 'Còn ' + missing() + ' phần chưa làm.' : 'Em đã làm đủ các phần.'}</p></div>`, 'home');
+  if (part === 'Q') bindAudio(uid, act, st);
+  const go = j => { st.i = j; touch(uid); renderMock(uid, act); };
+  $('#bk').onclick = () => { touch(uid); renderUnit(uid); };
+  app.querySelectorAll('[data-j]').forEach(b => b.onclick = () => go(+b.dataset.j));
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st.a[st.i] = +b.dataset.k; touch(uid); st.i < total - 1 ? go(st.i + 1) : renderMock(uid, act); });
+  $('#pv').onclick = () => go(st.i - 1); $('#nx').onclick = () => go(st.i + 1);
+  let rec = null, chunks = [], streamRef = null, rtm = null, tmr = null, finishing = false;
+  if (part === 'W') {
+    const tx = $('#tx'), wc = () => { const k = words(tx.value); $('#wc').textContent = k + ' từ' + (k < act.write.words[0] ? ' · cần thêm khoảng ' + (act.write.words[0] - k) + ' từ' : ''); };
+    wc(); tx.oninput = () => { st.wt = tx.value; wc(); clearTimeout(tmr); tmr = setTimeout(() => touch(uid), 1500); };
+  }
+  if (part === 'S') {
+    const stat = (i, t) => { const e = app.querySelector(`[data-st="${i}"]`); if (e) e.innerHTML = t; };
+    const submit = (i, blob) => {
+      const prev = app.querySelector(`[data-prev="${i}"]`);
+      prev.innerHTML = `<audio controls src="${URL.createObjectURL(blob)}" style="width:100%;margin-top:8px"></audio><div class="row" style="margin-top:6px"><button class="btn" data-send="${i}">Nộp câu này</button></div>`;
+      prev.querySelector('[data-send]').onclick = async () => {
+        if (!LIVE) { st.sp[i] = {demo:true}; touch(uid); return renderMock(uid, act); }
+        stat(i, 'Đang gửi, AI đang nghe…'); prev.querySelector('[data-send]').disabled = true;
+        try { if (blob.size > 15e6) throw new Error('File quá lớn'); st.sp[i] = await API.gradeSpeaking(S.name, uid, i, act.speak.prompts[i], await blobToB64(blob), blob.type || 'audio/webm'); touch(uid); renderMock(uid, act); }
+        catch(e) { stat(i, 'Chưa gửi được: ' + esc(e.message || e)); prev.querySelector('[data-send]').disabled = false; }
+      };
+    };
+    app.querySelectorAll('[data-rec]').forEach(b => b.onclick = async () => {
+      const i = +b.dataset.rec;
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      try {
+        streamRef = await navigator.mediaDevices.getUserMedia({audio:true}); chunks = []; rec = new MediaRecorder(streamRef);
+        rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+        rec.onstop = () => { clearInterval(rtm); const blob = new Blob(chunks, {type: rec.mimeType || 'audio/webm'}); if (streamRef) streamRef.getTracks().forEach(t => t.stop()); streamRef = null; b.textContent = 'Ghi âm lại'; stat(i, ''); submit(i, blob); };
+        rec.start(); b.textContent = 'Dừng'; let sec = 0;
+        rtm = setInterval(() => { sec++; stat(i, `<span class="rec"><span class="dot"></span>Đang ghi ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span>`); if (sec >= 120) rec.stop(); }, 1000);
+      } catch(e) { stat(i, 'Không mở được micro. Em dùng nút Tải file ghi âm nhé.'); }
+    });
+    app.querySelectorAll('[data-file]').forEach(inp => inp.onchange = () => { const f = inp.files[0]; if (f) submit(+inp.dataset.file, f); });
+  }
+  let armed = false;
+  $('#sb').onclick = () => {
+    const b = missing();
+    if (b && !armed) { armed = true; $('#sb').textContent = 'Bấm lần nữa để nộp'; $('#sbn').textContent = 'Còn ' + b + ' phần chưa làm, phần trống tính 0 điểm.'; return; }
+    finish();
+  };
+  async function finish(){
+    if (finishing) return; finishing = true; clearInterval(tm);
+    const sb = $('#sb'); if (sb) sb.disabled = true; const sn = $('#sbn'); if (sn) sn.textContent = 'Đang chấm bài, đợi khoảng 10–20 giây…';
+    if (act.write) {
+      const t = st.wt || ''; st.wErr = '';
+      if (!LIVE) st.wai = null;
+      else if (words(t) < 5) st.wai = {score:0, feedback_en:'No answer was written.', feedback_vi:'Em chưa viết bài.'};
+      else { try { st.wai = await API.gradeWriting(S.name, uid, act.write.task + ' Bullet points: ' + act.write.bullets.join('; ') + '. Length: ' + act.write.words.join('-') + ' words.', t); } catch(e) { st.wai = null; st.wErr = String(e.message || e); } }
+    }
+    st.i = 0;
+    if (isMixed(act)) { const r = mixedParts(act, st); if (st.best == null || r.total >= st.best) { st.best = r.total; st.ba = st.a.slice(); st.bw = st.wai; st.bs = st.sp.slice(); } }
+    complete(uid, act, st); renderResult(uid, act);
+  }
+  const tm = setInterval(() => { st.t++; const el = $('#tm'); if (el) el.textContent = left(); if (st.t % 10 === 0) touch(uid); if (st.t >= lim) finish(); }, 1000);
+  stop = () => { clearInterval(tm); clearInterval(rtm); try { if (rec && rec.state !== 'inactive') rec.stop(); } catch(e) {} if (streamRef) streamRef.getTracks().forEach(t => t.stop()); if (TTS.ok) speechSynthesis.cancel(); stop = () => {}; };
+}
+
+/* ---------- Writing (AI chấm) ---------- */
+const words = t => (t.trim().match(/\S+/g) || []).length;
+function renderWrite(uid, act){
+  const st = A(uid, act.id), s = subj(UNITS[uid].s);
+  shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
+  <div class="card" style="margin-top:10px"><span class="note">${esc(act.sub)}</span><h3 style="margin:4px 0 8px">${esc(act.task)}</h3><p><b>In your email, you should:</b></p><ul>${act.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+  <p>Write about ${act.words[0]}–${act.words[1]} words.</p><details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(act.vi)}</p></details>
+  <label for="tx" class="note">Bài viết của em (tự lưu nháp)</label><textarea id="tx" spellcheck="false" placeholder="Dear …,">${esc(st.text || '')}</textarea>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><span class="note" id="wc"></span><button class="btn" id="sb">Nộp để AI chấm</button></div><div id="fb"></div></div>`, 'home');
+  $('#bk').onclick = () => { touch(uid); renderUnit(uid); };
+  const tx = $('#tx'), wc = () => { const n = words(tx.value); $('#wc').textContent = n + ' từ' + (n < act.words[0] ? ' · cần thêm khoảng ' + (act.words[0] - n) + ' từ' : n > act.words[1] + 30 ? ' · hơi dài' : ''); };
+  let tmr = null; wc();
+  tx.oninput = () => { st.text = tx.value; wc(); clearTimeout(tmr); tmr = setTimeout(() => touch(uid), 1500); };
+  $('#sb').onclick = async () => {
+    if (words(tx.value) < 40) { $('#fb').innerHTML = '<p class="fb no">Bài còn quá ngắn, em viết thêm rồi nộp nhé.</p>'; return; }
+    st.text = tx.value;
+    if (!LIVE) { st.ai = null; st.best = null; complete(uid, act, st); return renderResult(uid, act); }
+    $('#sb').disabled = true; $('#fb').innerHTML = '<p class="note">AI đang chấm bài, khoảng 10–20 giây…</p>';
+    try {
+      const task = act.task + ' Bullet points: ' + act.bullets.join('; ') + '. Length: ' + act.words.join('-') + ' words.';
+      const r = await API.gradeWriting(S.name, uid, task, st.text);
+      st.ai = r; st.best = Math.max(st.best || 0, +r.score || 0); complete(uid, act, st); renderResult(uid, act);
+    } catch(e) { $('#sb').disabled = false; $('#fb').innerHTML = '<p class="fb no">Chưa chấm được: ' + esc(e.message || e) + '. Bài vẫn được lưu nháp, em thử lại sau.</p>'; touch(uid); }
+  };
+}
+
+/* ---------- Speaking (ghi âm + AI chấm) ---------- */
+function renderSpeak(uid, act){
+  const st = A(uid, act.id), s = subj(UNITS[uid].s); st.res = st.res || [];
+  const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  const items = act.prompts.map((p, i) => { const r = st.res[i];
+    const res = r ? (r.demo ? '<p class="note">Đã nộp. Bản xem thử không chấm AI.</p>' : `<p><span class="score">${r.score}/10</span> <span class="note">Cấu trúc ${r.structure ?? '–'} · Từ vựng ${r.vocabulary ?? '–'} · Trôi chảy ${r.fluency ?? '–'} · Phát âm ${r.pronunciation ?? '–'}</span></p><details class="pass"><summary>Nhận xét song ngữ</summary><p class="en"><b>EN:</b> ${esc(r.feedback_en)}</p><p class="vi"><b>VI:</b> ${esc(r.feedback_vi)}</p>${r.transcript ? '<p class="note"><b>AI nghe được:</b> ' + esc(r.transcript) + '</p>' : ''}</details>`) : '';
+    return `<div class="prompt${r ? ' doneP' : ''}" data-i="${i}"><h3>${i + 1}. ${esc(p)}</h3>${res}
+    <div class="row" style="margin-top:6px">${canRec ? `<button class="btn navy" data-rec="${i}">${r ? 'Ghi âm lại' : 'Ghi âm'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Tải file ghi âm<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}"></span></div><div data-prev="${i}"></div></div>`; }).join('');
+  shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
+  <div class="card" style="margin-top:10px"><span class="note">Speaking · thẻ chủ đề</span><h3 style="margin:4px 0">${esc(act.card)}</h3><p class="note">Mỗi câu em nói khoảng 1 phút (tối đa 2 phút). Bấm Ghi âm, nói, bấm Dừng, nghe lại rồi Nộp. Nếu trình duyệt chặn micro, em ghi bằng ứng dụng ghi âm của điện thoại rồi bấm Tải file ghi âm.</p>${items}<div id="fb"></div></div>`, 'home');
+  $('#bk').onclick = () => renderUnit(uid);
+  let rec = null, chunks = [], streamRef = null, tmr = null;
+  const cleanup = () => { try { if (rec && rec.state !== 'inactive') rec.stop(); } catch(e) {} if (streamRef) streamRef.getTracks().forEach(t => t.stop()); streamRef = null; clearInterval(tmr); };
+  stop = () => { cleanup(); stop = () => {}; };
+  const stat = (i, t) => { const e = app.querySelector(`[data-st="${i}"]`); if (e) e.innerHTML = t; };
+  async function submit(i, blob){
+    const prev = app.querySelector(`[data-prev="${i}"]`);
+    prev.innerHTML = `<audio controls src="${URL.createObjectURL(blob)}" style="width:100%;margin-top:8px"></audio><div class="row" style="margin-top:6px"><button class="btn" data-send="${i}">Nộp câu này</button></div>`;
+    prev.querySelector('[data-send]').onclick = async () => {
+      if (!LIVE) { st.res[i] = {demo:true}; return afterRes(); }
+      stat(i, 'AI đang nghe và chấm…'); prev.querySelector('[data-send]').disabled = true;
+      try {
+        if (blob.size > 15e6) throw new Error('File quá lớn, em ghi ngắn hơn 2 phút nhé');
+        const b64 = await blobToB64(blob);
+        st.res[i] = await API.gradeSpeaking(S.name, uid, i, act.prompts[i], b64, blob.type || 'audio/webm');
+        afterRes();
+      } catch(e) { stat(i, 'Chưa chấm được: ' + esc(e.message || e)); prev.querySelector('[data-send]').disabled = false; }
+    };
+  }
+  function afterRes(){
+    const got = st.res.filter(Boolean).length;
+    if (got >= act.prompts.length) {
+      const sc = st.res.filter(r => r && r.score != null).map(r => +r.score);
+      if (sc.length) st.best = Math.max(st.best || 0, Math.round(sc.reduce((a, b) => a + b, 0) / sc.length * 10) / 10);
+      complete(uid, act, st); return renderResult(uid, act);
+    }
+    touch(uid); renderSpeak(uid, act);
+  }
+  app.querySelectorAll('[data-rec]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.rec;
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    try {
+      streamRef = await navigator.mediaDevices.getUserMedia({audio:true});
+      chunks = []; rec = new MediaRecorder(streamRef);
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      rec.onstop = () => { clearInterval(tmr); const blob = new Blob(chunks, {type: rec.mimeType || 'audio/webm'}); streamRef.getTracks().forEach(t => t.stop()); streamRef = null; b.textContent = 'Ghi âm lại'; stat(i, ''); submit(i, blob); };
+      rec.start(); b.textContent = 'Dừng'; let sec = 0;
+      stat(i, '<span class="rec"><span class="dot"></span>Đang ghi 0:00</span>');
+      tmr = setInterval(() => { sec++; stat(i, `<span class="rec"><span class="dot"></span>Đang ghi ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span>`); if (sec >= 120) rec.stop(); }, 1000);
+    } catch(e) { stat(i, 'Không mở được micro. Em dùng nút Tải file ghi âm nhé.'); }
+  });
+  app.querySelectorAll('[data-file]').forEach(inp => inp.onchange = () => { const f = inp.files[0]; if (f) submit(+inp.dataset.file, f); });
+}
+
+/* ---------- Kết quả ---------- */
+function renderResult(uid, act){
+  const st = A(uid, act.id), s = subj(UNITS[uid].s), un = UNITS[uid];
+  let body = '';
+  if (isMixed(act)) {
+    const r = mixedParts(act, st), n = act.qs.length, tp = {};
+    act.qs.forEach((x, k) => { tp[x.tp] = tp[x.tp] || [0, 0]; tp[x.tp][1]++; if (st.a[k] === x.c) tp[x.tp][0]++; });
+    const row = (name, val, p) => `<div class="topic"><b>${name}</b><em>${val}</em><div class="bar"><i style="width:${p || 0}%;background:${p != null && p < 60 ? 'var(--bad)' : s.col}"></i></div></div>`;
+    const aiTxt = v => v != null ? v + '/10' : LIVE ? 'Chưa chấm được' : 'Không chấm (xem thử)';
+    const rows = Object.keys(tp).map(k => row(esc(un.topics[k]), tp[k][0] + '/' + tp[k][1], Math.round(tp[k][0] / tp[k][1] * 100))).join('')
+      + (act.write ? row('Writing', aiTxt(r.w), r.w != null ? r.w * 10 : null) : '') + (act.speak ? row('Speaking', aiTxt(r.s), r.s != null ? r.s * 10 : null) : '');
+    const wai = st.wai;
+    const wHtml = act.write ? `<h3 style="margin-top:14px">Phần Viết</h3>${wai ? `<p class="en"><b>EN:</b> ${esc(wai.feedback_en)}</p><p class="vi"><b>VI:</b> ${esc(wai.feedback_vi)}</p>${(wai.fixes || []).map(f => `<div class="review"><b>${esc(f.wrong)} → ${esc(f.right)}</b><small>${esc(f.why_vi || '')}</small></div>`).join('')}` : `<p class="note">${st.wErr ? 'AI chưa chấm được: ' + esc(st.wErr) : 'Bản xem thử không chấm AI.'}</p>`}<div class="passage">${esc(st.wt || '(em chưa viết)')}</div>` : '';
+    const sHtml = act.speak ? `<h3 style="margin-top:14px">Phần Nói</h3>${act.speak.prompts.map((p, i) => { const x = (st.sp || [])[i]; return `<div class="review"><b>${i + 1}. ${esc(p)}</b> ${x && x.score != null ? '<span class="score">' + x.score + '/10</span>' : ''}${x && x.feedback_en ? `<p class="en">EN · ${esc(x.feedback_en)}</p><p class="vi">VI · ${esc(x.feedback_vi)}</p>` : `<p class="note">${x ? 'Đã nộp (bản xem thử không chấm AI).' : 'Em chưa nộp câu này.'}</p>`}</div>`; }).join('')}` : '';
+    const wrong = act.qs.map((x, k) => ({x, k, a: st.a[k]})).filter(z => z.a !== z.x.c);
+    body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · 4 kỹ năng · lần ${st.tries}</span><div class="big">${r.total}/10</div><p class="note">Điểm cao nhất: ${st.best}/10 · +${actStars(act, st)} sao</p></div></div>
+    <h3 style="margin-top:12px">Theo kỹ năng</h3>${rows}${wHtml}${sHtml}
+    <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Làm lại</button></div></div>
+    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${z.k + 1}. ${esc(z.x.t)}</b><small>Em chọn: ${z.a == null ? 'bỏ trống' : esc(z.x.o[z.a])} · Đáp án: ${esc(z.x.o[z.x.c])}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p></div>`).join('')}</div>` : ''}`;
+  } else if (isQ(act)) {
+    const n = nQ(act), sc = score(act, st.a);
+    const msg = sc >= n * 0.8 ? 'Tuyệt vời! Đảo ' + s.name + ' rực rỡ hẳn lên.' : sc >= n * 0.6 ? 'Làm tốt lắm! Xem lại vài câu sai là vững rồi.' : 'Không sao cả, luyện lại một lần nữa sẽ tiến bộ ngay.';
+    const tp = {}; act.qs.forEach((x, k) => { tp[x.tp] = tp[x.tp] || [0, 0]; tp[x.tp][1]++; if (st.a[k] === x.c) tp[x.tp][0]++; });
+    const tps = Object.keys(tp).length > 1 ? '<h3 style="margin-top:12px">Theo chủ đề</h3>' + Object.keys(tp).map(k => { const p = Math.round(tp[k][0] / tp[k][1] * 100); return `<div class="topic"><b>${esc(un.topics[k])}</b><em>${tp[k][0]}/${tp[k][1]}</em><div class="bar"><i style="width:${p}%;background:${p < 60 ? 'var(--bad)' : s.col}"></i></div></div>`; }).join('') : '';
+    const wrong = act.qs.map((x, k) => ({x, k, a: st.a[k]})).filter(r => r.a !== r.x.c);
+    body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${sc}/${n}</div><p>${msg}</p><p class="note">Điểm cao nhất: ${st.best}/${n} · +${actStars(act, st)} sao</p></div></div>${tps}
+    <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Luyện lại</button></div></div>
+    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(r => `<div class="review"><b>${r.k + 1}. ${esc(r.x.t)}</b><small>Em chọn: ${r.a == null ? 'bỏ trống' : esc(r.x.o[r.a])} · Đáp án: ${esc(r.x.o[r.x.c])}</small><p class="en">EN · ${esc(r.x.ex[0])}</p><p class="vi">VI · ${esc(r.x.ex[1])}</p></div>`).join('')}</div>` : ''}`;
+  } else if (act.type === 'write') {
+    const r = st.ai;
+    body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${r ? r.score + '/10' : 'Đã nộp'}</div><p class="note">${r ? 'Nội dung ' + (r.content ?? '–') + ' · Bố cục ' + (r.organisation ?? '–') + ' · Ngôn ngữ ' + (r.language ?? '–') : 'Bản xem thử không chấm AI. Khi chạy trên Google Sheet, AI sẽ chấm và nhận xét song ngữ.'}</p></div></div>
+    ${r ? `<h3 style="margin-top:12px">Nhận xét</h3><p class="en"><b>EN:</b> ${esc(r.feedback_en)}</p><p class="vi"><b>VI:</b> ${esc(r.feedback_vi)}</p>${(r.fixes || []).length ? '<h3 style="margin-top:12px">Sửa lỗi</h3>' + r.fixes.map(f => `<div class="review"><b>${esc(f.wrong)} → ${esc(f.right)}</b><small>${esc(f.why_vi || '')}</small></div>`).join('') : ''}${r.better ? '<h3 style="margin-top:12px">Câu mẫu hay hơn</h3><p>' + esc(r.better) + '</p>' : ''}` : ''}
+    <h3 style="margin-top:12px">Bài của em</h3><div class="passage">${esc(st.text || '')}</div>
+    <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Viết lại</button></div></div>`;
+  } else {
+    body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${st.best != null ? st.best + '/10' : 'Đã nộp'}</div><p>${st.best != null ? 'Điểm trung bình 5 câu.' : 'Bản xem thử không chấm AI. Khi chạy trên Google Sheet, AI sẽ nghe và chấm từng câu.'}</p></div></div>
+    ${(st.res || []).map((r, i) => r && !r.demo ? `<div class="review"><b>${i + 1}. ${esc(act.prompts[i])}</b> <span class="score">${r.score}/10</span><p class="en">EN · ${esc(r.feedback_en)}</p><p class="vi">VI · ${esc(r.feedback_vi)}</p></div>` : '').join('')}
+    <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Nói lại</button></div></div>`;
+  }
+  shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${un.w}</button><div style="margin-top:10px">${body}</div>`, 'home');
+  $('#bk').onclick = $('#bk2').onclick = () => renderUnit(uid);
+  $('#again').onclick = () => { st.a = act.type === 'mock' ? Array(nQ(act)).fill(null) : []; st.i = 0; st.t = 0; st.fin = false; if (act.type === 'speak') st.res = []; if (act.type === 'mock') { st.sp = []; st.wt = ''; st.wai = null; } touch(uid); openAct(uid, act.id); };
+}
+
+renderLogin();
+}
+</script>
+</body>
+</html>
