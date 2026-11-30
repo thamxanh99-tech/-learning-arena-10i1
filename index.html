@@ -106,7 +106,7 @@ main{grid-area:main;min-width:0}
 .topic .bar{grid-column:1/-1}.topic em{font-style:normal;text-align:right;font-weight:900}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:900;color:var(--mut);font-size:14px;margin:8px 0}
 .stage{position:relative;border-radius:22px;overflow:hidden;margin:10px 0}
-.passage{white-space:pre-line;background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;max-height:260px;overflow:auto;font-size:15px}
+.passage{white-space:pre-line;background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;max-height:min(55vh,460px);overflow:auto;font-size:15px}
 details.pass{margin:10px 0}
 details.pass summary{cursor:pointer;font-weight:900;color:var(--navy);min-height:40px;display:flex;align-items:center}
 .audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eef3ff;border-radius:14px;padding:10px 12px;margin:10px 0}
@@ -180,6 +180,10 @@ select{font:16px Nunito,sans-serif;min-height:48px;width:100%;border-radius:14px
 <script>
 var UNITS = {};
 function ADD(u){ Object.assign(UNITS, u); }
+var SIM = 'Mô phỏng theo Cambridge IGCSE ';
+var PP = 'https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/';
+var S0580 = 'Adapted from Cambridge IGCSE 0580/22, May/June 2025, ', S0654 = 'Adapted from Cambridge IGCSE 0654/22, May/June 2025, ', S0450 = 'Adapted from Cambridge IGCSE 0450/12, May/June 2025 (0264 chưa có đề cũ), ';
+var V12 = 'Từ vựng trong Cambridge IGCSE 0510/12, May/June 2025, Exercise 2', V22 = 'Từ vựng trong Cambridge IGCSE 0510/22, May/June 2025, Exercise 1', V12w = 'Chủ đề Exercise 5, Cambridge IGCSE 0510/12, May/June 2025', V31 = 'Chủ đề Card E, Cambridge IGCSE 0510/31 (Speaking), May/June 2025';
 function q(t, o, c, tp, en, vi, x){ return Object.assign({t:t, o:o.split('|'), c:c, tp:tp, ex:[en, vi]}, x || {}); }
 </script>
 <script>
@@ -243,30 +247,30 @@ const PLAN = {
   ['Final mock I','Thi thử bấm giờ'],
   ['Final mock II','Thi thử bấm giờ']],
  eng: [
-  ['Free time & hobbies','Đọc tìm chi tiết · Nghe đoạn ngắn · Email thân mật'],
-  ['School & learning','Multiple matching · Nghe phỏng vấn · Essay ý kiến'],
-  ['Travel & tourism','Ghi chú (note-making) · Nghe hội thoại · Email trang trọng'],
-  ['Food & health','Đọc hiểu suy luận · Nghe bài nói · Essay'],
-  ['Technology','Multiple matching · Nghe thảo luận · Email'],
-  ['Environment','Ghi chú · Nghe đoạn ngắn · Essay'],
-  ['Work & careers','Đọc tìm chi tiết · Nghe phỏng vấn · Email trang trọng'],
-  ['Family & friends','Multiple matching · Nghe hội thoại · Essay'],
-  ['Sport & fitness','Ghi chú · Nghe bài nói · Email'],
-  ['Arts & entertainment','Đọc suy luận · Nghe thảo luận · Essay'],
-  ['Tết: festivals & traditions','Ôn nhẹ, nói về Tết'],
-  ['Shopping & money','Multiple matching · Nghe đoạn ngắn · Email'],
-  ['Science & discovery','Ghi chú · Nghe bài nói · Essay'],
-  ['City & countryside','Đọc tìm chi tiết · Nghe hội thoại · Email'],
-  ['Volunteering & community','Multiple matching · Nghe phỏng vấn · Essay'],
-  ['Media & news','Đọc suy luận · Nghe thảo luận · Email trang trọng'],
-  ['Paper 1 practice I','Luyện 4 bài đọc'],
-  ['Paper 2 practice I','Luyện đủ 6 phần nghe'],
-  ['Writing clinic','Email + essay, AI chấm chi tiết'],
-  ['Speaking clinic','Thẻ chủ đề, luyện mở rộng ý'],
-  ['Paper 1 practice II','Đề đọc viết tổng hợp'],
-  ['Paper 2 practice II','Đề nghe tổng hợp'],
-  ['Final mock I','Thi thử'],
-  ['Final mock II','Thi thử, chốt chiến lược']],
+  ['4 kỹ năng · tuần 1','Reading Ex 2 Matching · Listening Ex 1 Đoạn ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 2','Reading Ex 3 Note-making · Listening Ex 2 Hội thoại ngắn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 3','Reading Ex 4 Multiple choice · Listening Ex 3 Bài nói · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 4','Reading Ex 1 Short answers · Listening Ex 4 Ghép người nói · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 5','Reading Ex 2 Matching · Listening Ex 5 Phỏng vấn · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 6','Reading Ex 3 Note-making · Listening Ex 1 Đoạn ngắn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 7','Reading Ex 4 Multiple choice · Listening Ex 2 Hội thoại ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 8','Reading Ex 1 Short answers · Listening Ex 3 Bài nói · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 9','Reading Ex 2 Matching · Listening Ex 4 Ghép người nói · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 10','Reading Ex 3 Note-making · Listening Ex 5 Phỏng vấn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 11','Reading Ex 4 Multiple choice · Listening Ex 1 Đoạn ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 12','Reading Ex 1 Short answers · Listening Ex 2 Hội thoại ngắn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 13','Reading Ex 2 Matching · Listening Ex 3 Bài nói · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 14','Reading Ex 3 Note-making · Listening Ex 4 Ghép người nói · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 15','Reading Ex 4 Multiple choice · Listening Ex 5 Phỏng vấn · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 16','Reading Ex 1 Short answers · Listening Ex 1 Đoạn ngắn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 17','Reading Ex 2 Matching · Listening Ex 2 Hội thoại ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 18','Reading Ex 3 Note-making · Listening Ex 3 Bài nói · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 19','Reading Ex 4 Multiple choice · Listening Ex 4 Ghép người nói · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 20','Reading Ex 1 Short answers · Listening Ex 5 Phỏng vấn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 21','Reading Ex 2 Matching · Listening Ex 1 Đoạn ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 22','Reading Ex 3 Note-making · Listening Ex 2 Hội thoại ngắn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['Full mock 1','Đề mô phỏng đủ 4 kỹ năng, bấm giờ'],
+  ['Full mock 2','Đề mô phỏng đủ 4 kỹ năng, bấm giờ']],
  bus: [
   ['Business activity','Nhu cầu, khan hiếm, chi phí cơ hội, chuyên môn hoá, giá trị gia tăng, các khu vực kinh tế'],
   ['Enterprise & business size','Doanh nhân, quy mô, tăng trưởng, loại hình doanh nghiệp'],
@@ -297,7 +301,7 @@ const PLAN = {
 <script>
 ADD({
  'math-1': { s:'math', w:1,
-  topics:{F:'Fractions & percentages', S:'Standard form & rounding', E:'Expressions & equations'},
+  topics:{F:'Fractions & percentages', S:'Standard form & rounding', E:'Expressions & equations', N:'Đề thi: Số học', A:'Đề thi: Đại số', G:'Đề thi: Hình học & đo lường', P:'Đề thi: Xác suất & thống kê'},
   acts:[
   {id:'g1', type:'farm', name:'Vườn mầm', sub:'Fractions & percentages', qs:[
    q('3/4 + 2/5 = ?','5/9|23/20|6/20|8/5',1,'F','Common denominator 20: 15/20 + 8/20 = 23/20.','Quy đồng mẫu 20: 15/20 + 8/20 = 23/20.'),
@@ -332,34 +336,34 @@ ADD({
    q('Expand and simplify 2(x + 5) − 3(x − 1).','−x + 7|5x + 7|−x + 13|−x + 11',2,'E','2x + 10 − 3x + 3 = −x + 13. Note (−3) × (−1) = +3.','2x + 10 − 3x + 3 = −x + 13. Chú ý (−3) × (−1) = +3.'),
    q('Solve 7 − 2x = 1.','x = −3|x = 4|x = 3|x = −4',2,'E','−2x = −6, so x = 3.','−2x = −6, nên x = 3.'),
    q('Make x the subject of y = 3x − 4.','x = (y − 4)/3|x = y/3 + 4|x = 3y + 4|x = (y + 4)/3',3,'E','Add 4 to both sides: y + 4 = 3x, then divide by 3.','Cộng 4 vào hai vế: y + 4 = 3x, rồi chia cho 3.')]},
-  {id:'mock', type:'mock', name:'Mini mock', sub:'20 câu tổng hợp · 30 phút', mins:30, qs:[
-   q('2/5 ÷ 4/15 = ?','8/75|3/2|2/3|6/5',1,'F','Multiply by the reciprocal: 2/5 × 15/4 = 30/20 = 3/2.','Nhân với nghịch đảo: 2/5 × 15/4 = 30/20 = 3/2.'),
-   q('Write 12 out of 48 as a percentage.','12%|36%|25%|4%',2,'F','12/48 = 1/4 = 25%.','12/48 = 1/4 = 25%.'),
-   q('Find 0.6 of 85.','51|14.17|50.6|53',0,'F','0.6 × 85 = 51.','0.6 × 85 = 51.'),
-   q('Find the simple interest on $500 at 4% per year for 3 years.','$20|$60|$62.43|$560',1,'F','500 × 0.04 × 3 = 60.','500 × 0.04 × 3 = 60.'),
-   q('Write 7/9 as a decimal, correct to 3 decimal places.','0.777|0.79|0.778|0.7',2,'F','7 ÷ 9 = 0.7777…, which rounds to 0.778.','7 ÷ 9 = 0.7777…, làm tròn thành 0.778.'),
-   q('Which is the largest?','0.65|2/3|64%|13/20',1,'F','2/3 ≈ 0.667, larger than 0.65 = 13/20 and 0.64.','2/3 ≈ 0.667, lớn hơn 0.65 = 13/20 và 0.64.'),
-   q('Estimate 19.8 × 3.1 ÷ 0.49.','30|60|120|1200',2,'S','Round to 1 s.f.: 20 × 3 ÷ 0.5 = 120.','Làm tròn 1 chữ số có nghĩa: 20 × 3 ÷ 0.5 = 120.'),
-   q('A length is 8.4 m, correct to 1 decimal place. Find the upper bound.','8.5|8.45|8.41|8.49',1,'S','Error is ± 0.05, so the upper bound is 8.45.','Sai số ± 0.05, cận trên là 8.45.'),
-   q('(5.2 × 10³) + (4 × 10²) = ?','9.2 × 10³|5.6 × 10⁵|5.6 × 10³|9.2 × 10⁵',2,'S','5200 + 400 = 5600 = 5.6 × 10³.','5200 + 400 = 5600 = 5.6 × 10³.'),
-   q('Write 0.4 × 10⁵ correctly in standard form.','4 × 10⁴|4 × 10⁶|0.4 × 10⁵|40 × 10³',0,'S','0.4 × 10⁵ = 40 000 = 4 × 10⁴.','0.4 × 10⁵ = 40 000 = 4 × 10⁴.'),
-   q('Round 0.9963 to 2 decimal places.','0.99|1.0|1.00|0.996',2,'S','It rounds up to 1.00; keep both decimal places.','Làm tròn lên thành 1.00, phải giữ đủ 2 chữ số thập phân.'),
-   q('Solve 4x + 3 = 2x + 11.','x = 4|x = 7|x = 2|x = 14/6',0,'E','2x = 8, so x = 4.','2x = 8, nên x = 4.'),
-   q('Simplify x³ × x⁴.','x¹²|2x⁷|x⁷|x',2,'E','Same base: add the powers, 3 + 4 = 7.','Nhân lũy thừa cùng cơ số thì cộng số mũ: 3 + 4 = 7.'),
-   q('Factorise x² + 5x.','x(x + 5)|5x(x + 1)|x²(1 + 5x)|(x + 5)²',0,'E','Take out the common factor x.','Đặt x làm nhân tử chung.'),
-   q('Solve (x − 1)/3 = 4.','x = 11|x = 13|x = 5/3|x = 12',1,'E','x − 1 = 12, so x = 13.','x − 1 = 12, nên x = 13.'),
-   q('Expand (x + 3)(x + 2).','x² + 6|x² + 5x + 5|x² + 6x + 5|x² + 5x + 6',3,'E','x² + 2x + 3x + 6 = x² + 5x + 6.','x² + 2x + 3x + 6 = x² + 5x + 6.'),
-   q('Solve 2(3x − 1) = 4x + 6.','x = 2.5|x = 4|x = 3.5|x = 0.8',1,'E','6x − 2 = 4x + 6, so 2x = 8 and x = 4.','6x − 2 = 4x + 6, nên 2x = 8 và x = 4.'),
-   q('Solve 5(x − 2) = 3x.','x = 5|x = 1.25|x = −5|x = 2',0,'E','5x − 10 = 3x, so 2x = 10 and x = 5.','5x − 10 = 3x, nên 2x = 10 và x = 5.'),
-   q('Simplify 12x²y ÷ 4xy.','3xy|3x|8x|3x²',1,'E','12 ÷ 4 = 3, x² ÷ x = x, y ÷ y = 1.','12 ÷ 4 = 3, x² ÷ x = x, y ÷ y = 1.'),
-   q('Find the nth term of 5, 8, 11, 14, …','n + 3|3n + 5|5n + 3|3n + 2',3,'E','The difference is 3, so 3n; first term 5 = 3 × 1 + 2.','Mỗi lần tăng 3 nên có 3n; số hạng đầu 5 = 3 × 1 + 2.')]}
+  {id:'mock', type:'mock', name:'Mini mock', sub:'20 câu phỏng theo đề 0580/22 · 6/2025 · 35 phút', mins:35, qs:[
+   q('A map has scale 1 cm : 0.4 km. Two towns are 7.5 cm apart on the map. What is the real distance?','3 km|30 km|1.875 km|0.3 km',0,'G','7.5 × 0.4 = 3 km.','7.5 × 0.4 = 3 km.',{src:S0580+'Q2(a)'}),
+   q('Cards numbered 1 to 9 are placed in a bag. One card is picked at random. What is the probability it is even?','4/9|5/9|1/2|4/10',0,'P','Even numbers: 2, 4, 6, 8 → 4 out of 9.','Số chẵn: 2, 4, 6, 8 → 4 trên 9.',{src:S0580+'Q4(a)'}),
+   q('The experiment above is repeated 45 times, replacing the card each time. How many even numbers would you expect?','20|25|22.5|18',0,'P','Expected = 45 × 4/9 = 20.','Kỳ vọng = 45 × 4/9 = 20.',{src:S0580+'Q4(b)'}),
+   q('Solve 5 + 9x = 41.','x = 4|x = 5.1|x = 36|x = 46/9',0,'A','9x = 36, so x = 4.','9x = 36, nên x = 4.',{src:S0580+'Q6(a)'}),
+   q('Solve 3(2y − 5) = 21.','y = 6|y = 1|y = 3|y = 4.5',0,'A','6y − 15 = 21, so 6y = 36 and y = 6.','6y − 15 = 21, nên 6y = 36 và y = 6.',{src:S0580+'Q6(b)'}),
+   q('Find the next term of the sequence 14, 10, 6, 2, …','−2|0|−4|2',0,'A','The terms go down by 4: 2 − 4 = −2.','Mỗi số giảm 4: 2 − 4 = −2.',{src:S0580+'Q7(a)'}),
+   q('Find the nth term of the sequence 14, 10, 6, 2, …','18 − 4n|4n + 10|14 − 4n|18 + 4n',0,'A','Difference −4 gives −4n; first term 14 = 18 − 4 × 1.','Công sai −4 nên có −4n; số hạng đầu 14 = 18 − 4 × 1.',{src:S0580+'Q7(b)'}),
+   q('Find the highest common factor (HCF) of 48 and 72.','24|12|144|6',0,'N','48 = 2⁴ × 3 and 72 = 2³ × 3², so HCF = 2³ × 3 = 24.','48 = 2⁴ × 3, 72 = 2³ × 3², nên ƯCLN = 2³ × 3 = 24.',{src:S0580+'Q8'}),
+   q('A sector has angle 40° and radius 27 cm. Its arc length is kπ cm. Find k.','6|3|81|12',0,'G','Arc = 40/360 × 2π × 27 = 6π.','Độ dài cung = 40/360 × 2π × 27 = 6π.',{src:S0580+'Q10'}),
+   q('Write 0.006 03 in standard form.','6.03 × 10⁻³|6.03 × 10³|60.3 × 10⁻⁴|6.03 × 10⁻²',0,'N','Move the decimal point 3 places right: 6.03 × 10⁻³.','Dời dấu phẩy 3 chữ số sang phải: 6.03 × 10⁻³.',{src:S0580+'Q11(a)'}),
+   q('Work out (4 × 10²¹) + (3 × 10²²). Give your answer in standard form.','3.4 × 10²²|7 × 10⁴³|7 × 10²²|3.4 × 10²¹',0,'N','4 × 10²¹ = 0.4 × 10²², so the sum is 3.4 × 10²².','4 × 10²¹ = 0.4 × 10²², nên tổng là 3.4 × 10²².',{src:S0580+'Q11(b)'}),
+   q('Times (t minutes) for 50 students: 0 < t ≤ 20: 10 students; 20 < t ≤ 40: 25; 40 < t ≤ 80: 15. Estimate the mean.','35 minutes|30 minutes|33.3 minutes|40 minutes',0,'P','Midpoints 10, 30, 60: (10×10 + 30×25 + 60×15) ÷ 50 = 1750 ÷ 50 = 35.','Giá trị giữa 10, 30, 60: (10×10 + 30×25 + 60×15) ÷ 50 = 1750 ÷ 50 = 35.',{src:S0580+'Q13(a)(i)'}),
+   q('Write the recurring decimal 0.27̇ (= 0.2777…) as a fraction in its simplest form.','5/18|27/100|5/19|25/99',0,'N','100x − 10x = 27.77… − 2.77… = 25, so x = 25/90 = 5/18.','100x − 10x = 25, nên x = 25/90 = 5/18.',{src:S0580+'Q14'}),
+   q('A solid is a cylinder (radius 3 cm, height 10 cm) with a hemisphere (radius 3 cm) on top. Find its total surface area in terms of π.','87π cm²|78π cm²|96π cm²|69π cm²',0,'G','Hemisphere 2πr² = 18π, curved cylinder 2πrh = 60π, base πr² = 9π; total 87π.','Nửa cầu 2πr² = 18π, mặt xung quanh trụ 2πrh = 60π, đáy πr² = 9π; tổng 87π.',{src:S0580+'Q16'}),
+   q('Find the value of 27^(2/3).','9|18|3|6',0,'N','Cube root of 27 is 3, then 3² = 9.','Căn bậc ba của 27 là 3, rồi 3² = 9.',{src:S0580+'Q17(a)'}),
+   q('Find the value of 16^(−1/2).','1/4|−4|−8|1/8',0,'N','16^(1/2) = 4, and the negative power gives 1/4.','16^(1/2) = 4, số mũ âm cho 1/4.',{src:S0580+'Q17(b)'}),
+   q('Rationalise the denominator and simplify 6/√3.','2√3|6√3|√3/2|3√2',0,'N','6/√3 × √3/√3 = 6√3/3 = 2√3.','6/√3 × √3/√3 = 6√3/3 = 2√3.',{src:S0580+'Q18(a)'}),
+   q('y is proportional to the square root of x. When x = 4, y = 3. Find y when x = 36.','9|27|18|4.5',0,'A','y = k√x: 3 = 2k, k = 1.5, so y = 1.5 × 6 = 9.','y = k√x: 3 = 2k, k = 1.5, nên y = 1.5 × 6 = 9.',{src:S0580+'Q20(a)'}),
+   q('For the same relationship (y ∝ √x), x is multiplied by 9. What is y multiplied by?','3|9|81|4.5',0,'A','√9 = 3, so y is multiplied by 3.','√9 = 3, nên y nhân lên 3 lần.',{src:S0580+'Q20(b)'}),
+   q('Write down the exact value of sin 30°.','1/2|√3/2|√3|1/√2',0,'G','sin 30° = 1/2 (a standard exact value).','sin 30° = 1/2 (giá trị đặc biệt cần thuộc).',{src:S0580+'Q22(a)'})]}
  ]}
 });
 </script>
 <script>
 ADD({
  'sci-1': { s:'sci', w:1,
-  topics:{B:'Biology: characteristics & cells', C:'Chemistry: states of matter', P:'Physics: motion'},
+  topics:{B:'Biology: characteristics & cells', C:'Chemistry: states of matter', P:'Physics: motion', XB:'Đề thi: Sinh', XC:'Đề thi: Hoá', XP:'Đề thi: Lý'},
   acts:[
   {id:'g1', type:'farm', name:'Vườn tế bào', sub:'Biology: characteristics & cells', qs:[
    q('Which is NOT a characteristic of ALL living organisms?','Respiration|Excretion|Photosynthesis|Sensitivity',2,'B','The seven characteristics are movement, respiration, sensitivity, growth, reproduction, excretion and nutrition. Only plants and some other organisms photosynthesise.','Bảy đặc điểm sống: vận động, hô hấp, cảm ứng, sinh trưởng, sinh sản, bài tiết, dinh dưỡng. Chỉ thực vật và một số sinh vật mới quang hợp.'),
@@ -394,106 +398,111 @@ ADD({
    q('Acceleration of free fall near the Earth is about…','1 m/s²|9.8 m/s²|98 m/s²|0.98 m/s²',1,'P','g ≈ 9.8 m/s² (often rounded to 10 m/s²).','g ≈ 9.8 m/s² (thường làm tròn 10 m/s²).'),
    q('A skydiver reaches terminal velocity when…','weight > drag|drag = weight|drag > weight|there are no forces',1,'P','Forces are balanced, so the resultant force is zero and speed is constant.','Hai lực cân bằng, hợp lực bằng 0 nên tốc độ không đổi.'),
    q('A ball falls from rest for 3 s (g = 10 m/s²). What is its speed?','3 m/s|13 m/s|30 m/s|0.3 m/s',2,'P','v = u + at = 0 + 10 × 3 = 30 m/s.','v = u + at = 0 + 10 × 3 = 30 m/s.')]},
-  {id:'mock', type:'mock', name:'Mini mock', sub:'20 câu kiểu Paper 2 · 25 phút', mins:25, qs:[
-   q('Which organelle contains chlorophyll?','Nucleus|Chloroplast|Ribosome|Vacuole',1,'B','Chloroplasts contain chlorophyll, which absorbs light for photosynthesis.','Lục lạp chứa diệp lục, hấp thụ ánh sáng để quang hợp.'),
-   q('Which shows increasing level of organisation?','cell → tissue → organ → organ system|tissue → cell → organ → organ system|cell → organ → tissue → organ system|organ → tissue → cell → organ system',0,'B','Cells form tissues, tissues form organs, organs form organ systems.','Tế bào tạo mô, mô tạo cơ quan, cơ quan tạo hệ cơ quan.'),
-   q('“Removal of waste products of metabolism and substances in excess” describes…','egestion|excretion|respiration|nutrition',1,'B','This is the definition of excretion. Egestion is removing undigested food.','Đây là định nghĩa bài tiết. Thải phân (egestion) là loại bỏ thức ăn không tiêu hoá.'),
-   q('How is a red blood cell adapted to carry oxygen?','No nucleus and a biconcave shape|Many mitochondria and cilia|A cell wall|Long thin extensions',0,'B','No nucleus leaves more room for haemoglobin; the biconcave shape increases surface area.','Không có nhân nên chứa được nhiều hemoglobin; hình đĩa lõm hai mặt tăng diện tích bề mặt.'),
-   q('An image is 12 mm long at magnification × 400. What is the actual size?','4800 mm|0.03 mm|30 mm|0.3 mm',1,'B','Actual size = image ÷ magnification = 12 ÷ 400 = 0.03 mm.','Kích thước thật = ảnh ÷ độ phóng đại = 12 ÷ 400 = 0.03 mm.'),
-   q('Which pair is found in BOTH plant and animal cells?','Cell wall and chloroplast|Nucleus and cell membrane|Large vacuole and cell wall|Chloroplast and nucleus',1,'B','Nucleus, cytoplasm, membrane, ribosomes and mitochondria are in both.','Nhân, tế bào chất, màng, ribôxôm, ti thể có ở cả hai loại tế bào.'),
-   q('What is the role of rough endoplasmic reticulum?','It carries ribosomes and transports proteins|It stores starch|It carries out photosynthesis|It controls all cell activities',0,'B','Ribosomes on the rough ER make proteins, which the ER then transports.','Ribôxôm trên lưới nội chất hạt tổng hợp prôtêin, lưới nội chất vận chuyển chúng.'),
-   q('When a solid is heated, its particles…','vibrate more|stop moving|get larger|lose mass',0,'C','Particles gain kinetic energy and vibrate more strongly.','Các hạt nhận thêm động năng và dao động mạnh hơn.'),
-   q('Evaporation happens…','only at 100 °C|at the surface, below the boiling point|throughout the liquid at the boiling point|only in gases',1,'C','Evaporation occurs at the surface at any temperature; boiling happens throughout the liquid.','Bay hơi xảy ra ở bề mặt ở mọi nhiệt độ; sôi xảy ra trong toàn bộ chất lỏng.'),
-   q('In which state are the forces between particles strongest?','Solid|Liquid|Gas|All the same',0,'C','Solid particles are held tightly in fixed positions.','Hạt chất rắn bị giữ chặt ở vị trí cố định.'),
-   q('A gas is cooled at constant pressure. What happens to its volume?','It increases|It decreases|It does not change|It becomes zero',1,'C','Slower particles need less space at the same pressure.','Hạt chậm hơn cần ít không gian hơn ở cùng áp suất.'),
-   q('Diffusion is…','movement from low to high concentration|net movement from high to low concentration by random motion|movement that happens only in solids|movement that needs energy from respiration',1,'C','Diffusion is the net movement of particles down a concentration gradient due to random movement.','Khuếch tán là sự di chuyển thực của hạt từ nơi nồng độ cao đến thấp nhờ chuyển động hỗn loạn.'),
-   q('A substance melts at 801 °C and boils at 1413 °C. What is its state at 1000 °C?','Solid|Liquid|Gas|Solid and gas',1,'C','1000 °C lies between the melting and boiling points.','1000 °C nằm giữa nhiệt độ nóng chảy và nhiệt độ sôi.'),
-   q('Which gas diffuses most slowly?','H₂ (Mr = 2)|He (Mr = 4)|O₂ (Mr = 32)|CO₂ (Mr = 44)',3,'C','Highest Mr means slowest diffusion.','Mr lớn nhất thì khuếch tán chậm nhất.'),
-   q('A train travels 240 km in 3 hours. What is its average speed?','80 km/h|720 km/h|0.0125 km/h|243 km/h',0,'P','240 ÷ 3 = 80 km/h.','240 ÷ 3 = 80 km/h.'),
-   q('A car moving at 5 m/s accelerates at 2 m/s² for 6 s. What is its final speed?','12 m/s|17 m/s|11 m/s|7 m/s',1,'P','v = u + at = 5 + 2 × 6 = 17 m/s.','v = u + at = 5 + 2 × 6 = 17 m/s.'),
-   q('A distance–time graph curves upwards and gets steeper. This shows…','decreasing speed|increasing speed|constant speed|the object is at rest',1,'P','A steeper gradient means a greater speed, so it is accelerating.','Độ dốc tăng nghĩa là tốc độ tăng, vật đang tăng tốc.'),
-   q('An object moves at a constant 8 m/s for 10 s. How far does it travel?','80 m|18 m|0.8 m|1.25 m',0,'P','Distance = speed × time = 8 × 10 = 80 m.','Quãng đường = tốc độ × thời gian = 8 × 10 = 80 m.'),
-   q('An object falls with no air resistance. Its acceleration…','increases|decreases|stays constant|is zero',2,'P','Only weight acts, so acceleration stays at g.','Chỉ có trọng lực tác dụng nên gia tốc luôn bằng g.'),
-   q('Velocity is different from speed because velocity…','has a direction|is always larger|has no unit|is a scalar',0,'P','Velocity is speed in a given direction (a vector).','Vận tốc là tốc độ theo một hướng xác định (đại lượng vectơ).')]}
+  {id:'mock', type:'mock', name:'Mini mock', sub:'20 câu phỏng theo đề 0654/22 · 6/2025 · 25 phút', mins:25, qs:[
+   q('Which process is carried out by ALL living organisms?','Respiration|Photosynthesis|Plasmolysis|Pollination',0,'XB','Respiration is one of the characteristics of all living things; only some organisms photosynthesise.','Hô hấp là đặc điểm của mọi sinh vật; chỉ một số sinh vật quang hợp.',{src:S0654+'Q1'}),
+   q('Which cell is correctly matched with its function?','Ciliated cell – moves mucus|Root hair cell – photosynthesis|Red blood cell – fights pathogens|Palisade cell – absorbs water from soil',0,'XB','Cilia beat to move mucus in the airways.','Lông mao đập để đẩy chất nhầy trong đường hô hấp.',{src:S0654+'Q2'}),
+   q('A 5.0 g potato cylinder is left in a concentrated salt solution for two hours. What is its most likely mass afterwards?','4.6 g|5.0 g|5.4 g|0 g',0,'XB','The solution has a lower water potential, so the potato loses water by osmosis.','Dung dịch có thế nước thấp hơn nên khoai tây mất nước do thẩm thấu.',{src:S0654+'Q3'}),
+   q('Time for amylase to digest starch: 20 °C 140 s, 30 °C 80 s, 40 °C 45 s, 50 °C 110 s. At which temperature is the enzyme most active?','40 °C|50 °C|20 °C|30 °C',0,'XB','The shortest time means the fastest reaction: 40 °C.','Thời gian ngắn nhất nghĩa là phản ứng nhanh nhất: 40 °C.',{src:S0654+'Q5'}),
+   q('Which tissue carries nitrate ions in a plant, and what are they used to make?','xylem; amino acids|phloem; glucose|xylem; glucose|phloem; amino acids',0,'XB','Mineral ions travel in xylem; nitrates are needed to make amino acids (proteins).','Ion khoáng đi trong mạch gỗ; nitrat dùng để tạo axit amin (prôtêin).',{src:S0654+'Q6'}),
+   q('Which conditions give the highest rate of transpiration?','high temperature, low humidity|low temperature, high humidity|high temperature, high humidity|low temperature, low humidity',0,'XB','Warm, dry air increases evaporation and the water vapour gradient.','Không khí ấm và khô làm tăng bay hơi và chênh lệch hơi nước.',{src:S0654+'Q8'}),
+   q('A cat body cell has 38 chromosomes. How many chromosomes are in a cat egg cell?','19|38|76|23',0,'XB','Gametes are haploid: half of 38 is 19.','Giao tử là đơn bội: một nửa của 38 là 19.',{src:S0654+'Q11'}),
+   q('Why can metals conduct electricity?','Delocalised electrons can move through the structure|Ions move through the solid|Atoms vibrate more|Protons move through the metal',0,'XC','Metallic bonding has a “sea” of delocalised electrons that carry charge.','Liên kết kim loại có “biển” electron tự do mang điện tích.',{src:S0654+'Q14'}),
+   q('60 cm³ of ammonia is heated: 2NH₃ → N₂ + 3H₂. 45 cm³ of hydrogen forms. What percentage of the ammonia did NOT react?','50%|25%|75%|30%',0,'XC','45 cm³ H₂ comes from 30 cm³ NH₃ (ratio 2 : 3), so 30 of 60 cm³ is left: 50%.','45 cm³ H₂ tạo từ 30 cm³ NH₃ (tỉ lệ 2 : 3), còn lại 30/60 cm³: 50%.',{src:S0654+'Q15'}),
+   q('Which temperature change shows an exothermic reaction?','22 °C → 31 °C|22 °C → 22 °C|25 °C → 19 °C|30 °C → 24 °C',0,'XC','Exothermic reactions release heat, so the temperature rises.','Phản ứng toả nhiệt làm nhiệt độ tăng.',{src:S0654+'Q16'}),
+   q('Which of these is a physical change?','Ice melting|Burning methane|Iron rusting|Baking a cake',0,'XC','Melting changes state only; no new substance forms.','Nóng chảy chỉ đổi trạng thái, không tạo chất mới.',{src:S0654+'Q17'}),
+   q('Which gas is correctly matched with its environmental effect?','methane – global warming|sulfur dioxide – global warming|carbon monoxide – acid rain|methane – acid rain',0,'XC','Methane is a greenhouse gas; acid rain is mainly from sulfur dioxide and nitrogen oxides.','Mêtan là khí nhà kính; mưa axit chủ yếu do SO₂ và oxit nitơ.',{src:S0654+'Q22'}),
+   q('Hexane is an alkane with 6 carbon atoms. How many hydrogen atoms are in one molecule?','14|12|6|16',0,'XC','Alkanes are CₙH₂ₙ₊₂: 2 × 6 + 2 = 14.','Ankan có công thức CₙH₂ₙ₊₂: 2 × 6 + 2 = 14.',{src:S0654+'Q25'}),
+   q('A motor is supplied with 2000 J and wastes 500 J. What is its efficiency?','75%|25%|40%|0.25%',0,'XP','Useful output = 1500 J; 1500/2000 = 75%.','Năng lượng có ích = 1500 J; 1500/2000 = 75%.',{src:S0654+'Q29'}),
+   q('Atmospheric pressure is 1.0 × 10⁵ Pa. What is the force on a flat roof 20 m × 10 m?','2.0 × 10⁷ N|2.0 × 10⁵ N|5.0 × 10² N|2.0 × 10³ N',0,'XP','F = p × A = 1.0 × 10⁵ × 200 = 2.0 × 10⁷ N.','F = p × A = 1.0 × 10⁵ × 200 = 2.0 × 10⁷ N.',{src:S0654+'Q30'}),
+   q('Why does water vapour take up much more space than the same mass of liquid water?','The particles are much further apart|The particles are bigger|The particles move more slowly|There are more particles',0,'XP','Same number of particles, but in a gas they are far apart.','Số hạt như nhau nhưng ở thể khí các hạt cách xa nhau.',{src:S0654+'Q32'}),
+   q('What is a difference between a real image and a virtual image?','A real image can be formed on a screen|A virtual image can be formed on a screen|A real image is always upright|A virtual image is always magnified',0,'XP','Light rays actually meet at a real image, so it can be shown on a screen.','Tia sáng thực sự hội tụ tại ảnh thật nên hứng được trên màn.',{src:S0654+'Q34'}),
+   q('Which type of electromagnetic wave is used by TV remote controls?','Infrared|Ultraviolet|X-rays|Gamma rays',0,'XP','Remote controls send infrared signals.','Điều khiển từ xa phát tín hiệu hồng ngoại.',{src:S0654+'Q35'}),
+   q('A current of 0.25 A flows for 2 minutes. How much charge flows?','30 C|0.5 C|120 C|480 C',0,'XP','Q = I × t = 0.25 × 120 s = 30 C. Convert minutes to seconds.','Q = I × t = 0.25 × 120 s = 30 C. Nhớ đổi phút ra giây.',{src:S0654+'Q37'}),
+   q('In alpha decay, the nucleon number decreases by ___ and the proton number decreases by ___.','4; 2|2; 4|4; 4|0; 1',0,'XP','An alpha particle is 2 protons + 2 neutrons (⁴₂He).','Hạt alpha gồm 2 prôtôn + 2 nơtron (⁴₂He).',{src:S0654+'Q39'})]}
  ]}
 });
 </script>
 <script>
 ADD({
  'eng-1': { s:'eng', w:1,
-  topics:{R:'Reading', L:'Listening', G:'Grammar & vocabulary', W:'Writing', S:'Speaking'},
+  topics:{R:'Reading · Exercise 2 (matching)', L:'Listening · Exercise 1 (8 đoạn ngắn)', W:'Writing · Exercise 5 (email)', S:'Speaking · thẻ nói', V:'Từ vựng'},
   acts:[
-  {id:'g1', type:'farm', name:'Vườn đọc', sub:'Reading · Free time & hobbies',
-   passages:{A:'My hobby, my headspace — by Lan, 16\nWhen I started Year 10, I thought I would have to give up everything except studying. My timetable was full, and my parents were worried about my exams. But my form tutor, Mr Hale, gave us some surprising advice: “Protect one hour a day for something you love.”\nI chose pottery. A community centre near my flat runs a class every Tuesday and Saturday, and the first month was free for students. At first, everything I made collapsed. My bowls looked more like pancakes! The teacher, a retired engineer called Mrs Okafor, told me that clay rewards patience, not speed.\nAfter three months, I noticed changes outside the studio too. I used to panic before tests, but now I can calm myself by focusing on one small task at a time, just like centring clay on the wheel. My friend Duc, who joined in January, says the class is the only place where he forgets about his phone.\nThere are downsides. The class costs 300,000 dong a month after the free period, and the studio is noisy on Saturdays when younger children attend. I have also learned that hobbies can become stressful if you turn them into competitions — I entered a craft fair in March and spent more time worrying about sales than enjoying the work.\nNext year, I want to try glazing techniques and maybe sell a few cups online. But my main goal is simple: keep my one hour.'},
+  {id:'g1', type:'farm', name:'Reading', sub:'Exercise 2 · Multiple matching · 9 câu', passages:{A:`Exercise 2 · Four young bakers
+Read about four young people who love baking. For each question, choose the correct person (A, B, C or D).
+
+A  Lucas
+I started baking because my grandfather owned a small bakery in our village, and I spent every school holiday there. At first he only let me sweep the floor, which I found boring, but watching him shape the dough taught me more than any recipe book ever could. These days I bake at weekends and sell bread at the local market. People are often surprised that someone my age gets up at four in the morning, but I actually enjoy the quiet. My biggest challenge is time: during exam periods I simply can't bake, and I miss it terribly.
+
+B  Mai
+Nobody in my family bakes, so I learned everything from online videos. My first cakes were a disaster – one collapsed completely when I opened the oven too early. Instead of giving up, I started keeping a notebook where I write down every mistake and what I think caused it. I prefer creating my own recipes to following other people's, and I often combine flavours from Vietnamese desserts with French techniques. Last year I entered a national competition. I didn't win, but one of the judges said my ideas were original, and that gave me real confidence.
+
+C  Omar
+For me, baking is a way to relax after a stressful day at school. I never bake to a schedule; I just start when I feel like it. I'm not interested in competitions because I think they would take the fun out of it. I mostly bake for my younger brothers, who are very honest critics! The hardest thing for me was learning to be patient – bread needs time to rise, and I used to rush it. Now I use that waiting time to get my homework done.
+
+D  Hannah
+I bake with a close friend, and together we run a small online business selling cookies. Working with someone else has real advantages: when I'm short of ideas, she always has suggestions. However, we sometimes disagree about prices, so we've learned to listen to each other before making a decision. I've always been nervous about speaking to customers face to face, so an online shop suits me perfectly. I'm hoping to study food science at university, although my parents would prefer me to choose something more traditional.`}, qs:[
+   q('7(a) Which person is not interested in entering contests?','A – Lucas|B – Mai|C – Omar|D – Hannah',2,'R','Omar: “I’m not interested in competitions because I think they would take the fun out of it.” Mai DID enter one – a typical distractor.','Omar: “mình không hứng thú với các cuộc thi”. Mai thì CÓ tham gia, đây là bẫy thường gặp.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2 (cùng dạng matching, 9 câu, 4 đoạn A–D)'}),
+   q('7(b) Which person learned by observing a relative at work?','A – Lucas|B – Mai|C – Omar|D – Hannah',0,'R','Lucas watched his grandfather shape the dough in his bakery.','Lucas học bằng cách quan sát ông nặn bột trong tiệm bánh.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'}),
+   q('7(c) Which person keeps a written record of things that went wrong?','A – Lucas|B – Mai|C – Omar|D – Hannah',1,'R','Mai keeps a notebook where she writes down every mistake.','Mai ghi lại mọi lỗi sai vào sổ tay.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'}),
+   q('7(d) Which person shares the work with another person?','A – Lucas|B – Mai|C – Omar|D – Hannah',3,'R','Hannah runs the business together with a close friend.','Hannah cùng một người bạn thân điều hành cửa hàng.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'}),
+   q('7(e) Which person is unable to bake at certain times of the year?','A – Lucas|B – Mai|C – Omar|D – Hannah',0,'R','Lucas: “during exam periods I simply can’t bake”.','Lucas: “trong mùa thi mình không thể làm bánh”.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'}),
+   q('7(f) Which person mixes ideas from different countries?','A – Lucas|B – Mai|C – Omar|D – Hannah',1,'R','Mai combines Vietnamese flavours with French techniques.','Mai kết hợp hương vị Việt Nam với kỹ thuật Pháp.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'}),
+   q('7(g) Which person does schoolwork while waiting for something to be ready?','A – Lucas|B – Mai|C – Omar|D – Hannah',2,'R','Omar does his homework while the bread rises.','Omar làm bài tập trong lúc chờ bột nở.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'}),
+   q('7(h) Which person prefers not to deal with customers in person?','A – Lucas|B – Mai|C – Omar|D – Hannah',3,'R','Hannah is nervous speaking face to face, so the online shop suits her. Lucas sells at a market – a distractor.','Hannah ngại nói chuyện trực tiếp nên bán online hợp với bạn ấy. Lucas bán ở chợ là bẫy.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'}),
+   q('7(i) Which person has future plans that their parents are not keen on?','A – Lucas|B – Mai|C – Omar|D – Hannah',3,'R','Hannah’s parents would prefer something more traditional than food science.','Bố mẹ Hannah muốn bạn ấy chọn ngành truyền thống hơn ngành khoa học thực phẩm.',{p:'A',fixed:true,src:SIM+'0510/12, May/June 2025, Exercise 2'})]},
+  {id:'g2', type:'stones', name:'Listening', sub:'Exercise 1 · 8 đoạn ngắn · mỗi đoạn nghe 2 lần', audios:{
+    L1:[['Girl','F','Shall we go to the beach on Saturday?'],['Boy','M','The forecast says it will rain all day. What about the science museum?'],['Girl','F','I went there with my class last month. Let’s try the new bowling alley instead. It’s indoors.'],['Boy','M','Good idea. The cinema is too expensive anyway.']],
+    L2:[['Man','M','Right, I’ve got the flour and the eggs for the pancakes.'],['Woman','F','Do we have any milk?'],['Man','M','Yes, a whole bottle. Oh no, I used the last of the butter yesterday. I’ll just pop to the shop.']],
+    L3:[['Woman','F','The film starts at quarter past seven, doesn’t it?'],['Man','M','That was yesterday. Today the first showing is at six forty-five, and there’s a later one at nine.'],['Woman','F','Let’s go to the earlier one, then.']],
+    L4:[['Boy','M','My cousin wanted me to try surfing, but the sea was far too rough, so we went rock climbing instead. I’d never done it before, and I loved it. I already play tennis every week, so it was nice to try something different.']],
+    L5:[['Girl','F','Mum usually drives me to school, but her car is being repaired. The bus takes ages, so I’ll cycle. It’s only twenty minutes.'],['Boy','M','Unless it rains!'],['Girl','F','If it rains, I’ll walk with you.']],
+    L6:[['Woman','F','I’ve looked everywhere for my keys. Oh, here they are, in my coat pocket. It’s my purse I can’t find. I had it in the café.'],['Man','M','Have you got your phone, at least?'],['Woman','F','Yes, that’s in my bag.']],
+    L7:[['Man','M','My sister trained as a nurse, but she found the hours too long. She worked in a bank for a while, and now she teaches science at a secondary school. She says it’s the best job she’s ever had.']],
+    L8:[['Teacher','F','Well done, everyone. You’ve finished your posters about the water cycle. In our next lesson, instead of a test, you’ll give a short presentation in pairs. The test will be the week after.']]},
    qs:[
-   q('What advice did Mr Hale give?','Study for one extra hour every day|Keep one hour a day for an activity you love|Give up hobbies in Year 10|Join a pottery class',1,'R','He said “Protect one hour a day for something you love.”','Thầy nói “Hãy giữ một giờ mỗi ngày cho điều em yêu thích.”',{p:'A'}),
-   q('Why did Lan’s first pieces fail?','They collapsed|The teacher broke them|The clay was too expensive|She missed classes',0,'R','“At first, everything I made collapsed.”','“Lúc đầu, mọi thứ mình làm đều bị sụp.”',{p:'A'}),
-   q('“My bowls looked more like pancakes” suggests the bowls were…','too flat|too colourful|too heavy|too small',0,'R','Pancakes are flat, so the bowls had no proper sides.','Bánh kếp thì dẹt, nên những chiếc bát không đứng thành được.',{p:'A'}),
-   q('What was Mrs Okafor’s job before?','An engineer|A form tutor|A shop owner|A student',0,'R','She is “a retired engineer”.','Cô ấy là “một kỹ sư đã nghỉ hưu”.',{p:'A'}),
-   q('How has pottery helped Lan with tests?','She revises in the studio|She can calm herself by focusing on one task at a time|She has more free time|Duc helps her revise',1,'R','She focuses on one small task at a time, like centring clay.','Bạn ấy tập trung vào từng việc nhỏ, giống như căn giữa đất sét trên bàn xoay.',{p:'A'}),
-   q('What does Duc say about the class?','It helps him forget about his phone|It is too noisy|It is too expensive|It is better on Saturdays',0,'R','It is “the only place where he forgets about his phone”.','Đó là “nơi duy nhất cậu ấy quên điện thoại”.',{p:'A'}),
-   q('How much did the class cost in the first month?','300,000 dong|Nothing|150,000 dong|The text does not say',1,'R','“The first month was free for students.” 300,000 dong is the price AFTER that.','“Tháng đầu miễn phí cho học sinh.” 300.000 đồng là giá SAU tháng đầu.',{p:'A'}),
-   q('Why is the studio noisy on Saturdays?','Younger children attend|There is a craft fair|Machines are used|Adults chat',0,'R','“…noisy on Saturdays when younger children attend.”','“…ồn vào thứ Bảy khi các em nhỏ đến học.”',{p:'A'}),
-   q('What did Lan learn from the craft fair?','Competition can make a hobby stressful|She is good at selling|She should enter more fairs|Glazing is difficult',0,'R','She worried about sales more than enjoying the work.','Bạn ấy lo chuyện bán hàng nhiều hơn là tận hưởng công việc.',{p:'A'}),
-   q('What is Lan’s main goal?','To sell cups online|To keep her one hour for her hobby|To win a competition|To become a teacher',1,'R','“My main goal is simple: keep my one hour.” Selling online is only a “maybe”.','“Mục tiêu chính rất đơn giản: giữ một giờ của mình.” Bán online chỉ là “có thể”.',{p:'A'})]},
-  {id:'g2', type:'stones', name:'Suối nghe', sub:'Listening · 3 đoạn ghi âm',
-   audios:{
-    L1:[['Coach','F','Hi Sam, it’s Coach Rivera from the climbing club. Just a reminder that this Saturday’s session has moved from the indoor wall to Hillside Park. We’ll meet at the main gate at half past eight, not nine as usual, because the park gets busy later. Bring a packed lunch and plenty of water. There’s no café there. And don’t forget your helmet. We can lend you shoes, but not helmets. See you then!']],
-    L2:[['Mia','F','Jack, have you signed up for an after-school club yet?'],['Jack','M','Not yet. I was thinking about the photography club, but you need your own camera, and mine broke last month.'],['Mia','F','Can’t you use your phone?'],['Jack','M','The teacher says phones are fine for beginners, actually. But the club meets on Thursdays, and that’s when I have football.'],['Mia','F','What about the cooking club? It’s on Wednesdays.'],['Jack','M','I’d love that, but it’s already full. There’s a waiting list of about ten people.'],['Mia','F','Then why not try the drama club with me? It’s on Mondays, and they need people to help with lighting and sound, not just actors.'],['Jack','M','Oh, that sounds more like me. I’m terrible at remembering lines! OK, I’ll come along next Monday.']],
-    L3:[['Daniel','M','Good morning. I’m Daniel Kim, and I run weekend camps for teenagers who want a break from screens. When we started in 2019, we had just twelve campers. Last summer we welcomed over two hundred. People often assume the hardest part is giving up phones, but most campers tell us it’s actually the first evening, when there’s nothing planned and they have to make their own fun. By the second day, they’re inventing games, writing songs and talking to people they’ve never met. Parents notice the biggest difference in sleep. Campers go to bed about an hour earlier. My advice if you can’t come to a camp? Start small. Choose one meal a day without a screen, and build from there.']]},
-   qs:[
-   q('Where will Saturday’s session take place?','At the indoor wall|At Hillside Park|In a café|At the sports centre',1,'L','“…moved from the indoor wall to Hillside Park.”','“…chuyển từ tường leo trong nhà sang công viên Hillside.”',{au:'L1'}),
-   q('What time should Sam arrive?','8:00|8:30|9:00|9:30',1,'L','“Half past eight, not nine as usual.”','“Tám giờ rưỡi, không phải chín giờ như mọi khi.”',{au:'L1'}),
-   q('What must Sam bring?','Climbing shoes|A helmet|Money for the café|A rope',1,'L','The club can lend shoes, but not helmets.','Câu lạc bộ cho mượn giày nhưng không cho mượn mũ bảo hiểm.',{au:'L1'}),
-   q('Why can’t Jack join the photography club?','His camera is broken|Phones are not allowed|It clashes with football|It is full',2,'L','Phones are fine, so the real problem is Thursday football. This is a typical distractor.','Điện thoại vẫn dùng được, vấn đề thật là trùng lịch bóng đá thứ Năm. Đây là bẫy thường gặp.',{au:'L2'}),
-   q('What is the problem with the cooking club?','It is full|It is on Thursdays|It is too expensive|You need a camera',0,'L','“It’s already full. There’s a waiting list.”','“Lớp đã đủ người, có danh sách chờ.”',{au:'L2'}),
-   q('When does the drama club meet?','Monday|Wednesday|Thursday|Friday',0,'L','“It’s on Mondays.”','“Câu lạc bộ họp vào thứ Hai.”',{au:'L2'}),
-   q('What will Jack probably do in the drama club?','Act in the main role|Help with lighting and sound|Write the script|Design costumes',1,'L','He is terrible at remembering lines, and lighting and sound “sounds more like me”.','Cậu ấy rất kém nhớ lời thoại, và việc ánh sáng, âm thanh “hợp với mình hơn”.',{au:'L2'}),
-   q('How many campers were there in the first year?','12|20|200|2019',0,'L','“In 2019, we had just twelve campers.”','“Năm 2019, chỉ có mười hai trại viên.”',{au:'L3'}),
-   q('What do campers say is the hardest part?','Giving up phones|The first evening with nothing planned|The second day|Sleeping in tents',1,'L','People assume phones, but campers say it is the first evening.','Mọi người tưởng là bỏ điện thoại, nhưng trại viên nói khó nhất là buổi tối đầu tiên.',{au:'L3'}),
-   q('What change do parents notice most?','Better sleep|Better marks|More friends|Fewer arguments',0,'L','“The biggest difference in sleep”: an hour earlier to bed.','“Thay đổi lớn nhất là giấc ngủ”: đi ngủ sớm hơn một tiếng.',{au:'L3'})]},
-  {id:'g3', type:'sling', name:'Ná từ vựng', sub:'Grammar & vocabulary', qs:[
-   q('I’ve been playing the piano ___ I was six.','since|for|from|during',0,'G','Use “since” with a starting point in time.','Dùng “since” với mốc thời gian bắt đầu.'),
-   q('She’s really keen ___ photography.','on|in|at|of',0,'G','The fixed phrase is “keen on”.','Cụm cố định là “keen on”.'),
-   q('If I ___ more free time, I would learn to dance.','had|have|will have|would have',0,'G','Second conditional: if + past simple, would + verb.','Câu điều kiện loại 2: if + quá khứ đơn, would + động từ.'),
-   q('To “take up” a hobby means to…','start it|stop it|teach it|buy it',0,'G','“Take up” = begin a new activity.','“Take up” = bắt đầu một hoạt động mới.'),
-   q('He is interested in ___ guitars.','making|make|to make|made',0,'G','After a preposition, use the -ing form.','Sau giới từ dùng động từ dạng -ing.'),
-   q('Rock climbing is ___ but rewarding.','challenging|challenged|challenge|challenges',0,'G','An -ing adjective describes the activity itself.','Tính từ đuôi -ing mô tả bản chất của hoạt động.'),
-   q('We ___ to the cinema last weekend.','went|have gone|go|were going',0,'G','Finished time (“last weekend”) needs the past simple.','Thời gian đã kết thúc (“last weekend”) dùng quá khứ đơn.'),
-   q('Which is the opposite of “relaxing”?','stressful|calm|peaceful|restful',0,'G','The other three are synonyms of relaxing.','Ba từ còn lại đồng nghĩa với relaxing.'),
-   q('I’m used to ___ up early for training.','getting|get|got|gets',0,'G','“Be used to” + -ing = be accustomed to.','“Be used to” + -ing = đã quen với việc gì.'),
-   q('Which opening is most formal?','I would be grateful if…|Can you…|Gimme…|Wanna…',0,'G','“I would be grateful if…” suits formal emails.','“I would be grateful if…” phù hợp với email trang trọng.')]},
-  {id:'write', type:'write', name:'Thư gửi bạn', sub:'Writing · Email thân mật', words:[120,160],
-   task:'You have recently started a new hobby. Write an email to a friend.',
-   bullets:['say what the hobby is and how you started','explain what you enjoy most about it','invite your friend to try it with you'],
-   vi:'Em vừa bắt đầu một sở thích mới. Viết email cho một người bạn: kể sở thích là gì và em bắt đầu thế nào, điều em thích nhất, và rủ bạn thử cùng.'},
-  {id:'speak', type:'speak', name:'Thẻ nói', sub:'Speaking · 5 câu ghi âm', card:'Hobbies and free time',
-   prompts:['Describe a hobby or activity you enjoy in your free time.','Talk about how you first became interested in it.','Discuss whether teenagers today have enough free time.','Consider the idea that hobbies should be useful for a future career.','Discuss the suggestion that technology has made free time less relaxing.']},
-  {id:'mock', type:'mock', name:'Mini mock', sub:'Đủ 4 kỹ năng · 30 phút', mins:30,
-   write:{words:[60,80], task:'Your friend wants to join the Riverside Library Summer Reading Challenge. Write a short message to your friend.', bullets:['explain what the challenge is','tell them one rule they must follow','say why you think they would enjoy it'], vi:'Bạn em muốn tham gia thử thách đọc sách hè của thư viện Riverside. Viết tin nhắn ngắn: giải thích thử thách là gì, nhắc một quy định phải làm theo, và nói vì sao bạn ấy sẽ thích.'},
-   speak:{card:'Books, films and free time', prompts:['Tell me about a book, film or video you enjoyed recently.','Do you think reading is still important for teenagers today? Why or why not?']},
-   passages:{B:'Riverside Library Summer Reading Challenge — ages 13–18\nRead six books between 1 July and 31 August and collect a free cinema ticket. Any kind of book counts, including graphic novels and audiobooks, but school textbooks do not. Register at the front desk or online and you will receive a reading log. After each book, write a short review (50 words or more) in your log, and library staff will stamp it.\nReaders who finish by 15 August can also enter a creative writing competition judged by local author Nina Brooks. The winner’s story will be printed in the Riverside Weekly newspaper.\nNew this year: a monthly book swap on the first Saturday of each month, 10 a.m.–12 p.m., in the library garden (in the hall if it rains).'},
-   audios:{L4:[['Host','M','Today I’m talking to Hana, who makes short animated films in her bedroom. Hana, how did it start?'],['Hana','F','During a long summer holiday when I was thirteen. I found my dad’s old camera and some modelling clay, and I just started experimenting.'],['Host','M','How long does one film take?'],['Hana','F','A thirty-second clip can take me two whole weekends. You need twelve photos for every second of film.'],['Host','M','That sounds exhausting!'],['Hana','F','It can be, but the most frustrating part isn’t the time. It’s the lighting. If the sun goes behind a cloud, the colours change and the film flickers. So now I work at night with lamps.'],['Host','M','And you’ve won a prize recently?'],['Hana','F','Yes, second place in a national youth competition. The prize was a week-long course at an animation studio, which I’ll do in December.']]},
-   qs:[
-   q('How many books must you read to complete the challenge?','5|6|8|31',1,'R','“Read six books between 1 July and 31 August.”','“Đọc sáu cuốn sách từ 1/7 đến 31/8.”',{p:'B'}),
-   q('Which does NOT count for the challenge?','Graphic novels|Audiobooks|School textbooks|Novels',2,'R','“…but school textbooks do not.”','“…nhưng sách giáo khoa thì không tính.”',{p:'B'}),
-   q('What must you do after each book?','Write a review of at least 50 words|Write a newspaper summary|Write to the author|Nothing',0,'R','“Write a short review (50 words or more) in your log.”','“Viết nhận xét ngắn (từ 50 từ) vào sổ.”',{p:'B'}),
-   q('What is the deadline to be able to enter the writing competition?','1 July|15 August|31 August|The first Saturday',1,'R','“Readers who finish by 15 August can also enter…”','“Ai hoàn thành trước 15/8 mới được dự thi…”',{p:'B'}),
-   q('What will the competition winner receive?','Their story printed in a newspaper|A free cinema ticket|A meeting with Nina Brooks|Free books',0,'R','The cinema ticket is for completing the challenge, not for winning the competition.','Vé xem phim là phần thưởng hoàn thành thử thách, không phải giải cuộc thi viết.',{p:'B'}),
-   q('Where is the book swap if it rains?','In the hall|In the garden|At the front desk|At the cinema',0,'R','“…in the library garden (in the hall if it rains).”','“…ở vườn thư viện (trong hội trường nếu trời mưa).”',{p:'B'}),
-   q('How did Hana start making films?','She found her dad’s old camera during a holiday|She took a course|It was a school project|A friend taught her',0,'L','“I found my dad’s old camera and some modelling clay.”','“Mình tìm thấy chiếc máy ảnh cũ của bố và ít đất nặn.”',{au:'L4'}),
-   q('How many photos are needed for each second of film?','2|12|30|13',1,'L','“Twelve photos for every second of film.”','“Mười hai bức ảnh cho mỗi giây phim.”',{au:'L4'}),
-   q('What does Hana find most frustrating?','The time it takes|The lighting|The clay|The camera',1,'L','“The most frustrating part isn’t the time. It’s the lighting.”','“Điều bực mình nhất không phải thời gian mà là ánh sáng.”',{au:'L4'}),
-   q('What was Hana’s prize?','A course at an animation studio|Money|A new camera|A first-place trophy',0,'L','She came second; the prize was a week-long course.','Bạn ấy đạt giải nhì, phần thưởng là khoá học một tuần.',{au:'L4'}),
-   q('When will Hana do the animation course?','In December|Next summer|Last weekend|In January',0,'L','“…a week-long course at an animation studio, which I’ll do in December.”','“…khoá học một tuần ở xưởng hoạt hình, mình sẽ học vào tháng 12.”',{au:'L4'}),
-   q('Why does Hana now work at night?','So the light stays the same|Because she is busy at school|Because her camera is old|So her family can help',0,'L','Sunlight changes when clouds pass, so she uses lamps at night for steady light.','Ánh nắng thay đổi khi mây che, nên bạn ấy làm ban đêm với đèn để ánh sáng ổn định.',{au:'L4'})]}
+   q('1 Where will the friends go on Saturday?','the beach|the science museum|the bowling alley|the cinema',2,'L','The beach is out because of rain; the girl has been to the museum; they choose the bowling alley.','Biển thì trời mưa, bảo tàng bạn nữ đã đi rồi, nên chọn sân bowling.',{au:'L1',src:SIM+'0510/22, May/June 2025, Exercise 1 (8 đoạn ngắn, 4 lựa chọn)'}),
+   q('2 What does the man need to buy?','flour|eggs|milk|butter',3,'L','He has flour, eggs and milk, but used the last of the butter.','Anh ấy có bột, trứng, sữa nhưng đã hết bơ.',{au:'L2',src:SIM+'0510/22, May/June 2025, Exercise 1'}),
+   q('3 What time will they see the film?','6:45|7:15|9:00|6:15',0,'L','7:15 was yesterday; today they choose the earlier showing at 6:45.','7:15 là hôm qua; hôm nay họ chọn suất sớm lúc 6:45.',{au:'L3',src:SIM+'0510/22, May/June 2025, Exercise 1'}),
+   q('4 Which activity did the boy try for the first time?','surfing|rock climbing|tennis|swimming',1,'L','The sea was too rough for surfing, so he tried rock climbing for the first time.','Biển động nên không lướt sóng được, bạn ấy thử leo núi lần đầu.',{au:'L4',src:SIM+'0510/22, May/June 2025, Exercise 1'}),
+   q('5 How will the girl travel to school tomorrow (if the weather is fine)?','by car|by bus|by bike|on foot',2,'L','Mum’s car is being repaired and the bus is slow, so she will cycle.','Xe mẹ đang sửa, xe buýt chậm, nên bạn ấy đạp xe.',{au:'L5',src:SIM+'0510/22, May/June 2025, Exercise 1'}),
+   q('6 What has the woman lost?','her keys|her purse|her phone|her bag',1,'L','She finds her keys in her coat; it is her purse she can’t find.','Chìa khoá tìm thấy trong túi áo; thứ bị mất là ví.',{au:'L6',src:SIM+'0510/22, May/June 2025, Exercise 1'}),
+   q('7 What job does the man’s sister do now?','nurse|bank worker|science teacher|doctor',2,'L','She was a nurse, then worked in a bank; now she teaches science.','Chị ấy từng là y tá, rồi làm ngân hàng; giờ dạy khoa học.',{au:'L7',src:SIM+'0510/22, May/June 2025, Exercise 1'}),
+   q('8 What will the students do in the next lesson?','make posters|give a presentation|take a test|watch a video',1,'L','Posters are finished; the test is the week after; next lesson is a presentation.','Poster đã xong, bài kiểm tra là tuần sau; buổi tới là thuyết trình.',{au:'L8',src:SIM+'0510/22, May/June 2025, Exercise 1'})]},
+  {id:'write', type:'write', name:'Writing', sub:'Exercise 5 · Email · AI chấm', words:[120,160], src:SIM+'0510/12, May/June 2025, Exercise 5 (email cho bạn, 3 ý, 120–160 từ)',
+   task:'You recently went on a day trip with your class. Write an email to a friend about the trip.',
+   bullets:['explain where you went and why','describe something unexpected that happened','say how you felt about the day'],
+   vi:'Em vừa đi dã ngoại một ngày cùng lớp. Viết email 120–160 từ cho một người bạn: kể đi đâu và vì sao, mô tả một chuyện bất ngờ đã xảy ra, và nói cảm nhận của em về chuyến đi. Bài được chấm 6 điểm nội dung + 9 điểm ngôn ngữ như đề thật (web quy về thang 10).'},
+  {id:'speak', type:'speak', name:'Speaking', sub:'Thẻ nói · 2 lựa chọn · 2–3 phút', max:180, src:SIM+'0510/31 (Speaking), May/June 2025, Card E (so sánh 2 lựa chọn, nêu ưu nhược và chọn 1)',
+   card:'Weekend activities with your family',
+   prompts:['Your family wants to spend a day together at the weekend. Think about these two options: (1) cooking a big meal together at home, (2) visiting a theme park. Talk about the advantages and disadvantages of each option, then say which one you would prefer and why.']},
+  {id:'mock', type:'mock', name:'Mini mock từ vựng', sub:'20 câu · từ vựng trong 4 part tuần này · 15 phút', mins:15, qs:[
+   q('At first he only let me ___ the floor, which I found boring.','sweep|swap|sweat|swing',0,'V','Sweep = clean with a brush.','Sweep = quét.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('Bread needs time to ___, so don’t rush it.','rise|raise|arise|rouse',0,'V','Bread rises (intransitive); you raise something (transitive).','Bột “rise” (tự nở); “raise” cần tân ngữ.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('My first cake was a ___ – it collapsed completely.','disaster|discovery|distance|discount',0,'V','Disaster = a complete failure.','Disaster = thảm hoạ, thất bại hoàn toàn.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('The cake ___ when I opened the oven too early.','collapsed|collected|connected|corrected',0,'V','Collapse = fall down suddenly.','Collapse = sụp xuống.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('Instead of ___, I kept trying until I got it right.','giving up|giving in to|giving out|giving away',0,'V','Give up = stop trying.','Give up = bỏ cuộc.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('The judge said my ideas were ___ – nobody had done them before.','original|ordinary|optional|obvious',0,'V','Original = new and different.','Original = độc đáo, mới.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('My brothers are very honest ___ – they always tell me if a cake is bad.','critics|criteria|crises|credits',0,'V','Critic = a person who judges something.','Critic = người nhận xét, phê bình.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('I never bake to a ___; I just start when I feel like it.','schedule|scheme|scale|scene',0,'V','Schedule = a plan of times.','Schedule = lịch trình.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('When I’m ___ ideas, my friend always has suggestions.','short of|short for|short on time for|shortly',0,'V','Be short of something = not have enough of it.','Be short of = thiếu cái gì.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('I’m nervous speaking to customers ___, so an online shop is better for me.','face to face|hand in hand|side by side|back to back',0,'V','Face to face = in person.','Face to face = trực tiếp.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('An online shop ___ me perfectly.','suits|fits in|matches with|agrees',0,'V','Suit someone = be convenient or right for them.','Suit = phù hợp với ai.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('My parents would prefer me to choose something more ___, like law.','traditional|temporary|technical|tropical',0,'V','Traditional = following long-established ideas.','Traditional = truyền thống.',{src:'Từ vựng trong bài Reading tuần này'}),
+   q('The weather ___ says it will rain all day.','forecast|foresight|forehead|foreground',0,'V','Weather forecast = prediction of the weather.','Weather forecast = dự báo thời tiết.',{src:'Từ vựng trong bài Listening tuần này'}),
+   q('The sea was too ___ for surfing, with huge waves.','rough|tough|rude|raw',0,'V','A rough sea has big waves.','Biển “rough” = biển động.',{src:'Từ vựng trong bài Listening tuần này'}),
+   q('Mum’s car is being ___, so she can’t drive me.','repaired|replaced|repeated|reported',0,'V','Passive continuous: is being repaired = someone is fixing it now.','Bị động tiếp diễn: đang được sửa.',{src:'Từ vựng trong bài Listening tuần này'}),
+   q('I’ll just ___ to the shop – I’ll be back in five minutes.','pop|pull|push|pass',0,'V','Pop (informal) = go somewhere quickly.','Pop (thân mật) = ghé nhanh.',{src:'Từ vựng trong bài Listening tuần này'}),
+   q('Something ___ happened on our class trip: the bus broke down.','unexpected|unexpectedly|expecting|expectation',0,'V','After something/anything/nothing, the adjective comes after: something unexpected.','Cấu trúc “something + tính từ”: something unexpected.',{src:'Chủ đề bài Writing tuần này'}),
+   q('We had to wait two hours, which was really ___.','frustrating|frustrated|frustrate|frustration',0,'V','-ing adjective describes the situation; -ed describes how people feel.','Tính từ -ing mô tả tình huống; -ed mô tả cảm xúc của người.',{src:'Chủ đề bài Writing tuần này'}),
+   q('One ___ of a theme park is that the queues can be very long.','drawback|drawer|draw|drawing',0,'V','Drawback = disadvantage. Useful when comparing two options.','Drawback = nhược điểm, rất hữu ích khi so sánh hai lựa chọn.',{src:'Ngôn ngữ cho bài Speaking tuần này'}),
+   q('I’d ___ cook at home than spend all day queuing.','rather|prefer|better|like',0,'V','Would rather + verb + than. “Prefer” needs “to” or “-ing”.','Would rather + động từ + than. “Prefer” cần “to” hoặc “-ing”.',{src:'Ngôn ngữ cho bài Speaking tuần này'})]}
  ]}
 });
 </script>
 <script>
 ADD({
  'bus-1': { s:'bus', w:1,
-  topics:{N:'Needs, wants & opportunity cost', S:'Specialisation & added value', P:'Purpose & sectors of business'},
+  topics:{N:'Needs, wants & opportunity cost', S:'Specialisation & added value', P:'Purpose & sectors of business', XO:'Đề thi: Vận hành & tài chính', XM:'Đề thi: Marketing', XH:'Đề thi: Nhân sự', XU:'Đề thi: Hoạt động & môi trường KD'},
   acts:[
   {id:'g1', type:'farm', name:'Vườn nhu cầu', sub:'Needs, wants & opportunity cost', qs:[
    q('What is a “need”?','A good or service essential for survival|A good or service people would like to have|A luxury item|Something only rich people buy',0,'N','Needs are essential for survival: food, water, shelter, clothing.','Nhu cầu thiết yếu là thứ cần để sống: thức ăn, nước, nơi ở, quần áo.'),
@@ -528,31 +537,27 @@ ADD({
    q('A mixed economy has…','private + public|only private|only public|no sectors',0,'P','Both private businesses and the government provide goods and services.','Cả doanh nghiệp tư nhân và nhà nước cùng cung cấp hàng hoá, dịch vụ.'),
    q('Which is a TERTIARY activity?','Mining coal|Building houses|Teaching|Making steel',2,'P','Teaching is a service.','Dạy học là dịch vụ.'),
    q('The main purpose of business activity is to…','satisfy wants|pay taxes|use land|hire workers',0,'P','Businesses combine factors of production to make goods and services that satisfy needs and wants.','Doanh nghiệp kết hợp các yếu tố sản xuất để tạo hàng hoá, dịch vụ đáp ứng nhu cầu.')]},
-  {id:'mock', type:'mock', name:'Mini mock', sub:'2 case study · 20 câu · 30 phút', mins:30,
-   passages:{
-    A:'Case study 1 — Fresh Bloom\nMai owns Fresh Bloom, a small flower farm in Đà Lạt. She grows roses and sells them to flower shops in Hồ Chí Minh City. Last year Mai started making bouquets herself. Each bouquet sells for 250 000 VND. The flowers and wrapping for one bouquet cost 90 000 VND. Mai has saved 200 million VND. She must choose between building a greenhouse to grow more flowers or buying a van to deliver bouquets directly to customers.',
-    B:'Case study 2 — TechFix\nKhoa runs TechFix, a phone repair shop in Hà Nội with four workers. Each worker focuses on one job: screens, batteries, software or customer service. A screen repair costs customers 1 200 000 VND; the new screen part costs TechFix 700 000 VND. Khoa now offers a free 6-month warranty on every repair. He also wants to build a website, but the same money could pay for training his workers.'},
-   qs:[
-   q('Growing roses puts Fresh Bloom in which sector?','Primary|Secondary|Tertiary|Public',0,'P','Growing crops is a primary sector activity.','Trồng trọt là hoạt động khu vực I.',{p:'A'}),
-   q('Making bouquets is which type of activity?','Primary|Secondary|Tertiary|None of these',1,'P','Turning flowers into a finished product is processing: secondary.','Biến hoa thành sản phẩm hoàn chỉnh là chế biến: khu vực II.',{p:'A'}),
-   q('Delivering bouquets to customers would be…','Primary|Secondary|Tertiary|Quaternary',2,'P','Delivery is a service: tertiary.','Giao hàng là dịch vụ: khu vực III.',{p:'A'}),
-   q('What is the added value of one bouquet?','340 000 VND|160 000 VND|90 000 VND|250 000 VND',1,'S','250 000 − 90 000 = 160 000 VND.','250 000 − 90 000 = 160 000 VND.',{p:'A'}),
-   q('If Mai builds the greenhouse, what is the opportunity cost?','The greenhouse|The delivery van|200 million VND|The roses',1,'N','The van is the next best alternative given up.','Chiếc xe tải là phương án tốt nhất tiếp theo bị bỏ qua.',{p:'A'}),
-   q('Which is LAND for Fresh Bloom?','The farm’s soil and water|Mai’s ideas|The delivery van|The workers',0,'N','Land includes all natural resources.','Đất đai gồm mọi tài nguyên thiên nhiên.',{p:'A'}),
-   q('Which would best increase Fresh Bloom’s added value?','Selling premium gift bouquets with a strong brand|Buying dearer wrapping at the same price|Lowering the price|Stopping deliveries',0,'S','Branding and premium design allow a higher price.','Thương hiệu và thiết kế cao cấp cho phép bán giá cao hơn.',{p:'A'}),
-   q('Mai organises the business and takes the risks. This is…','enterprise|labour|capital|land',0,'N','Taking risks and combining resources is enterprise.','Chấp nhận rủi ro và kết hợp nguồn lực là yếu tố doanh nhân.',{p:'A'}),
-   q('The delivery van would be an example of…','capital|land|labour|enterprise',0,'N','A van is a man-made good used in production.','Xe tải là hàng hoá do con người làm ra dùng cho sản xuất.',{p:'A'}),
-   q('Why must Mai choose between the greenhouse and the van?','Her money is limited|Her wants are limited|The government decides|Flowers are free',0,'N','Scarcity: limited resources force a choice.','Khan hiếm: nguồn lực có hạn buộc phải lựa chọn.',{p:'A'}),
-   q('Each TechFix worker focuses on one job. This is…','division of labour|opportunity cost|added value|scarcity',0,'S','Splitting the work into separate tasks is division of labour.','Chia công việc thành các công đoạn riêng là phân công lao động.',{p:'B'}),
-   q('What is a likely benefit of this for TechFix?','Faster, more efficient repairs|Bored workers|Higher training costs|Dependence on one worker',0,'S','Specialised workers become quicker and more skilled.','Công nhân chuyên môn hoá làm nhanh và giỏi hơn.',{p:'B'}),
-   q('What could happen if the screen specialist is ill?','Screen repairs slow down or stop|Revenue rises|Added value increases|Nothing changes',0,'S','Over-dependence on one worker is a risk of specialisation.','Phụ thuộc vào một người là rủi ro của chuyên môn hoá.',{p:'B'}),
-   q('TechFix is in which sector?','Tertiary|Primary|Secondary|Public',0,'P','Repairing phones is a service.','Sửa điện thoại là dịch vụ.',{p:'B'}),
-   q('What is the added value of one screen repair?','500 000 VND|1 900 000 VND|700 000 VND|1 200 000 VND',0,'S','1 200 000 − 700 000 = 500 000 VND.','1 200 000 − 700 000 = 500 000 VND.',{p:'B'}),
-   q('How does the free warranty add value?','It makes the service more attractive, so customers will pay more|It reduces the cost of parts|It removes competitors|It lowers wages',0,'S','Extra benefits increase what customers are willing to pay.','Lợi ích thêm làm khách sẵn sàng trả nhiều hơn.',{p:'B'}),
-   q('Khoa must choose between a website and staff training. This is an example of…','opportunity cost|specialisation|a sector|a need',0,'N','Choosing one means giving up the other.','Chọn cái này nghĩa là bỏ qua cái kia.',{p:'B'}),
-   q('A disadvantage of specialisation for TechFix workers is…','repetitive work may lower motivation|higher skill|faster work|lower costs',0,'S','Doing the same task all day can become boring.','Làm một việc cả ngày dễ gây nhàm chán.',{p:'B'}),
-   q('Which is LABOUR at TechFix?','The four workers|The shop|The repair tools|Khoa’s savings',0,'N','Labour is the human effort used in production.','Lao động là sức người dùng trong sản xuất.',{p:'B'}),
-   q('Added value is not profit because TechFix must also pay…','rent and wages|nothing else|only parts|its customers',0,'S','Other costs are paid out of added value before profit is left.','Các chi phí khác được trả từ giá trị gia tăng, phần còn lại mới là lợi nhuận.',{p:'B'})]}
+  {id:'mock', type:'mock', name:'Mini mock', sub:'20 câu phỏng theo đề 0450/12 · 6/2025 · 30 phút', mins:30, qs:[
+   q('What is batch production?','Making a group of identical products, then changing to a different group|Making one unique product to a customer’s order|Producing large volumes continuously on a production line|Producing goods only by hand',0,'XO','Batch = groups of the same item, one batch at a time.','Sản xuất theo lô = làm từng nhóm sản phẩm giống nhau.',{src:S0450+'Q1(a)'}),
+   q('Which is an aim of promoting a product?','To increase customer awareness of the product|To reduce production costs|To recruit new workers|To pay dividends to shareholders',0,'XM','Promotion informs and persuades customers, raising awareness and sales.','Xúc tiến giúp khách biết đến và muốn mua sản phẩm.',{src:S0450+'Q1(b)'}),
+   q('What is an advantage of quality assurance?','Checking at every stage reduces faulty products and waste|It removes all production costs|Workers need no training|Finished products never need testing',0,'XO','Quality assurance builds quality into each stage, so fewer faults reach customers.','Đảm bảo chất lượng kiểm soát mọi khâu nên ít sản phẩm lỗi.',{src:S0450+'Q1(c)'}),
+   q('What is a benefit of market segmentation?','Products can be targeted at the needs of each customer group|It removes all competitors|Every customer receives the same marketing|Prices must always fall',0,'XM','Targeting groups makes marketing more effective and can increase sales.','Nhắm đúng nhóm khách giúp marketing hiệu quả, tăng doanh số.',{src:S0450+'Q1(d)'}),
+   q('What is a limitation of developing new products?','Research is expensive and success is not guaranteed|It always increases sales|It reduces risk|It needs no market research',0,'XM','Many new products fail, so research spending can be lost.','Nhiều sản phẩm mới thất bại nên chi phí nghiên cứu có thể mất trắng.',{src:S0450+'Q1(e)'}),
+   q('What is profit?','Total revenue minus total costs|Total revenue|Cash in the bank|Price minus tax',0,'XO','Profit is what is left from revenue after all costs.','Lợi nhuận = doanh thu trừ tổng chi phí.',{src:S0450+'Q2(a)'}),
+   q('Which of these is an expense for a business?','Rent|Sales revenue|A bank loan received|Capital from the owners',0,'XO','Rent is a cost of running the business; the others bring money in.','Tiền thuê là chi phí hoạt động; các mục còn lại là tiền vào.',{src:S0450+'Q2(b)'}),
+   q('A retailer has revenue of $300m and cost of sales of $180m. What is its gross profit?','$120m|$480m|$180m|$300m',0,'XO','Gross profit = revenue − cost of sales = 300 − 180.','Lợi nhuận gộp = doanh thu − giá vốn = 300 − 180.',{src:S0450+'Q2(c)'}),
+   q('Using the same figures (revenue $300m, gross profit $120m), what is the gross profit margin?','40%|60%|25%|120%',0,'XO','120 ÷ 300 × 100 = 40%.','120 ÷ 300 × 100 = 40%.',{src:S0450+'Q2(c)'}),
+   q('What is an advantage of internal recruitment?','The person already knows the business, so less induction is needed|It brings in new ideas from outside|It never creates another vacancy|Advertising costs are always higher',0,'XH','Internal candidates know the systems and culture already.','Ứng viên nội bộ đã hiểu quy trình và văn hoá công ty.',{src:S0450+'Q2(d)'}),
+   q('What is job rotation?','Workers move between different tasks|Workers are given more decision-making power|Workers are paid for each item made|Workers work from home',0,'XH','Rotation reduces boredom by changing tasks regularly.','Luân chuyển công việc giảm nhàm chán bằng cách đổi việc định kỳ.',{src:S0450+'Q2(e)'}),
+   q('What is the private sector?','Businesses owned by individuals or shareholders, not the government|Businesses owned by the government|Charities only|Businesses with only one owner',0,'XU','Private sector = privately owned; public sector = government owned.','Khu vực tư nhân do cá nhân, cổ đông sở hữu; khu vực công do nhà nước.',{src:S0450+'Q3(a)'}),
+   q('Why are new businesses more at risk of failure?','Lack of experience and few regular customers|Too many loyal customers|Large cash reserves|A well-known brand',0,'XU','New firms often lack experience, customers and cash.','Doanh nghiệp mới thường thiếu kinh nghiệm, khách hàng và tiền mặt.',{src:S0450+'Q3(b)'}),
+   q('Which of these is a stakeholder group?','Customers|A competitor’s product|Machinery|Interest rates',0,'XU','Stakeholders are people or groups with an interest in the business.','Bên liên quan là người hoặc nhóm có lợi ích gắn với doanh nghiệp.',{src:S0450+'Q3(c)'}),
+   q('Which characteristic helps someone become a successful entrepreneur?','Willingness to take risks|Avoiding all decisions|Disliking hard work|Never changing plans',0,'XU','Entrepreneurs need risk-taking, hard work, creativity and self-confidence.','Doanh nhân cần dám chấp nhận rủi ro, chăm chỉ, sáng tạo, tự tin.',{src:S0450+'Q3(d)'}),
+   q('What is a drawback of using a bank loan as start-up capital?','Interest must be paid on the loan|The owner loses control to shareholders|It never has to be repaid|It is free money',0,'XO','Loans must be repaid with interest, adding to costs.','Khoản vay phải trả cả gốc lẫn lãi, làm tăng chi phí.',{src:S0450+'Q3(e)'}),
+   q('How is average cost calculated?','Total cost ÷ output|Total cost × output|Fixed cost + variable cost|Price − cost',0,'XO','Average (unit) cost = total cost divided by number of units.','Chi phí bình quân = tổng chi phí chia số sản phẩm.',{src:S0450+'Q4(a)'}),
+   q('A firm makes 150 000 units a month. Variable cost is $12 per unit. What is total variable cost per month?','$1 800 000|$12 500|$150 012|$18 000 000',0,'XO','150 000 × 12 = 1 800 000.','150 000 × 12 = 1 800 000.',{src:S0450+'Q4(b)'}),
+   q('Which is an external cost of a factory?','Air pollution affecting local residents|Wages paid to workers|Cost of raw materials|Rent for the factory',0,'XU','External costs fall on third parties, not on the firm itself.','Chi phí ngoại ứng do bên thứ ba gánh chịu, không phải doanh nghiệp.',{src:S0450+'Q4(c)'}),
+   q('Which is an opportunity of globalisation for a manufacturer?','Access to new markets in other countries|More import tariffs|Always less competition|Being unable to buy cheaper materials abroad',0,'XU','Globalisation opens foreign markets and cheaper suppliers.','Toàn cầu hoá mở ra thị trường nước ngoài và nguồn cung rẻ hơn.',{src:S0450+'Q4(d)'})]}
  ]}
 });
 </script>
@@ -592,7 +597,7 @@ const store = {
 };
 const subj = id => SUBJ.find(s => s.id === id);
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-function order(qq){ const o = qq.o.map((_, i) => i); let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const DAY = 864e5;
 const weekStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + (w - 1) * 7 * DAY);
 const isOpen = w => (!LIVE && w === 1) || Date.now() >= weekStart(w).getTime();
@@ -1024,8 +1029,10 @@ function mediaHtml(act, qq){
   if (qq.p && act.passages) h += `<details class="pass" open><summary>Đoạn đọc / Case study</summary><div class="passage">${esc(act.passages[qq.p])}</div></details>`;
   if (qq.au && act.audios) h += TTS.ok ? `<div class="audio"><button class="btn navy" id="playau" data-au="${qq.au}">Nghe đoạn ghi âm</button><span class="note" id="plays"></span></div>`
     : `<details class="pass" open><summary>Trình duyệt không phát được âm thanh, em đọc lời thoại</summary><div class="passage">${act.audios[qq.au].map(l => l[0] + ': ' + l[2]).join('\n')}</div></details>`;
+  if (qq.lk && act.links) { const L = act.links[qq.lk]; h += `<div class="audio" style="display:block"><b>${esc(L.title)}</b><p class="note" style="margin:4px 0 8px">${esc(L.note)}</p><div class="row"><a class="btn navy" href="${esc(L.url)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">${esc(L.label || 'Mở đề gốc')}</a>${L.audio ? `<a class="btn ghost" href="${esc(L.audio)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Mở file nghe</a>` : ''}</div>${L.audio ? `<audio controls preload="none" src="${esc(L.audio)}" style="width:100%;margin-top:8px"></audio>` : ''}</div>`; }
   return h;
 }
+const srcHtml = qq => qq.src ? `<p class="note" style="margin-top:10px">Nguồn: ${esc(qq.src)}</p>` : '';
 function bindAudio(uid, act, st){
   const b = $('#playau'); if (!b) return;
   const id = b.dataset.au, key = uid + act.id + id + st.tries, left = () => 2 - (PLAYS[key] || 0);
@@ -1049,7 +1056,7 @@ function renderGame(uid, act){
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
   <div class="meta"><span>${esc(act.name)} · ${esc(act.sub)}</span><span>Câu ${st.i + 1}/${n} · đúng ${score(act, st.a)}</span></div>
   ${mediaHtml(act, qq)}<div class="stage">${stage}</div>
-  <div class="card"><div class="qt">${esc(qq.t)}</div>${opts}<div id="fb"></div></div>`, 'home');
+  <div class="card"><div class="qt">${esc(qq.t)}</div>${opts}<div id="fb"></div>${srcHtml(qq)}</div>`, 'home');
   $('#bk').onclick = () => renderUnit(uid);
   bindAudio(uid, act, st);
   let picked = false, slingCtl = null;
@@ -1152,17 +1159,17 @@ function renderMock(uid, act){
   if (part === 'Q') {
     const qq = act.qs[st.i], ord = order(qq);
     body = `${mediaHtml(act, qq)}<div class="card"><span class="note">Câu ${st.i + 1}/${n} · ${esc(UNITS[uid].topics[qq.tp])}</span><div class="qt">${esc(qq.t)}</div>
-    <div class="opts">${ord.map(k => `<button class="opt${st.a[st.i] === k ? ' sel' : ''}" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>`;
+    <div class="opts">${ord.map(k => `<button class="opt${st.a[st.i] === k ? ' sel' : ''}" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>${srcHtml(qq)}`;
   } else if (part === 'W') {
     const w = act.write;
     body = `<div class="card"><span class="note">Phần Viết · khoảng ${w.words[0]}–${w.words[1]} từ · AI chấm khi nộp bài</span><h3 style="margin:4px 0 8px">${esc(w.task)}</h3><ul>${w.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-    <details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(w.vi)}</p></details><textarea id="tx" spellcheck="false" style="min-height:170px">${esc(st.wt || '')}</textarea><p class="note" id="wc"></p>`;
+    ${w.link ? `<p><a href="${esc(w.link)}" target="_blank" rel="noopener">Mở đề gốc (PDF)</a></p>` : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(w.vi)}</p></details><textarea id="tx" spellcheck="false" style="min-height:170px">${esc(st.wt || '')}</textarea><p class="note" id="wc"></p>`;
   } else {
     const sp = act.speak;
-    body = `<div class="card"><span class="note">Phần Nói · ${sp.prompts.length} câu · mỗi câu khoảng 1 phút</span><h3 style="margin:4px 0">${esc(sp.card)}</h3>${sp.prompts.map((p, i) => `<div class="prompt${st.sp[i] ? ' doneP' : ''}"><h3>${i + 1}. ${esc(p)}</h3>${st.sp[i] ? '<p class="note">Đã nộp câu này.</p>' : ''}
+    body = `<div class="card"><span class="note">Phần Nói · ${sp.prompts.length} câu · mỗi câu tối đa ${Math.round((sp.max || 120) / 60)} phút</span><h3 style="margin:4px 0">${esc(sp.card)}</h3>${sp.link ? `<p><a href="${esc(sp.link)}" target="_blank" rel="noopener">Mở thẻ nói gốc (PDF)</a></p>` : ''}${sp.prompts.map((p, i) => `<div class="prompt${st.sp[i] ? ' doneP' : ''}"><h3>${i + 1}. ${esc(p)}</h3>${st.sp[i] ? '<p class="note">Đã nộp câu này.</p>' : ''}
     <div class="row" style="margin-top:6px">${navigator.mediaDevices && window.MediaRecorder ? `<button class="btn navy" data-rec="${i}">${st.sp[i] ? 'Ghi âm lại' : 'Ghi âm'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Tải file ghi âm<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}"></span></div><div data-prev="${i}"></div></div>`).join('')}`;
   }
-  const head = isMixed(act) ? `Mock 4 kỹ năng · Đọc & Nghe ${n} câu${act.write ? ' · Viết' : ''}${act.speak ? ' · Nói' : ''}` : `Mini mock · ${n} câu · đáp án hiện sau khi nộp`;
+  const head = act.links ? `Đề thi thật · Đọc & Nghe ${n} câu${act.write ? ' · Viết' : ''}${act.speak ? ' · Nói' : ''} · làm trên đề gốc` : isMixed(act) ? `Mock 4 kỹ năng · Đọc & Nghe ${n} câu${act.write ? ' · Viết' : ''}${act.speak ? ' · Nói' : ''}` : `Mini mock · ${n} câu · đáp án hiện sau khi nộp`;
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
   <div class="meta"><span>${head}</span><span>Còn <span id="tm">${left()}</span></span></div>
   <div class="dots">${Array.from({length: total}, (_, k) => `<button class="${has(k) ? 'has' : ''}${k === st.i ? ' cur' : ''}${k >= n ? ' wide' : ''}" data-j="${k}" aria-label="${k < n ? 'Câu ' + (k + 1) : lab(k)}">${lab(k)}</button>`).join('')}</div>
@@ -1200,7 +1207,7 @@ function renderMock(uid, act){
         rec.ondataavailable = e => e.data.size && chunks.push(e.data);
         rec.onstop = () => { clearInterval(rtm); const blob = new Blob(chunks, {type: rec.mimeType || 'audio/webm'}); if (streamRef) streamRef.getTracks().forEach(t => t.stop()); streamRef = null; b.textContent = 'Ghi âm lại'; stat(i, ''); submit(i, blob); };
         rec.start(); b.textContent = 'Dừng'; let sec = 0;
-        rtm = setInterval(() => { sec++; stat(i, `<span class="rec"><span class="dot"></span>Đang ghi ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span>`); if (sec >= 120) rec.stop(); }, 1000);
+        rtm = setInterval(() => { sec++; stat(i, `<span class="rec"><span class="dot"></span>Đang ghi ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span>`); if (sec >= (act.speak.max || 120)) rec.stop(); }, 1000);
       } catch(e) { stat(i, 'Không mở được micro. Em dùng nút Tải file ghi âm nhé.'); }
     });
     app.querySelectorAll('[data-file]').forEach(inp => inp.onchange = () => { const f = inp.files[0]; if (f) submit(+inp.dataset.file, f); });
@@ -1234,7 +1241,7 @@ function renderWrite(uid, act){
   const st = A(uid, act.id), s = subj(UNITS[uid].s);
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
   <div class="card" style="margin-top:10px"><span class="note">${esc(act.sub)}</span><h3 style="margin:4px 0 8px">${esc(act.task)}</h3><p><b>In your email, you should:</b></p><ul>${act.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-  <p>Write about ${act.words[0]}–${act.words[1]} words.</p><details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(act.vi)}</p></details>
+  <p>Write about ${act.words[0]}–${act.words[1]} words.</p>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(act.vi)}</p></details>
   <label for="tx" class="note">Bài viết của em (tự lưu nháp)</label><textarea id="tx" spellcheck="false" placeholder="Dear …,">${esc(st.text || '')}</textarea>
   <div class="row" style="justify-content:space-between;margin-top:8px"><span class="note" id="wc"></span><button class="btn" id="sb">Nộp để AI chấm</button></div><div id="fb"></div></div>`, 'home');
   $('#bk').onclick = () => { touch(uid); renderUnit(uid); };
@@ -1263,7 +1270,7 @@ function renderSpeak(uid, act){
     return `<div class="prompt${r ? ' doneP' : ''}" data-i="${i}"><h3>${i + 1}. ${esc(p)}</h3>${res}
     <div class="row" style="margin-top:6px">${canRec ? `<button class="btn navy" data-rec="${i}">${r ? 'Ghi âm lại' : 'Ghi âm'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Tải file ghi âm<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}"></span></div><div data-prev="${i}"></div></div>`; }).join('');
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
-  <div class="card" style="margin-top:10px"><span class="note">Speaking · thẻ chủ đề</span><h3 style="margin:4px 0">${esc(act.card)}</h3><p class="note">Mỗi câu em nói khoảng 1 phút (tối đa 2 phút). Bấm Ghi âm, nói, bấm Dừng, nghe lại rồi Nộp. Nếu trình duyệt chặn micro, em ghi bằng ứng dụng ghi âm của điện thoại rồi bấm Tải file ghi âm.</p>${items}<div id="fb"></div></div>`, 'home');
+  <div class="card" style="margin-top:10px"><span class="note">Speaking · thẻ chủ đề</span><h3 style="margin:4px 0">${esc(act.card)}</h3>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}<p class="note">Em nói khoảng ${Math.round((act.max || 120) / 60)} phút cho mỗi câu (tối đa). Bấm Ghi âm, nói, bấm Dừng, nghe lại rồi Nộp. Nếu trình duyệt chặn micro, em ghi bằng ứng dụng ghi âm của điện thoại rồi bấm Tải file ghi âm.</p>${items}<div id="fb"></div></div>`, 'home');
   $('#bk').onclick = () => renderUnit(uid);
   let rec = null, chunks = [], streamRef = null, tmr = null;
   const cleanup = () => { try { if (rec && rec.state !== 'inactive') rec.stop(); } catch(e) {} if (streamRef) streamRef.getTracks().forEach(t => t.stop()); streamRef = null; clearInterval(tmr); };
@@ -1302,7 +1309,7 @@ function renderSpeak(uid, act){
       rec.onstop = () => { clearInterval(tmr); const blob = new Blob(chunks, {type: rec.mimeType || 'audio/webm'}); streamRef.getTracks().forEach(t => t.stop()); streamRef = null; b.textContent = 'Ghi âm lại'; stat(i, ''); submit(i, blob); };
       rec.start(); b.textContent = 'Dừng'; let sec = 0;
       stat(i, '<span class="rec"><span class="dot"></span>Đang ghi 0:00</span>');
-      tmr = setInterval(() => { sec++; stat(i, `<span class="rec"><span class="dot"></span>Đang ghi ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span>`); if (sec >= 120) rec.stop(); }, 1000);
+      tmr = setInterval(() => { sec++; stat(i, `<span class="rec"><span class="dot"></span>Đang ghi ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}</span>`); if (sec >= (act.max || 120)) rec.stop(); }, 1000);
     } catch(e) { stat(i, 'Không mở được micro. Em dùng nút Tải file ghi âm nhé.'); }
   });
   app.querySelectorAll('[data-file]').forEach(inp => inp.onchange = () => { const f = inp.files[0]; if (f) submit(+inp.dataset.file, f); });
@@ -1326,7 +1333,7 @@ function renderResult(uid, act){
     body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · 4 kỹ năng · lần ${st.tries}</span><div class="big">${r.total}/10</div><p class="note">Điểm cao nhất: ${st.best}/10 · +${actStars(act, st)} sao</p></div></div>
     <h3 style="margin-top:12px">Theo kỹ năng</h3>${rows}${wHtml}${sHtml}
     <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Làm lại</button></div></div>
-    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${z.k + 1}. ${esc(z.x.t)}</b><small>Em chọn: ${z.a == null ? 'bỏ trống' : esc(z.x.o[z.a])} · Đáp án: ${esc(z.x.o[z.x.c])}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p></div>`).join('')}</div>` : ''}`;
+    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${z.k + 1}. ${esc(z.x.t)}</b><small>Em chọn: ${z.a == null ? 'bỏ trống' : esc(z.x.o[z.a])} · Đáp án: ${esc(z.x.o[z.x.c])}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p>${z.x.src ? '<small>Nguồn: ' + esc(z.x.src) + '</small>' : ''}</div>`).join('')}</div>` : ''}`;
   } else if (isQ(act)) {
     const n = nQ(act), sc = score(act, st.a);
     const msg = sc >= n * 0.8 ? 'Tuyệt vời! Đảo ' + s.name + ' rực rỡ hẳn lên.' : sc >= n * 0.6 ? 'Làm tốt lắm! Xem lại vài câu sai là vững rồi.' : 'Không sao cả, luyện lại một lần nữa sẽ tiến bộ ngay.';
@@ -1335,7 +1342,7 @@ function renderResult(uid, act){
     const wrong = act.qs.map((x, k) => ({x, k, a: st.a[k]})).filter(r => r.a !== r.x.c);
     body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${sc}/${n}</div><p>${msg}</p><p class="note">Điểm cao nhất: ${st.best}/${n} · +${actStars(act, st)} sao</p></div></div>${tps}
     <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Luyện lại</button></div></div>
-    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(r => `<div class="review"><b>${r.k + 1}. ${esc(r.x.t)}</b><small>Em chọn: ${r.a == null ? 'bỏ trống' : esc(r.x.o[r.a])} · Đáp án: ${esc(r.x.o[r.x.c])}</small><p class="en">EN · ${esc(r.x.ex[0])}</p><p class="vi">VI · ${esc(r.x.ex[1])}</p></div>`).join('')}</div>` : ''}`;
+    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(r => `<div class="review"><b>${r.k + 1}. ${esc(r.x.t)}</b><small>Em chọn: ${r.a == null ? 'bỏ trống' : esc(r.x.o[r.a])} · Đáp án: ${esc(r.x.o[r.x.c])}</small><p class="en">EN · ${esc(r.x.ex[0])}</p><p class="vi">VI · ${esc(r.x.ex[1])}</p>${r.x.src ? '<small>Nguồn: ' + esc(r.x.src) + '</small>' : ''}</div>`).join('')}</div>` : ''}`;
   } else if (act.type === 'write') {
     const r = st.ai;
     body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${r ? r.score + '/10' : 'Đã nộp'}</div><p class="note">${r ? 'Nội dung ' + (r.content ?? '–') + ' · Bố cục ' + (r.organisation ?? '–') + ' · Ngôn ngữ ' + (r.language ?? '–') : 'Bản xem thử không chấm AI. Khi chạy trên Google Sheet, AI sẽ chấm và nhận xét song ngữ.'}</p></div></div>
