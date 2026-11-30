@@ -759,7 +759,30 @@ function summary(uid, ev){
     scores, pct: p == null ? '' : p, weak: weak.join(', '), todo: todo.join('; '), stars: unitStars(uid),
     events: ev.map(e => [e.name, e.score, e.note || '']) };
 }
-const profileSummary = () => ({ type:'profile', stars: totalStars(), week: weekStars(curWeek()), streak: streak(), level: level(), badges: badges().filter(b => b.ok).length });
+function overall(){
+  let done = 0, total = 0, c = 0, t = 0; const weak = [];
+  Object.keys(UNITS).forEach(uid => {
+    const un = UNITS[uid]; if (!isOpen(un.w)) return;
+    total += un.acts.length; done += unitActsDone(uid);
+    const tp = topicStats(uid);
+    Object.keys(tp).forEach(k => { if (k === 'W' || k === 'S') return; c += tp[k][0]; t += tp[k][1];
+      if (tp[k][1] >= 3 && tp[k][0] / tp[k][1] < 0.6) weak.push({uid, k, label: subj(un.s).name + ' · ' + un.topics[k], pct: Math.round(tp[k][0] / tp[k][1] * 100)}); });
+  });
+  weak.sort((a, b) => a.pct - b.pct);
+  return {done, total, pct: total ? Math.round(done / total * 100) : 0, acc: t ? Math.round(c / t * 100) : null, answered: t, weak};
+}
+const profileSummary = () => { const o = overall(), pr = P().practice || {n:0, c:0, t:0};
+  return { type:'profile', stars: totalStars(), week: weekStars(curWeek()), streak: streak(), level: level(), badges: badges().filter(b => b.ok).length,
+    pct: o.pct, acc: o.acc == null ? '' : o.acc, weak: o.weak.slice(0, 5).map(w => w.label + ' (' + w.pct + '%)').join('; '),
+    practice: pr.n ? pr.n + ' lần · ' + Math.round(pr.c / pr.t * 100) + '% đúng' : '' }; };
+const ago = ms => { if (!ms) return '—'; const m = Math.round((Date.now() - ms) / 60000); if (m < 2) return 'vừa xong'; if (m < 60) return m + ' phút trước'; const h = Math.round(m / 60); if (h < 24) return h + ' giờ trước'; const d = Math.round(h / 24); return d + ' ngày trước'; };
+function suggestHtml(o){
+  const wrongCount = practicePool().length;
+  if (!o.weak.length && !wrongCount) return '';
+  return `<div class="panel" style="margin-top:12px"><h3>Em cần cải thiện · gợi ý luyện thêm</h3><p class="note">Chỉ em nhìn thấy phần này.</p>${o.weak.length ? '<p class="note">Các phần dưới 60% câu đúng:</p>' + o.weak.slice(0, 3).map(w => `<div class="topic"><b>${esc(w.label)}</b><em>${w.pct}%</em><div class="bar"><i style="width:${w.pct}%;background:var(--bad)"></i></div></div>`).join('') : '<p class="note">Em chưa có phần nào dưới 60%, nhưng vẫn còn vài câu làm sai có thể luyện lại.</p>'}
+  <button class="btn" data-practice="1">Làm quiz luyện thêm (10 câu)</button></div>`;
+}
+function bindSuggest(){ app.querySelectorAll('[data-practice]').forEach(b => b.onclick = () => renderPractice()); }
 
 /* ================= HÌNH VẼ ================= */
 const ICON = {
@@ -910,6 +933,7 @@ function renderHome(){
   <p class="note">${claimed ? 'Đã mở rương tuần này!' : ws >= WEEK_GOAL ? 'Đủ sao rồi, mở rương thôi!' : 'Gom ' + WEEK_GOAL + ' sao trong tuần để mở rương.'}</p>${!claimed && ws >= WEEK_GOAL ? '<button class="btn" id="claim">Mở rương</button>' : ''}</div></div></div></div>`, 'home');
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => goUnit(b.dataset.s, w));
   app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { selWeek = +b.dataset.w; renderHome(); });
+  const sg = suggestHtml(overall()); if (sg) { $('#main').insertAdjacentHTML('beforeend', sg); bindSuggest(); }
   const cur = app.querySelector('.node.cur'); if (cur) cur.scrollIntoView({inline:'center', block:'nearest'});
   const c = $('#claim'); if (c) c.onclick = () => { P().claimed['w' + w] = Date.now(); touch('profile'); sync(); toast('Chúc mừng! Em nhận huy hiệu Rương tuần ' + w); renderHome(); };
 }
@@ -941,13 +965,18 @@ async function renderBoard(){
   let note = '';
   if (!rows) {
     note = '<p class="note">Bản xem thử: điểm của các bạn khác là số mẫu. Khi chạy thật, bảng lấy điểm của cả lớp từ Google Sheet.</p>';
-    rows = SAMPLE_NAMES.filter(n => n !== S.name).slice(0, 6).map((n, i) => ({name:n, week: 96 - i * 13, stars: 210 - i * 24, streak: 6 - i}));
+    rows = SAMPLE_NAMES.filter(n => n !== S.name).slice(0, 6).map((n, i) => ({name:n, week: 96 - i * 13, stars: 210 - i * 24, streak: 6 - i, pct: 80 - i * 10, acc: 85 - i * 6, last: Date.now() - (i + 1) * 5400000}));
   }
-  rows = rows.filter(r => r.name !== S.name).concat([{name:S.name, week: weekStars(curWeek()), stars: totalStars(), streak: streak()}]).sort((a, b) => b.week - a.week || b.stars - a.stars);
-  const subs = ['math', 'sci', 'eng', 'bus'];
-  const main = `<h2>Bảng xếp hạng tuần ${curWeek()}</h2>${note}<div class="card scroll"><table class="lb"><thead><tr><th>#</th><th>Học sinh</th><th>Sao tuần</th><th>Tổng sao</th><th>Chuỗi</th></tr></thead><tbody>${rows.map((r, i) =>
-    `<tr class="${r.name === S.name ? 'mine' : ''}"><td>${i + 1}</td><td><span class="who">${mascot(subs[hash(r.name) % 4], 36)}${esc(r.name)}</span></td><td>${+r.week || 0}</td><td>${+r.stars || 0}</td><td>${+r.streak || 0} ngày</td></tr>`).join('')}</tbody></table></div>`;
-  $('#main').innerHTML = main;
+  const o = overall();
+  rows = rows.filter(r => r.name !== S.name).concat([{name:S.name, week: weekStars(curWeek()), stars: totalStars(), streak: streak(), pct: o.pct, acc: o.acc, last: Date.now(), me: true}]).sort((a, b) => b.week - a.week || b.stars - a.stars);
+  const subs = ['math', 'sci', 'eng', 'bus'], num = v => v === '' || v == null || isNaN(+v) ? '—' : Math.round(+v) + '%';
+  const main = `<h2>Bảng xếp hạng tuần ${curWeek()}</h2>${note}
+  <div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Em đã học<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Độ chính xác<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Sao tuần<b>${weekStars(curWeek())}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Chuỗi ngày<b>${streak()}</b></div></div>
+  <div class="card scroll"><table class="lb stack"><thead><tr><th>#</th><th>Học sinh</th><th>Sao tuần</th><th>Đã học</th><th>Chính xác</th><th>Tổng sao</th><th>Chuỗi</th><th>Lần cuối</th></tr></thead><tbody>${rows.map((r, i) =>
+    `<tr class="${r.me ? 'mine' : ''}"><td>${i + 1}</td><td><span class="who">${mascot(subs[hash(r.name) % 4], 36)}${esc(r.name)}</span></td><td>${+r.week || 0}</td><td>${num(r.pct)}</td><td>${num(r.acc)}</td><td>${+r.stars || 0}</td><td>${+r.streak || 0} ngày</td><td>${r.me ? 'đang học' : ago(+r.last)}</td></tr>`).join('')}</tbody></table>
+  <p class="note">“Đã học” = số hoạt động đã hoàn thành trên tổng số hoạt động của các tuần đã mở. “Chính xác” = tỉ lệ câu trắc nghiệm làm đúng.</p></div>
+  ${suggestHtml(o)}`;
+  $('#main').innerHTML = main; bindSuggest();
 }
 
 /* ================= TIẾN ĐỘ ================= */
@@ -959,9 +988,10 @@ function renderProgress(){
     const weak = [...new Set(uids.flatMap(u => weakTopics(u)))];
     return `<div class="card" style="border-top:6px solid ${s.col}"><div class="row">${mascot(s.id, 48)}<h3>${s.name}</h3></div>${rows || '<p class="note">Chưa có dữ liệu.</p>'}<p class="note">${weak.length ? 'Cần cải thiện: ' + esc(weak.join(', ')) : 'Chưa phát hiện chủ đề yếu.'}</p></div>`;
   }).join('');
-  const acts = allActs(), done = acts.filter(x => x[2] && x[2].done).length;
-  shell(`<h2>Tiến độ của em</h2><div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Hoạt động xong<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Chuỗi ngày<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
+  const acts = allActs(), done = acts.filter(x => x[2] && x[2].done).length, o = overall();
+  shell(`<h2>Tiến độ của em</h2><div class="counts" style="margin:10px 0 6px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Em đã học<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Độ chính xác<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#7d8096;color:#4b4f66">Hoạt động xong<b>${o.done}/${o.total}</b></div><div class="count" style="border-color:#8a4fd8;color:#6a35b0">Quiz luyện thêm<b>${(P().practice || {n:0}).n}</b></div></div>${suggestHtml(o)}<div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Hoạt động xong<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Chuỗi ngày<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
   <div class="acts">${cards}</div>`, 'prog');
+  bindSuggest();
 }
 
 /* ================= PHẦN THƯỞNG ================= */
@@ -1315,6 +1345,44 @@ function renderSpeak(uid, act){
   app.querySelectorAll('[data-file]').forEach(inp => inp.onchange = () => { const f = inp.files[0]; if (f) submit(+inp.dataset.file, f); });
 }
 
+/* ---------- Quiz luyện thêm (chủ đề yếu + câu làm sai) ---------- */
+function practicePool(){
+  const o = { }, pool = [], seen = new Set();
+  const weakSet = new Set(); Object.keys(UNITS).forEach(uid => { if (!isOpen(UNITS[uid].w)) return; const tp = topicStats(uid); Object.keys(tp).forEach(k => { if (tp[k][1] >= 3 && tp[k][0] / tp[k][1] < 0.6) weakSet.add(uid + '|' + k); }); });
+  Object.keys(UNITS).forEach(uid => { const un = UNITS[uid]; if (!isOpen(un.w)) return; const u = S.units[uid] || {};
+    un.acts.forEach(act => { if (!act.qs) return; const st = u[act.id]; const arr = st ? (st.ba || st.a || []) : [];
+      act.qs.forEach((q, i) => { if (q.lk) return; const key = uid + act.id + i; const wrong = arr[i] != null && arr[i] !== q.c;
+        if ((wrong || weakSet.has(uid + '|' + q.tp)) && !seen.has(key)) { seen.add(key); pool.push({uid, act, q, i, wrong}); } }); }); });
+  return pool;
+}
+function renderPractice(){
+  const pool = practicePool();
+  if (!pool.length) { toast('Em chưa có câu nào cần luyện thêm. Tuyệt vời!'); return renderProgress(); }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  pool.sort((a, b) => (b.wrong ? 1 : 0) - (a.wrong ? 1 : 0));
+  const set = pool.slice(0, 10); let idx = 0, good = 0;
+  const show = () => {
+    if (idx >= set.length) {
+      const pr = P().practice || {n:0, c:0, t:0}; pr.n++; pr.c += good; pr.t += set.length; P().practice = pr; touch('profile'); sync();
+      shell(`<div class="card"><div class="row">${mascot(favSubj(), 90)}<div><span class="note">Quiz luyện thêm</span><div class="big">${good}/${set.length}</div><p>${good >= set.length * 0.8 ? 'Em đã nắm lại phần này rồi!' : 'Cứ luyện thêm một lượt nữa, em sẽ tiến bộ ngay.'}</p></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="more">Luyện thêm lượt nữa</button><button class="btn ghost" id="pg">Xem tiến độ</button></div></div>`, 'prog');
+      $('#more').onclick = renderPractice; $('#pg').onclick = renderProgress; return;
+    }
+    const {uid, act, q} = set[idx], s = subj(UNITS[uid].s), ord = order(q);
+    shell(`<button class="back" id="bk">← Tiến độ</button><div class="meta"><span>Quiz luyện thêm · ${esc(s.name)} · Tuần ${UNITS[uid].w} · ${esc(UNITS[uid].topics[q.tp] || '')}</span><span>Câu ${idx + 1}/${set.length} · đúng ${good}</span></div>
+    ${mediaHtml(act, q)}<div class="card"><div class="qt">${esc(q.t)}</div><div class="opts">${ord.map(k => `<button class="opt" data-k="${k}">${esc(q.o[k])}</button>`).join('')}</div><div id="fb"></div>${srcHtml(q)}</div>`, 'prog');
+    $('#bk').onclick = renderProgress; bindAudio(uid, act, {tries: 'p' + idx});
+    let picked = false;
+    app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+      if (picked) return; picked = true; const k = +b.dataset.k, ok = k === q.c; if (ok) good++;
+      app.querySelectorAll('[data-k]').forEach(x => { x.disabled = true; const j = +x.dataset.k; if (j === q.c) x.classList.add('ok'); else if (j === k) x.classList.add('no'); });
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Chính xác!' : 'Chưa đúng. Đáp án: ' + esc(q.o[q.c])}</b>${exHtml(q)}<button class="btn" id="nx">${idx + 1 >= set.length ? 'Xem kết quả' : 'Câu tiếp →'}</button></div>`;
+      $('#nx').onclick = () => { idx++; show(); };
+    });
+  };
+  show();
+}
+
 /* ---------- Kết quả ---------- */
 function renderResult(uid, act){
   const st = A(uid, act.id), s = subj(UNITS[uid].s), un = UNITS[uid];
@@ -1341,7 +1409,7 @@ function renderResult(uid, act){
     const tps = Object.keys(tp).length > 1 ? '<h3 style="margin-top:12px">Theo chủ đề</h3>' + Object.keys(tp).map(k => { const p = Math.round(tp[k][0] / tp[k][1] * 100); return `<div class="topic"><b>${esc(un.topics[k])}</b><em>${tp[k][0]}/${tp[k][1]}</em><div class="bar"><i style="width:${p}%;background:${p < 60 ? 'var(--bad)' : s.col}"></i></div></div>`; }).join('') : '';
     const wrong = act.qs.map((x, k) => ({x, k, a: st.a[k]})).filter(r => r.a !== r.x.c);
     body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${sc}/${n}</div><p>${msg}</p><p class="note">Điểm cao nhất: ${st.best}/${n} · +${actStars(act, st)} sao</p></div></div>${tps}
-    <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Luyện lại</button></div></div>
+    <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Luyện lại</button>${sc < n * 0.6 ? '<button class="btn" data-practice="1">Quiz luyện thêm</button>' : ''}</div></div>
     ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(r => `<div class="review"><b>${r.k + 1}. ${esc(r.x.t)}</b><small>Em chọn: ${r.a == null ? 'bỏ trống' : esc(r.x.o[r.a])} · Đáp án: ${esc(r.x.o[r.x.c])}</small><p class="en">EN · ${esc(r.x.ex[0])}</p><p class="vi">VI · ${esc(r.x.ex[1])}</p>${r.x.src ? '<small>Nguồn: ' + esc(r.x.src) + '</small>' : ''}</div>`).join('')}</div>` : ''}`;
   } else if (act.type === 'write') {
     const r = st.ai;
@@ -1356,6 +1424,7 @@ function renderResult(uid, act){
   }
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${un.w}</button><div style="margin-top:10px">${body}</div>`, 'home');
   $('#bk').onclick = $('#bk2').onclick = () => renderUnit(uid);
+  bindSuggest();
   $('#again').onclick = () => { st.a = act.type === 'mock' ? Array(nQ(act)).fill(null) : []; st.i = 0; st.t = 0; st.fin = false; if (act.type === 'speak') st.res = []; if (act.type === 'mock') { st.sp = []; st.wt = ''; st.wai = null; } touch(uid); openAct(uid, act.id); };
 }
 
