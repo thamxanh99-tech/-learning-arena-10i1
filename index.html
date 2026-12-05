@@ -172,6 +172,23 @@ select{font:16px Nunito,sans-serif;min-height:48px;width:100%;border-radius:14px
 .glow{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-weight:800}.stack td:empty{display:none}}
+#pdfdock{position:fixed;z-index:30;background:#fff;box-shadow:0 0 0 3px #1d2b5b22,0 10px 40px #0003;display:flex;flex-direction:column;overflow:hidden}
+#pdfdock[hidden]{display:none}
+#pdfdock iframe{flex:1 1 auto;border:0;width:100%;min-height:0;background:#eef0f6}
+.dk-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--navy);color:#fff;flex-wrap:wrap}
+.dk-bar b{flex:1 1 140px;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-b{font:800 13px Nunito,sans-serif;background:#ffffff26;color:#fff;border:0;border-radius:10px;padding:6px 10px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.dk-b.y{background:var(--gold,#f6c445);color:#1d2b5b}
+#dkAu{width:100%;height:40px;flex:0 0 auto}
+.dk-pg{font-size:12px;opacity:.85;width:100%}
+body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
+@media(min-width:1101px){#pdfdock{top:0;right:0;bottom:0;width:44vw;border-radius:0}
+ body.docked:not(.dockmin) .layout{margin-right:44vw;max-width:none}
+ body.dockmin #pdfdock{top:auto;bottom:14px;right:14px;width:min(520px,40vw);border-radius:16px}}
+@media(max-width:1100px){#pdfdock{left:0;right:0;bottom:0;height:62vh;border-radius:16px 16px 0 0}
+ body.dockmin #pdfdock{height:auto}
+ body.docked .layout{padding-bottom:66vh}body.docked.dockmin .layout{padding-bottom:150px}}
+@media(max-width:860px){#pdfdock{bottom:74px;height:56vh}body.docked .layout{padding-bottom:62vh}body.docked.dockmin .layout{padding-bottom:200px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -381,19 +398,19 @@ ADD({"math-2": {
 "links": {
 "w24": {
 "title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "m25": {
 "title": "Cambridge IGCSE 0580/22, Feb/March 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "s25": {
 "title": "Cambridge IGCSE 0580/22, May/June 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 }
@@ -615,19 +632,19 @@ ADD({"math-2": {
 "links": {
 "w24": {
 "title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "m25": {
 "title": "Cambridge IGCSE 0580/22, Feb/March 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "s25": {
 "title": "Cambridge IGCSE 0580/22, May/June 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 }
@@ -851,19 +868,19 @@ ADD({"math-2": {
 "links": {
 "w24": {
 "title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "m25": {
 "title": "Cambridge IGCSE 0580/22, Feb/March 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "s25": {
 "title": "Cambridge IGCSE 0580/22, May/June 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 }
@@ -1090,19 +1107,19 @@ ADD({"math-2": {
 "links": {
 "w24": {
 "title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "m25": {
 "title": "Cambridge IGCSE 0580/22, Feb/March 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 },
 "s25": {
 "title": "Cambridge IGCSE 0580/22, May/June 2025",
-"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
 "label": "Mở đề 0580/22 (PDF)"
 }
@@ -1612,19 +1629,19 @@ ADD({"sci-2": {
 "links": {
 "p21": {
 "title": "Cambridge IGCSE 0654/21, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
 "label": "Mở đề 0654/21 (PDF)"
 },
 "p22": {
 "title": "Cambridge IGCSE 0654/22, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
 "label": "Mở đề 0654/22 (PDF)"
 },
 "p23": {
 "title": "Cambridge IGCSE 0654/23, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
 "label": "Mở đề 0654/23 (PDF)"
 }
@@ -1820,19 +1837,19 @@ ADD({"sci-2": {
 "links": {
 "p21": {
 "title": "Cambridge IGCSE 0654/21, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
 "label": "Mở đề 0654/21 (PDF)"
 },
 "p22": {
 "title": "Cambridge IGCSE 0654/22, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
 "label": "Mở đề 0654/22 (PDF)"
 },
 "p23": {
 "title": "Cambridge IGCSE 0654/23, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
 "label": "Mở đề 0654/23 (PDF)"
 }
@@ -2028,19 +2045,19 @@ ADD({"sci-2": {
 "links": {
 "p21": {
 "title": "Cambridge IGCSE 0654/21, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
 "label": "Mở đề 0654/21 (PDF)"
 },
 "p22": {
 "title": "Cambridge IGCSE 0654/22, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
 "label": "Mở đề 0654/22 (PDF)"
 },
 "p23": {
 "title": "Cambridge IGCSE 0654/23, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
 "label": "Mở đề 0654/23 (PDF)"
 }
@@ -2237,19 +2254,19 @@ ADD({"sci-2": {
 "links": {
 "p21": {
 "title": "Cambridge IGCSE 0654/21, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
 "label": "Mở đề 0654/21 (PDF)"
 },
 "p22": {
 "title": "Cambridge IGCSE 0654/22, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
 "label": "Mở đề 0654/22 (PDF)"
 },
 "p23": {
 "title": "Cambridge IGCSE 0654/23, May/June 2025",
-"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
 "label": "Mở đề 0654/23 (PDF)"
 }
@@ -2701,15 +2718,15 @@ ADD({
  'eng-2': { s:'eng', w:2,
   topics:{ER:'Reading · Exercise 2 (đề gốc)', EL:'Listening · Exercise 1 (đề gốc)', W:'Writing · Exercise 5 (đề gốc)', S:'Speaking · Card E (đề gốc)', V:'Từ vựng'},
   acts:[
-  {id:'g1', type:'farm', name:'Reading', sub:'0510/12 · Exercise 2 · 9 câu (đề gốc)', links:{"R": {"title": "Reading · Exercise 2 · Cambridge IGCSE 0510/12, May/June 2025", "note": "Mở đề, trang 4–5. Đọc 4 đoạn A–D, rồi chọn người (A, B, C hoặc D) cho từng câu 7(a)–(i).", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_12.pdf", "label": "Mở đề 0510/12 (PDF)"}, "L": {"title": "Listening · Exercise 1 · Cambridge IGCSE 0510/22, May/June 2025", "note": "Mở đề 0510/22, trang 2–5. Bật file nghe gốc bên dưới từ đầu: Exercise 1 bắt đầu ngay sau phần giới thiệu, mỗi đoạn được nghe 2 lần. Nghe xong câu 8 thì dừng.", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_22.pdf", "label": "Mở đề 0510/22 (PDF)", "audio": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_sf_22.mp3"}}, qs:[{"t": "Reading · Exercise 2 · Question 7(a)", "o": ["A", "B", "C", "D"], "c": 1, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: B. Find the sentence in paragraph B with the same meaning (different words).", "Đáp án chính thức: B. Tìm câu trong đoạn B có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(a) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(b)", "o": ["A", "B", "C", "D"], "c": 3, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: D. Find the sentence in paragraph D with the same meaning (different words).", "Đáp án chính thức: D. Tìm câu trong đoạn D có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(b) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(c)", "o": ["A", "B", "C", "D"], "c": 0, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: A. Find the sentence in paragraph A with the same meaning (different words).", "Đáp án chính thức: A. Tìm câu trong đoạn A có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(c) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(d)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(d) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(e)", "o": ["A", "B", "C", "D"], "c": 0, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: A. Find the sentence in paragraph A with the same meaning (different words).", "Đáp án chính thức: A. Tìm câu trong đoạn A có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(e) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(f)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(f) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(g)", "o": ["A", "B", "C", "D"], "c": 1, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: B. Find the sentence in paragraph B with the same meaning (different words).", "Đáp án chính thức: B. Tìm câu trong đoạn B có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(g) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(h)", "o": ["A", "B", "C", "D"], "c": 3, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: D. Find the sentence in paragraph D with the same meaning (different words).", "Đáp án chính thức: D. Tìm câu trong đoạn D có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(h) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(i)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(i) (đề gốc, đáp án theo mark scheme)"}]},
-  {id:'g2', type:'stones', name:'Listening', sub:'0510/22 · Exercise 1 · 8 câu · file nghe gốc', links:{"R": {"title": "Reading · Exercise 2 · Cambridge IGCSE 0510/12, May/June 2025", "note": "Mở đề, trang 4–5. Đọc 4 đoạn A–D, rồi chọn người (A, B, C hoặc D) cho từng câu 7(a)–(i).", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_12.pdf", "label": "Mở đề 0510/12 (PDF)"}, "L": {"title": "Listening · Exercise 1 · Cambridge IGCSE 0510/22, May/June 2025", "note": "Mở đề 0510/22, trang 2–5. Bật file nghe gốc bên dưới từ đầu: Exercise 1 bắt đầu ngay sau phần giới thiệu, mỗi đoạn được nghe 2 lần. Nghe xong câu 8 thì dừng.", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_22.pdf", "label": "Mở đề 0510/22 (PDF)", "audio": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_sf_22.mp3"}}, qs:[{"t": "Listening · Exercise 1 · Question 1", "o": ["A", "B", "C", "D"], "c": 0, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: A. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: A. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q1 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 2", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q2 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 3", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q3 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 4", "o": ["A", "B", "C", "D"], "c": 2, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: C. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: C. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q4 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 5", "o": ["A", "B", "C", "D"], "c": 3, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: D. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: D. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q5 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 6", "o": ["A", "B", "C", "D"], "c": 2, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: C. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: C. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q6 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 7", "o": ["A", "B", "C", "D"], "c": 0, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: A. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: A. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q7 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 8", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q8 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}]},
-  {id:'write', type:'write', name:'Writing', sub:'0510/12 · Exercise 5 · Email · AI chấm', words:[120,160], link:PP+'0510_s25_qp_12.pdf', src:'Cambridge IGCSE 0510/12, May/June 2025, Exercise 5 (đề gốc, trang 11–12)',
+  {id:'g1', type:'farm', name:'Reading', sub:'0510/12 · Exercise 2 · 9 câu (đề gốc)', links:{"R": {"title": "Reading · Exercise 2 · Cambridge IGCSE 0510/12, May/June 2025", "note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Bài ở trang 4–5. Đọc 4 đoạn A–D, rồi chọn người (A, B, C hoặc D) cho từng câu 7(a)–(i).", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_12.pdf", "label": "Mở đề 0510/12 (PDF)", "page": 4}, "L": {"title": "Listening · Exercise 1 · Cambridge IGCSE 0510/22, May/June 2025", "note": "Bài ở trang 2–5 của đề 0510/22. Bật file nghe gốc trong khung đề từ đầu: Exercise 1 bắt đầu ngay sau phần giới thiệu, mỗi đoạn được nghe 2 lần. Nghe xong câu 8 thì dừng.", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_22.pdf", "label": "Mở đề 0510/22 (PDF)", "page": 2, "audio": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_sf_22.mp3"}}, qs:[{"t": "Reading · Exercise 2 · Question 7(a)", "o": ["A", "B", "C", "D"], "c": 1, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: B. Find the sentence in paragraph B with the same meaning (different words).", "Đáp án chính thức: B. Tìm câu trong đoạn B có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(a) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(b)", "o": ["A", "B", "C", "D"], "c": 3, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: D. Find the sentence in paragraph D with the same meaning (different words).", "Đáp án chính thức: D. Tìm câu trong đoạn D có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(b) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(c)", "o": ["A", "B", "C", "D"], "c": 0, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: A. Find the sentence in paragraph A with the same meaning (different words).", "Đáp án chính thức: A. Tìm câu trong đoạn A có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(c) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(d)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(d) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(e)", "o": ["A", "B", "C", "D"], "c": 0, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: A. Find the sentence in paragraph A with the same meaning (different words).", "Đáp án chính thức: A. Tìm câu trong đoạn A có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(e) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(f)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(f) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(g)", "o": ["A", "B", "C", "D"], "c": 1, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: B. Find the sentence in paragraph B with the same meaning (different words).", "Đáp án chính thức: B. Tìm câu trong đoạn B có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(g) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(h)", "o": ["A", "B", "C", "D"], "c": 3, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: D. Find the sentence in paragraph D with the same meaning (different words).", "Đáp án chính thức: D. Tìm câu trong đoạn D có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(h) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(i)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(i) (đề gốc, đáp án theo mark scheme)"}]},
+  {id:'g2', type:'stones', name:'Listening', sub:'0510/22 · Exercise 1 · 8 câu · file nghe gốc', links:{"R": {"title": "Reading · Exercise 2 · Cambridge IGCSE 0510/12, May/June 2025", "note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Bài ở trang 4–5. Đọc 4 đoạn A–D, rồi chọn người (A, B, C hoặc D) cho từng câu 7(a)–(i).", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_12.pdf", "label": "Mở đề 0510/12 (PDF)", "page": 4}, "L": {"title": "Listening · Exercise 1 · Cambridge IGCSE 0510/22, May/June 2025", "note": "Bài ở trang 2–5 của đề 0510/22. Bật file nghe gốc trong khung đề từ đầu: Exercise 1 bắt đầu ngay sau phần giới thiệu, mỗi đoạn được nghe 2 lần. Nghe xong câu 8 thì dừng.", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_22.pdf", "label": "Mở đề 0510/22 (PDF)", "page": 2, "audio": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_sf_22.mp3"}}, qs:[{"t": "Listening · Exercise 1 · Question 1", "o": ["A", "B", "C", "D"], "c": 0, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: A. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: A. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q1 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 2", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q2 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 3", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q3 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 4", "o": ["A", "B", "C", "D"], "c": 2, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: C. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: C. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q4 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 5", "o": ["A", "B", "C", "D"], "c": 3, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: D. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: D. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q5 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 6", "o": ["A", "B", "C", "D"], "c": 2, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: C. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: C. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q6 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 7", "o": ["A", "B", "C", "D"], "c": 0, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: A. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: A. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q7 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 8", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q8 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}]},
+  {id:'write', type:'write', name:'Writing', sub:'0510/12 · Exercise 5 · Email · AI chấm', words:[120,160], link:PP+'0510_s25_qp_12.pdf', page:11, src:'Cambridge IGCSE 0510/12, May/June 2025, Exercise 5 (đề gốc, trang 11–12)',
    task:'Exercise 5 (0510/12, pages 11–12): write an email to a friend about a recent weekend away with your family.',
    bullets:['explain why you went','describe a problem that happened during the trip','say how the problem affected you and your family'],
-   vi:'Mở đề 0510/12 trang 11–12 để đọc đề đầy đủ. Viết email 120–160 từ cho một người bạn về chuyến đi cuối tuần gần đây cùng gia đình theo 3 ý trong đề.'},
+   vi:'Đề đầy đủ ở trang 11–12 trong khung “Đề gốc”. Viết email 120–160 từ cho một người bạn về chuyến đi cuối tuần gần đây cùng gia đình theo 3 ý trong đề.'},
   {id:'speak', type:'speak', name:'Speaking', sub:'0510/31 · Card E · 2–3 phút · AI chấm', max:180, link:PP+'0510_s25_rp_31.pdf', src:'Cambridge IGCSE 0510/31 (Speaking), May/June 2025, Card E: Family activities (đề gốc)',
    card:'Card E: Family activities',
-   prompts:['Card E (0510/31): compare going to the cinema and going on a bike ride as family activities. Talk about the advantages and disadvantages of each, then say which you would prefer and why. Open the card in the PDF first.']},
+   prompts:['Card E (0510/31): compare going to the cinema and going on a bike ride as family activities. Talk about the advantages and disadvantages of each, then say which you would prefer and why. Read Card E in the “Đề gốc” panel first.']},
   {id:'mock', type:'mock', name:'Mini mock từ vựng', sub:'20 câu · từ vựng trong 4 part đề gốc tuần này · 15 phút', mins:15, qs:[
    q('The ___ of a song are its words.','lyrics|tune|chorus|rhythm',0,'V','Lyrics = the words of a song; the tune is the melody.','Lyrics = lời bài hát; tune là giai điệu.',{src:V12}),
    q('Walking in the forest gives me ___ for new songs.','inspiration|instruction|information|imitation',0,'V','Inspiration = something that gives you new ideas.','Inspiration = cảm hứng.',{src:V12}),
@@ -2818,25 +2835,25 @@ ADD({"bus-2": {
 "links": {
 "s25_11": {
 "title": "Cambridge IGCSE 0450/11, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
 "label": "Mở đề 0450/11 (PDF)"
 },
 "s25_12": {
 "title": "Cambridge IGCSE 0450/12, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 },
 "s25_13": {
 "title": "Cambridge IGCSE 0450/13, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
 "label": "Mở đề 0450/13 (PDF)"
 },
 "w24_12": {
 "title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 }
@@ -3052,25 +3069,25 @@ ADD({"bus-2": {
 "links": {
 "s25_11": {
 "title": "Cambridge IGCSE 0450/11, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
 "label": "Mở đề 0450/11 (PDF)"
 },
 "s25_12": {
 "title": "Cambridge IGCSE 0450/12, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 },
 "s25_13": {
 "title": "Cambridge IGCSE 0450/13, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
 "label": "Mở đề 0450/13 (PDF)"
 },
 "w24_12": {
 "title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 }
@@ -3286,25 +3303,25 @@ ADD({"bus-2": {
 "links": {
 "s25_11": {
 "title": "Cambridge IGCSE 0450/11, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
 "label": "Mở đề 0450/11 (PDF)"
 },
 "s25_12": {
 "title": "Cambridge IGCSE 0450/12, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 },
 "s25_13": {
 "title": "Cambridge IGCSE 0450/13, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
 "label": "Mở đề 0450/13 (PDF)"
 },
 "w24_12": {
 "title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 }
@@ -3521,25 +3538,25 @@ ADD({"bus-2": {
 "links": {
 "s25_11": {
 "title": "Cambridge IGCSE 0450/11, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
 "label": "Mở đề 0450/11 (PDF)"
 },
 "s25_12": {
 "title": "Cambridge IGCSE 0450/12, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 },
 "s25_13": {
 "title": "Cambridge IGCSE 0450/13, May/June 2025",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
 "label": "Mở đề 0450/13 (PDF)"
 },
 "w24_12": {
 "title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
-"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"note": "Đề gốc hiện ở khung bên cạnh (điện thoại: khung dưới màn hình). Đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
 "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
 "label": "Mở đề 0450/12 (PDF)"
 }
@@ -4276,7 +4293,7 @@ function shell(main, nav){
   <nav class="side" aria-label="Menu">${NAV.map(([k, l, ic]) => `<button class="nav${k === nav ? ' on' : ''}" data-nav="${k}">${ICON[ic]}<span>${l}</span></button>`).join('')}</nav>
   <main id="main">${main}</main></div>`;
   app.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => ROUTES[b.dataset.nav]());
-  showSync(); window.scrollTo(0, 0);
+  showSync(); window.scrollTo(0, 0); dockSync();
 }
 
 /* ================= ĐĂNG NHẬP ================= */
@@ -4446,12 +4463,38 @@ function speakLines(lines, onEnd){
 }
 const PLAYS = {};
 const transcript = lines => lines.map(([n, , t]) => `<p><b>${esc(n)}:</b> ${esc(t)}</p>`).join('');
+/* ---------- Khung đề gốc nhúng ngay trên trang ---------- */
+let DOCREQ = null;
+const DOC = {el: null, key: '', au: '', d: null, open: innerWidth > 860, mode: (() => { try { return localStorage.getItem('docmode') || 'g'; } catch(e) { return 'g'; } })()};
+const docSrc = (d, m) => m === 'd' ? d.url + (d.page ? '#page=' + d.page : '') : 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent(d.url);
+function wantDoc(url, title, page, audio){ if (url && !DOCREQ) DOCREQ = {url, title: title || 'Đề gốc', page: page || 0, audio: audio || ''}; return ''; }
+const docBtn = (label) => `<button class="btn navy" data-doc="1">${esc(label || 'Xem đề gốc')}</button>`;
+function dockOpen(v){ DOC.open = v; document.body.classList.toggle('dockmin', !v); if (DOC.el) $('#dkTog').textContent = v ? 'Thu gọn ▾' : 'Xem đề ▴'; }
+function dockLoad(){ const d = DOC.d, key = d.url + '|' + DOC.mode; if (key !== DOC.key) { DOC.key = key; $('#dkIf').src = docSrc(d, DOC.mode); } }
+function dockSync(){
+  const d = DOCREQ; DOCREQ = null;
+  if (!DOC.el) {
+    const el = DOC.el = document.createElement('aside'); el.id = 'pdfdock'; el.hidden = true; el.setAttribute('aria-label', 'Đề gốc');
+    el.innerHTML = `<div class="dk-bar"><button class="dk-b y" id="dkTog"></button><b id="dkTit"></b><button class="dk-b" id="dkRe" title="Tải lại khung đề">Tải lại</button><button class="dk-b" id="dkMode">Đổi cách xem</button><a class="dk-b" id="dkNew" target="_blank" rel="noopener">Tab mới</a><span class="dk-pg" id="dkPg"></span><audio id="dkAu" controls preload="none" hidden></audio></div><iframe id="dkIf" title="Đề gốc"></iframe>`;
+    document.body.appendChild(el);
+    $('#dkTog').onclick = () => dockOpen(!DOC.open);
+    $('#dkRe').onclick = () => { DOC.key = ''; $('#dkIf').src = 'about:blank'; setTimeout(dockLoad, 60); };
+    $('#dkMode').onclick = () => { DOC.mode = DOC.mode === 'g' ? 'd' : 'g'; try { localStorage.setItem('docmode', DOC.mode); } catch(e) {} dockLoad(); dockMsg(); };
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-doc]')) { dockOpen(true); if (innerWidth <= 1100) DOC.el.scrollIntoView({block: 'end'}); } });
+  }
+  if (!d) { DOC.el.hidden = true; document.body.classList.remove('docked', 'dockmin'); const au = $('#dkAu'); if (au && !au.paused) au.pause(); return; }
+  DOC.d = d; DOC.el.hidden = false; document.body.classList.add('docked');
+  $('#dkTit').textContent = d.title; $('#dkNew').href = d.url + (d.page ? '#page=' + d.page : '');
+  const au = $('#dkAu'); if (d.audio) { au.hidden = false; if (DOC.au !== d.audio) { DOC.au = d.audio; au.src = d.audio; } } else { au.hidden = true; if (!au.paused) au.pause(); }
+  dockLoad(); dockMsg(); dockOpen(DOC.open);
+}
+function dockMsg(){ const d = DOC.d; $('#dkPg').textContent = (d.page ? 'Bài này ở trang ' + d.page + ' của đề. ' : '') + (DOC.mode === 'g' ? 'Khung trống? Bấm “Tải lại” hoặc “Đổi cách xem”.' : (d.page ? 'Đã mở sẵn đúng trang. ' : '') + 'Khung trống? Bấm “Đổi cách xem”.'); }
 function mediaHtml(act, qq){
   let h = '';
   if (qq.p && act.passages) h += `<details class="pass" open><summary>Đoạn đọc / Case study</summary><div class="passage">${esc(act.passages[qq.p])}</div></details>`;
   if (qq.au && act.audios) h += TTS.ok ? `<div class="audio"><button class="btn navy" id="playau" data-au="${qq.au}">Nghe đoạn ghi âm</button><span class="note" id="plays"></span></div>`
     : `<details class="pass" open><summary>Trình duyệt không phát được âm thanh, em đọc lời thoại</summary><div class="passage">${act.audios[qq.au].map(l => l[0] + ': ' + l[2]).join('\n')}</div></details>`;
-  if (qq.lk && act.links) { const L = act.links[qq.lk]; h += `<div class="audio" style="display:block"><b>${esc(L.title)}</b><p class="note" style="margin:4px 0 8px">${esc(L.note)}</p><div class="row"><a class="btn navy" href="${esc(L.url)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">${esc(L.label || 'Mở đề gốc')}</a>${L.audio ? `<a class="btn ghost" href="${esc(L.audio)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Mở file nghe</a>` : ''}</div>${L.audio ? `<audio controls preload="none" src="${esc(L.audio)}" style="width:100%;margin-top:8px"></audio>` : ''}</div>`; }
+  if (qq.lk && act.links) { const L = act.links[qq.lk]; wantDoc(L.url, L.title, L.page, L.audio); h += `<div class="audio" style="display:block"><b>${esc(L.title)}</b><p class="note" style="margin:4px 0 8px">${esc(L.note)}</p><div class="row">${docBtn(L.audio ? 'Xem đề & file nghe' : 'Xem đề gốc')}<a class="btn ghost" href="${esc(L.url)}${L.page ? '#page=' + L.page : ''}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Mở ở tab mới</a></div>${L.audio ? '<p class="note" style="margin:6px 0 0">File nghe gốc nằm trong khung “Đề gốc”, vẫn phát tiếp khi em chuyển câu.</p>' : ''}</div>`; }
   return h;
 }
 const srcHtml = qq => qq.src ? `<p class="note" style="margin-top:10px">Nguồn: ${esc(qq.src)}</p>` : '';
@@ -4636,10 +4679,10 @@ function renderMock(uid, act){
   } else if (part === 'W') {
     const w = act.write;
     body = `<div class="card"><span class="note">Phần Viết · khoảng ${w.words[0]}–${w.words[1]} từ · AI chấm khi nộp bài</span><h3 style="margin:4px 0 8px">${esc(w.task)}</h3><ul>${w.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-    ${w.link ? `<p><a href="${esc(w.link)}" target="_blank" rel="noopener">Mở đề gốc (PDF)</a></p>` : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(w.vi)}</p></details><textarea id="tx" spellcheck="false" style="min-height:170px">${esc(st.wt || '')}</textarea><p class="note" id="wc"></p>`;
+    ${w.link ? wantDoc(w.link, 'Đề gốc · Writing', w.page) + `<p>${docBtn('Xem đề gốc')}</p>` : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(w.vi)}</p></details><textarea id="tx" spellcheck="false" style="min-height:170px">${esc(st.wt || '')}</textarea><p class="note" id="wc"></p>`;
   } else {
     const sp = act.speak;
-    body = `<div class="card"><span class="note">Phần Nói · ${sp.prompts.length} câu · mỗi câu tối đa ${Math.round((sp.max || 120) / 60)} phút</span><h3 style="margin:4px 0">${esc(sp.card)}</h3>${sp.link ? `<p><a href="${esc(sp.link)}" target="_blank" rel="noopener">Mở thẻ nói gốc (PDF)</a></p>` : ''}${sp.prompts.map((p, i) => `<div class="prompt${st.sp[i] ? ' doneP' : ''}"><h3>${i + 1}. ${esc(p)}</h3>${st.sp[i] ? '<p class="note">Đã nộp câu này.</p>' : ''}
+    body = `<div class="card"><span class="note">Phần Nói · ${sp.prompts.length} câu · mỗi câu tối đa ${Math.round((sp.max || 120) / 60)} phút</span><h3 style="margin:4px 0">${esc(sp.card)}</h3>${sp.link ? wantDoc(sp.link, 'Thẻ nói gốc · Speaking', sp.page) + `<p>${docBtn('Xem thẻ nói gốc')}</p>` : ''}${sp.prompts.map((p, i) => `<div class="prompt${st.sp[i] ? ' doneP' : ''}"><h3>${i + 1}. ${esc(p)}</h3>${st.sp[i] ? '<p class="note">Đã nộp câu này.</p>' : ''}
     <div class="row" style="margin-top:6px">${navigator.mediaDevices && window.MediaRecorder ? `<button class="btn navy" data-rec="${i}">${st.sp[i] ? 'Ghi âm lại' : 'Ghi âm'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Tải file ghi âm<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}"></span></div><div data-prev="${i}"></div></div>`).join('')}`;
   }
   const head = act.links ? `Đề thi thật · Đọc & Nghe ${n} câu${act.write ? ' · Viết' : ''}${act.speak ? ' · Nói' : ''} · làm trên đề gốc` : isMixed(act) ? `Mock 4 kỹ năng · Đọc & Nghe ${n} câu${act.write ? ' · Viết' : ''}${act.speak ? ' · Nói' : ''}` : `Mini mock · ${n} câu · đáp án hiện sau khi nộp`;
@@ -4722,7 +4765,7 @@ function renderWrite(uid, act){
   const st = A(uid, act.id), s = subj(UNITS[uid].s);
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
   <div class="card" style="margin-top:10px"><span class="note">${esc(act.sub)}</span><h3 style="margin:4px 0 8px">${esc(act.task)}</h3><p><b>In your email, you should:</b></p><ul>${act.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-  <p>Write about ${act.words[0]}–${act.words[1]} words.</p>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}${act.link ? `<p><a class="btn navy" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(act.link)}" target="_blank" rel="noopener">Mở đề gốc (PDF)</a></p>` : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(act.vi)}</p></details>
+  <p>Write about ${act.words[0]}–${act.words[1]} words.</p>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}${act.link ? wantDoc(act.link, act.src || 'Đề gốc · Writing', act.page) + `<p>${docBtn('Xem đề gốc')}</p>` : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(act.vi)}</p></details>
   <label for="tx" class="note">Bài viết của em (tự lưu nháp)</label><textarea id="tx" spellcheck="false" placeholder="Dear …,">${esc(st.text || '')}</textarea>
   <div class="row" style="justify-content:space-between;margin-top:8px"><span class="note" id="wc"></span><button class="btn" id="sb">Nộp để AI chấm</button></div><div id="fb"></div></div>`, 'home');
   $('#bk').onclick = () => { touch(uid); renderUnit(uid); };
@@ -4751,7 +4794,7 @@ function renderSpeak(uid, act){
     return `<div class="prompt${r ? ' doneP' : ''}" data-i="${i}"><h3>${i + 1}. ${esc(p)}</h3>${res}
     <div class="row" style="margin-top:6px">${canRec ? `<button class="btn navy" data-rec="${i}">${r ? 'Ghi âm lại' : 'Ghi âm'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Tải file ghi âm<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}"></span></div><div data-prev="${i}"></div></div>`; }).join('');
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
-  <div class="card" style="margin-top:10px"><span class="note">Speaking · thẻ chủ đề</span><h3 style="margin:4px 0">${esc(act.card)}</h3>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}${act.link ? `<p><a class="btn navy" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(act.link)}" target="_blank" rel="noopener">Mở thẻ nói gốc (PDF)</a></p>` : ''}<p class="note">Em nói khoảng ${Math.round((act.max || 120) / 60)} phút cho mỗi câu (tối đa). Bấm Ghi âm, nói, bấm Dừng, nghe lại rồi Nộp. Nếu trình duyệt chặn micro, em ghi bằng ứng dụng ghi âm của điện thoại rồi bấm Tải file ghi âm.</p>${items}<div id="fb"></div></div>`, 'home');
+  <div class="card" style="margin-top:10px"><span class="note">Speaking · thẻ chủ đề</span><h3 style="margin:4px 0">${esc(act.card)}</h3>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}${act.link ? wantDoc(act.link, act.src || 'Thẻ nói gốc', act.page) + `<p>${docBtn('Xem thẻ nói gốc')}</p>` : ''}<p class="note">Em nói khoảng ${Math.round((act.max || 120) / 60)} phút cho mỗi câu (tối đa). Bấm Ghi âm, nói, bấm Dừng, nghe lại rồi Nộp. Nếu trình duyệt chặn micro, em ghi bằng ứng dụng ghi âm của điện thoại rồi bấm Tải file ghi âm.</p>${items}<div id="fb"></div></div>`, 'home');
   $('#bk').onclick = () => renderUnit(uid);
   let rec = null, chunks = [], streamRef = null, tmr = null;
   const cleanup = () => { try { if (rec && rec.state !== 'inactive') rec.stop(); } catch(e) {} if (streamRef) streamRef.getTracks().forEach(t => t.stop()); streamRef = null; clearInterval(tmr); };
