@@ -198,7 +198,7 @@ const EXAMS = {
 const PLAN = {
  math: [
   ['Number I','Phân số, phần trăm, dạng chuẩn, làm tròn & cận'],
-  ['Number II','Tỉ lệ, lãi kép, % ngược, tốc độ, lũy thừa & căn'],
+  ['Đề gốc 0580 Paper 2','Câu gốc trong đề thật: số học, phương trình, biểu thức, lũy thừa & căn'],
   ['Algebra I','Khai triển, phân tích nhân tử, hệ phương trình'],
   ['Algebra II','Phương trình bậc hai, bất phương trình'],
   ['Algebra III','Dãy số, hàm số (hợp, ngược), biến thiên'],
@@ -223,7 +223,7 @@ const PLAN = {
   ['Final mock II','Thi thử bấm giờ, chốt kiến thức']],
  sci: [
   ['Cells · States of matter · Motion','Sinh: đặc điểm sống & tế bào · Hoá: trạng thái chất · Lí: chuyển động'],
-  ['Diffusion · Atoms & bonding · Density','Sinh: vận chuyển qua màng · Hoá: nguyên tử, liên kết · Lí: khối lượng, trọng lượng, khối lượng riêng'],
+  ['Đề gốc 0654 Paper 2','Câu trắc nghiệm gốc trong đề thật: Sinh, Hoá, Lý'],
   ['Enzymes · Moles · Forces','Sinh: phân tử sinh học & enzyme · Hoá: hoá học lượng (mol) · Lí: lực, động lượng'],
   ['Photosynthesis · Electrolysis · Energy','Sinh: dinh dưỡng thực vật · Hoá: điện phân · Lí: năng lượng, công, công suất'],
   ['Human nutrition · Energetics · Pressure','Sinh: dinh dưỡng người · Hoá: năng lượng hoá học · Lí: áp suất & mô hình động học'],
@@ -248,7 +248,7 @@ const PLAN = {
   ['Final mock II','Thi thử bấm giờ']],
  eng: [
   ['4 kỹ năng · tuần 1','Reading Ex 2 Matching · Listening Ex 1 Đoạn ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
-  ['4 kỹ năng · tuần 2','Reading Ex 3 Note-making · Listening Ex 2 Hội thoại ngắn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
+  ['4 kỹ năng · tuần 2 (đề gốc)','Reading Ex 2 · Listening Ex 1 (file nghe gốc) · Writing Ex 5 · Speaking Card E · đề 0510 tháng 6/2025'],
   ['4 kỹ năng · tuần 3','Reading Ex 4 Multiple choice · Listening Ex 3 Bài nói · Writing Ex 5 Email · Speaking thẻ nói'],
   ['4 kỹ năng · tuần 4','Reading Ex 1 Short answers · Listening Ex 4 Ghép người nói · Writing Ex 6 Article/Review · Speaking thẻ nói'],
   ['4 kỹ năng · tuần 5','Reading Ex 2 Matching · Listening Ex 5 Phỏng vấn · Writing Ex 5 Email · Speaking thẻ nói'],
@@ -273,7 +273,7 @@ const PLAN = {
   ['Full mock 2','Đề mô phỏng đủ 4 kỹ năng, bấm giờ']],
  bus: [
   ['Business activity','Nhu cầu, khan hiếm, chi phí cơ hội, chuyên môn hoá, giá trị gia tăng, các khu vực kinh tế'],
-  ['Enterprise & business size','Doanh nhân, quy mô, tăng trưởng, loại hình doanh nghiệp'],
+  ['Đề gốc 0450 Paper 1','Câu tự luận gốc trong đề thật, AI chấm theo thang điểm'],
   ['Objectives & stakeholders','Mục tiêu doanh nghiệp, các bên liên quan'],
   ['Motivation & organisation','Động lực (Maslow, Herzberg, Taylor), cơ cấu tổ chức, quản lí'],
   ['Recruitment & communication','Tuyển dụng, đào tạo, giao tiếp nội bộ'],
@@ -359,6 +359,1176 @@ ADD({
    q('Write down the exact value of sin 30°.','1/2|√3/2|√3|1/√2',0,'G','sin 30° = 1/2 (a standard exact value).','sin 30° = 1/2 (giá trị đặc biệt cần thuộc).',{src:S0580+'Q22(a)'})]}
  ]}
 });
+
+ADD({"math-2": {
+"s": "math",
+"w": 2,
+"topics": {
+"F": "Số học (đề gốc)",
+"E": "Phương trình & tính toán (đề gốc)",
+"X": "Biểu thức, lũy thừa, căn (đề gốc)",
+"N": "Mock: Số học",
+"A": "Mock: Đại số",
+"G": "Mock: Hình học & đo lường",
+"P": "Mock: Xác suất & thống kê"
+},
+"acts": [
+{
+"id": "g1",
+"type": "farm",
+"name": "Vườn Số học",
+"sub": "10 câu gốc · 0580 Paper 2",
+"links": {
+"w24": {
+"title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"m25": {
+"title": "Cambridge IGCSE 0580/22, Feb/March 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"s25": {
+"title": "Cambridge IGCSE 0580/22, May/June 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0580/22 · Question 7 — fraction calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"11/21"
+],
+"show": "11/21",
+"ex": [
+"Official answer: 11/21.",
+"Đáp án chính thức: 11/21."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 7 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 15 — percentage growth",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"60835"
+],
+"show": "60 835",
+"ex": [
+"Official answer: 60 835.",
+"Đáp án chính thức: 60 835."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 15 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 16 — fraction answer",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"17/20",
+"0.85"
+],
+"show": "17/20",
+"ex": [
+"Official answer: 17/20.",
+"Đáp án chính thức: 17/20."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 16 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 5 — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"75"
+],
+"show": "75",
+"ex": [
+"Official answer: 75.",
+"Đáp án chính thức: 75."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 5 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 8(a) — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"0.45"
+],
+"show": "0.45",
+"ex": [
+"Official answer: 0.45.",
+"Đáp án chính thức: 0.45."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 8(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 8(b) — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"36"
+],
+"show": "36",
+"ex": [
+"Official answer: 36.",
+"Đáp án chính thức: 36."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 8(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 11(b) — sales from a percentage split",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"1.4million",
+"1400000",
+"1.4"
+],
+"show": "1.4 million",
+"ex": [
+"Official answer: 1.4 million.",
+"Đáp án chính thức: 1.4 million."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 11(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 11(c) — percentage increase",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"25",
+"25%"
+],
+"show": "25%",
+"ex": [
+"Official answer: 25%.",
+"Đáp án chính thức: 25%."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 11(c) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 11(d) — total from a percentage increase",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"40million",
+"40000000",
+"40"
+],
+"show": "40 million",
+"ex": [
+"Official answer: 40 million.",
+"Đáp án chính thức: 40 million."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 11(d) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 6 — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "F",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"96"
+],
+"show": "96",
+"ex": [
+"Official answer: 96.",
+"Đáp án chính thức: 96."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 6 (đề gốc, đáp án theo mark scheme)"
+}
+]
+},
+{
+"id": "g2",
+"type": "farm",
+"name": "Vườn Phương trình",
+"sub": "10 câu gốc · 0580 Paper 2",
+"links": {
+"w24": {
+"title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"m25": {
+"title": "Cambridge IGCSE 0580/22, Feb/March 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"s25": {
+"title": "Cambridge IGCSE 0580/22, May/June 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0580/22 · Question 6 — trapezium area, find x",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"4.5",
+"9/2"
+],
+"show": "4.5",
+"ex": [
+"Official answer: 4.5.",
+"Đáp án chính thức: 4.5."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 6 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 8 — linear equation from angles",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"70"
+],
+"show": "70",
+"ex": [
+"Official answer: 70.",
+"Đáp án chính thức: 70."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 8 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 10 — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"1.4",
+"7/5"
+],
+"show": "1.4",
+"ex": [
+"Official answer: 1.4.",
+"Đáp án chính thức: 1.4."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 10 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 12 — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"5.6",
+"28/5"
+],
+"show": "5.6",
+"ex": [
+"Official answer: 5.6.",
+"Đáp án chính thức: 5.6."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 12 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 23 — similar solids",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"4.2",
+"21/5"
+],
+"show": "4.2",
+"ex": [
+"Official answer: 4.2.",
+"Đáp án chính thức: 4.2."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 23 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 4(b) — rearranging a formula",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"20",
+"p=20"
+],
+"show": "20",
+"ex": [
+"Official answer: 20.",
+"Đáp án chính thức: 20."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 4(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 13 — solving for r",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"3/2",
+"1.5"
+],
+"show": "3/2",
+"ex": [
+"Official answer: 3/2.",
+"Đáp án chính thức: 3/2."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 13 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 23(b) — equation with indices",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"6",
+"x=6"
+],
+"show": "6",
+"ex": [
+"Official answer: 6.",
+"Đáp án chính thức: 6."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 23(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 14(a) — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"2"
+],
+"show": "2",
+"ex": [
+"Official answer: 2.",
+"Đáp án chính thức: 2."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 14(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 16(a) — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "E",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"12.5",
+"25/2"
+],
+"show": "12.5",
+"ex": [
+"Official answer: 12.5.",
+"Đáp án chính thức: 12.5."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 16(a) (đề gốc, đáp án theo mark scheme)"
+}
+]
+},
+{
+"id": "g3",
+"type": "farm",
+"name": "Vườn Biểu thức",
+"sub": "10 câu gốc · 0580 Paper 2",
+"links": {
+"w24": {
+"title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"m25": {
+"title": "Cambridge IGCSE 0580/22, Feb/March 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"s25": {
+"title": "Cambridge IGCSE 0580/22, May/June 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0580/22 · Question 20(a) — simplifying surds",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"14sqrt3",
+"14sqrt(3)",
+"14*sqrt3"
+],
+"show": "14√3",
+"ex": [
+"Official answer: 14√3.",
+"Đáp án chính thức: 14√3."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 20(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 23(a) — fractional indices",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"x^(3/8)",
+"x^3/8"
+],
+"show": "x^(3/8)",
+"ex": [
+"Official answer: x^(3/8).",
+"Đáp án chính thức: x^(3/8)."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 23(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 11(a) — factorising",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"3x(8x-3y)",
+"3x(-3y+8x)"
+],
+"show": "3x(8x − 3y)",
+"ex": [
+"Official answer: 3x(8x − 3y).",
+"Đáp án chính thức: 3x(8x − 3y)."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 11(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 11(b) — factorising completely",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"7(3x+2y)(3x-2y)",
+"7(3x-2y)(3x+2y)"
+],
+"show": "7(3x + 2y)(3x − 2y)",
+"ex": [
+"Official answer: 7(3x + 2y)(3x − 2y).",
+"Đáp án chính thức: 7(3x + 2y)(3x − 2y)."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 11(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 20 — nth term",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"7^(n-2)"
+],
+"show": "7^(n−2)",
+"ex": [
+"Official answer: 7^(n−2).",
+"Đáp án chính thức: 7^(n−2)."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 20 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 21 — expanding brackets",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"2x^3+17x^2+38x+15"
+],
+"show": "2x³ + 17x² + 38x + 15",
+"ex": [
+"Official answer: 2x³ + 17x² + 38x + 15.",
+"Đáp án chính thức: 2x³ + 17x² + 38x + 15."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 21 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 12(a) — algebraic fractions",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"(13-4x)/24",
+"(-4x+13)/24"
+],
+"show": "(13 − 4x)/24",
+"ex": [
+"Official answer: (13 − 4x)/24.",
+"Đáp án chính thức: (13 − 4x)/24."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 12(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 12(b) — factorising by grouping",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"(3x-y)(a+4y)",
+"(a+4y)(3x-y)"
+],
+"show": "(3x − y)(a + 4y)",
+"ex": [
+"Official answer: (3x − y)(a + 4y).",
+"Đáp án chính thức: (3x − y)(a + 4y)."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 12(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 20(b) — rationalising the denominator",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"3(sqrt7-2)",
+"3sqrt7-6",
+"3(sqrt(7)-2)",
+"3sqrt(7)-6"
+],
+"show": "3(√7 − 2)",
+"ex": [
+"Official answer: 3(√7 − 2).",
+"Đáp án chính thức: 3(√7 − 2)."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 20(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 7 — inequality from a number line",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "X",
+"lk": "m25",
+"inp": "num",
+"ans": [
+"-3<x<=4"
+],
+"show": "−3 < x ≤ 4",
+"ex": [
+"Official answer: −3 < x ≤ 4.",
+"Đáp án chính thức: −3 < x ≤ 4."
+],
+"src": "Cambridge IGCSE 0580/22, Feb/March 2025, Question 7 (đề gốc, đáp án theo mark scheme)"
+}
+]
+},
+{
+"id": "mock",
+"type": "mock",
+"name": "Mini mock",
+"sub": "20 câu gốc · 0580 Paper 2 · 40 phút",
+"mins": 40,
+"links": {
+"w24": {
+"title": "Cambridge IGCSE 0580/22, Oct/Nov 2024",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"m25": {
+"title": "Cambridge IGCSE 0580/22, Feb/March 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+},
+"s25": {
+"title": "Cambridge IGCSE 0580/22, May/June 2025",
+"note": "Mở đề, làm đúng câu ghi bên dưới (không dùng máy tính), rồi gõ đáp số vào ô trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
+"label": "Mở đề 0580/22 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0580/22 · Question 2(a) — scale drawing",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"lk": "s25",
+"inp": "num",
+"ans": [
+{
+"min": 4.4,
+"max": 4.6
+}
+],
+"show": "4.4 to 4.6",
+"ex": [
+"Official answer: 4.4 to 4.6.",
+"Đáp án chính thức: 4.4 to 4.6."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 2(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 4(a) — probability",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"4/7"
+],
+"show": "4/7",
+"ex": [
+"Official answer: 4/7.",
+"Đáp án chính thức: 4/7."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 4(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 4(b) — expected frequency",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"20"
+],
+"show": "20",
+"ex": [
+"Official answer: 20.",
+"Đáp án chính thức: 20."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 4(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 6(a) — solving an equation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"4",
+"x=4"
+],
+"show": "4",
+"ex": [
+"Official answer: 4.",
+"Đáp án chính thức: 4."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 6(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 6(b) — solving an equation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"2.6",
+"13/5"
+],
+"show": "2.6",
+"ex": [
+"Official answer: 2.6.",
+"Đáp án chính thức: 2.6."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 6(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 7(a) — next term",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"-1"
+],
+"show": "−1",
+"ex": [
+"Official answer: −1.",
+"Đáp án chính thức: −1."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 7(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 7(b) — nth term",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"14-3n",
+"-3n+14"
+],
+"show": "14 − 3n",
+"ex": [
+"Official answer: 14 − 3n.",
+"Đáp án chính thức: 14 − 3n."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 7(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 8 — HCF/LCM",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"18"
+],
+"show": "18",
+"ex": [
+"Official answer: 18.",
+"Đáp án chính thức: 18."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 8 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 11(a) — standard form",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"7.08x10^-3",
+"7.08*10^-3",
+"7.08e-3",
+"0.00708"
+],
+"show": "7.08 × 10⁻³",
+"ex": [
+"Official answer: 7.08 × 10⁻³.",
+"Đáp án chính thức: 7.08 × 10⁻³."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 11(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 11(b) — standard form calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"4.18x10^23",
+"4.18*10^23",
+"4.18e23"
+],
+"show": "4.18 × 10²³",
+"ex": [
+"Official answer: 4.18 × 10²³.",
+"Đáp án chính thức: 4.18 × 10²³."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 11(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 13(a)(i) — mean from grouped data",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"53"
+],
+"show": "53",
+"ex": [
+"Official answer: 53.",
+"Đáp án chính thức: 53."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 13(a)(i) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 14 — recurring decimal to fraction",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"23/90"
+],
+"show": "23/90",
+"ex": [
+"Official answer: 23/90.",
+"Đáp án chính thức: 23/90."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 14 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 17(a) — indices",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"25"
+],
+"show": "25",
+"ex": [
+"Official answer: 25.",
+"Đáp án chính thức: 25."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 17(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 17(b) — negative/fractional indices",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"1/32"
+],
+"show": "1/32",
+"ex": [
+"Official answer: 1/32.",
+"Đáp án chính thức: 1/32."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 17(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 18(a) — surds",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"3sqrt3",
+"3sqrt(3)"
+],
+"show": "3√3",
+"ex": [
+"Official answer: 3√3.",
+"Đáp án chính thức: 3√3."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 18(a) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 20(b) — variation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25",
+"inp": "num",
+"ans": [
+"1/2",
+"0.5"
+],
+"show": "1/2",
+"ex": [
+"Official answer: 1/2.",
+"Đáp án chính thức: 1/2."
+],
+"src": "Cambridge IGCSE 0580/22, May/June 2025, Question 20(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 2 — angles",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"94"
+],
+"show": "94",
+"ex": [
+"Official answer: 94.",
+"Đáp án chính thức: 94."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 2 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 9 — mensuration",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"36pi",
+"36π"
+],
+"show": "36π",
+"ex": [
+"Official answer: 36π.",
+"Đáp án chính thức: 36π."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 9 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 14(b) — calculation",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"lk": "w24",
+"inp": "num",
+"ans": [
+"240"
+],
+"show": "240",
+"ex": [
+"Official answer: 240.",
+"Đáp án chính thức: 240."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 14(b) (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0580/22 · Question 19(a) — mensuration",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"lk": "w24",
+"inp": "num",
+"ans": [
+{
+"min": 857.7,
+"max": 858
+}
+],
+"show": "858",
+"ex": [
+"Official answer: 858.",
+"Đáp án chính thức: 858."
+],
+"src": "Cambridge IGCSE 0580/22, Oct/Nov 2024, Question 19(a) (đề gốc, đáp án theo mark scheme)"
+}
+]
+}
+]
+}});
 </script>
 <script>
 ADD({
@@ -421,6 +1591,1034 @@ ADD({
    q('In alpha decay, the nucleon number decreases by ___ and the proton number decreases by ___.','4; 2|2; 4|4; 4|0; 1',0,'XP','An alpha particle is 2 protons + 2 neutrons (⁴₂He).','Hạt alpha gồm 2 prôtôn + 2 nơtron (⁴₂He).',{src:S0654+'Q39'})]}
  ]}
 });
+
+ADD({"sci-2": {
+"s": "sci",
+"w": 2,
+"topics": {
+"B": "Biology (đề gốc)",
+"C": "Chemistry (đề gốc)",
+"P": "Physics (đề gốc)",
+"XB": "Mock: Sinh",
+"XC": "Mock: Hoá",
+"XP": "Mock: Lý"
+},
+"acts": [
+{
+"id": "g1",
+"type": "farm",
+"name": "Vườn Sinh học",
+"sub": "10 câu gốc · 0654 Paper 2",
+"links": {
+"p21": {
+"title": "Cambridge IGCSE 0654/21, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
+"label": "Mở đề 0654/21 (PDF)"
+},
+"p22": {
+"title": "Cambridge IGCSE 0654/22, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
+"label": "Mở đề 0654/22 (PDF)"
+},
+"p23": {
+"title": "Cambridge IGCSE 0654/23, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
+"label": "Mở đề 0654/23 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0654/21 · Question 2 — term for waste removal",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "B",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: A. Excretion = removing waste products of metabolism and substances in excess.",
+"Đáp án chính thức: A. Bài tiết = loại bỏ chất thải trao đổi chất và chất dư thừa."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 2 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 3 — what enzymes are made of",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 3,
+"tp": "B",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: D. Enzymes are proteins that act as biological catalysts.",
+"Đáp án chính thức: D. Enzyme là prôtêin, đóng vai trò chất xúc tác sinh học."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 3 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 4 — substance needed to make chlorophyll",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 3,
+"tp": "B",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: D. Magnesium ions are needed to make chlorophyll.",
+"Đáp án chính thức: D. Ion magie cần để tạo diệp lục."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 4 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 8 — process that produces lactic acid",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "B",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: B. Anaerobic respiration in muscles produces lactic acid.",
+"Đáp án chính thức: B. Hô hấp kị khí ở cơ tạo axit lactic."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 8 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 1 — plant cell structures",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "B",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: B. Check which structures are only in plant cells: cell wall, chloroplasts, large vacuole.",
+"Đáp án chính thức: B. Kiểm tra cấu trúc chỉ có ở tế bào thực vật: thành tế bào, lục lạp, không bào lớn."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 1 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 2 — diffusion",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "B",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: A. Diffusion is net movement from high to low concentration.",
+"Đáp án chính thức: A. Khuếch tán là di chuyển từ nơi nồng độ cao đến thấp."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 2 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 3 — enzymes as catalysts",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "B",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: A. Catalysts speed up reactions and are not changed by them.",
+"Đáp án chính thức: A. Chất xúc tác làm phản ứng nhanh hơn và không bị biến đổi."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 3 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 8 — sperm cell structure",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "B",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: A. Look at how each part of the sperm cell helps it reach and fertilise the egg.",
+"Đáp án chính thức: A. Xem từng bộ phận của tinh trùng giúp nó đến và thụ tinh với trứng thế nào."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 8 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 9 — chromosomes in gametes",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "B",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: B. Gametes are haploid: half the number of body cells.",
+"Đáp án chính thức: B. Giao tử là đơn bội: bằng một nửa tế bào cơ thể."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 9 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 4 — large molecules and their building blocks",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "B",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: A. Starch → glucose, proteins → amino acids, fats → fatty acids + glycerol.",
+"Đáp án chính thức: A. Tinh bột → glucôzơ, prôtêin → axit amin, chất béo → axit béo + glixerol."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 4 (đề gốc, đáp án theo mark scheme)"
+}
+]
+},
+{
+"id": "g2",
+"type": "stones",
+"name": "Suối Hoá học",
+"sub": "10 câu gốc · 0654 Paper 2",
+"links": {
+"p21": {
+"title": "Cambridge IGCSE 0654/21, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
+"label": "Mở đề 0654/21 (PDF)"
+},
+"p22": {
+"title": "Cambridge IGCSE 0654/22, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
+"label": "Mở đề 0654/22 (PDF)"
+},
+"p23": {
+"title": "Cambridge IGCSE 0654/23, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
+"label": "Mở đề 0654/23 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0654/21 · Question 14 — heating curve of an impure solid",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "C",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: A. Impure substances melt over a range of temperatures, not at one sharp point.",
+"Đáp án chính thức: A. Chất không tinh khiết nóng chảy trong một khoảng nhiệt độ."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 14 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 15 — gas that diffuses fastest",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "C",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: A. Lower relative molecular mass → faster diffusion.",
+"Đáp án chính thức: A. Mr càng nhỏ, khuếch tán càng nhanh."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 15 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 16 — electron configuration of atom and ion",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "C",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: B. Group VI atoms gain 2 electrons to form 2− ions.",
+"Đáp án chính thức: B. Nguyên tử nhóm VI nhận 2 electron thành ion 2−."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 16 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 17 — forming the Al³⁺ ion",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "C",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: C. Aluminium loses 3 electrons to form Al³⁺.",
+"Đáp án chính thức: C. Nhôm mất 3 electron thành Al³⁺."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 17 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 19 — definition of relative atomic mass",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "C",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: C. Ar compares the average mass of atoms with 1/12 of a carbon-12 atom.",
+"Đáp án chính thức: C. Ar so khối lượng trung bình nguyên tử với 1/12 nguyên tử C-12."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 19 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 20 — one mole of oxygen",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 3,
+"tp": "C",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: D. Check whether the question means O atoms or O₂ molecules.",
+"Đáp án chính thức: D. Chú ý đề hỏi nguyên tử O hay phân tử O₂."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 20 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 14 — identifying an element from nucleon numbers",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "C",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: A. Proton number identifies the element.",
+"Đáp án chính thức: A. Số prôtôn xác định nguyên tố."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 14 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 15 — isotopes",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "C",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: B. Isotopes have the same number of electrons, so the same chemical properties.",
+"Đáp án chính thức: B. Đồng vị có cùng số electron nên tính chất hoá học giống nhau."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 15 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 16 — structure of sodium chloride",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "C",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: C. NaCl is a giant ionic lattice of Na⁺ and Cl⁻.",
+"Đáp án chính thức: C. NaCl là mạng tinh thể ion khổng lồ gồm Na⁺ và Cl⁻."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 16 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 20 — Periodic Table group properties",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "C",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: B. Look for the trend down the group described.",
+"Đáp án chính thức: B. Xem xu hướng biến đổi khi đi xuống nhóm."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 20 (đề gốc, đáp án theo mark scheme)"
+}
+]
+},
+{
+"id": "g3",
+"type": "sling",
+"name": "Ná Vật lý",
+"sub": "10 câu gốc · 0654 Paper 2",
+"links": {
+"p21": {
+"title": "Cambridge IGCSE 0654/21, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
+"label": "Mở đề 0654/21 (PDF)"
+},
+"p22": {
+"title": "Cambridge IGCSE 0654/22, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
+"label": "Mở đề 0654/22 (PDF)"
+},
+"p23": {
+"title": "Cambridge IGCSE 0654/23, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
+"label": "Mở đề 0654/23 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0654/21 · Question 28 — load from an extension–load graph",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "P",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: B. Read the graph carefully at the given extension.",
+"Đáp án chính thức: B. Đọc đồ thị đúng tại độ giãn đã cho."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 28 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 29 — unit of work",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "P",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: A. Work is measured in joules (J); 1 J = 1 N m.",
+"Đáp án chính thức: A. Công đo bằng jun (J); 1 J = 1 N m."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 29 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 30 — efficiency of a lamp",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "P",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: C. Efficiency = useful output ÷ total input × 100%.",
+"Đáp án chính thức: C. Hiệu suất = năng lượng có ích ÷ năng lượng toàn phần × 100%."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 30 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 31 — Brownian motion",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "P",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: C. Small particles move randomly because fast fluid molecules hit them.",
+"Đáp án chính thức: C. Hạt nhỏ chuyển động hỗn loạn do phân tử chất lưu va chạm vào."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 31 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/21 · Question 32 — thermal conduction in materials",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "P",
+"fixed": true,
+"lk": "p21",
+"ex": [
+"Official answer: C. Metals conduct well because of free (delocalised) electrons.",
+"Đáp án chính thức: C. Kim loại dẫn nhiệt tốt nhờ electron tự do."
+],
+"src": "Cambridge IGCSE 0654/21, May/June 2025, Question 32 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 28 — weight and gravitational field strength",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "P",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: B. W = m × g.",
+"Đáp án chính thức: B. W = m × g."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 28 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 29 — comparing kinetic energy",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "P",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: C. Eₖ = ½mv²: speed counts more than mass.",
+"Đáp án chính thức: C. Eₖ = ½mv²: vận tốc ảnh hưởng mạnh hơn khối lượng."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 29 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 30 — good thermal conductors",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "P",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: A. Metals are good conductors; air and plastics are poor.",
+"Đáp án chính thức: A. Kim loại dẫn nhiệt tốt; không khí, nhựa dẫn kém."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 30 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/23 · Question 32 — meaning of a virtual image",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "P",
+"fixed": true,
+"lk": "p23",
+"ex": [
+"Official answer: A. A virtual image cannot be formed on a screen.",
+"Đáp án chính thức: A. Ảnh ảo không hứng được trên màn."
+],
+"src": "Cambridge IGCSE 0654/23, May/June 2025, Question 32 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 31 — surfaces and thermal radiation",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 3,
+"tp": "P",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: D. Shiny, light surfaces reflect radiation; dull black ones absorb and emit best.",
+"Đáp án chính thức: D. Bề mặt sáng bóng phản xạ bức xạ; bề mặt đen xỉn hấp thụ và phát xạ tốt nhất."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 31 (đề gốc, đáp án theo mark scheme)"
+}
+]
+},
+{
+"id": "mock",
+"type": "mock",
+"name": "Mini mock",
+"sub": "20 câu gốc · 0654/22 tháng 6/2025 · 25 phút",
+"mins": 25,
+"links": {
+"p21": {
+"title": "Cambridge IGCSE 0654/21, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_21.pdf",
+"label": "Mở đề 0654/21 (PDF)"
+},
+"p22": {
+"title": "Cambridge IGCSE 0654/22, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_22.pdf",
+"label": "Mở đề 0654/22 (PDF)"
+},
+"p23": {
+"title": "Cambridge IGCSE 0654/23, May/June 2025",
+"note": "Mở đề, tìm đúng số câu ghi bên dưới rồi chọn A, B, C hoặc D trên web.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0654_s25_qp_23.pdf",
+"label": "Mở đề 0654/23 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0654/22 · Question 1 — characteristics of living organisms",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: B. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: B. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 1 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 2 — specialised cells",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: A. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: A. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 2 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 3 — osmosis in potato tissue",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: C. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: C. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 3 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 5 — enzyme activity and temperature",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: C. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: C. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 5 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 6 — nitrate transport and use",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 3,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: D. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: D. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 6 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 8 — transpiration rate",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: A. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: A. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 8 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 11 — chromosome numbers",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: B. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: B. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 11 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 13 — food chains",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "XB",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: B. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: B. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 13 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 14 — metallic bonding",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "XC",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: A. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: A. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 14 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 15 — gas volume calculation",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 3,
+"tp": "XC",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: D. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: D. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 15 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 16 — exothermic reactions",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "XC",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: C. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: C. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 16 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 17 — physical and chemical changes",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "XC",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: C. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: C. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 17 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 22 — greenhouse gases",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "XC",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: B. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: B. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 22 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 25 — alkane formula",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "XC",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: C. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: C. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 25 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 28 — speed–time graph",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "XP",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: A. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: A. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 28 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 29 — efficiency",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 2,
+"tp": "XP",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: C. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: C. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 29 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 30 — pressure and weight of air",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 3,
+"tp": "XP",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: D. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: D. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 30 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 32 — particles in steam",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "XP",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: B. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: B. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 32 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 34 — real and virtual images",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 0,
+"tp": "XP",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: A. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: A. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 34 (đề gốc, đáp án theo mark scheme)"
+},
+{
+"t": "0654/22 · Question 37 — charge and current",
+"o": [
+"A",
+"B",
+"C",
+"D"
+],
+"c": 1,
+"tp": "XP",
+"fixed": true,
+"lk": "p22",
+"ex": [
+"Official answer: B. Check your reasoning against the question in the paper.",
+"Đáp án chính thức: B. Đối chiếu lập luận của em với câu hỏi trong đề."
+],
+"src": "Cambridge IGCSE 0654/22, May/June 2025, Question 37 (đề gốc, đáp án theo mark scheme)"
+}
+]
+}
+]
+}});
 </script>
 <script>
 ADD({
@@ -498,6 +2696,43 @@ I bake with a close friend, and together we run a small online business selling 
    q('I’d ___ cook at home than spend all day queuing.','rather|prefer|better|like',0,'V','Would rather + verb + than. “Prefer” needs “to” or “-ing”.','Would rather + động từ + than. “Prefer” cần “to” hoặc “-ing”.',{src:'Ngôn ngữ cho bài Speaking tuần này'})]}
  ]}
 });
+
+ADD({
+ 'eng-2': { s:'eng', w:2,
+  topics:{ER:'Reading · Exercise 2 (đề gốc)', EL:'Listening · Exercise 1 (đề gốc)', W:'Writing · Exercise 5 (đề gốc)', S:'Speaking · Card E (đề gốc)', V:'Từ vựng'},
+  acts:[
+  {id:'g1', type:'farm', name:'Reading', sub:'0510/12 · Exercise 2 · 9 câu (đề gốc)', links:{"R": {"title": "Reading · Exercise 2 · Cambridge IGCSE 0510/12, May/June 2025", "note": "Mở đề, trang 4–5. Đọc 4 đoạn A–D, rồi chọn người (A, B, C hoặc D) cho từng câu 7(a)–(i).", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_12.pdf", "label": "Mở đề 0510/12 (PDF)"}, "L": {"title": "Listening · Exercise 1 · Cambridge IGCSE 0510/22, May/June 2025", "note": "Mở đề 0510/22, trang 2–5. Bật file nghe gốc bên dưới từ đầu: Exercise 1 bắt đầu ngay sau phần giới thiệu, mỗi đoạn được nghe 2 lần. Nghe xong câu 8 thì dừng.", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_22.pdf", "label": "Mở đề 0510/22 (PDF)", "audio": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_sf_22.mp3"}}, qs:[{"t": "Reading · Exercise 2 · Question 7(a)", "o": ["A", "B", "C", "D"], "c": 1, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: B. Find the sentence in paragraph B with the same meaning (different words).", "Đáp án chính thức: B. Tìm câu trong đoạn B có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(a) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(b)", "o": ["A", "B", "C", "D"], "c": 3, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: D. Find the sentence in paragraph D with the same meaning (different words).", "Đáp án chính thức: D. Tìm câu trong đoạn D có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(b) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(c)", "o": ["A", "B", "C", "D"], "c": 0, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: A. Find the sentence in paragraph A with the same meaning (different words).", "Đáp án chính thức: A. Tìm câu trong đoạn A có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(c) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(d)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(d) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(e)", "o": ["A", "B", "C", "D"], "c": 0, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: A. Find the sentence in paragraph A with the same meaning (different words).", "Đáp án chính thức: A. Tìm câu trong đoạn A có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(e) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(f)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(f) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(g)", "o": ["A", "B", "C", "D"], "c": 1, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: B. Find the sentence in paragraph B with the same meaning (different words).", "Đáp án chính thức: B. Tìm câu trong đoạn B có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(g) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(h)", "o": ["A", "B", "C", "D"], "c": 3, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: D. Find the sentence in paragraph D with the same meaning (different words).", "Đáp án chính thức: D. Tìm câu trong đoạn D có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(h) (đề gốc, đáp án theo mark scheme)"}, {"t": "Reading · Exercise 2 · Question 7(i)", "o": ["A", "B", "C", "D"], "c": 2, "tp": "ER", "fixed": true, "lk": "R", "ex": ["Official answer: C. Find the sentence in paragraph C with the same meaning (different words).", "Đáp án chính thức: C. Tìm câu trong đoạn C có cùng ý (dùng từ khác)."], "src": "Cambridge IGCSE 0510/12, May/June 2025, Q7(i) (đề gốc, đáp án theo mark scheme)"}]},
+  {id:'g2', type:'stones', name:'Listening', sub:'0510/22 · Exercise 1 · 8 câu · file nghe gốc', links:{"R": {"title": "Reading · Exercise 2 · Cambridge IGCSE 0510/12, May/June 2025", "note": "Mở đề, trang 4–5. Đọc 4 đoạn A–D, rồi chọn người (A, B, C hoặc D) cho từng câu 7(a)–(i).", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_12.pdf", "label": "Mở đề 0510/12 (PDF)"}, "L": {"title": "Listening · Exercise 1 · Cambridge IGCSE 0510/22, May/June 2025", "note": "Mở đề 0510/22, trang 2–5. Bật file nghe gốc bên dưới từ đầu: Exercise 1 bắt đầu ngay sau phần giới thiệu, mỗi đoạn được nghe 2 lần. Nghe xong câu 8 thì dừng.", "url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_qp_22.pdf", "label": "Mở đề 0510/22 (PDF)", "audio": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0510_s25_sf_22.mp3"}}, qs:[{"t": "Listening · Exercise 1 · Question 1", "o": ["A", "B", "C", "D"], "c": 0, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: A. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: A. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q1 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 2", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q2 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 3", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q3 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 4", "o": ["A", "B", "C", "D"], "c": 2, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: C. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: C. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q4 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 5", "o": ["A", "B", "C", "D"], "c": 3, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: D. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: D. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q5 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 6", "o": ["A", "B", "C", "D"], "c": 2, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: C. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: C. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q6 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 7", "o": ["A", "B", "C", "D"], "c": 0, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: A. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: A. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q7 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}, {"t": "Listening · Exercise 1 · Question 8", "o": ["A", "B", "C", "D"], "c": 1, "tp": "EL", "fixed": true, "lk": "L", "ex": ["Official answer: B. Speakers often mention other options first, then change their mind.", "Đáp án chính thức: B. Người nói thường nhắc phương án khác trước rồi mới chốt."], "src": "Cambridge IGCSE 0510/22, May/June 2025, Q8 (đề gốc, file nghe gốc, đáp án theo mark scheme)"}]},
+  {id:'write', type:'write', name:'Writing', sub:'0510/12 · Exercise 5 · Email · AI chấm', words:[120,160], link:PP+'0510_s25_qp_12.pdf', src:'Cambridge IGCSE 0510/12, May/June 2025, Exercise 5 (đề gốc, trang 11–12)',
+   task:'Exercise 5 (0510/12, pages 11–12): write an email to a friend about a recent weekend away with your family.',
+   bullets:['explain why you went','describe a problem that happened during the trip','say how the problem affected you and your family'],
+   vi:'Mở đề 0510/12 trang 11–12 để đọc đề đầy đủ. Viết email 120–160 từ cho một người bạn về chuyến đi cuối tuần gần đây cùng gia đình theo 3 ý trong đề.'},
+  {id:'speak', type:'speak', name:'Speaking', sub:'0510/31 · Card E · 2–3 phút · AI chấm', max:180, link:PP+'0510_s25_rp_31.pdf', src:'Cambridge IGCSE 0510/31 (Speaking), May/June 2025, Card E: Family activities (đề gốc)',
+   card:'Card E: Family activities',
+   prompts:['Card E (0510/31): compare going to the cinema and going on a bike ride as family activities. Talk about the advantages and disadvantages of each, then say which you would prefer and why. Open the card in the PDF first.']},
+  {id:'mock', type:'mock', name:'Mini mock từ vựng', sub:'20 câu · từ vựng trong 4 part đề gốc tuần này · 15 phút', mins:15, qs:[
+   q('The ___ of a song are its words.','lyrics|tune|chorus|rhythm',0,'V','Lyrics = the words of a song; the tune is the melody.','Lyrics = lời bài hát; tune là giai điệu.',{src:V12}),
+   q('Walking in the forest gives me ___ for new songs.','inspiration|instruction|information|imitation',0,'V','Inspiration = something that gives you new ideas.','Inspiration = cảm hứng.',{src:V12}),
+   q('I can’t remember the words, but I can hum the ___.','tune|lyrics|tone|tool',0,'V','You hum a tune (the melody).','Ngân nga theo giai điệu = hum the tune.',{src:V12}),
+   q('Don’t worry about such a ___ mistake. It’s very small.','trivial|tremendous|typical|tragic',0,'V','Trivial = small and unimportant.','Trivial = nhỏ nhặt, không quan trọng.',{src:V12}),
+   q('Her progress was ___. Nobody expected it.','astonishing|astonished|astonish|astonishment',0,'V','-ing adjective describes the thing that surprises: astonishing progress.','Tính từ -ing mô tả sự việc gây ngạc nhiên: astonishing progress.',{src:V12}),
+   q('He ___ agreed to help. He didn’t hesitate at all.','readily|rarely|roughly|ready',0,'V','Readily = quickly and willingly.','Readily = sẵn lòng, ngay lập tức.',{src:V12}),
+   q('It takes ___ to perform your own song in public.','courage|courtesy|curiosity|current',0,'V','Courage = bravery.','Courage = lòng can đảm.',{src:V12}),
+   q('Very loud music at a café might ___, so they don’t come back.','put people off|put people up|put people on|put people out',0,'V','Put someone off = make them not want to do something.','Put someone off = làm ai đó mất hứng, không muốn làm nữa.',{src:V12}),
+   q('The four songwriters have one thing ___: they all hate giving up.','in common|in general|in total|in turn',0,'V','Have something in common = share the same feature.','Have something in common = có điểm chung.',{src:V12}),
+   q('Writing songs all night is really ___.','exhausting|exhausted|exhaust|exhaustion',0,'V','The activity is exhausting; the person feels exhausted.','Hoạt động thì exhausting; người cảm thấy exhausted.',{src:V12}),
+   q('Sorry, I’m ___. The bus didn’t come.','running late|running out|running over|running down',0,'V','Running late = going to arrive after the planned time.','Running late = sắp bị trễ.',{src:V22}),
+   q('I’m not ___ a horror film tonight. Let’s watch a comedy.','in the mood for|in the middle of|in charge of|in favour of',0,'V','In the mood for = feeling like doing something.','In the mood for = đang có hứng làm gì.',{src:V22}),
+   q('All her hard work ___. She got the job!','has paid off|has paid back|has paid out|has paid up',0,'V','Pay off = be successful after effort.','Pay off = được đền đáp sau khi cố gắng.',{src:V22}),
+   q('My summer job will ___ next week, so I’ll have more free time.','come to an end|come up with|come across|come round',0,'V','Come to an end = finish.','Come to an end = kết thúc.',{src:V22}),
+   q('I won’t ___. I know you’re in a hurry.','hold you up|hold you on|hold you in|hold you over',0,'V','Hold someone up = delay them.','Hold someone up = làm ai đó bị chậm trễ.',{src:V22}),
+   q('Let’s go somewhere ___ this holiday. No long flights!','close to home|close to call|close down|close up',0,'V','Close to home = near where you live.','Close to home = gần nhà.',{src:V22}),
+   q('Halfway through our weekend trip, the car ___ down.','broke|broken|break|breaking',0,'V','Break down (past: broke down) = stop working (for machines and cars).','Break down (quá khứ: broke down) = bị hỏng (xe, máy).',{src:V12w}),
+   q('The storm ___ our plans, so we had to stay in the hotel.','affected|effected|effect|affection',0,'V','Affect is the verb; effect is usually the noun.','Affect là động từ; effect thường là danh từ.',{src:V12w}),
+   q('One ___ of a bike ride is that the weather can change suddenly.','drawback|drawer|draw|drawing',0,'V','Drawback = disadvantage. Useful for comparing two options in Speaking.','Drawback = nhược điểm, rất hữu ích khi so sánh hai lựa chọn trong Speaking.',{src:V31}),
+   q('I’d ___ go to the cinema than cycle in the rain.','rather|prefer|better|like',0,'V','Would rather + verb + than = prefer. “Prefer” needs “to” or “-ing”.','Would rather + động từ + than = thích hơn. “Prefer” cần “to” hoặc “-ing”.',{src:V31})]}
+ ]}
+});
 </script>
 <script>
 ADD({
@@ -560,6 +2795,1160 @@ ADD({
    q('Which is an opportunity of globalisation for a manufacturer?','Access to new markets in other countries|More import tariffs|Always less competition|Being unable to buy cheaper materials abroad',0,'XU','Globalisation opens foreign markets and cheaper suppliers.','Toàn cầu hoá mở ra thị trường nước ngoài và nguồn cung rẻ hơn.',{src:S0450+'Q4(d)'})]}
  ]}
 });
+
+ADD({"bus-2": {
+"s": "bus",
+"w": 2,
+"topics": {
+"A": "Hoạt động & quy mô doanh nghiệp (đề gốc)",
+"O": "Tài chính & vận hành (đề gốc)",
+"M": "Marketing & môi trường (đề gốc)",
+"H": "Nhân sự (đề gốc)",
+"XO": "Mock: Vận hành & tài chính",
+"XM": "Mock: Marketing",
+"XH": "Mock: Nhân sự",
+"XU": "Mock: Doanh nghiệp & môi trường"
+},
+"acts": [
+{
+"id": "g1",
+"type": "farm",
+"name": "Vườn Doanh nghiệp",
+"sub": "10 câu gốc · 0450 Paper 1 · AI chấm",
+"links": {
+"s25_11": {
+"title": "Cambridge IGCSE 0450/11, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
+"label": "Mở đề 0450/11 (PDF)"
+},
+"s25_12": {
+"title": "Cambridge IGCSE 0450/12, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+},
+"s25_13": {
+"title": "Cambridge IGCSE 0450/13, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
+"label": "Mở đề 0450/13 (PDF)"
+},
+"w24_12": {
+"title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0450/11 · Question 1(a) [2 marks] — Give the meaning of a business partnership.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of a business partnership.",
+"guide": "2 marks: a business owned by 2 or more people (1) who share decisions/profits/responsibility (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 1(a) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 1(b) [2 marks] — Name two ways a government can help new businesses start.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Name two ways a government can help new businesses start.",
+"guide": "1 mark each: grants, cheap loans, advice/training, tax breaks, business premises.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 1(b) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 1(d) [6 marks] — Explain two ways Brendan's flower shop could add value, with reasons.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25_11",
+"inp": "text",
+"marks": 6,
+"ask": "Explain two ways Brendan's flower shop could add value, with reasons.",
+"guide": "Two ways (e.g. branding, quality, convenience/delivery, packaging, customer service) each identified (1), applied to flower shop (1), developed effect on price/revenue (1).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 1(d) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 1(a) [2 marks] — Name two characteristics of a privately owned business.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name two characteristics of a privately owned business.",
+"guide": "1 each: owned by private individuals/shareholders, aims for profit, not government controlled, owners take risk.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 1(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 1(b) [2 marks] — Name two reasons a business might stay small.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name two reasons a business might stay small.",
+"guide": "1 each: owner preference/control, small market, lack of finance, niche/personal service.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 1(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 1(e) [6 marks] — Explain two ways a business can increase added value and judge which is likely best.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "w24_12",
+"inp": "text",
+"marks": 6,
+"ask": "Explain two ways a business can increase added value and judge which is likely best.",
+"guide": "Two methods explained with impact (up to 4), justified judgement (2).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 1(e) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 2(a) [2 marks] — Name two ways to measure the size of a business.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25_13",
+"inp": "text",
+"marks": 2,
+"ask": "Name two ways to measure the size of a business.",
+"guide": "1 each: number of employees, revenue/value of output, capital employed, market share.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 2(a) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 2(c) [4 marks] — Outline two non-financial reasons why Jonathon's business is likely to stay small.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25_13",
+"inp": "text",
+"marks": 4,
+"ask": "Outline two non-financial reasons why Jonathon's business is likely to stay small.",
+"guide": "Two reasons (owner wants control/less stress, small/local market, personal service) each stated (1) and applied/explained (1).",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 2(c) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 4(a) [2 marks] — Name two business objectives other than growth.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25_13",
+"inp": "text",
+"marks": 2,
+"ask": "Name two business objectives other than growth.",
+"guide": "1 each: survival, profit, market share, social/ethical, customer satisfaction.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 4(a) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 4(a) [2 marks] — Name two methods of external growth.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Name two methods of external growth.",
+"guide": "1 each: merger, takeover/acquisition (horizontal/vertical/conglomerate integration).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 4(a) (đề gốc)"
+}
+]
+},
+{
+"id": "g2",
+"type": "farm",
+"name": "Vườn Tài chính",
+"sub": "10 câu gốc · 0450 Paper 1 · AI chấm",
+"links": {
+"s25_11": {
+"title": "Cambridge IGCSE 0450/11, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
+"label": "Mở đề 0450/11 (PDF)"
+},
+"s25_12": {
+"title": "Cambridge IGCSE 0450/12, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+},
+"s25_13": {
+"title": "Cambridge IGCSE 0450/13, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
+"label": "Mở đề 0450/13 (PDF)"
+},
+"w24_12": {
+"title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0450/11 · Question 3(a) [2 marks] — Give the meaning of dismissal.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of dismissal.",
+"guide": "Ending an employee’s contract (1) because of poor performance/misconduct (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 3(a) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 3(b) [2 marks] — Calculate the missing August cash outflow (X) and the September closing balance (Y) from the cash flow forecast.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Calculate the missing August cash outflow (X) and the September closing balance (Y) from the cash flow forecast.",
+"guide": "X = 500 (inflow 400, net −100). Y = (40) i.e. −40 (opening −180 + net 140). 1 mark each.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 3(b) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 3(c) [4 marks] — Identify four reasons a cash flow forecast is useful to a business.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "s25_11",
+"inp": "text",
+"marks": 4,
+"ask": "Identify four reasons a cash flow forecast is useful to a business.",
+"guide": "1 each: plan/identify shortages, support loan applications, plan overdraft, control spending, plan timing of purchases.",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 3(c) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 4(b) [2 marks] — Name two advantages of using external sources of finance.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "s25_13",
+"inp": "text",
+"marks": 2,
+"ask": "Name two advantages of using external sources of finance.",
+"guide": "1 each: large amounts available, no loss of ownership (loans), expertise from investors, keeps retained profit.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 4(b) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 3(a) [2 marks] — Define external benefits.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "s25_13",
+"inp": "text",
+"marks": 2,
+"ask": "Define external benefits.",
+"guide": "Positive effects of business activity (1) on people/society not directly involved (third parties) (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 3(a) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 3(b) [2 marks] — Name two ways legal controls over location could affect a business.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "s25_13",
+"inp": "text",
+"marks": 2,
+"ask": "Name two ways legal controls over location could affect a business.",
+"guide": "1 each: planning permission needed, restrictions in some areas, environmental rules, incentives to locate in certain regions.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 3(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(a) [2 marks] — Give the meaning of non-current assets.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of non-current assets.",
+"guide": "Assets owned for more than a year (1), e.g. buildings, machinery (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 3(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(b) [2 marks] — Calculate the current ratio (current assets 250, current liabilities 200, $000), showing working.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Calculate the current ratio (current assets 250, current liabilities 200, $000), showing working.",
+"guide": "250 ÷ 200 (1) = 1.25 (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 3(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(c) [4 marks] — Classify trade receivables, trade payables, overdraft and inventory as current assets or current liabilities.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "w24_12",
+"inp": "text",
+"marks": 4,
+"ask": "Classify trade receivables, trade payables, overdraft and inventory as current assets or current liabilities.",
+"guide": "Current assets: trade receivables, inventory. Current liabilities: trade payables, overdraft. 1 each.",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 3(c) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 2(b) [2 marks] — Name two factors that influence how much inventory a business holds.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "O",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name two factors that influence how much inventory a business holds.",
+"guide": "1 each: storage space/cost, demand/sales level, lead time, risk of waste/perishability, cash available.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 2(b) (đề gốc)"
+}
+]
+},
+{
+"id": "g3",
+"type": "farm",
+"name": "Vườn Thị trường & Nhân sự",
+"sub": "10 câu gốc · 0450 Paper 1 · AI chấm",
+"links": {
+"s25_11": {
+"title": "Cambridge IGCSE 0450/11, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
+"label": "Mở đề 0450/11 (PDF)"
+},
+"s25_12": {
+"title": "Cambridge IGCSE 0450/12, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+},
+"s25_13": {
+"title": "Cambridge IGCSE 0450/13, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
+"label": "Mở đề 0450/13 (PDF)"
+},
+"w24_12": {
+"title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0450/13 · Question 1(a) [2 marks] — Name two functions of product packaging.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "M",
+"lk": "s25_13",
+"inp": "text",
+"marks": 2,
+"ask": "Name two functions of product packaging.",
+"guide": "1 each: protects product, gives information, attracts customers/branding, easy to carry/use.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 1(a) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 1(b) [2 marks] — Name two product life cycle stages other than development.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "M",
+"lk": "s25_13",
+"inp": "text",
+"marks": 2,
+"ask": "Name two product life cycle stages other than development.",
+"guide": "1 each: introduction, growth, maturity, decline (saturation).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 1(b) (đề gốc)"
+},
+{
+"t": "0450/13 · Question 4(c) [4 marks] — Classify working conditions, wages, promotion opportunities and supervisor relationships as hygiene factors or motivators (Herzberg).",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "H",
+"lk": "s25_13",
+"inp": "text",
+"marks": 4,
+"ask": "Classify working conditions, wages, promotion opportunities and supervisor relationships as hygiene factors or motivators (Herzberg).",
+"guide": "Hygiene: working conditions, wages, relationship with supervisor. Motivator: promotion opportunities. 1 each.",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/13, May/June 2025, Question 4(c) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 2(a) [2 marks] — Give one effect of currency depreciation and one effect of appreciation on businesses importing raw materials.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "M",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Give one effect of currency depreciation and one effect of appreciation on businesses importing raw materials.",
+"guide": "Depreciation: imports more expensive/costs rise (1). Appreciation: imports cheaper/costs fall (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 2(a) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 2(b) [2 marks] — Name two reasons consumer spending patterns could change.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "M",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Name two reasons consumer spending patterns could change.",
+"guide": "1 each: changes in income, tastes/fashion, prices, interest rates, population, technology.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 2(b) (đề gốc)"
+},
+{
+"t": "0450/11 · Question 4(b) [2 marks] — Name two reasons for globalisation.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "M",
+"lk": "s25_11",
+"inp": "text",
+"marks": 2,
+"ask": "Name two reasons for globalisation.",
+"guide": "1 each: easier transport/communication, fewer trade barriers/free trade, new markets, cheaper labour/materials.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/11, May/June 2025, Question 4(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 2(a) [2 marks] — Give the meaning of licensing.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "M",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of licensing.",
+"guide": "Permission for a business to use another firm’s brand/product/technology (1) in return for a fee (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 2(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(a) [2 marks] — Name one advantage and one disadvantage to employees of trade union membership.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "H",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name one advantage and one disadvantage to employees of trade union membership.",
+"guide": "Adv: collective bargaining/better pay or conditions/legal support (1). Disadv: membership fee/may have to strike (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 4(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(b) [2 marks] — Name one benefit and one limitation of induction training.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "H",
+"lk": "w24_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name one benefit and one limitation of induction training.",
+"guide": "Benefit: helps new workers settle/learn rules quickly (1). Limitation: costly/time when not producing (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 4(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(c) [4 marks] — Outline why the job description and the job advertisement are each important in the hotel's recruitment.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "H",
+"lk": "w24_12",
+"inp": "text",
+"marks": 4,
+"ask": "Outline why the job description and the job advertisement are each important in the hotel's recruitment.",
+"guide": "Job description: sets out duties so applicants know the role (2). Advert: attracts suitable applicants/informs about vacancy (2).",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, Oct/Nov 2024, Question 4(c) (đề gốc)"
+}
+]
+},
+{
+"id": "mock",
+"type": "mock",
+"name": "Mini mock",
+"sub": "20 câu gốc · 0450/12 tháng 6/2025 · 60 phút",
+"mins": 60,
+"links": {
+"s25_11": {
+"title": "Cambridge IGCSE 0450/11, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_11.pdf",
+"label": "Mở đề 0450/11 (PDF)"
+},
+"s25_12": {
+"title": "Cambridge IGCSE 0450/12, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+},
+"s25_13": {
+"title": "Cambridge IGCSE 0450/13, May/June 2025",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_s25_qp_13.pdf",
+"label": "Mở đề 0450/13 (PDF)"
+},
+"w24_12": {
+"title": "Cambridge IGCSE 0450/12, Oct/Nov 2024",
+"note": "Mở đề, đọc phần case và câu hỏi ghi bên dưới, rồi viết câu trả lời trên web. AI chấm theo thang điểm của câu.",
+"url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0450_w24_qp_12.pdf",
+"label": "Mở đề 0450/12 (PDF)"
+}
+},
+"qs": [
+{
+"t": "0450/12 · Question 1(a) [2 marks] — Give the meaning of batch production.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of batch production.",
+"guide": "Making a quantity of identical products (1) then moving to a different batch (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 1(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 1(b) [2 marks] — Name two aims of promotion.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XM",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name two aims of promotion.",
+"guide": "1 each: increase awareness, increase sales, inform about new products, build brand image, persuade to buy.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 1(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 1(c) [4 marks] — Describe one benefit and one drawback to the business of using quality assurance.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 4,
+"ask": "Describe one benefit and one drawback to the business of using quality assurance.",
+"guide": "Benefit identified (1) and explained (1); drawback identified (1) and explained (1).",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 1(c) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 1(d) [6 marks] — Explain two advantages to the business of using market segmentation.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XM",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Explain two advantages to the business of using market segmentation.",
+"guide": "Each: advantage identified (1), applied (1), developed (1).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 1(d) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 1(e) [6 marks] — Judge whether developing new products brings more benefits than limitations.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XM",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Judge whether developing new products brings more benefits than limitations.",
+"guide": "Benefits and limitations explained (up to 4), justified judgement (2).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 1(e) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 2(a) [2 marks] — Give the meaning of profit.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of profit.",
+"guide": "Total revenue minus total costs (2); partial (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 2(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 2(b) [2 marks] — Name two expenses a business might pay.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name two expenses a business might pay.",
+"guide": "1 each: rent, wages/salaries, electricity, advertising, interest, insurance.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 2(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 2(c) [4 marks] — Describe two possible causes of the business's falling gross profit.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 4,
+"ask": "Describe two possible causes of the business's falling gross profit.",
+"guide": "Two causes (cost of sales rose, prices lowered, sales fell, more competition) each stated (1) and explained (1).",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 2(c) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 2(d) [6 marks] — Explain two advantages to the business of recruiting new managers internally.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XH",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Explain two advantages to the business of recruiting new managers internally.",
+"guide": "Each: advantage (1), applied (1), developed (1).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 2(d) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 2(e) [6 marks] — Judge whether job rotation is the best way for a large business to motivate staff.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XH",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Judge whether job rotation is the best way for a large business to motivate staff.",
+"guide": "Arguments for/against and alternatives (up to 4), justified judgement (2).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 2(e) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(a) [2 marks] — Give the meaning of private sector.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XU",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of private sector.",
+"guide": "Businesses owned by private individuals/shareholders (1), not controlled by government (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 3(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(b) [2 marks] — Name two reasons new businesses face a higher risk of failure.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XU",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Name two reasons new businesses face a higher risk of failure.",
+"guide": "1 each: lack of experience, few customers, cash flow problems, competition, poor location.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 3(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(c) [4 marks] — Name four stakeholder groups a business might have.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XU",
+"lk": "s25_12",
+"inp": "text",
+"marks": 4,
+"ask": "Name four stakeholder groups a business might have.",
+"guide": "1 each: owners/shareholders, employees, customers, suppliers, government, local community, lenders.",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 3(c) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(d) [6 marks] — Explain two characteristics Hal needs to become a successful entrepreneur.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XU",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Explain two characteristics Hal needs to become a successful entrepreneur.",
+"guide": "Each: characteristic (1), applied to bakery (1), developed (1).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 3(d) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 3(e) [6 marks] — Judge whether a bank loan is the best source of start-up capital for a new business.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Judge whether a bank loan is the best source of start-up capital for a new business.",
+"guide": "Advantages/disadvantages and alternatives (up to 4), justified judgement (2).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 3(e) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(a) [2 marks] — Give the meaning of average cost.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Give the meaning of average cost.",
+"guide": "Total cost (1) divided by output/number of units (1).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 4(a) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(b) [2 marks] — Calculate the total variable cost per month from the factory data, showing working.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 2,
+"ask": "Calculate the total variable cost per month from the factory data, showing working.",
+"guide": "Correct working: variable cost per unit × units per month (1) and correct answer (1). Check the figures in the paper.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 4(b) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(c) [4 marks] — Describe two external costs the tyre manufacturer might create.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XU",
+"lk": "s25_12",
+"inp": "text",
+"marks": 4,
+"ask": "Describe two external costs the tyre manufacturer might create.",
+"guide": "Two external costs (air/noise pollution, congestion, waste, health effects) each stated (1) and explained (1).",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 4(c) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(d) [6 marks] — Explain two opportunities globalisation offers the tyre manufacturer.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XU",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Explain two opportunities globalisation offers the tyre manufacturer.",
+"guide": "Each: opportunity (1), applied (1), developed (1).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 4(d) (đề gốc)"
+},
+{
+"t": "0450/12 · Question 4(e) [6 marks] — Explain two ways a business can communicate with suppliers and judge which is best.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "XO",
+"lk": "s25_12",
+"inp": "text",
+"marks": 6,
+"ask": "Explain two ways a business can communicate with suppliers and judge which is best.",
+"guide": "Two methods explained (up to 4), justified judgement (2).",
+"show": "AI chấm theo thang điểm 6",
+"ex": [
+"Compare your answer with the AI feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Cambridge IGCSE 0450/12, May/June 2025, Question 4(e) (đề gốc)"
+}
+]
+}
+]
+}});
 </script>
 
 <script>
@@ -597,7 +3986,7 @@ const store = {
 };
 const subj = id => SUBJ.find(s => s.id === id);
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
+function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed || qq.inp) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const DAY = 864e5;
 const weekStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + (w - 1) * 7 * DAY);
 const isTester = n => /\(test\)|^GV\b|giáo viên/i.test(n || '');
@@ -618,7 +4007,9 @@ const API = {
   },
   board: () => LIVE ? call('getLeaderboard') : Promise.resolve(null),
   gradeWriting: (n, uid, task, text) => call('gradeWriting', n, uid, task, text),
-  gradeSpeaking: (n, uid, i, prompt, b64, mime) => call('gradeSpeaking', n, uid, i, prompt, b64, mime)
+  gradeSpeaking: (n, uid, i, prompt, b64, mime) => call('gradeSpeaking', n, uid, i, prompt, b64, mime),
+  gradeShort: (n, uid, item) => call('gradeShort', n, uid, item),
+  gradeShortBatch: (n, uid, items) => call('gradeShortBatch', n, uid, items)
 };
 
 /* ================= TRẠNG THÁI ================= */
@@ -1071,6 +4462,26 @@ function bindAudio(uid, act, st){
   lab();
   b.onclick = () => { if (left() <= 0) return; PLAYS[key] = (PLAYS[key] || 0) + 1; b.disabled = true; b.textContent = 'Đang phát…'; speakLines(act.audios[id], () => { b.textContent = 'Nghe lại'; lab(); }); lab(); };
 }
+const SUP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+function normAns(v){
+  let s = String(v == null ? '' : v).toLowerCase().trim();
+  s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
+  s = s.replace(/[−–—]/g, '-').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/≤|⩽/g, '<=').replace(/≥|⩾/g, '>=');
+  s = s.replace(/\s+/g, '').replace(/(\d)[×*](?=\d)/g, '$1x').replace(/[×*]/g, '').replace(/(\d),(?=\d{3}(\D|$))/g, '$1').replace(/^[a-z]=/, '').replace(/sqrt\(([^()]+)\)/g, 'sqrt$1');
+  return s;
+}
+const numVal = s => { const m = s.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?%?$/); return m ? (m[2] ? +m[1] / +m[2] : +m[1]) : null; };
+function checkNum(q, input){
+  const n = normAns(input), v = numVal(n);
+  return q.ans.some(a => { if (typeof a === 'object') return v != null && v >= a.min - 1e-9 && v <= a.max + 1e-9;
+    const na = normAns(a); if (na === n) return true; const va = numVal(na); return va != null && v != null && Math.abs(va - v) < 1e-9; });
+}
+const shortItem = (q, i, answer) => ({i, ref: q.src, ask: q.ask, marks: q.marks, guide: q.guide, answer});
+function ansLine(q, a, st, k){
+  if (!q.inp) return `Em chọn: ${a == null ? 'bỏ trống' : esc(q.o[a])} · Đáp án: ${esc(q.o[q.c])}`;
+  const tx = (st.tx || {})[k], fb = (st.fb || {})[k];
+  return `Em trả lời: ${tx ? esc(tx) : 'bỏ trống'} · ${q.inp === 'num' ? 'Đáp án: ' + esc(q.show) : (fb ? 'AI chấm: ' + fb.score + '/' + q.marks + ' điểm' : 'chưa chấm')}` + (fb && fb.feedback_en ? `</small><p class="en">EN · ${esc(fb.feedback_en)}</p><p class="vi">VI · ${esc(fb.feedback_vi)}</p><small>` : '');
+}
 const exHtml = qq => `<p class="en">${esc(qq.ex[0])}</p><p class="vi">${esc(qq.ex[1])}</p>`;
 
 /* ---------- Game ---------- */
@@ -1082,7 +4493,9 @@ function renderGame(uid, act){
   if (act.type === 'farm') stage = `<div class="plots">${act.qs.map((x, k) => plotSvg(k < st.i ? (st.a[k] === x.c ? 'ok' : 'no') : k === st.i ? 'seed' : 'none')).join('')}</div>`;
   else if (act.type === 'stones') stage = `<div class="river"><div class="trail">${act.qs.map((x, k) => `<span class="${k < st.i ? 'done' : ''}" style="left:${(k + 1) / n * 100}%"></span>`).join('')}<div class="walker" id="wk" style="left:${st.i / n * 100}%">${mascot(s.id, 54)}</div></div><div class="stones">${ord.map(k => `<button class="stone opt" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div></div>`;
   else stage = `<div class="sling"><canvas id="cv" aria-label="Kéo hạt dẻ ra sau rồi thả để bắn vào đèn lồng có đáp án đúng"></canvas><span class="hint" id="hint">Kéo hạt dẻ ra sau rồi thả tay</span></div>`;
-  const opts = act.type === 'farm' ? `<div class="opts">${ord.map(k => `<button class="opt" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>`
+  const opts = qq.inp === 'num' ? `<div class="row"><input id="ans" autocomplete="off" placeholder="Gõ đáp số…" style="font:16px Nunito,sans-serif;min-height:48px;border:2px solid #dde1ee;border-radius:14px;padding:8px 12px;flex:1 1 220px"><button class="btn" id="chk">Nộp</button></div><p class="note">Phân số gõ 4/7 · căn gõ √ hoặc sqrt · lũy thừa gõ ^ (ví dụ 10^-3) · số pi gõ π hoặc pi</p>`
+    : qq.inp === 'text' ? `<textarea id="ans" style="min-height:130px" placeholder="Viết câu trả lời của em…"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="chk">Nộp để AI chấm</button><span class="note" id="chkn"></span></div>`
+    : act.type === 'farm' ? `<div class="opts">${ord.map(k => `<button class="opt" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>`
     : act.type === 'sling' ? `<div class="quick">Hoặc chọn nhanh: ${ord.map(k => `<button class="opt" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>` : '';
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
   <div class="meta"><span>${esc(act.name)} · ${esc(act.sub)}</span><span>Câu ${st.i + 1}/${n} · đúng ${score(act, st.a)}</span></div>
@@ -1106,6 +4519,33 @@ function renderGame(uid, act){
     $('#nx').focus({preventScroll:true});
   };
   app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => pick(+b.dataset.k));
+  if (qq.inp) {
+    const idx = st.i;
+    const resolve = (ok, val, r) => {
+      if (picked) return; picked = true;
+      st.a[idx] = ok ? 1 : 0; st.tx = st.tx || {}; st.tx[idx] = val; if (r) { st.fb = st.fb || {}; st.fb[idx] = r; }
+      st.i++; const last = st.i >= n;
+      if (last) complete(uid, act, st); else touch(uid);
+      $('#chk').disabled = true; $('#ans').disabled = true;
+      if (act.type === 'farm') { const p = app.querySelectorAll('.plots svg')[idx]; if (p) p.outerHTML = plotSvg(ok ? 'ok' : 'no'); }
+      const head = qq.inp === 'num' ? (ok ? 'Chính xác! +1 sao' : 'Chưa đúng. Đáp án chính thức: ' + esc(qq.show)) : r && r.score != null ? `AI chấm: ${r.score}/${qq.marks} điểm${ok ? ' · +1 sao' : ''}` : 'Đã lưu câu trả lời (bản xem thử không chấm AI).';
+      const fbx = r && r.feedback_en ? `<p class="en">${esc(r.feedback_en)}</p><p class="vi">${esc(r.feedback_vi)}</p>` : (qq.inp === 'num' ? exHtml(qq) : '');
+      const fix = qq.inp === 'num' && !ok ? `<button class="btn ghost" id="selfok">Em làm đúng nhưng viết khác</button>` : '';
+      $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><b>${head}</b>${fbx}<div class="row">${fix}<button class="btn" id="nx">${last ? 'Xem kết quả' : 'Câu tiếp →'}</button></div></div>`;
+      $('#nx').onclick = () => last ? renderResult(uid, act) : renderGame(uid, act);
+      const so = $('#selfok'); if (so) so.onclick = () => { st.a[idx] = 1; if (st.fin) { const sc = score(act, st.a); if (sc > (st.best || 0)) { st.best = sc; st.ba = st.a.slice(); } } touch(uid); so.disabled = true; so.textContent = 'Đã tính là đúng'; };
+    };
+    const ans = $('#ans'); ans.focus({preventScroll:true});
+    if (qq.inp === 'num') ans.onkeydown = e => { if (e.key === 'Enter') $('#chk').click(); };
+    $('#chk').onclick = async () => {
+      const val = ans.value.trim(); if (!val) return;
+      if (qq.inp === 'num') return resolve(checkNum(qq, val), val, null);
+      if (!LIVE) return resolve(false, val, {demo:true});
+      $('#chk').disabled = true; $('#chkn').textContent = 'AI đang chấm…';
+      try { const r = await API.gradeShort(S.name, uid, shortItem(qq, idx, val)); resolve((+r.score || 0) >= qq.marks / 2, val, r); }
+      catch(e) { $('#chk').disabled = false; $('#chkn').textContent = 'Chưa chấm được: ' + (e.message || e); }
+    };
+  }
   if (act.type === 'sling') slingCtl = slingGame($('#cv'), ord.map(k => ({t: qq.o[k], k})), pick);
 }
 function complete(uid, act, st, note){
@@ -1188,9 +4628,11 @@ function renderMock(uid, act){
   const missing = () => st.a.filter(x => x == null).length + (wDone() ? 0 : 1) + (act.speak ? act.speak.prompts.filter((_, i) => !st.sp[i]).length : 0);
   let body = '';
   if (part === 'Q') {
-    const qq = act.qs[st.i], ord = order(qq);
+    const qq = act.qs[st.i], ord = order(qq), tv = esc((st.tx || {})[st.i] || '');
     body = `${mediaHtml(act, qq)}<div class="card"><span class="note">Câu ${st.i + 1}/${n} · ${esc(UNITS[uid].topics[qq.tp])}</span><div class="qt">${esc(qq.t)}</div>
-    <div class="opts">${ord.map(k => `<button class="opt${st.a[st.i] === k ? ' sel' : ''}" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>${srcHtml(qq)}`;
+    ${qq.inp === 'num' ? `<input id="mans" autocomplete="off" value="${tv}" placeholder="Gõ đáp số…" style="font:16px Nunito,sans-serif;min-height:48px;width:100%;border:2px solid #dde1ee;border-radius:14px;padding:8px 12px"><p class="note">Phân số gõ 4/7 · căn gõ √ hoặc sqrt · lũy thừa gõ ^ · pi gõ π hoặc pi</p>`
+      : qq.inp === 'text' ? `<textarea id="mans" style="min-height:140px" placeholder="Viết câu trả lời (AI chấm khi nộp bài)…">${tv}</textarea>` : ''}
+    <div class="opts"${qq.inp ? ' hidden' : ''}>${ord.map(k => `<button class="opt${st.a[st.i] === k ? ' sel' : ''}" data-k="${k}">${esc(qq.o[k])}</button>`).join('')}</div>${srcHtml(qq)}`;
   } else if (part === 'W') {
     const w = act.write;
     body = `<div class="card"><span class="note">Phần Viết · khoảng ${w.words[0]}–${w.words[1]} từ · AI chấm khi nộp bài</span><h3 style="margin:4px 0 8px">${esc(w.task)}</h3><ul>${w.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
@@ -1207,7 +4649,7 @@ function renderMock(uid, act){
   ${body}
   <div class="row" style="margin-top:14px;justify-content:space-between"><div class="row"><button class="btn ghost" id="pv"${st.i ? '' : ' disabled'}>← Trước</button><button class="btn ghost" id="nx"${st.i < total - 1 ? '' : ' disabled'}>Tiếp →</button></div><button class="btn" id="sb">Nộp bài</button></div>
   <p class="note" id="sbn">${missing() ? 'Còn ' + missing() + ' phần chưa làm.' : 'Em đã làm đủ các phần.'}</p></div>`, 'home');
-  if (part === 'Q') bindAudio(uid, act, st);
+  if (part === 'Q') { bindAudio(uid, act, st); const ma = $('#mans'); if (ma) { let tt = null; ma.oninput = () => { const q0 = act.qs[st.i], v = ma.value; st.tx = st.tx || {}; st.tx[st.i] = v; st.a[st.i] = !v.trim() ? null : q0.inp === 'num' ? (checkNum(q0, v) ? 1 : 0) : -1; clearTimeout(tt); tt = setTimeout(() => touch(uid), 1200); }; } }
   const go = j => { st.i = j; touch(uid); renderMock(uid, act); };
   $('#bk').onclick = () => { touch(uid); renderUnit(uid); };
   app.querySelectorAll('[data-j]').forEach(b => b.onclick = () => go(+b.dataset.j));
@@ -1258,6 +4700,14 @@ function renderMock(uid, act){
       else if (words(t) < 5) st.wai = {score:0, feedback_en:'No answer was written.', feedback_vi:'Em chưa viết bài.'};
       else { try { st.wai = await API.gradeWriting(S.name, uid, act.write.task + ' Bullet points: ' + act.write.bullets.join('; ') + '. Length: ' + act.write.words.join('-') + ' words.', t); } catch(e) { st.wai = null; st.wErr = String(e.message || e); } }
     }
+    const items = act.qs.map((q, i) => q.inp === 'text' && (st.tx || {})[i] && st.tx[i].trim() ? shortItem(q, i, st.tx[i]) : null).filter(Boolean);
+    if (items.length) {
+      st.fb = st.fb || {};
+      if (!LIVE) items.forEach(it => { st.a[it.i] = 0; });
+      else { try { const res = await API.gradeShortBatch(S.name, uid, items); (res || []).forEach(r => { const q = act.qs[r.i]; if (!q) return; st.fb[r.i] = r; st.a[r.i] = (+r.score || 0) >= q.marks / 2 ? 1 : 0; }); }
+        catch(e) { st.wErr = (st.wErr ? st.wErr + ' · ' : '') + 'AI chưa chấm được phần tự luận: ' + (e.message || e); } }
+      items.forEach(it => { if (st.a[it.i] === -1) st.a[it.i] = 0; });
+    }
     st.i = 0;
     if (isMixed(act)) { const r = mixedParts(act, st); if (st.best == null || r.total >= st.best) { st.best = r.total; st.ba = st.a.slice(); st.bw = st.wai; st.bs = st.sp.slice(); } }
     complete(uid, act, st); renderResult(uid, act);
@@ -1272,7 +4722,7 @@ function renderWrite(uid, act){
   const st = A(uid, act.id), s = subj(UNITS[uid].s);
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
   <div class="card" style="margin-top:10px"><span class="note">${esc(act.sub)}</span><h3 style="margin:4px 0 8px">${esc(act.task)}</h3><p><b>In your email, you should:</b></p><ul>${act.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-  <p>Write about ${act.words[0]}–${act.words[1]} words.</p>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(act.vi)}</p></details>
+  <p>Write about ${act.words[0]}–${act.words[1]} words.</p>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}${act.link ? `<p><a class="btn navy" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(act.link)}" target="_blank" rel="noopener">Mở đề gốc (PDF)</a></p>` : ''}<details class="pass"><summary>Xem đề tiếng Việt</summary><p>${esc(act.vi)}</p></details>
   <label for="tx" class="note">Bài viết của em (tự lưu nháp)</label><textarea id="tx" spellcheck="false" placeholder="Dear …,">${esc(st.text || '')}</textarea>
   <div class="row" style="justify-content:space-between;margin-top:8px"><span class="note" id="wc"></span><button class="btn" id="sb">Nộp để AI chấm</button></div><div id="fb"></div></div>`, 'home');
   $('#bk').onclick = () => { touch(uid); renderUnit(uid); };
@@ -1301,7 +4751,7 @@ function renderSpeak(uid, act){
     return `<div class="prompt${r ? ' doneP' : ''}" data-i="${i}"><h3>${i + 1}. ${esc(p)}</h3>${res}
     <div class="row" style="margin-top:6px">${canRec ? `<button class="btn navy" data-rec="${i}">${r ? 'Ghi âm lại' : 'Ghi âm'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Tải file ghi âm<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}"></span></div><div data-prev="${i}"></div></div>`; }).join('');
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
-  <div class="card" style="margin-top:10px"><span class="note">Speaking · thẻ chủ đề</span><h3 style="margin:4px 0">${esc(act.card)}</h3>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}<p class="note">Em nói khoảng ${Math.round((act.max || 120) / 60)} phút cho mỗi câu (tối đa). Bấm Ghi âm, nói, bấm Dừng, nghe lại rồi Nộp. Nếu trình duyệt chặn micro, em ghi bằng ứng dụng ghi âm của điện thoại rồi bấm Tải file ghi âm.</p>${items}<div id="fb"></div></div>`, 'home');
+  <div class="card" style="margin-top:10px"><span class="note">Speaking · thẻ chủ đề</span><h3 style="margin:4px 0">${esc(act.card)}</h3>${act.src ? '<p class="note">Nguồn: ' + esc(act.src) + '</p>' : ''}${act.link ? `<p><a class="btn navy" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(act.link)}" target="_blank" rel="noopener">Mở thẻ nói gốc (PDF)</a></p>` : ''}<p class="note">Em nói khoảng ${Math.round((act.max || 120) / 60)} phút cho mỗi câu (tối đa). Bấm Ghi âm, nói, bấm Dừng, nghe lại rồi Nộp. Nếu trình duyệt chặn micro, em ghi bằng ứng dụng ghi âm của điện thoại rồi bấm Tải file ghi âm.</p>${items}<div id="fb"></div></div>`, 'home');
   $('#bk').onclick = () => renderUnit(uid);
   let rec = null, chunks = [], streamRef = null, tmr = null;
   const cleanup = () => { try { if (rec && rec.state !== 'inactive') rec.stop(); } catch(e) {} if (streamRef) streamRef.getTracks().forEach(t => t.stop()); streamRef = null; clearInterval(tmr); };
@@ -1352,7 +4802,7 @@ function practicePool(){
   const weakSet = new Set(); Object.keys(UNITS).forEach(uid => { if (!isOpen(UNITS[uid].w)) return; const tp = topicStats(uid); Object.keys(tp).forEach(k => { if (tp[k][1] >= 3 && tp[k][0] / tp[k][1] < 0.6) weakSet.add(uid + '|' + k); }); });
   Object.keys(UNITS).forEach(uid => { const un = UNITS[uid]; if (!isOpen(un.w)) return; const u = S.units[uid] || {};
     un.acts.forEach(act => { if (!act.qs) return; const st = u[act.id]; const arr = st ? (st.ba || st.a || []) : [];
-      act.qs.forEach((q, i) => { if (q.lk) return; const key = uid + act.id + i; const wrong = arr[i] != null && arr[i] !== q.c;
+      act.qs.forEach((q, i) => { if (q.inp) return; const key = uid + act.id + i; const wrong = arr[i] != null && arr[i] !== q.c;
         if ((wrong || weakSet.has(uid + '|' + q.tp)) && !seen.has(key)) { seen.add(key); pool.push({uid, act, q, i, wrong}); } }); }); });
   return pool;
 }
@@ -1402,16 +4852,16 @@ function renderResult(uid, act){
     body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · 4 kỹ năng · lần ${st.tries}</span><div class="big">${r.total}/10</div><p class="note">Điểm cao nhất: ${st.best}/10 · +${actStars(act, st)} sao</p></div></div>
     <h3 style="margin-top:12px">Theo kỹ năng</h3>${rows}${wHtml}${sHtml}
     <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Làm lại</button></div></div>
-    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${z.k + 1}. ${esc(z.x.t)}</b><small>Em chọn: ${z.a == null ? 'bỏ trống' : esc(z.x.o[z.a])} · Đáp án: ${esc(z.x.o[z.x.c])}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p>${z.x.src ? '<small>Nguồn: ' + esc(z.x.src) + '</small>' : ''}</div>`).join('')}</div>` : ''}`;
+    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${z.k + 1}. ${esc(z.x.t)}</b><small>${ansLine(z.x, z.a, st, z.k)}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p>${z.x.src ? '<small>Nguồn: ' + esc(z.x.src) + '</small>' : ''}</div>`).join('')}</div>` : ''}`;
   } else if (isQ(act)) {
     const n = nQ(act), sc = score(act, st.a);
     const msg = sc >= n * 0.8 ? 'Tuyệt vời! Đảo ' + s.name + ' rực rỡ hẳn lên.' : sc >= n * 0.6 ? 'Làm tốt lắm! Xem lại vài câu sai là vững rồi.' : 'Không sao cả, luyện lại một lần nữa sẽ tiến bộ ngay.';
     const tp = {}; act.qs.forEach((x, k) => { tp[x.tp] = tp[x.tp] || [0, 0]; tp[x.tp][1]++; if (st.a[k] === x.c) tp[x.tp][0]++; });
     const tps = Object.keys(tp).length > 1 ? '<h3 style="margin-top:12px">Theo chủ đề</h3>' + Object.keys(tp).map(k => { const p = Math.round(tp[k][0] / tp[k][1] * 100); return `<div class="topic"><b>${esc(un.topics[k])}</b><em>${tp[k][0]}/${tp[k][1]}</em><div class="bar"><i style="width:${p}%;background:${p < 60 ? 'var(--bad)' : s.col}"></i></div></div>`; }).join('') : '';
     const wrong = act.qs.map((x, k) => ({x, k, a: st.a[k]})).filter(r => r.a !== r.x.c);
-    body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${sc}/${n}</div><p>${msg}</p><p class="note">Điểm cao nhất: ${st.best}/${n} · +${actStars(act, st)} sao</p></div></div>${tps}
+    body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${sc}/${n}</div><p>${msg}</p><p class="note">Điểm cao nhất: ${st.best}/${n} · +${actStars(act, st)} sao</p>${act.qs.some(q => q.marks) ? `<p class="note">Điểm theo thang của đề: ${act.qs.reduce((t, q, k) => t + (q.marks ? +(((st.fb || {})[k] || {}).score || 0) : 0), 0)}/${act.qs.reduce((t, q) => t + (q.marks || 0), 0)}</p>` : ''}${st.wErr ? `<p class="note">${esc(st.wErr)}</p>` : ''}</div></div>${tps}
     <div class="row" style="margin-top:14px"><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button><button class="btn ghost" id="again">Luyện lại</button>${sc < n * 0.6 ? '<button class="btn" data-practice="1">Quiz luyện thêm</button>' : ''}</div></div>
-    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(r => `<div class="review"><b>${r.k + 1}. ${esc(r.x.t)}</b><small>Em chọn: ${r.a == null ? 'bỏ trống' : esc(r.x.o[r.a])} · Đáp án: ${esc(r.x.o[r.x.c])}</small><p class="en">EN · ${esc(r.x.ex[0])}</p><p class="vi">VI · ${esc(r.x.ex[1])}</p>${r.x.src ? '<small>Nguồn: ' + esc(r.x.src) + '</small>' : ''}</div>`).join('')}</div>` : ''}`;
+    ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(r => `<div class="review"><b>${r.k + 1}. ${esc(r.x.t)}</b><small>${ansLine(r.x, r.a, st, r.k)}</small><p class="en">EN · ${esc(r.x.ex[0])}</p><p class="vi">VI · ${esc(r.x.ex[1])}</p>${r.x.src ? '<small>Nguồn: ' + esc(r.x.src) + '</small>' : ''}</div>`).join('')}</div>` : ''}`;
   } else if (act.type === 'write') {
     const r = st.ai;
     body = `<div class="card"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(act.name)} · lần ${st.tries}</span><div class="big">${r ? r.score + '/10' : 'Đã nộp'}</div><p class="note">${r ? 'Nội dung ' + (r.content ?? '–') + ' · Bố cục ' + (r.organisation ?? '–') + ' · Ngôn ngữ ' + (r.language ?? '–') : 'Bản xem thử không chấm AI. Khi chạy trên Google Sheet, AI sẽ chấm và nhận xét song ngữ.'}</p></div></div>
