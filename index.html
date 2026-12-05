@@ -576,7 +576,7 @@ const SUBJ = [
   {id:'eng',  name:'ESL', vi:'Tiếng Anh', code:'0510', col:'#e0484f'},
   {id:'bus',  name:'Business', vi:'Kinh doanh', code:'0264', col:'#2fa45a'}
 ];
-const SAMPLE_NAMES = ['Thomas', 'Jota', 'Tabby', 'Danny', 'Halley', 'Cherry', 'Henry D', 'Henry L', 'Miley', 'Jackie', 'Vivian', 'Owen', 'Simon', 'Ted', 'Victor', 'Vincent'];
+const SAMPLE_NAMES = ['GV Sunny (test)', 'Thomas', 'Jota', 'Tabby', 'Danny', 'Halley', 'Cherry', 'Henry D', 'Henry L', 'Miley', 'Jackie', 'Vivian', 'Owen', 'Simon', 'Ted', 'Victor', 'Vincent'];
 
 /* ================= TIỆN ÍCH ================= */
 const $ = s => document.querySelector(s);
@@ -600,7 +600,8 @@ const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^
 function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const DAY = 864e5;
 const weekStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + (w - 1) * 7 * DAY);
-const isOpen = w => (!LIVE && w === 1) || Date.now() >= weekStart(w).getTime();
+const isTester = n => /\(test\)|^GV\b|giáo viên/i.test(n || '');
+const isOpen = w => (!LIVE && w === 1) || (S && isTester(S.name)) || Date.now() >= weekStart(w).getTime();
 const dmy = d => d.toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'});
 const curWeek = () => Math.max(1, Math.min(TOTAL_WEEKS, Math.floor((Date.now() - weekStart(1)) / (7 * DAY)) + 1));
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -968,7 +969,7 @@ async function renderBoard(){
     rows = SAMPLE_NAMES.filter(n => n !== S.name).slice(0, 6).map((n, i) => ({name:n, week: 96 - i * 13, stars: 210 - i * 24, streak: 6 - i, pct: 80 - i * 10, acc: 85 - i * 6, last: Date.now() - (i + 1) * 5400000}));
   }
   const o = overall();
-  rows = rows.filter(r => r.name !== S.name).concat([{name:S.name, week: weekStars(curWeek()), stars: totalStars(), streak: streak(), pct: o.pct, acc: o.acc, last: Date.now(), me: true}]).sort((a, b) => b.week - a.week || b.stars - a.stars);
+  rows = rows.filter(r => r.name !== S.name && !isTester(r.name)).concat([{name:S.name, week: weekStars(curWeek()), stars: totalStars(), streak: streak(), pct: o.pct, acc: o.acc, last: Date.now(), me: true}]).sort((a, b) => b.week - a.week || b.stars - a.stars);
   const subs = ['math', 'sci', 'eng', 'bus'], num = v => v === '' || v == null || isNaN(+v) ? '—' : Math.round(+v) + '%';
   const main = `<h2>Bảng xếp hạng tuần ${curWeek()}</h2>${note}
   <div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Em đã học<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Độ chính xác<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Sao tuần<b>${weekStars(curWeek())}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Chuỗi ngày<b>${streak()}</b></div></div>
