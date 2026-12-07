@@ -3926,11 +3926,13 @@ const subj = id => SUBJ.find(s => s.id === id);
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed || qq.inp) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const DAY = 864e5;
-const weekStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + (w - 1) * 7 * DAY);
+const BREAKS = [[2, 2]];   // [tuần bắt đầu sau kỳ nghỉ, số tuần nghỉ] · nghỉ thi cuối kỳ 7–20/12/2026, Tuần 2 mở 21/12
+const weekStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + ((w - 1) + BREAKS.reduce((n, [from, k]) => n + (w >= from ? k : 0), 0)) * 7 * DAY);
 const isTester = n => /\(test\)|^GV\b|giáo viên/i.test(n || '');
 const isOpen = w => (!LIVE && w === 1) || (S && isTester(S.name)) || Date.now() >= weekStart(w).getTime();
 const dmy = d => d.toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'});
-const curWeek = () => Math.max(1, Math.min(TOTAL_WEEKS, Math.floor((Date.now() - weekStart(1)) / (7 * DAY)) + 1));
+const curWeek = () => { let w = 1; for (let k = 2; k <= TOTAL_WEEKS; k++) if (Date.now() >= weekStart(k).getTime()) w = k; return w; };
+const onBreak = () => { const w = curWeek(); return w < TOTAL_WEEKS && Date.now() >= weekStart(w).getTime() + 7 * DAY; };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 const blobToB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(b); });
@@ -4259,7 +4261,7 @@ function renderHome(){
   shell(`<div class="banner"><span class="cls">${CLASS}</span><b>IGCSE Learning Arena</b></div>
   <div class="scene">${SCENE}${plates}</div><div class="isles">${isles}</div>
   <div class="path" id="path">${nodes}</div>
-  <div class="bottom"><div class="panel"><h3>Thử thách tuần ${w}</h3><p class="note">Bấm vào một đảo để bắt đầu. Mỗi môn mỗi tuần khoảng 45–60 phút: 1 mini-game 5 phút, bài luyện và bài làm đề.</p><div class="dtx"><b>Lưu ý:</b> Phần trăm <b>“Em đã học”</b> được lấy làm <b>điểm thường xuyên</b>: trung bình 4 tuần học = 1 cột điểm thường xuyên cho cả 4 môn. Hãy học đều mỗi tuần nhé!</div><div class="counts">${counts}</div></div>
+  <div class="bottom"><div class="panel"><h3>Thử thách tuần ${w}</h3>${onBreak() ? '<div class="dtx"><b>Nghỉ ôn thi cuối kỳ.</b> Tuần ' + (curWeek() + 1) + ' mở ngày ' + dmy(weekStart(curWeek() + 1)) + '. Trong lúc chờ, em có thể làm lại Tuần ' + curWeek() + ' để tăng % đã học.</div>' : ''}<p class="note">Bấm vào một đảo để bắt đầu. Mỗi môn mỗi tuần khoảng 45–60 phút: 1 mini-game 5 phút, bài luyện và bài làm đề.</p><div class="dtx"><b>Lưu ý:</b> Phần trăm <b>“Em đã học”</b> được lấy làm <b>điểm thường xuyên</b>: trung bình 4 tuần học = 1 cột điểm thường xuyên cho cả 4 môn. Hãy học đều mỗi tuần nhé!</div><div class="counts">${counts}</div></div>
   <div class="panel"><h3>Rương tuần</h3><div class="reward">${CHEST}<div style="flex:1"><div class="meter"><i style="width:${Math.min(100, ws / WEEK_GOAL * 100)}%"></i><em>${Math.min(ws, WEEK_GOAL)} / ${WEEK_GOAL} sao</em></div>
   <p class="note">${claimed ? 'Đã mở rương tuần này!' : ws >= WEEK_GOAL ? 'Đủ sao rồi, mở rương thôi!' : 'Gom ' + WEEK_GOAL + ' sao trong tuần để mở rương.'}</p>${!claimed && ws >= WEEK_GOAL ? '<button class="btn" id="claim">Mở rương</button>' : ''}</div></div></div></div>`, 'home');
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => goUnit(b.dataset.s, w));
