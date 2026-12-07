@@ -189,6 +189,26 @@ body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
  body.dockmin #pdfdock{height:auto}
  body.docked .layout{padding-bottom:66vh}body.docked.dockmin .layout{padding-bottom:150px}}
 @media(max-width:860px){#pdfdock{bottom:74px;height:56vh}body.docked .layout{padding-bottom:62vh}body.docked.dockmin .layout{padding-bottom:200px}}
+.dtx{background:#fff4d6;border:2px solid #f6c445;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;color:#5a4300}
+.arc-hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 3px 0 #0001;font-size:15px}
+.arc-hud #hT{font-size:20px;color:var(--navy);min-width:52px}.arc-hud #hT.low{color:#e53935;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.arc-hud .btn.sm{min-height:36px;padding:4px 10px;margin-left:auto}
+.chase{display:inline-block;width:120px;height:12px;border-radius:8px;background:#ffcdd2;vertical-align:middle;overflow:hidden}.chase i{display:block;height:100%;background:linear-gradient(90deg,#e53935,#66bb6a)}
+.arc-q{background:#fff;border-radius:16px;padding:10px 14px;margin-top:10px;min-height:60px}.arc-q .qt{font-size:17px;margin-bottom:6px}
+.arc-opts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}.arc-opts span{padding:3px 8px;border-radius:10px;background:#f2f4fa}
+.arc-opts span.ok,.arc-q .opt.ok{background:#c8f2d4}.arc-opts span.no,.arc-q .opt.no{background:#ffd6d6}.arc-opts span.dim{opacity:.45}
+.arc-q .opt b{display:inline-block;min-width:22px}
+.stage.arc{height:min(62vh,460px);background:#222;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage.arc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.arc-msg{position:absolute;left:50%;top:14px;transform:translate(-50%,-20px);opacity:0;transition:.25s;padding:6px 16px;border-radius:20px;font-weight:900;color:#fff;pointer-events:none;white-space:nowrap}
+.arc-msg.show{opacity:1;transform:translate(-50%,0)}.arc-msg.ok{background:#2e9e55}.arc-msg.no{background:#d93636}
+.arc-shop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.arc-shop button{font:inherit;border:3px solid #2e7d32;background:#fff;border-radius:14px;padding:6px 12px;min-height:48px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}
+.arc-shop button.on{background:#c8e6c9}.arc-shop button:disabled{opacity:.45;cursor:not-allowed}.arc-shop small{color:#6b5}
+.arc-pad{display:flex;justify-content:center;gap:10px;margin-top:8px}.arc-pad button{width:64px;height:52px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-size:22px;touch-action:manipulation}
+@media(min-width:1025px){.arc-pad{display:none}}
+@media(max-width:860px){body.playing header.hud,body.playing nav.side{display:none!important}body.playing .layout{padding-bottom:12px!important}.stage.arc.garden{height:44vh}.arc-q .opts{grid-template-columns:1fr 1fr;gap:6px}.arc-q .opt{font-size:13px;padding:6px 8px;min-height:44px}}
+@media(max-width:600px){.stage.arc{height:58vh}.arc-q .qt{font-size:15px}.arc-opts{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -215,7 +235,7 @@ const EXAMS = {
 const PLAN = {
  math: [
   ['Number I','Phân số, phần trăm, dạng chuẩn, làm tròn & cận'],
-  ['Mô phỏng 0580 P2 · Feb/Mar 2021 (nửa đề)','Câu 1–17 theo format 2027, không máy tính: tỉ lệ, thống kê, ước lượng, phân số, dãy số, hình tròn'],
+  ['Mô phỏng 0580 P2 · Feb/Mar 2021 (nửa đề)','Mini-game Chém trái cây · luyện câu 12–17 · mock câu 1–11 (30 phút, không máy tính)'],
   ['Algebra I','Khai triển, phân tích nhân tử, hệ phương trình'],
   ['Algebra II','Phương trình bậc hai, bất phương trình'],
   ['Algebra III','Dãy số, hàm số (hợp, ngược), biến thiên'],
@@ -240,7 +260,7 @@ const PLAN = {
   ['Final mock II','Thi thử bấm giờ, chốt kiến thức']],
  sci: [
   ['Cells · States of matter · Motion','Sinh: đặc điểm sống & tế bào · Hoá: trạng thái chất · Lí: chuyển động'],
-  ['Mô phỏng 0654 P2 · Feb/Mar 2021 (nửa đề)','Câu 1–20 trắc nghiệm: Sinh học và Hoá học'],
+  ['Mô phỏng 0654 P2 · Feb/Mar 2021 (nửa đề)','Mini-game Vườn chống zombie · luyện câu 1–20 · mock 23 phút'],
   ['Enzymes · Moles · Forces','Sinh: phân tử sinh học & enzyme · Hoá: hoá học lượng (mol) · Lí: lực, động lượng'],
   ['Photosynthesis · Electrolysis · Energy','Sinh: dinh dưỡng thực vật · Hoá: điện phân · Lí: năng lượng, công, công suất'],
   ['Human nutrition · Energetics · Pressure','Sinh: dinh dưỡng người · Hoá: năng lượng hoá học · Lí: áp suất & mô hình động học'],
@@ -265,7 +285,7 @@ const PLAN = {
   ['Final mock II','Thi thử bấm giờ']],
  eng: [
   ['4 kỹ năng · tuần 1','Reading Ex 2 Matching · Listening Ex 1 Đoạn ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
-  ['Mô phỏng 0510 · Feb/Mar 2021','Reading Ex 1–2 · Listening Ex 1 · Writing Ex 5 (email) · Speaking · xếp theo format 2027'],
+  ['Mô phỏng 0510 · Feb/Mar 2021','Mini-game Chạy tàu điện · Reading Ex 1–2 · Listening Ex 1 · Writing Ex 5 · Speaking (không có mock)'],
   ['4 kỹ năng · tuần 3','Reading Ex 4 Multiple choice · Listening Ex 3 Bài nói · Writing Ex 5 Email · Speaking thẻ nói'],
   ['4 kỹ năng · tuần 4','Reading Ex 1 Short answers · Listening Ex 4 Ghép người nói · Writing Ex 6 Article/Review · Speaking thẻ nói'],
   ['4 kỹ năng · tuần 5','Reading Ex 2 Matching · Listening Ex 5 Phỏng vấn · Writing Ex 5 Email · Speaking thẻ nói'],
@@ -290,7 +310,7 @@ const PLAN = {
   ['Full mock 2','Đề mô phỏng đủ 4 kỹ năng, bấm giờ']],
  bus: [
   ['Business activity','Nhu cầu, khan hiếm, chi phí cơ hội, chuyên môn hoá, giá trị gia tăng, các khu vực kinh tế'],
-  ['Mô phỏng 0450 P1 · Feb/Mar 2021 (nửa đề)','Câu 1–2: định nghĩa, outline, explain, đánh giá · AI chấm theo thang điểm'],
+  ['Mô phỏng 0450 P1 · Feb/Mar 2021 (nửa đề)','Mini-game Thoát khỏi khỉ đột · luyện câu 1 · mock câu 2 (25 phút) · AI chấm'],
   ['Objectives & stakeholders','Mục tiêu doanh nghiệp, các bên liên quan'],
   ['Motivation & organisation','Động lực (Maslow, Herzberg, Taylor), cơ cấu tổ chức, quản lí'],
   ['Recruitment & communication','Tuyển dụng, đào tạo, giao tiếp nội bộ'],
@@ -389,24 +409,22 @@ ADD({
 },
 "acts": [
 {
-"id": "g1",
-"type": "farm",
-"name": "Vườn Paper 2 · phần 1",
-"sub": "Câu 1–5 · mô phỏng 0580/22 Feb/Mar 2021 · gõ đáp số",
+"id": "arc",
+"type": "arcade",
+"game": "ninja",
+"name": "Mini-game: Chém trái cây",
+"sub": "Ôn nhanh 18 câu của đề tuần này",
 "qs": [
 {
-"t": "1(a) A shape is made from a square with an identical isosceles triangle attached to the outside of each of its four sides. Write down the order of rotational symmetry of the shape. [1]",
+"t": "Order of rotational symmetry of a square with an identical triangle on each side?",
 "o": [
-"✗",
-"✓"
+"4",
+"2",
+"8",
+"1"
 ],
-"c": 1,
+"c": 0,
 "tp": "G",
-"inp": "num",
-"ans": [
-"4"
-],
-"show": "4",
 "ex": [
 "The shape looks the same 4 times in one full turn (every 90°).",
 "Hình trùng khớp với chính nó 4 lần khi quay một vòng (mỗi 90°)."
@@ -414,18 +432,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 1(a) · format 2027 (không máy tính)"
 },
 {
-"t": "1(b) How many lines of symmetry does the shape in part (a) have? [2]",
+"t": "How many lines of symmetry does that shape have?",
 "o": [
-"✗",
-"✓"
+"4",
+"2",
+"8",
+"0"
 ],
-"c": 1,
+"c": 0,
 "tp": "G",
-"inp": "num",
-"ans": [
-"4"
-],
-"show": "4",
 "ex": [
 "2 lines through opposite triangles (vertical, horizontal) + 2 diagonals of the square = 4.",
 "2 đường qua các tam giác đối nhau (dọc, ngang) + 2 đường chéo hình vuông = 4."
@@ -433,18 +448,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 1(b) · format 2027 (không máy tính)"
 },
 {
-"t": "2 Lena and Tomas share $84 in the ratio 5 : 7. Calculate the amount Lena receives. [1 of 2]",
+"t": "Share $84 in the ratio 5 : 7. The smaller share is…",
 "o": [
-"✗",
-"✓"
+"$35",
+"$49",
+"$42",
+"$12"
 ],
-"c": 1,
+"c": 0,
 "tp": "N",
-"inp": "num",
-"ans": [
-"35"
-],
-"show": "$35",
 "ex": [
 "84 ÷ (5 + 7) = 7 per part. Lena: 5 × 7 = 35.",
 "84 ÷ (5 + 7) = 7 mỗi phần. Lena: 5 × 7 = 35."
@@ -452,56 +464,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 2 · format 2027 (không máy tính)"
 },
 {
-"t": "2 (continued) Calculate the amount Tomas receives. [1 of 2]",
+"t": "Median of 16, 17, 18, 21, 22, 25, 25, 26, 27, 28, 33, 34, 37, 39?",
 "o": [
-"✗",
-"✓"
+"25.5",
+"25",
+"26",
+"27"
 ],
-"c": 1,
-"tp": "N",
-"inp": "num",
-"ans": [
-"49"
-],
-"show": "$49",
-"ex": [
-"7 × 7 = 49. Check: 35 + 49 = 84.",
-"7 × 7 = 49. Kiểm tra: 35 + 49 = 84."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 2 · format 2027 (không máy tính)"
-},
-{
-"t": "3(a) The number of customers at a café is recorded for 14 days: 16, 21, 27, 18, 33, 39, 25, 17, 22, 25, 28, 34, 37, 26. In a stem-and-leaf diagram (key 1 | 6 = 16 customers), how many leaves are on the stem 2? [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
+"c": 0,
 "tp": "P",
-"inp": "num",
-"ans": [
-"7"
-],
-"show": "7",
-"ex": [
-"Values in the 20s: 21, 22, 25, 25, 26, 27, 28 → 7 leaves: 1 2 5 5 6 7 8.",
-"Các giá trị hàng chục 2: 21, 22, 25, 25, 26, 27, 28 → 7 lá: 1 2 5 5 6 7 8."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 3(a) · format 2027 (không máy tính)"
-},
-{
-"t": "3(b) Find the median number of customers. [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"inp": "num",
-"ans": [
-"25.5"
-],
-"show": "25.5",
 "ex": [
 "Ordered list: the 7th and 8th values are 25 and 26 → median = 25.5.",
 "Xếp tăng dần: giá trị thứ 7 và 8 là 25 và 26 → trung vị = 25.5."
@@ -509,18 +480,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 3(b) · format 2027 (không máy tính)"
 },
 {
-"t": "4 By writing each number correct to 1 significant figure, estimate the value of (38.6 × 5.21) ÷ 0.487. [2]",
+"t": "Estimate (38.6 × 5.21) ÷ 0.487 using 1 significant figure.",
 "o": [
-"✗",
-"✓"
+"400",
+"200",
+"40",
+"4000"
 ],
-"c": 1,
+"c": 0,
 "tp": "N",
-"inp": "num",
-"ans": [
-"400"
-],
-"show": "400",
 "ex": [
 "40 × 5 ÷ 0.5 = 200 ÷ 0.5 = 400.",
 "40 × 5 ÷ 0.5 = 200 ÷ 0.5 = 400."
@@ -528,47 +496,31 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 4 · format 2027 (không máy tính)"
 },
 {
-"t": "5 At a beach café, the number of hot chocolates sold goes down as the number of hours of sunshine goes up. What type of correlation does this show? [1]",
+"t": "Hot chocolate sales fall as hours of sunshine rise. Correlation?",
 "o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"inp": "num",
-"ans": [
 "negative",
-"negativecorrelation",
-"negative correlation"
+"positive",
+"no correlation",
+"zero"
 ],
-"show": "negative",
+"c": 0,
+"tp": "P",
 "ex": [
 "One variable goes up while the other goes down → negative correlation.",
 "Một đại lượng tăng thì đại lượng kia giảm → tương quan âm (negative)."
 ],
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 5 · format 2027 (không máy tính)"
-}
-]
 },
 {
-"id": "g2",
-"type": "farm",
-"name": "Vườn Paper 2 · phần 2",
-"sub": "Câu 6–11 · không máy tính · gõ đáp số",
-"qs": [
-{
-"t": "6 Mira spends 3/8 of her weekly earnings on a pair of shoes costing $67.50. Calculate her weekly earnings. [2]",
+"t": "3/8 of Mira's weekly pay is $67.50. Her weekly pay is…",
 "o": [
-"✗",
-"✓"
+"$180",
+"$25.31",
+"$202.50",
+"$135"
 ],
-"c": 1,
+"c": 0,
 "tp": "N",
-"inp": "num",
-"ans": [
-"180"
-],
-"show": "$180",
 "ex": [
 "1/8 = 67.50 ÷ 3 = 22.50, so 8/8 = 180.",
 "1/8 = 67.50 ÷ 3 = 22.50, nên cả tuần = 8 × 22.50 = 180."
@@ -576,18 +528,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 6 · format 2027 (không máy tính)"
 },
 {
-"t": "7 Without using a calculator, work out 2 1/4 × 1 5/9. Give your answer as a mixed number in its simplest form (type e.g. 3 1/2). [3]",
+"t": "2 1/4 × 1 5/9 = ?",
 "o": [
-"✗",
-"✓"
+"3 1/2",
+"2 5/36",
+"3 1/4",
+"2 1/2"
 ],
-"c": 1,
+"c": 0,
 "tp": "N",
-"inp": "num",
-"ans": [
-"3 1/2"
-],
-"show": "3 1/2",
 "ex": [
 "9/4 × 14/9 = 14/4 = 7/2 = 3 1/2.",
 "9/4 × 14/9 = 14/4 = 7/2 = 3 1/2 (hỗn số)."
@@ -595,19 +544,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 7 · format 2027 (không máy tính)"
 },
 {
-"t": "8 Write the recurring decimal 0.454545… (0.4̇5̇) as a fraction. [1]",
+"t": "0.454545… as a fraction?",
 "o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "N",
-"inp": "num",
-"ans": [
 "5/11",
-"45/99"
+"9/20",
+"45/100",
+"4/9"
 ],
-"show": "5/11",
+"c": 0,
+"tp": "N",
 "ex": [
 "x = 0.4545…, 100x = 45.4545…, 99x = 45 → x = 45/99 = 5/11.",
 "x = 0.4545…, 100x = 45.4545…, 99x = 45 → x = 45/99 = 5/11."
@@ -615,19 +560,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 8 · format 2027 (không máy tính)"
 },
 {
-"t": "9 Work out (4.2 × 10^5) + (3.6 × 10^4). Give your answer in standard form (type e.g. 4.1×10^5). [1]",
+"t": "(4.2 × 10⁵) + (3.6 × 10⁴) = ?",
 "o": [
-"✗",
-"✓"
+"4.56 × 10⁵",
+"7.8 × 10⁵",
+"7.8 × 10⁹",
+"4.56 × 10⁴"
 ],
-"c": 1,
+"c": 0,
 "tp": "N",
-"inp": "num",
-"ans": [
-"4.56×10^5",
-"4.56x10^5"
-],
-"show": "4.56 × 10^5",
 "ex": [
 "420 000 + 36 000 = 456 000 = 4.56 × 10^5.",
 "420 000 + 36 000 = 456 000 = 4.56 × 10^5."
@@ -635,18 +576,15 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 9 · format 2027 (không máy tính)"
 },
 {
-"t": "10 P, Q and R form an equilateral triangle. R is to the south of the line PQ. The bearing of Q from P is 072°. Work out the bearing of P from R. [2]",
+"t": "Equilateral PQR, R south of PQ, bearing of Q from P is 072°. Bearing of P from R?",
 "o": [
-"✗",
-"✓"
+"312°",
+"132°",
+"252°",
+"192°"
 ],
-"c": 1,
+"c": 0,
 "tp": "G",
-"inp": "num",
-"ans": [
-"312"
-],
-"show": "312°",
 "ex": [
 "Bearing of R from P = 072 + 60 = 132°. Back bearing = 132 + 180 = 312°.",
 "Phương vị của R từ P = 072 + 60 = 132°. Phương vị ngược = 132 + 180 = 312°."
@@ -654,31 +592,124 @@ ADD({
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 10 · format 2027 (không máy tính)"
 },
 {
-"t": "11 Find the highest common factor (HCF) of 48 and 120. [2]",
+"t": "HCF of 48 and 120?",
 "o": [
-"✗",
-"✓"
+"24",
+"12",
+"240",
+"6"
 ],
-"c": 1,
+"c": 0,
 "tp": "N",
-"inp": "num",
-"ans": [
-"24"
-],
-"show": "24",
 "ex": [
 "48 = 2⁴ × 3, 120 = 2³ × 3 × 5 → HCF = 2³ × 3 = 24.",
 "48 = 2⁴ × 3, 120 = 2³ × 3 × 5 → ƯCLN = 2³ × 3 = 24."
 ],
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 11 · format 2027 (không máy tính)"
+},
+{
+"t": "Area: quarter-circle radius 6 cm + right triangle with legs 6 cm and 8 cm?",
+"o": [
+"9π + 24",
+"36π + 24",
+"9π + 48",
+"6π + 24"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"Quarter-circle: ¼ × π × 6² = 9π. Triangle: ½ × 6 × 8 = 24.",
+"Phần tư hình tròn: ¼ × π × 6² = 9π. Tam giác: ½ × 6 × 8 = 24."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 12 · format 2027 (không máy tính)"
+},
+{
+"t": "2000 frogs decrease by 10% a year. After 2 years?",
+"o": [
+"1620",
+"1600",
+"1800",
+"1640"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"2000 × 0.9 × 0.9 = 2000 × 0.81 = 1620.",
+"2000 × 0.9 × 0.9 = 2000 × 0.81 = 1620."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 13 · format 2027 (không máy tính)"
+},
+{
+"t": "Next two terms: 31, 25, 19, 13, …",
+"o": [
+"7, 1",
+"7, 2",
+"6, 0",
+"9, 5"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"Subtract 6 each time: 13 − 6 = 7, 7 − 6 = 1.",
+"Mỗi lần trừ 6: 13 − 6 = 7, 7 − 6 = 1."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 14(a) · format 2027 (không máy tính)"
+},
+{
+"t": "nth term of 6, 9, 14, 21, 30?",
+"o": [
+"n² + 5",
+"3n + 3",
+"n² + 3",
+"2n² + 4"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"Differences 3, 5, 7, 9 → second difference 2 → n². n²: 1, 4, 9, … so add 5.",
+"Hiệu 3, 5, 7, 9 → hiệu bậc hai bằng 2 → n². Dãy n² là 1, 4, 9… nên cộng 5."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 14(b) · format 2027 (không máy tính)"
+},
+{
+"t": "Tangent ET, angle FET = 52°, angle FEG = 30°. Angle EFG?",
+"o": [
+"98°",
+"52°",
+"30°",
+"82°"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"Alternate segment theorem: angle EGF = angle FET = 52°. Angle EFG = 180 − 52 − 30 = 98°.",
+"Định lý góc tạo bởi tiếp tuyến và dây cung: góc EGF = góc FET = 52°. Góc EFG = 180 − 52 − 30 = 98°."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 15 · format 2027 (không máy tính)"
+},
+{
+"t": "Pencils 2,3,4,5,6 with frequencies 3, x, 8, 6, 3 and mean 4. x = ?",
+"o": [
+"6",
+"5",
+"8",
+"4"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Σfx = 6 + 3x + 32 + 30 + 18 = 86 + 3x; Σf = 20 + x. 4(20 + x) = 86 + 3x → x = 6.",
+"Σfx = 86 + 3x; Σf = 20 + x. 4(20 + x) = 86 + 3x → x = 6."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 17 · format 2027 (không máy tính)"
 }
 ]
 },
 {
-"id": "g3",
+"id": "g1",
 "type": "farm",
-"name": "Vườn Paper 2 · phần 3",
-"sub": "Câu 12–17 · gõ đáp số",
+"name": "Vườn Paper 2 · câu 12–17",
+"sub": "Gõ đáp số · có giải thích từng câu",
 "qs": [
 {
 "t": "12 A shape is made from a quarter-circle OAB with radius 6 cm and a right-angled triangle OBC, where OB = 6 cm, OC = 8 cm and angle BOC = 90°. Find the area of the shape. Give your answer in terms of π (type e.g. 4π + 10). [3]",
@@ -819,9 +850,9 @@ ADD({
 {
 "id": "mock",
 "type": "mock",
-"name": "Mock nửa đề Paper 2",
-"sub": "Câu 1–17 · 21 ý · 60 phút · không máy tính",
-"mins": 60,
+"name": "Mock Paper 2 · câu 1–11",
+"sub": "14 ý · 30 phút · không máy tính",
+"mins": 30,
 "qs": [
 {
 "t": "1(a) A shape is made from a square with an identical isosceles triangle attached to the outside of each of its four sides. Write down the order of rotational symmetry of the shape. [1]",
@@ -1092,140 +1123,6 @@ ADD({
 "48 = 2⁴ × 3, 120 = 2³ × 3 × 5 → ƯCLN = 2³ × 3 = 24."
 ],
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 11 · format 2027 (không máy tính)"
-},
-{
-"t": "12 A shape is made from a quarter-circle OAB with radius 6 cm and a right-angled triangle OBC, where OB = 6 cm, OC = 8 cm and angle BOC = 90°. Find the area of the shape. Give your answer in terms of π (type e.g. 4π + 10). [3]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "G",
-"inp": "num",
-"ans": [
-"9π+24",
-"24+9π"
-],
-"show": "9π + 24 cm²",
-"ex": [
-"Quarter-circle: ¼ × π × 6² = 9π. Triangle: ½ × 6 × 8 = 24.",
-"Phần tư hình tròn: ¼ × π × 6² = 9π. Tam giác: ½ × 6 × 8 = 24."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 12 · format 2027 (không máy tính)"
-},
-{
-"t": "13 The population of a species of frog decreases by 10% each year. At the end of 2022 the population was 2000. Calculate the population at the end of 2024. [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "N",
-"inp": "num",
-"ans": [
-"1620"
-],
-"show": "1620",
-"ex": [
-"2000 × 0.9 × 0.9 = 2000 × 0.81 = 1620.",
-"2000 × 0.9 × 0.9 = 2000 × 0.81 = 1620."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 13 · format 2027 (không máy tính)"
-},
-{
-"t": "14(a) The first four terms of a sequence are 31, 25, 19, 13. Write down the next two terms (type e.g. 4, 2). [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "A",
-"inp": "num",
-"ans": [
-"7,1",
-"7and1"
-],
-"show": "7, 1",
-"ex": [
-"Subtract 6 each time: 13 − 6 = 7, 7 − 6 = 1.",
-"Mỗi lần trừ 6: 13 − 6 = 7, 7 − 6 = 1."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 14(a) · format 2027 (không máy tính)"
-},
-{
-"t": "14(b) The first five terms of another sequence are 6, 9, 14, 21, 30. Find the nth term (type e.g. n^2+1). [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "A",
-"inp": "num",
-"ans": [
-"n^2+5",
-"5+n^2"
-],
-"show": "n² + 5",
-"ex": [
-"Differences 3, 5, 7, 9 → second difference 2 → n². n²: 1, 4, 9, … so add 5.",
-"Hiệu 3, 5, 7, 9 → hiệu bậc hai bằng 2 → n². Dãy n² là 1, 4, 9… nên cộng 5."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 14(b) · format 2027 (không máy tính)"
-},
-{
-"t": "15 E, F and G lie on a circle. ET is a tangent to the circle at E. G lies on the major arc EF. Angle FET = 52° and angle FEG = 30°. Find angle EFG. [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "G",
-"inp": "num",
-"ans": [
-"98"
-],
-"show": "98°",
-"ex": [
-"Alternate segment theorem: angle EGF = angle FET = 52°. Angle EFG = 180 − 52 − 30 = 98°.",
-"Định lý góc tạo bởi tiếp tuyến và dây cung: góc EGF = góc FET = 52°. Góc EFG = 180 − 52 − 30 = 98°."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 15 · format 2027 (không máy tính)"
-},
-{
-"t": "16 The region R satisfies y ≥ 1, x + y ≤ 4 and y ≤ 2x. Which point lies in region R? [5 in the real paper: draw 3 lines and shade]",
-"o": [
-"(0.2, 1)",
-"(2, 1)",
-"(1, 3.5)",
-"(3, 2)"
-],
-"c": 1,
-"tp": "A",
-"ex": [
-"(2, 1): 1 ≥ 1 ✓, 2 + 1 = 3 ≤ 4 ✓, 1 ≤ 4 ✓. (0.2, 1) fails y ≤ 2x; (1, 3.5) and (3, 2) fail x + y ≤ 4.",
-"(2, 1) thoả cả 3 bất phương trình. (0.2, 1) sai y ≤ 2x; (1, 3.5) và (3, 2) sai x + y ≤ 4."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 16 · format 2027 (không máy tính)",
-"fixed": true
-},
-{
-"t": "17 The table shows the number of pencils in students' pencil cases: 2 pencils – frequency 3; 3 – x; 4 – 8; 5 – 6; 6 – 3. The mean number of pencils is 4. Calculate x. [3]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"inp": "num",
-"ans": [
-"6"
-],
-"show": "6",
-"ex": [
-"Σfx = 6 + 3x + 32 + 30 + 18 = 86 + 3x; Σf = 20 + x. 4(20 + x) = 86 + 3x → x = 6.",
-"Σfx = 86 + 3x; Σf = 20 + x. 4(20 + x) = 86 + 3x → x = 6."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 17 · format 2027 (không máy tính)"
 }
 ]
 }
@@ -1305,10 +1202,11 @@ ADD({
 },
 "acts": [
 {
-"id": "g1",
-"type": "farm",
-"name": "Vườn Paper 2 · câu 1–7",
-"sub": "Mô phỏng 0654/22 Feb/Mar 2021 · trắc nghiệm",
+"id": "arc",
+"type": "arcade",
+"game": "garden",
+"name": "Mini-game: Vườn chống zombie",
+"sub": "Trả lời 20 câu của đề tuần này để có năng lượng",
 "qs": [
 {
 "t": "1 Which statement describes excretion?",
@@ -1422,15 +1320,7 @@ ADD({
 ],
 "src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 7 · format 2027",
 "fixed": true
-}
-]
 },
-{
-"id": "g2",
-"type": "stones",
-"name": "Suối Paper 2 · câu 8–14",
-"sub": "Mô phỏng 0654/22 Feb/Mar 2021",
-"qs": [
 {
 "t": "8 A table shows breathing during exercise. 3 km/h: 14 breaths per minute, 1.0 dm³ per breath. 6 km/h: 20 breaths per minute, 1.5 dm³ per breath. 9 km/h: 26 breaths per minute, 2.5 dm³ per breath. What volume of air is breathed per minute at 6 km/h?",
 "o": [
@@ -1547,15 +1437,354 @@ ADD({
 "Chưng cất làm nước bay hơi rồi ngưng tụ lại nên thu được nước. Cô cạn chỉ giữ muối."
 ],
 "src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 14 · format 2027"
+},
+{
+"t": "15 Atom W has 6 protons and 6 neutrons. Atom X has 6 protons and 8 neutrons. Atom Y has 7 protons and 7 neutrons. Atom Z has 8 protons and 8 neutrons. Which two atoms have the same chemical properties?",
+"o": [
+"W and X",
+"W and Y",
+"X and Y",
+"Y and Z"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Same proton number → same element and electron arrangement → same chemical properties (isotopes).",
+"Cùng số proton → cùng nguyên tố, cùng cấu hình electron → cùng tính chất hoá học (đồng vị)."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 15 · format 2027",
+"fixed": true
+},
+{
+"t": "16 What is the mass of hydrogen in 36 g of water, H₂O? (Ar: H = 1, O = 16)",
+"o": [
+"2 g",
+"4 g",
+"18 g",
+"32 g"
+],
+"c": 1,
+"tp": "C",
+"ex": [
+"Mr H₂O = 18; hydrogen is 2/18 of the mass. 36 × 2/18 = 4 g.",
+"Mr H₂O = 18; hydro chiếm 2/18 khối lượng. 36 × 2/18 = 4 g."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 16 · format 2027",
+"fixed": true
+},
+{
+"t": "17 Molten zinc chloride is electrolysed. Which equation shows the reaction at the anode?",
+"o": [
+"2Cl⁻ → Cl₂ + 2e⁻",
+"Cl₂ + 2e⁻ → 2Cl⁻",
+"Zn²⁺ → Zn + 2e⁻",
+"Zn²⁺ + 2e⁻ → Zn"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Anions go to the anode and lose electrons (oxidation): chloride ions form chlorine gas.",
+"Anion về cực dương và nhường electron: ion clorua tạo khí clo."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 17 · format 2027"
+},
+{
+"t": "18 Hydrogen reacts with chlorine, bromine and iodine. For each reaction the products have less energy than the reactants. Complete: the reactions are ___ (1); the least reactive of these halogens is ___ (2); its energy change is the ___ (3).",
+"o": [
+"(1) endothermic (2) chlorine (3) smallest",
+"(1) endothermic (2) iodine (3) largest",
+"(1) exothermic (2) chlorine (3) largest",
+"(1) exothermic (2) iodine (3) smallest"
+],
+"c": 3,
+"tp": "C",
+"ex": [
+"Products lower in energy → exothermic. Reactivity falls down Group VII, so iodine is least reactive and releases the least energy.",
+"Sản phẩm có năng lượng thấp hơn → toả nhiệt. Độ hoạt động giảm dần trong nhóm VII nên iot kém nhất, toả ít năng lượng nhất."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 18 · format 2027",
+"fixed": true
+},
+{
+"t": "19 In which equation is the substance in [brackets] acting as a reducing agent?",
+"o": [
+"[CuO] + H₂ → Cu + H₂O",
+"CuSO₄ + [Mg] → MgSO₄ + Cu",
+"H₂ + [Cl₂] → 2HCl",
+"[ZnO] + C → Zn + CO"
+],
+"c": 1,
+"tp": "C",
+"ex": [
+"Mg loses electrons (Mg → Mg²⁺) and reduces Cu²⁺ to Cu, so Mg is the reducing agent. The others in brackets are oxidising agents.",
+"Mg nhường electron, khử Cu²⁺ thành Cu → Mg là chất khử. Các chất trong ngoặc còn lại là chất oxi hoá."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 19 · format 2027",
+"fixed": true
+},
+{
+"t": "20 An indigestion tablet contains calcium carbonate 500 mg, magnesium hydroxide 100 mg, sodium hydrogencarbonate 50 mg and sodium chloride 10 mg. Which substance does not neutralise stomach acid?",
+"o": [
+"calcium carbonate",
+"magnesium hydroxide",
+"sodium hydrogencarbonate",
+"sodium chloride"
+],
+"c": 3,
+"tp": "C",
+"ex": [
+"Carbonates, hydrogencarbonates and hydroxides are bases; sodium chloride is a neutral salt.",
+"Cacbonat, hiđrocacbonat và hiđroxit là bazơ; natri clorua là muối trung tính."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 20 · format 2027",
+"fixed": true
 }
 ]
 },
 {
-"id": "g3",
-"type": "sling",
-"name": "Ná Paper 2 · câu 15–20",
-"sub": "Mô phỏng 0654/22 Feb/Mar 2021",
+"id": "g1",
+"type": "farm",
+"name": "Vườn Paper 2 · câu 1–10",
+"sub": "Sinh học · có giải thích từng câu",
 "qs": [
+{
+"t": "1 Which statement describes excretion?",
+"o": [
+"chemical reactions in cells that break down nutrient molecules and release energy",
+"removal of toxic materials and the waste products of metabolism from the organism",
+"taking in materials for energy, growth and development",
+"detecting changes in the surroundings and responding to them"
+],
+"c": 1,
+"tp": "B",
+"ex": [
+"Excretion = removing metabolic waste (e.g. CO₂, urea). A is respiration, C is nutrition, D is sensitivity.",
+"Bài tiết = thải chất thải của trao đổi chất (CO₂, urê). A là hô hấp, C là dinh dưỡng, D là cảm ứng."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 1 · format 2027"
+},
+{
+"t": "2 A student draws a cell from a pondweed leaf. The drawing shows a cell membrane, cytoplasm, a nucleus, a large vacuole and chloroplasts. Which structure has the student left out?",
+"o": [
+"cell wall",
+"cell membrane",
+"chloroplast",
+"nucleus"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"All plant cells have a cellulose cell wall outside the membrane; the other three are already drawn.",
+"Tế bào thực vật luôn có thành cellulose bên ngoài màng; ba cấu trúc kia đã được vẽ."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 2 · format 2027"
+},
+{
+"t": "3 Which smaller molecules join together to make a fat molecule?",
+"o": [
+"amino acids and glycerol",
+"fatty acids and glycerol",
+"glucose and amino acids",
+"glucose and fatty acids"
+],
+"c": 1,
+"tp": "B",
+"ex": [
+"Fats and oils are made from fatty acids and glycerol.",
+"Chất béo được tạo từ axit béo và glycerol."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 3 · format 2027"
+},
+{
+"t": "4 What are proteins that act as biological catalysts called?",
+"o": [
+"antibodies",
+"enzymes",
+"hormones",
+"haemoglobin"
+],
+"c": 1,
+"tp": "B",
+"ex": [
+"Enzymes speed up reactions in cells without being used up.",
+"Enzyme làm tăng tốc phản ứng trong tế bào mà không bị tiêu hao."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 4 · format 2027"
+},
+{
+"t": "5 Light intensity is increased steadily while temperature and carbon dioxide stay constant. Which describes the rate of photosynthesis?",
+"o": [
+"It rises in a straight line without stopping.",
+"It rises and then levels off.",
+"It stays the same.",
+"It rises and then falls to zero."
+],
+"c": 1,
+"tp": "B",
+"ex": [
+"At high light intensity another factor (CO₂ or temperature) becomes limiting, so the graph levels off.",
+"Khi ánh sáng đủ mạnh, yếu tố khác (CO₂, nhiệt độ) trở thành yếu tố giới hạn nên đồ thị đi ngang."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 5 · format 2027"
+},
+{
+"t": "6 Which organ produces lipase?",
+"o": [
+"pancreas",
+"liver",
+"gall bladder",
+"large intestine"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"The pancreas makes lipase (plus amylase and protease). The liver makes bile; the gall bladder only stores it.",
+"Tuỵ tiết lipase (cùng amylase, protease). Gan tạo mật; túi mật chỉ chứa mật."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 6 · format 2027"
+},
+{
+"t": "7 On which day will a potted plant lose water vapour from its leaves most quickly?",
+"o": [
+"cool and humid",
+"cool and dry",
+"hot and humid",
+"hot and dry"
+],
+"c": 3,
+"tp": "B",
+"ex": [
+"High temperature speeds evaporation; dry air keeps a steep water vapour gradient.",
+"Nhiệt độ cao làm bốc hơi nhanh; không khí khô giúp chênh lệch hơi nước lớn."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 7 · format 2027",
+"fixed": true
+},
+{
+"t": "8 A table shows breathing during exercise. 3 km/h: 14 breaths per minute, 1.0 dm³ per breath. 6 km/h: 20 breaths per minute, 1.5 dm³ per breath. 9 km/h: 26 breaths per minute, 2.5 dm³ per breath. What volume of air is breathed per minute at 6 km/h?",
+"o": [
+"1.5 dm³",
+"20 dm³",
+"30 dm³",
+"45 dm³"
+],
+"c": 2,
+"tp": "B",
+"ex": [
+"20 breaths × 1.5 dm³ = 30 dm³ per minute.",
+"20 nhịp × 1.5 dm³ = 30 dm³ mỗi phút."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 8 · format 2027",
+"fixed": true
+},
+{
+"t": "9 A student stops reading a book and looks at a tree far away. How do the ciliary muscles, the lens and the suspensory ligaments change?",
+"o": [
+"ciliary muscles contract, lens becomes thicker, ligaments slacken",
+"ciliary muscles contract, lens becomes thinner, ligaments tighten",
+"ciliary muscles relax, lens becomes thicker, ligaments slacken",
+"ciliary muscles relax, lens becomes thinner, ligaments tighten"
+],
+"c": 3,
+"tp": "B",
+"ex": [
+"Distant object: ciliary muscles relax, ligaments are pulled tight, lens is pulled thin.",
+"Nhìn xa: cơ thể mi giãn, dây chằng căng, thể thuỷ tinh bị kéo mỏng."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 9 · format 2027",
+"fixed": true
+},
+{
+"t": "10 Which features are adaptations of insect-pollinated flowers? 1 large, brightly coloured petals · 2 small, light, smooth pollen · 3 nectar produced · 4 anthers hanging outside the flower · 5 sticky stigma inside the flower",
+"o": [
+"1, 3 and 5",
+"2 and 4 only",
+"1 and 3 only",
+"2, 4 and 5"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Insect flowers attract insects (petals, nectar) and keep the stigma inside. 2 and 4 are wind-pollination features.",
+"Hoa thụ phấn nhờ côn trùng có cánh hoa sặc sỡ, mật hoa, đầu nhuỵ nằm trong. 2 và 4 là đặc điểm hoa thụ phấn nhờ gió."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 10 · format 2027",
+"fixed": true
+}
+]
+},
+{
+"id": "g2",
+"type": "sling",
+"name": "Ná Paper 2 · câu 11–20",
+"sub": "Sinh học & Hoá học",
+"qs": [
+{
+"t": "11 Breeding cows that produce the most milk, generation after generation, is an example of",
+"o": [
+"artificial selection",
+"asexual reproduction",
+"genetic mutation caused by radiation",
+"natural selection"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Humans choose the parents with the wanted feature → artificial (selective) breeding.",
+"Con người chọn bố mẹ có đặc điểm mong muốn → chọn lọc nhân tạo."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 11 · format 2027"
+},
+{
+"t": "12 In a food web: grass is eaten by rabbits and grasshoppers; grasshoppers are eaten by frogs and lizards; frogs are eaten by snakes; rabbits are eaten by foxes and hawks; snakes and lizards are eaten by hawks. How many organisms act as secondary consumers?",
+"o": [
+"2",
+"3",
+"4",
+"5"
+],
+"c": 2,
+"tp": "B",
+"ex": [
+"Secondary consumers eat primary consumers (rabbit, grasshopper): frog, lizard, fox, hawk = 4. The snake eats frogs, so it is tertiary.",
+"Sinh vật tiêu thụ bậc 2 ăn thỏ hoặc châu chấu: ếch, thằn lằn, cáo, diều hâu = 4. Rắn ăn ếch nên là bậc 3."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 12 · format 2027",
+"fixed": true
+},
+{
+"t": "13 Fertiliser drains into a lake. Which of these increase during eutrophication? 1 growth of algae · 2 number of aerobic bacteria · 3 concentration of dissolved oxygen",
+"o": [
+"1 and 2 only",
+"1 and 3 only",
+"2 and 3 only",
+"1, 2 and 3"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Algae grow, then die; aerobic bacteria decomposing them increase and use up oxygen, so dissolved oxygen falls.",
+"Tảo phát triển rồi chết; vi khuẩn hiếu khí phân huỷ tăng lên và dùng hết oxy, nên oxy hoà tan giảm."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 13 · format 2027",
+"fixed": true
+},
+{
+"t": "14 Which method is used to obtain pure water from salt solution?",
+"o": [
+"chromatography",
+"simple distillation",
+"evaporation",
+"filtration"
+],
+"c": 1,
+"tp": "C",
+"ex": [
+"Distillation boils off water and condenses it, keeping the water. Evaporation keeps the salt but loses the water.",
+"Chưng cất làm nước bay hơi rồi ngưng tụ lại nên thu được nước. Cô cạn chỉ giữ muối."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/22, Feb/March 2021, Question 14 · format 2027"
+},
 {
 "t": "15 Atom W has 6 protons and 6 neutrons. Atom X has 6 protons and 8 neutrons. Atom Y has 7 protons and 7 neutrons. Atom Z has 8 protons and 8 neutrons. Which two atoms have the same chemical properties?",
 "o": [
@@ -2089,9 +2318,319 @@ ADD({
 "R2": "Reading · Exercise 2 (matching)",
 "L": "Listening · Exercise 1",
 "W": "Writing · Exercise 5 (email)",
-"S": "Speaking · thẻ nói"
+"S": "Speaking · thẻ nói",
+"V": "Từ vựng & ngữ pháp (mini-game)"
 },
 "acts": [
+{
+"id": "arc",
+"type": "arcade",
+"game": "runner",
+"name": "Mini-game: Chạy tàu điện",
+"sub": "20 câu từ vựng & ngữ pháp của tuần này",
+"qs": [
+{
+"t": "Isla wanted to find out whether people were really ___ in her shop.",
+"o": [
+"interested",
+"interesting",
+"interest"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Use -ed for how a person feels: interested in something.",
+"Dùng -ed cho cảm xúc của người: interested in."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "By the third month, people were ___ before she finished setting up.",
+"o": [
+"queuing",
+"quieting",
+"questioning"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Queue = stand in a line and wait.",
+"Queue = xếp hàng chờ."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Banks were ___ to lend money to someone with no experience.",
+"o": [
+"unwilling",
+"unknown",
+"unusual"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Unwilling = not wanting to do something.",
+"Unwilling = không sẵn lòng."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "More than three hundred local people ___ to the campaign.",
+"o": [
+"contributed",
+"consisted",
+"competed"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Contribute to = give money or help.",
+"Contribute to = góp tiền/công sức."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Crowdfunding raises money from ___.",
+"o": [
+"many people, usually online",
+"one bank",
+"the government"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Crowd = many people; funding = money.",
+"Gọi vốn cộng đồng: nhiều người góp, thường qua mạng."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Transporting goods over long distances ___ pollution.",
+"o": [
+"creates",
+"makes up",
+"takes"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Create pollution = cause it.",
+"Create pollution = gây ô nhiễm."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "The number on the board is ___ every Friday.",
+"o": [
+"updated",
+"upgraded",
+"uploaded"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Update = add the newest information.",
+"Update = cập nhật số liệu mới."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "At first, Daniel was ___ about the no-phones rule.",
+"o": [
+"furious",
+"curious",
+"generous"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Furious = very angry.",
+"Furious = rất tức giận."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Priya was ___: she missed her family and couldn't sleep.",
+"o": [
+"homesick",
+"seasick",
+"airsick"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Homesick = sad because you are away from home.",
+"Homesick = nhớ nhà."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "The day at the research station turned out to be ___.",
+"o": [
+"fascinating",
+"fascinated",
+"fascinate"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Use -ing for the thing that causes the feeling.",
+"Dùng -ing cho sự vật gây ra cảm xúc."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Marco's group had to share ___ the jobs.",
+"o": [
+"out",
+"up",
+"off"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Share out = divide between people.",
+"Share out = chia việc cho mọi người."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Planning how to spend a small amount of money is called ___.",
+"o": [
+"budgeting",
+"banking",
+"bargaining"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Budgeting = planning spending.",
+"Budgeting = lập ngân sách chi tiêu."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "At the end, the teachers chose three students for a ___.",
+"o": [
+"scholarship",
+"championship",
+"membership"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"A scholarship pays for someone's studies.",
+"Học bổng chi trả việc học."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "The exhibition of sea paintings ___ last week.",
+"o": [
+"finished",
+"has finished",
+"finishes"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"'Last week' = finished time → past simple.",
+"'Last week' là thời điểm quá khứ xác định → quá khứ đơn."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "The gift shop is just ___ the main door.",
+"o": [
+"inside",
+"among",
+"between"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Inside = in, within.",
+"Inside = ngay bên trong."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Pedro used bottles filled with sand ___ bricks.",
+"o": [
+"instead of",
+"in spite of",
+"because of"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Instead of = in place of.",
+"Instead of = thay cho."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "At the charity day we raised ___ eight hundred pounds.",
+"o": [
+"over",
+"upper",
+"beyond of"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Over + number = more than.",
+"Over + số = hơn."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Best opening for an informal email to a friend?",
+"o": [
+"Hi Sam, I hope you're well!",
+"Dear Sir or Madam,",
+"To whom it may concern,"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Informal emails start with Hi/Hello + name.",
+"Email thân mật mở đầu bằng Hi/Hello + tên."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "Which word introduces a contrast?",
+"o": [
+"However",
+"Moreover",
+"Therefore"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"However = contrast; moreover = adding; therefore = result.",
+"However = tương phản; moreover = thêm ý; therefore = kết quả."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+},
+{
+"t": "'I've been volunteering ___ three months.'",
+"o": [
+"for",
+"since",
+"during"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"for + a period of time; since + a point in time.",
+"for + khoảng thời gian; since + mốc thời gian."
+],
+"src": "Từ vựng & ngữ pháp trong các bài Reading, Listening, Writing tuần này"
+}
+]
+},
 {
 "id": "g1",
 "type": "farm",
@@ -2735,375 +3274,6 @@ ADD({
 "prompts": [
 "Your school wants students to spend one Saturday a month helping the local community. Think about these two options: (1) helping at an animal shelter, (2) working in a community vegetable garden. Talk about the advantages and disadvantages of each option, then say which one you would choose and why."
 ]
-},
-{
-"id": "mock",
-"type": "mock",
-"name": "Mock nửa đề Reading & Writing",
-"sub": "Ex 1 + Ex 2 + Ex 5 · 60 phút · AI chấm phần viết",
-"mins": 60,
-"passages": {
-"R1": "Exercise 1 · The shop with no packaging\nRead the article about a young woman who opened an unusual shop, and then answer the questions.\n\nWhen customers walk into Green Jar in the small coastal town of Port Ellan, the first thing they notice is what is missing. There are no plastic bags, no cardboard boxes and no bottles with printed labels. Instead, rows of tall glass containers hold rice, pasta, nuts, washing powder and shampoo. Shoppers bring their own jars, fill them with as much or as little as they need, and then place them on a digital scale at the counter, which works out the price from the weight.\n\nThe shop belongs to 24-year-old Isla Moreno. The idea first came to her while she was working as a volunteer on a beach clean-up. 'In one morning we collected more than two hundred plastic food wrappers,' she remembers. 'I went home and looked in my own kitchen cupboards, and they were full of exactly the same thing.'\n\nIsla did not want to rush into anything. Before signing a lease on a shop, she set up a market stall once a month for six months to find out whether people in the town were really interested. 'By the third month, people were queuing before I had even finished setting up the stall,' she says. 'That told me everything I needed to know.'\n\nFrom the beginning, Isla decided to buy as much as possible from farms and producers within fifty kilometres of the town. 'Transporting goods over long distances creates pollution, which goes against everything the shop stands for,' she explains. Her oats come from a farm just outside Port Ellan, and the honey is produced by a retired teacher who keeps bees in the next village.\n\nPaying for the shop was the biggest challenge. Banks were unwilling to lend money to someone with no business experience, so Isla started an online crowdfunding campaign. More than three hundred local people contributed, and in return they receive a small discount every time they shop. The shelves and counter were built by her uncle, a carpenter, using wood from an old boat that had been taken apart.\n\nOn the opening day, Isla gave a free cotton shopping bag to the first fifty customers, and children from the local primary school performed a song they had written about protecting the ocean. Inside the shop, a large board on the wall shows how many plastic items customers have avoided buying since Green Jar opened. The number is updated every Friday.\n\nIsla already has plans for the future. She would like to offer a delivery service by bicycle for elderly customers who find it difficult to get to the shop. She also hopes to run workshops where people can learn to make their own cleaning products. In two years' time, she wants to open a second shop in the nearby city, and eventually she would like to help other young people start similar businesses in their own towns.",
-"R2": "Exercise 2 · Summer camps\nRead the article about four teenagers who went to different summer camps. For each question, choose the correct person (A, B, C or D).\n\nA  Daniel\nMy parents chose the camp for me. They wanted me to spend less time looking at a screen, and this camp didn't allow phones at all. I was furious about that rule at first, but by the second week I hardly thought about my phone, and I realised I was talking to people much more. We spent most days sailing on a lake. I'd always been nervous in boats, but our instructor made us practise in pairs, and because I knew my partner would catch the rope every time, I improved much faster than I expected. I still wouldn't call myself a sailor, but I'm no longer scared of the water.\n\nB  Priya\nI picked my camp after reading reviews online, because I wanted somewhere with a strong science programme. What I hadn't expected was how homesick I would be. For the first few nights I couldn't sleep and I almost phoned my mum to come and get me. Things got better once we started the projects. One afternoon we were taken to a research station where scientists study insects, and to be honest I thought it would be dull. It turned out to be the most fascinating day of the whole summer, and I now spend my weekends photographing beetles in the park.\n\nC  Marco\nOur camp was all about outdoor survival. On the first day we were divided into groups and told to build a shelter using only branches, rope and a plastic sheet. The leaders explained that nobody could do it alone, so we had to share out the jobs and listen to each other. Later we had sessions on budgeting, where we planned how to spend a small amount of money on food for the whole group. That was surprisingly useful – I'd never thought about how much things cost, and now I understand why my parents check prices so carefully.\n\nD  Hana\nI went to an art camp, and from the start I was aware that the teachers were watching our work closely, because at the end they chose three students for a scholarship. That made me nervous, but it also pushed me to try harder. In the past I always worked from photos, but the teachers encouraged us to draw outside, looking at real people and places. I discovered that I learn much more when I see things with my own eyes. I've decided that I want to study architecture, and I've already found the course I'm going to apply for."
-},
-"qs": [
-{
-"t": "1 How do customers find out how much they need to pay? [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 1,
-"ask": "How do customers find out how much they need to pay?",
-"guide": "1 mark: they put their jars on a (digital) scale (at the counter), which works out the price from the weight.",
-"show": "AI chấm theo thang điểm 1",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 1 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "2 Where did Isla get the idea for her shop? [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 1,
-"ask": "Where did Isla get the idea for her shop?",
-"guide": "1 mark: (while volunteering) on a beach clean-up. Do not accept 'in her kitchen'.",
-"show": "AI chấm theo thang điểm 1",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 2 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "3 How did Isla check whether local people were interested? [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 1,
-"ask": "How did Isla check whether local people were interested in her shop?",
-"guide": "1 mark: she ran/set up a market stall (once a month for six months).",
-"show": "AI chấm theo thang điểm 1",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 3 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "4 Why does Isla buy from producers near the town? [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 1,
-"ask": "Why does Isla buy from producers near the town?",
-"guide": "1 mark: long-distance transport causes pollution / to reduce pollution from transporting goods.",
-"show": "AI chấm theo thang điểm 1",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 4 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "5 How did Isla pay for the shop? [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 1,
-"ask": "How did Isla pay for the shop?",
-"guide": "1 mark: (online) crowdfunding (campaign) / money from local people. Do not accept 'bank loan'.",
-"show": "AI chấm theo thang điểm 1",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 5 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "6 Who made the shelves and counter? [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 1,
-"ask": "Who made the shelves and counter in the shop?",
-"guide": "1 mark: her uncle (a carpenter).",
-"show": "AI chấm theo thang điểm 1",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 6 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "7 What two things happened on the opening day to attract people? [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 2,
-"ask": "Give two things that happened on the opening day of the shop.",
-"guide": "1 mark each: free cotton bag for the first fifty customers; schoolchildren sang/performed a song (about the ocean).",
-"show": "AI chấm theo thang điểm 2",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 7 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "8 What information is shown on the board in the shop? [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 1,
-"ask": "What information is shown on the board in the shop?",
-"guide": "1 mark: the number of plastic items customers have avoided (since the shop opened).",
-"show": "AI chấm theo thang điểm 1",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 8 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "9 Give FOUR plans Isla has for the future. [4]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "R1",
-"inp": "text",
-"marks": 4,
-"ask": "Give four plans Isla has for the future.",
-"guide": "1 mark each, max 4: bicycle delivery (for elderly customers); workshops on making cleaning products; open a second shop (in the city, in two years); help other young people start similar businesses.",
-"show": "AI chấm theo thang điểm 4",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 1, Question 9 · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R1"
-},
-{
-"t": "10(a) Which person found an activity much more interesting than expected?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 1,
-"tp": "R2",
-"ex": [
-"Priya expected the research station to be dull, but it was the most fascinating day.",
-"Priya tưởng trạm nghiên cứu sẽ chán nhưng hoá ra là ngày thú vị nhất."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(a) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(b) Which person did a task designed to teach teamwork?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 2,
-"tp": "R2",
-"ex": [
-"Marco's group built a shelter together because nobody could do it alone.",
-"Nhóm của Marco phải cùng dựng lều vì không ai làm một mình được."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(b) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(c) Which person found it hard to settle in at first?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 1,
-"tp": "R2",
-"ex": [
-"Priya was homesick and couldn't sleep for the first few nights.",
-"Priya nhớ nhà, mấy đêm đầu không ngủ được."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(c) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(d) Which person learned something connected with managing money?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 2,
-"tp": "R2",
-"ex": [
-"Marco's budgeting sessions taught him about the cost of things.",
-"Buổi học lập ngân sách giúp Marco hiểu giá cả."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(d) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(e) Which person improved quickly because they trusted someone else?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 0,
-"tp": "R2",
-"ex": [
-"Daniel knew his partner would catch the rope, so he improved faster.",
-"Daniel tin bạn cùng cặp sẽ bắt dây nên tiến bộ nhanh hơn."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(e) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(f) Which person explains how they chose their camp?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 1,
-"tp": "R2",
-"ex": [
-"Priya picked her camp after reading online reviews. (Daniel's parents chose for him.)",
-"Priya chọn trại sau khi đọc đánh giá trên mạng. (Trại của Daniel do bố mẹ chọn.)"
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(f) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(g) Which person has made a definite decision about a future career?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 3,
-"tp": "R2",
-"ex": [
-"Hana has decided to study architecture and found the course.",
-"Hana đã quyết định học kiến trúc và chọn được khoá học."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(g) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(h) Which person knew that their work was being judged?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 3,
-"tp": "R2",
-"ex": [
-"Hana knew the teachers were watching to award a scholarship.",
-"Hana biết thầy cô đang theo dõi để chọn học bổng."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(h) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-},
-{
-"t": "10(i) Which person changed their opinion about one of the camp's rules?",
-"o": [
-"A Daniel",
-"B Priya",
-"C Marco",
-"D Hana"
-],
-"c": 0,
-"tp": "R2",
-"ex": [
-"Daniel was furious about the no-phones rule but later appreciated it.",
-"Daniel lúc đầu tức vì cấm điện thoại, sau thì thấy có ích."
-],
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 2, Question 10(i) · format 2027 (bài đọc viết mới cùng chủ đề)",
-"p": "R2",
-"fixed": true
-}
-],
-"write": {
-"task": "You recently joined a group of volunteers in your town who meet every week to help local people. Write an email to a friend about the group.",
-"bullets": [
-"explain how you found out about the group",
-"describe what the group did to help",
-"say why your friend should join the group"
-],
-"words": [
-120,
-160
-],
-"vi": "Em vừa tham gia một nhóm tình nguyện ở thị trấn, họp mỗi tuần để giúp người dân. Viết email 120–160 từ cho một người bạn: em biết đến nhóm như thế nào, nhóm đã làm gì để giúp đỡ, và vì sao bạn nên tham gia. Chấm như đề thật: nội dung + ngôn ngữ (web quy về thang 10).",
-"src": "Mô phỏng Cambridge IGCSE 0510/22, Feb/March 2021, Exercise 5 · format 2027 (bài đọc viết mới cùng chủ đề)"
-}
 }
 ]
 }
@@ -3181,10 +3351,319 @@ ADD({
 },
 "acts": [
 {
+"id": "arc",
+"type": "arcade",
+"game": "temple",
+"name": "Mini-game: Thoát khỏi khỉ đột",
+"sub": "20 câu khái niệm của đề tuần này",
+"qs": [
+{
+"t": "Limited liability means…",
+"o": [
+"shareholders can only lose the money they invested",
+"owners must pay all business debts personally",
+"the business is not allowed to borrow"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"If the business fails, owners lose only their investment; personal possessions are safe.",
+"Nếu doanh nghiệp phá sản, chủ chỉ mất số vốn đã góp, tài sản cá nhân an toàn."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "A niche market is…",
+"o": [
+"a small, specialised part of a market",
+"the biggest part of a market",
+"a market with no customers"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"A niche is a small segment with particular needs, e.g. men's sports watches.",
+"Thị trường ngách là phân khúc nhỏ có nhu cầu riêng, ví dụ đồng hồ thể thao nam."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "A benefit to consumers of e-commerce is…",
+"o": [
+"they can buy at any time of day",
+"they must travel to the shop",
+"they cannot compare prices"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"Websites are open 24/7 and make it easy to compare.",
+"Website mở 24/7 và dễ so sánh giá."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Which is an internal source of finance?",
+"o": [
+"retained profit",
+"bank loan",
+"new shares sold to the public"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"Internal finance comes from inside the business, e.g. retained profit or selling assets.",
+"Nguồn vốn nội bộ đến từ chính doanh nghiệp, như lợi nhuận giữ lại."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "A public limited company can raise finance by…",
+"o": [
+"selling shares on the stock exchange",
+"selling shares only to family",
+"asking customers for donations"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"Only a plc can sell shares to the general public.",
+"Chỉ công ty cổ phần đại chúng (plc) được bán cổ phần ra công chúng."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "A takeover is when…",
+"o": [
+"one business buys control of another",
+"two businesses agree to join as equals",
+"a business closes down"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"A takeover = buying a controlling share; a merger = agreeing to join.",
+"Thâu tóm = mua quyền kiểm soát; sáp nhập = hai bên đồng ý hợp nhất."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "A disadvantage of a takeover is…",
+"o": [
+"it is expensive and cultures may clash",
+"it gives faster growth",
+"it increases market share"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"Takeovers cost a lot and can cause conflict between staff.",
+"Thâu tóm tốn kém và dễ xung đột văn hoá giữa nhân viên."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "LUX's profit fell by $80 000. Banks may…",
+"o": [
+"be less willing to lend",
+"always lend more",
+"give free grants"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"Lower profit = higher risk, so lenders may refuse or charge more interest.",
+"Lợi nhuận giảm = rủi ro cao, ngân hàng có thể từ chối hoặc tăng lãi."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Market segmentation means…",
+"o": [
+"dividing a market into groups of similar customers",
+"selling one product to everyone",
+"charging one price to all"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Segments can be based on age, income, location, lifestyle.",
+"Phân khúc theo tuổi, thu nhập, vùng, lối sống."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Setting a low price to enter a market is…",
+"o": [
+"penetration pricing",
+"price skimming",
+"cost-plus pricing"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Penetration = low price to win market share quickly.",
+"Định giá thâm nhập = giá thấp để giành thị phần nhanh."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Price skimming means…",
+"o": [
+"a high price when a product is launched",
+"a low price to enter the market",
+"cost plus a mark-up"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Skimming targets early buyers willing to pay more.",
+"Hớt váng nhắm vào khách mua sớm sẵn sàng trả cao."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Market research may be inaccurate because…",
+"o": [
+"the sample is too small",
+"the sample is large and representative",
+"the questions are clear"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Small or biased samples do not represent all customers.",
+"Mẫu nhỏ hoặc thiên lệch không đại diện cho mọi khách hàng."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "An example of primary research is…",
+"o": [
+"a questionnaire given to passengers",
+"government statistics",
+"a newspaper report"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Primary = new data collected by the business itself.",
+"Sơ cấp = dữ liệu mới do doanh nghiệp tự thu thập."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "A multinational company…",
+"o": [
+"operates in more than one country",
+"operates in one town only",
+"is always owned by the government"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Multinationals have operations (not just sales) in several countries.",
+"Công ty đa quốc gia có hoạt động sản xuất/dịch vụ ở nhiều nước."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "An advantage of being a multinational is…",
+"o": [
+"risk is spread across countries",
+"it can only sell in one market",
+"it cannot avoid trade barriers"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"If one country's market is weak, others can make up for it.",
+"Nếu thị trường một nước yếu, các nước khác bù lại."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Sustainable development means…",
+"o": [
+"meeting today's needs without harming future generations",
+"growing as fast as possible",
+"using more natural resources"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"It balances growth with protecting the environment for the future.",
+"Cân bằng tăng trưởng với bảo vệ môi trường cho tương lai."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Which is renewable energy?",
+"o": [
+"solar power",
+"coal",
+"diesel"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Solar, wind and hydro will not run out.",
+"Năng lượng mặt trời, gió, thuỷ điện không cạn kiệt."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "The tertiary sector…",
+"o": [
+"provides services",
+"extracts raw materials",
+"manufactures goods"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Primary = raw materials, secondary = manufacturing, tertiary = services.",
+"Khu vực 1 = khai thác, 2 = sản xuất, 3 = dịch vụ."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "A train company like RailGo is in the…",
+"o": [
+"tertiary sector",
+"primary sector",
+"secondary sector"
+],
+"c": 0,
+"tp": "Q2",
+"ex": [
+"Transport is a service.",
+"Vận tải là dịch vụ."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+},
+{
+"t": "Economies of scale mean…",
+"o": [
+"average costs fall as a business grows",
+"prices rise as output rises",
+"there are more competitors"
+],
+"c": 0,
+"tp": "Q1",
+"ex": [
+"Bulk buying and specialisation cut the cost per unit.",
+"Mua số lượng lớn, chuyên môn hoá làm giảm chi phí mỗi sản phẩm."
+],
+"src": "Kiến thức của câu 1–2 tuần này · mô phỏng 0450/12 Feb/March 2021"
+}
+]
+},
+{
 "id": "g1",
 "type": "farm",
 "name": "Vườn Paper 1 · câu 1",
-"sub": "LUX · 5 ý · 20 điểm · AI chấm",
+"sub": "LUX · 5 ý · 20 điểm · AI chấm từng ý",
 "passages": {
 "Q1": "Question 1 · LUX\nLUX makes men's sports watches. It sells them to a niche market through its website (e-commerce). LUX is a public limited company, so its shareholders have limited liability. The Chief Executive wants LUX to grow, possibly by taking over a competitor. Last year LUX's profit fell by $80 000. The Finance Director needs to choose a source of finance for the expansion.",
 "Q2": "Question 2 · RailGo\nRailGo runs high-speed train services between 18 countries. It is a multinational company with its head office in country Y. RailGo uses market segmentation when setting its ticket prices. Its marketing department is carrying out market research into passengers' experiences. RailGo is also considering ways to support sustainable development."
@@ -3289,232 +3768,20 @@ ADD({
 ],
 "src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 1(e) · format Paper 1",
 "p": "Q1"
-}
-]
-},
-{
-"id": "g2",
-"type": "farm",
-"name": "Vườn Paper 1 · câu 2",
-"sub": "RailGo · 5 ý · 20 điểm · AI chấm",
-"passages": {
-"Q1": "Question 1 · LUX\nLUX makes men's sports watches. It sells them to a niche market through its website (e-commerce). LUX is a public limited company, so its shareholders have limited liability. The Chief Executive wants LUX to grow, possibly by taking over a competitor. Last year LUX's profit fell by $80 000. The Finance Director needs to choose a source of finance for the expansion.",
-"Q2": "Question 2 · RailGo\nRailGo runs high-speed train services between 18 countries. It is a multinational company with its head office in country Y. RailGo uses market segmentation when setting its ticket prices. Its marketing department is carrying out market research into passengers' experiences. RailGo is also considering ways to support sustainable development."
-},
-"qs": [
-{
-"t": "2(a) Define 'market segmentation'. [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q2",
-"inp": "text",
-"marks": 2,
-"ask": "Define 'market segmentation'.",
-"guide": "2 marks: dividing a market into groups/segments of customers (1) with similar characteristics/needs, e.g. age, income, location, so products/marketing can target them (1).",
-"show": "AI chấm theo thang điểm 2",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 2(a) · format Paper 1",
-"p": "Q2"
-},
-{
-"t": "2(b) Identify two pricing methods. [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q2",
-"inp": "text",
-"marks": 2,
-"ask": "Identify two pricing methods.",
-"guide": "1 mark each, max 2: cost-plus; competitive pricing; price skimming; penetration pricing; promotional pricing; dynamic pricing. Names only are enough.",
-"show": "AI chấm theo thang điểm 2",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 2(b) · format Paper 1",
-"p": "Q2"
-},
-{
-"t": "2(c) Outline two reasons why RailGo's market research might not be accurate. [4]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q2",
-"inp": "text",
-"marks": 4,
-"ask": "Outline two reasons why RailGo's market research into passengers' experiences might not be accurate.",
-"guide": "2 × (1 reason + 1 development). Reasons: sample too small/not representative; biased or leading questions; respondents give dishonest answers; out-of-date secondary data; interviewer bias; research only in one country though RailGo operates in 18.",
-"show": "AI chấm theo thang điểm 4",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 2(c) · format Paper 1",
-"p": "Q2"
-},
-{
-"t": "2(d) Explain two advantages to RailGo of being a multinational company. [6]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q2",
-"inp": "text",
-"marks": 6,
-"ask": "Explain two advantages to RailGo of being a multinational company.",
-"guide": "For each of 2 advantages: identify (1) + explain (1) + apply to RailGo (1, e.g. 18 countries, train routes, head office in Y). Advantages: access to more customers/larger market; spread risk across countries; lower costs (cheaper labour/materials in some countries); avoid trade barriers; economies of scale; well-known brand; government incentives.",
-"show": "AI chấm theo thang điểm 6",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 2(d) · format Paper 1",
-"p": "Q2"
-},
-{
-"t": "2(e) Do you think using renewable energy is the best way for a tertiary sector business to support sustainable development? Justify your answer. [6]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q2",
-"inp": "text",
-"marks": 6,
-"ask": "Do you think using renewable energy is the best way for a tertiary sector business to support sustainable development? Justify your answer.",
-"guide": "Levels: L1 (1–2) identifies/states points; L2 (3–4) explains points in context with some analysis; L3 (5–6) analyses both sides and makes a justified decision. Full marks need a clear conclusion that follows from the analysis. For renewable energy: cuts pollution/CO₂, energy will not run out, good image, lower long-run costs. Against/other ways: high set-up cost, may not be available everywhere; alternatives: recycling, reducing waste/paper, using energy-efficient equipment, fewer resources, sourcing locally. Conclusion should weigh which is best for a service business.",
-"show": "AI chấm theo thang điểm 6",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 2(e) · format Paper 1",
-"p": "Q2"
 }
 ]
 },
 {
 "id": "mock",
 "type": "mock",
-"name": "Mock nửa đề Paper 1",
-"sub": "Câu 1–2 · 40 điểm · 45 phút · AI chấm",
-"mins": 45,
+"name": "Mock Paper 1 · câu 2",
+"sub": "RailGo · 20 điểm · 25 phút · AI chấm",
+"mins": 25,
 "passages": {
 "Q1": "Question 1 · LUX\nLUX makes men's sports watches. It sells them to a niche market through its website (e-commerce). LUX is a public limited company, so its shareholders have limited liability. The Chief Executive wants LUX to grow, possibly by taking over a competitor. Last year LUX's profit fell by $80 000. The Finance Director needs to choose a source of finance for the expansion.",
 "Q2": "Question 2 · RailGo\nRailGo runs high-speed train services between 18 countries. It is a multinational company with its head office in country Y. RailGo uses market segmentation when setting its ticket prices. Its marketing department is carrying out market research into passengers' experiences. RailGo is also considering ways to support sustainable development."
 },
 "qs": [
-{
-"t": "1(a) Define 'limited liability'. [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q1",
-"inp": "text",
-"marks": 2,
-"ask": "Define 'limited liability'.",
-"guide": "2 marks: owners/shareholders can only lose the amount they invested (1) and their personal possessions are not at risk if the business fails/has debts (1). 1 mark for a partial answer.",
-"show": "AI chấm theo thang điểm 2",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 1(a) · format Paper 1",
-"p": "Q1"
-},
-{
-"t": "1(b) Define 'niche market'. [2]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q1",
-"inp": "text",
-"marks": 2,
-"ask": "Define 'niche market'.",
-"guide": "2 marks: a small, specialised part of a market (1) with customers who have particular/specific needs or wants (1).",
-"show": "AI chấm theo thang điểm 2",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 1(b) · format Paper 1",
-"p": "Q1"
-},
-{
-"t": "1(c) Outline two benefits to consumers of buying LUX's watches through e-commerce. [4]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q1",
-"inp": "text",
-"marks": 4,
-"ask": "Outline two benefits to consumers of buying LUX's watches through e-commerce.",
-"guide": "2 × (1 for benefit + 1 for development). Benefits: buy at any time (24/7); compare prices/models easily; wider choice; no need to travel/save time; delivery to home; possibly lower prices; read reviews. Development must explain why it helps the consumer.",
-"show": "AI chấm theo thang điểm 4",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 1(c) · format Paper 1",
-"p": "Q1"
-},
-{
-"t": "1(d) Explain two factors the Finance Director should consider when choosing a source of finance for the expansion. [6]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q1",
-"inp": "text",
-"marks": 6,
-"ask": "Explain two factors the Finance Director should consider when choosing a source of finance for LUX's expansion.",
-"guide": "For each of 2 factors: 1 identification + 1 explanation + 1 application to LUX (plc, profit fell by $80 000, takeover is large). Factors: amount needed (takeover is expensive); cost/interest; length of time; existing debt/gearing; legal structure (plc can sell shares); risk/control (new shares dilute control); profit fall may make lenders cautious or retained profit low.",
-"show": "AI chấm theo thang điểm 6",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 1(d) · format Paper 1",
-"p": "Q1"
-},
-{
-"t": "1(e) Do you think taking over a competitor is the best way for a large business to grow? Justify your answer. [6]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "Q1",
-"inp": "text",
-"marks": 6,
-"ask": "Do you think taking over a competitor is the best way for a large business to grow? Justify your answer.",
-"guide": "Levels: L1 (1–2) identifies/states points; L2 (3–4) explains points in context with some analysis; L3 (5–6) analyses both sides and makes a justified decision. Full marks need a clear conclusion that follows from the analysis. Arguments for: fast growth, larger market share, removes competitor, economies of scale, gains brand/customers. Against: very expensive, culture clashes, possible job losses/bad publicity, may be blocked by government, risk of diseconomies. Alternatives: internal growth (new products, new markets), merger, joint venture.",
-"show": "AI chấm theo thang điểm 6",
-"ex": [
-"Compare your answer with the examiner-style feedback above.",
-"Đối chiếu câu trả lời với nhận xét của AI ở trên."
-],
-"src": "Mô phỏng Cambridge IGCSE 0450/12, Feb/March 2021, Question 1(e) · format Paper 1",
-"p": "Q1"
-},
 {
 "t": "2(a) Define 'market segmentation'. [2]",
 "o": [
@@ -3738,7 +4005,7 @@ async function enter(name){
 }
 
 /* ================= ĐIỂM, SAO, HUY HIỆU ================= */
-const isQ = act => act.type === 'farm' || act.type === 'stones' || act.type === 'sling' || act.type === 'mock';
+const isQ = act => act.type === 'arcade' || act.type === 'farm' || act.type === 'stones' || act.type === 'sling' || act.type === 'mock';
 const nQ = act => isQ(act) ? act.qs.length : 10;
 const isMixed = act => act.type === 'mock' && !!(act.write || act.speak);
 function mixedParts(act, st){
@@ -3926,6 +4193,7 @@ const ART = (type, col) => {
     farm: '<path d="M0 50 Q120 32 240 48 V80H0Z" fill="#8cc970"/><g fill="#a5805a"><ellipse cx="60" cy="62" rx="22" ry="7"/><ellipse cx="120" cy="60" rx="22" ry="7"/><ellipse cx="180" cy="62" rx="22" ry="7"/></g><g stroke="#3f7f3a" stroke-width="3"><path d="M60 60V42M120 58V36M180 60V46"/></g><g fill="#f78fb3"><circle cx="60" cy="39" r="7"/><circle cx="120" cy="33" r="8"/></g>',
     stones: '<rect x="40" width="160" height="80" fill="#8fd0ee"/><g fill="#efe9da"><ellipse cx="80" cy="54" rx="16" ry="9"/><ellipse cx="120" cy="36" rx="16" ry="9"/><ellipse cx="160" cy="56" rx="16" ry="9"/></g>',
     sling: '<path d="M0 68 Q80 56 240 70 V80H0Z" fill="#8cc970"/><path d="M40 70V50M40 50L30 36M40 50L50 36" stroke="#7a4b2a" stroke-width="5" stroke-linecap="round" fill="none"/><g fill="#ffb347"><rect x="140" y="16" width="36" height="22" rx="8"/><rect x="186" y="42" width="36" height="22" rx="8"/></g><ellipse cx="96" cy="32" rx="7" ry="8" fill="#9a6a3a"/>',
+    arcade: '<rect width="240" height="80" fill="#1d2b53"/><g fill="#ffd54f"><circle cx="40" cy="20" r="2"/><circle cx="200" cy="14" r="2"/><circle cx="150" cy="30" r="1.5"/></g><rect x="80" y="22" width="80" height="44" rx="20" fill="#ff7043"/><circle cx="138" cy="38" r="6" fill="#fff"/><circle cx="148" cy="48" r="6" fill="#fff"/><path d="M96 44h20M106 34v20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>',
     mock: '<rect x="90" y="12" width="60" height="58" rx="8" fill="#fff"/><g stroke="#dde1ee" stroke-width="4" stroke-linecap="round"><path d="M102 28H138M102 40H138M102 52H126"/></g><circle cx="150" cy="64" r="12" fill="#f5c443"/><path d="M150 57V64L155 67" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
     write: '<rect x="70" y="14" width="100" height="56" rx="6" fill="#fff"/><path d="M80 30H160M80 42H160M80 54H130" stroke="#dde1ee" stroke-width="4" stroke-linecap="round"/><path d="M150 60 L180 20 L188 26 L158 66Z" fill="#f5c443"/>',
     speak: '<rect x="106" y="12" width="28" height="40" rx="14" fill="#1d2b53"/><path d="M96 38a24 24 0 0 0 48 0M120 62v10" stroke="#1d2b53" stroke-width="4" fill="none"/><path d="M160 24q10 16 0 32M172 16q16 24 0 48" stroke="' + col + '" stroke-width="4" fill="none" stroke-linecap="round"/>'
@@ -3991,7 +4259,7 @@ function renderHome(){
   shell(`<div class="banner"><span class="cls">${CLASS}</span><b>IGCSE Learning Arena</b></div>
   <div class="scene">${SCENE}${plates}</div><div class="isles">${isles}</div>
   <div class="path" id="path">${nodes}</div>
-  <div class="bottom"><div class="panel"><h3>Thử thách tuần ${w}</h3><p class="note">Bấm vào một đảo để bắt đầu. Mỗi đảo có game ôn chủ đề và một bài mini mock.</p><div class="counts">${counts}</div></div>
+  <div class="bottom"><div class="panel"><h3>Thử thách tuần ${w}</h3><p class="note">Bấm vào một đảo để bắt đầu. Mỗi môn mỗi tuần khoảng 45–60 phút: 1 mini-game 5 phút, bài luyện và bài làm đề.</p><div class="dtx"><b>Lưu ý:</b> Phần trăm <b>“Em đã học”</b> được lấy làm <b>điểm thường xuyên</b>: trung bình 4 tuần học = 1 cột điểm thường xuyên cho cả 4 môn. Hãy học đều mỗi tuần nhé!</div><div class="counts">${counts}</div></div>
   <div class="panel"><h3>Rương tuần</h3><div class="reward">${CHEST}<div style="flex:1"><div class="meter"><i style="width:${Math.min(100, ws / WEEK_GOAL * 100)}%"></i><em>${Math.min(ws, WEEK_GOAL)} / ${WEEK_GOAL} sao</em></div>
   <p class="note">${claimed ? 'Đã mở rương tuần này!' : ws >= WEEK_GOAL ? 'Đủ sao rồi, mở rương thôi!' : 'Gom ' + WEEK_GOAL + ' sao trong tuần để mở rương.'}</p>${!claimed && ws >= WEEK_GOAL ? '<button class="btn" id="claim">Mở rương</button>' : ''}</div></div></div></div>`, 'home');
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => goUnit(b.dataset.s, w));
@@ -4003,6 +4271,7 @@ function renderHome(){
 
 /* ================= THỬ THÁCH TUẦN ================= */
 function actStatus(act, st){
+  if (act.type === 'arcade') return !st || !st.runs ? ['Chưa chơi', 0, 'Chơi ngay'] : ['Đã chơi ' + st.runs + ' lượt · kỷ lục ' + (st.hi || 0) + ' điểm · ' + (st.gs ? st.gs.acc : 0) + '% chính xác', 100, 'Chơi lại'];
   if (!st || (!st.done && !answered(st) && !st.text && !(st.res || []).some(Boolean))) return ['Chưa bắt đầu', 0, 'Bắt đầu'];
   if (st.fin) return ['Hoàn thành · ' + (st.done && st.best != null ? 'tốt nhất ' + fmtScore(act, st) : 'đã nộp'), 100, 'Xem kết quả'];
   const n = isQ(act) ? answered(st) : act.type === 'speak' ? (st.res || []).filter(Boolean).length : 0, tot = act.type === 'speak' ? act.prompts.length : nQ(act);
@@ -4052,7 +4321,7 @@ function renderProgress(){
     return `<div class="card" style="border-top:6px solid ${s.col}"><div class="row">${mascot(s.id, 48)}<h3>${s.name}</h3></div>${rows || '<p class="note">Chưa có dữ liệu.</p>'}<p class="note">${weak.length ? 'Cần cải thiện: ' + esc(weak.join(', ')) : 'Chưa phát hiện chủ đề yếu.'}</p></div>`;
   }).join('');
   const acts = allActs(), done = acts.filter(x => x[2] && x[2].done).length, o = overall();
-  shell(`<h2>Tiến độ của em</h2><div class="counts" style="margin:10px 0 6px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Em đã học<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Độ chính xác<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#7d8096;color:#4b4f66">Hoạt động xong<b>${o.done}/${o.total}</b></div><div class="count" style="border-color:#8a4fd8;color:#6a35b0">Quiz luyện thêm<b>${(P().practice || {n:0}).n}</b></div></div>${suggestHtml(o)}<div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Hoạt động xong<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Chuỗi ngày<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
+  shell(`<h2>Tiến độ của em</h2><div class="dtx"><b>Lưu ý:</b> Phần trăm <b>“Em đã học”</b> được lấy làm <b>điểm thường xuyên</b>: trung bình 4 tuần học = 1 cột điểm thường xuyên cho cả 4 môn. Hãy học đều mỗi tuần nhé!</div><div class="counts" style="margin:10px 0 6px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Em đã học<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Độ chính xác<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#7d8096;color:#4b4f66">Hoạt động xong<b>${o.done}/${o.total}</b></div><div class="count" style="border-color:#8a4fd8;color:#6a35b0">Quiz luyện thêm<b>${(P().practice || {n:0}).n}</b></div></div>${suggestHtml(o)}<div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Hoạt động xong<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Chuỗi ngày<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
   <div class="acts">${cards}</div>`, 'prog');
   bindSuggest();
 }
@@ -4082,7 +4351,7 @@ function renderGuide(){
 function renderUnit(uid){
   const un = UNITS[uid], s = subj(un.s), u = U(uid), pl = PLAN[un.s][un.w - 1];
   const cards = un.acts.map(act => { const [txt, p, cta] = actStatus(act, u[act.id]);
-    return `<div class="card act"><div class="art">${ART(act.type, s.col)}</div><h3>${esc(act.name)}</h3><span class="note">${esc(act.sub)}${isQ(act) ? ' · ' + nQ(act) + ' câu' : ''}</span>
+    return `<div class="card act"><div class="art">${ART(act.type, s.col)}</div><h3>${esc(act.name)}</h3><span class="note">${esc(act.sub)}${act.type === 'arcade' ? ' · 5 phút' : isQ(act) ? ' · ' + nQ(act) + ' câu' : ''}</span>
     <div class="bar"><i style="width:${p}%;background:${s.col}"></i></div><span class="note">${esc(txt)}</span><button class="btn${act.type === 'mock' ? '' : ' navy'}" data-a="${act.id}">${cta}</button></div>`; }).join('');
   const tp = topicStats(uid), weak = weakTopics(uid);
   const topics = Object.keys(un.topics).map(k => { const [c, t] = tp[k], p = t ? Math.round(c / t * 100) : null;
@@ -4097,8 +4366,9 @@ function renderUnit(uid){
 function openAct(uid, aid){
   const act = UNITS[uid].acts.find(a => a.id === aid), st = A(uid, aid);
   if (act.type === 'mock' && st.a.length !== nQ(act)) st.a = Array(nQ(act)).fill(null);
+  if (act.type === 'arcade') return st.fin ? renderArcadeResult(uid, act) : renderArcade(uid, act);
   if (st.fin) return renderResult(uid, act);
-  ({farm: renderGame, stones: renderGame, sling: renderGame, mock: renderMock, write: renderWrite, speak: renderSpeak})[act.type](uid, act);
+  ({arcade: renderArcade, farm: renderGame, stones: renderGame, sling: renderGame, mock: renderMock, write: renderWrite, speak: renderSpeak})[act.type](uid, act);
 }
 
 /* ---------- Đoạn văn & ghi âm ---------- */
@@ -4254,6 +4524,439 @@ function complete(uid, act, st, note){
   st.done = true;
   events.push({uid, name: act.name, score: s == null ? 'Đã nộp' : (q ? s + '/' + nQ(act) : (Math.round(s * 10) / 10) + '/10'), note: note || ''});
   touch(uid); sync();
+}
+
+/* ================= MINI-GAME TUẦN (4 game dùng lại cả năm, chỉ thay ngân hàng câu hỏi) ================= */
+const SFX = (() => {
+  let ac = null, muted = (() => { try { return localStorage.getItem('sfxoff') === '1'; } catch(e) { return false; } })();
+  const ctx = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} } if (ac && ac.state === 'suspended') ac.resume(); return ac; };
+  function tone(f, d, type, v, slide, delay){ const a = ctx(); if (!a || muted) return; const t = a.currentTime + (delay || 0); const o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d); g.gain.setValueAtTime(v || 0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.03); }
+  function noise(d, v, hp, delay){ const a = ctx(); if (!a || muted) return; const t = a.currentTime + (delay || 0); const b = a.createBuffer(1, Math.floor(a.sampleRate * d), a.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length); const s = a.createBufferSource(); s.buffer = b; const f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 800; const g = a.createGain(); g.gain.value = v || 0.2; s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); }
+  return {
+    unlock: ctx, isMuted: () => muted,
+    toggle(){ muted = !muted; try { localStorage.setItem('sfxoff', muted ? '1' : '0'); } catch(e) {} return muted; },
+    slice(){ noise(0.12, 0.25, 2500); tone(900, 0.12, 'triangle', 0.08, 700); },
+    good(){ tone(660, 0.1, 'square', 0.07); tone(880, 0.1, 'square', 0.07, 0, 0.09); tone(1320, 0.16, 'square', 0.06, 0, 0.18); },
+    bad(){ tone(190, 0.35, 'sawtooth', 0.1, -90); },
+    coin(){ tone(1250, 0.07, 'square', 0.05); tone(1650, 0.09, 'square', 0.05, 0, 0.05); },
+    jump(){ tone(280, 0.2, 'triangle', 0.1, 420); },
+    slide(){ noise(0.25, 0.12, 300); },
+    boom(){ noise(0.5, 0.35, 120); tone(90, 0.45, 'sine', 0.25, -50); },
+    shoot(){ tone(520, 0.07, 'square', 0.04, -260); },
+    groan(){ tone(105, 0.6, 'sawtooth', 0.05, -25); },
+    roar(){ tone(140, 0.7, 'sawtooth', 0.14, -70); noise(0.5, 0.15, 200); },
+    hit(){ noise(0.08, 0.14, 600); },
+    place(){ tone(420, 0.1, 'triangle', 0.1, 220); },
+    tick(){ tone(1000, 0.04, 'square', 0.03); },
+    over(){ [523, 392, 330, 262].forEach((f, i) => tone(f, 0.25, 'triangle', 0.1, 0, i * 0.18)); },
+    win(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.2, 'square', 0.06, 0, i * 0.12)); },
+  };
+})();
+const GAMES = {
+  ninja: {name: 'Chém trái cây', how: 'Đọc câu hỏi, rồi vuốt ngón tay hoặc kéo chuột thật nhanh để chém trái cây mang đáp án đúng. Trên máy tính có thể bấm phím A, B, C, D. Né bom nhé!', lives: 5},
+  garden: {name: 'Vườn chống zombie', how: 'Trả lời đúng để nhận năng lượng ⚡. Dùng năng lượng mua cây (súng hạt, tường xương rồng, bom dứa), bấm vào ô cỏ để trồng và chặn zombie. Để zombie lọt vào nhà 3 lần là thua.', lives: 3},
+  runner: {name: 'Chạy tàu điện', how: 'Vuốt trái/phải để đổi làn, vuốt lên để nhảy, vuốt xuống để trượt (máy tính: phím mũi tên). Né rào chắn, ăn xu. Khi có câu hỏi, chạy vào cổng mang đáp án đúng.', lives: 3},
+  temple: {name: 'Thoát khỏi khỉ đột', how: 'Chạy trốn con khỉ đột khổng lồ! Vuốt để đổi làn, nhảy qua rễ cây, trượt dưới cành. Tới ngã rẽ, rẽ vào đường mang đáp án đúng. Sai hoặc vấp ngã thì khỉ đột đuổi sát hơn.', lives: 0},
+};
+const LET = 'ABCD';
+function deck(act, k){
+  let pool = [], last = -1;
+  return () => {
+    if (!pool.length) { pool = act.qs.map((_, i) => i).sort(() => Math.random() - 0.5); if (pool[0] === last && pool.length > 1) pool.push(pool.shift()); }
+    const i = pool.shift(); last = i; const q = act.qs[i];
+    const wrong = q.o.map((_, j) => j).filter(j => j !== q.c).sort(() => Math.random() - 0.5).slice(0, Math.max(1, Math.min(k, q.o.length) - 1));
+    return {i, q, opts: [q.c, ...wrong].sort(() => Math.random() - 0.5)};
+  };
+}
+const short = (s, n) => s.length <= n ? s : '';
+function fitCanvas(cv){
+  const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [r.width, r.height, c];
+}
+function wrapText(c, text, x, y, maxW, lh, maxLines){
+  const words = String(text).split(' '); let line = '', n = 0;
+  for (let i = 0; i < words.length; i++) { const t = line ? line + ' ' + words[i] : words[i];
+    if (c.measureText(t).width > maxW && line) { c.fillText(line, x, y + n * lh); n++; line = words[i]; if (maxLines && n >= maxLines) return; } else line = t; }
+  if (line) c.fillText(line, x, y + n * lh);
+}
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+function particles(){
+  const P = [];
+  return {
+    burst(x, y, col, n, sp, g){ for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = sp * (0.3 + Math.random()); P.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * 0.3, life: 0.6 + Math.random() * 0.5, t: 0, col, r: 2 + Math.random() * 4, g: g == null ? 600 : g}); } },
+    text(x, y, s, col){ P.push({x, y, vx: 0, vy: -60, life: 1, t: 0, col, txt: s, g: 0}); },
+    step(dt){ for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.g * dt; if (p.t > p.life) P.splice(i, 1); } },
+    draw(c){ P.forEach(p => { const a = Math.max(0, 1 - p.t / p.life); c.globalAlpha = a; c.fillStyle = p.col;
+      if (p.txt) { c.font = '900 20px Nunito,sans-serif'; c.textAlign = 'center'; c.strokeStyle = '#0006'; c.lineWidth = 4; c.strokeText(p.txt, p.x, p.y); c.fillText(p.txt, p.x, p.y); }
+      else { c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); } }); c.globalAlpha = 1; },
+  };
+}
+
+/* ---------- Màn hình mini-game ---------- */
+function renderArcade(uid, act){
+  const st = A(uid, act.id), s = subj(UNITS[uid].s), G = GAMES[act.game];
+  shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
+  <div class="card arc-intro"><div class="row">${mascot(s.id, 80)}<div style="flex:1;min-width:200px"><span class="note">Mini-game tuần · ${esc(act.sub)}</span><h2 style="margin:2px 0">${esc(G.name)}</h2><p>${esc(G.how)}</p>
+  <p class="note">Mỗi lượt tối đa 5 phút · ${nQ(act)} câu trong ngân hàng tuần này · ${st.hi ? 'Kỷ lục của em: ' + st.hi + ' điểm' : 'Chưa có kỷ lục'}${st.gs ? ' · Lượt trước: ' + st.gs.acc + '% chính xác' : ''}</p>
+  <div class="row"><button class="btn" id="go">Bắt đầu chơi</button><button class="btn ghost" id="snd">${SFX.isMuted() ? 'Âm thanh: tắt' : 'Âm thanh: bật'}</button></div></div></div></div>`, 'home');
+  $('#bk').onclick = () => renderUnit(uid);
+  $('#snd').onclick = () => { $('#snd').textContent = SFX.toggle() ? 'Âm thanh: tắt' : 'Âm thanh: bật'; };
+  $('#go').onclick = () => { SFX.unlock(); playArcade(uid, act); };
+}
+function playArcade(uid, act){
+  const st = A(uid, act.id), s = subj(UNITS[uid].s), G = GAMES[act.game];
+  const k = act.game === 'temple' ? 2 : act.game === 'runner' ? 3 : 4;
+  const next = deck(act, k);
+  const R = {t: 300, pts: 0, ok: 0, no: 0, combo: 0, lives: G.lives, chase: 70, log: [], cur: null, over: false, answered: false};
+  const lifeHtml = () => act.game === 'temple' ? `<span class="chase" title="Khoảng cách với khỉ đột"><i style="width:${Math.max(0, R.chase)}%"></i></span>` : '❤'.repeat(Math.max(0, R.lives)) + '<span style="opacity:.25">' + '❤'.repeat(Math.max(0, G.lives - R.lives)) + '</span>';
+  shell(`<div class="arc-hud"><button class="back" id="bk" style="margin:0">← Thoát</button><b id="hT">5:00</b><span>⭐ <b id="hP">0</b></span><span id="hL">${lifeHtml()}</span><span class="note" id="hA">✓ 0 · ✗ 0</span>${act.game === 'garden' ? '<span>⚡ <b id="hE">150</b></span>' : ''}<button class="btn ghost sm" id="snd">${SFX.isMuted() ? '🔇' : '🔊'}</button></div>
+  ${act.game === 'garden' ? '' : '<div class="arc-q" id="aq"></div>'}
+  <div class="stage arc ${act.game}"><canvas id="cv" aria-label="${esc(G.name)}"></canvas><div class="arc-msg" id="amsg"></div></div>
+  ${act.game === 'garden' ? '<div class="arc-shop" id="shop"></div><div class="arc-q" id="aq"></div>' : ''}
+  ${act.game === 'runner' || act.game === 'temple' ? '<div class="arc-pad"><button data-mv="left" aria-label="Sang trái">◀</button><button data-mv="up" aria-label="Nhảy">▲</button><button data-mv="down" aria-label="Trượt">▼</button><button data-mv="right" aria-label="Sang phải">▶</button></div>' : ''}`, 'home');
+  const hud = () => { $('#hP').textContent = R.pts; $('#hL').innerHTML = lifeHtml(); $('#hA').textContent = `✓ ${R.ok} · ✗ ${R.no}`; };
+  const showQ = () => {
+    const c = R.cur; if (!c) { $('#aq').innerHTML = ''; return; }
+    const btns = act.game === 'garden';
+    $('#aq').innerHTML = `<div class="qt">${esc(c.q.t)}</div><div class="${btns ? 'opts' : 'arc-opts'}">${c.opts.map((j, p) => btns ? `<button class="opt" data-p="${p}"><b>${LET[p]}</b> ${esc(c.q.o[j])}</button>` : `<span data-p="${p}"><b>${LET[p]}</b> ${esc(c.q.o[j])}</span>`).join('')}</div>`;
+    if (btns) $('#aq').querySelectorAll('[data-p]').forEach(b => b.onclick = () => api.answer(+b.dataset.p));
+  };
+  const api = {
+    R, G,
+    newQ(){ R.cur = next(); R.answered = false; showQ(); return R.cur; },
+    clearQ(){ R.cur = null; showQ(); },
+    answer(p){
+      if (!R.cur || R.answered || R.over) return null; R.answered = true;
+      const c = R.cur, j = c.opts[p], ok = j === c.q.c;
+      st.a[c.i] = j; R.log.push([c.i, j]);
+      if (ok) { R.ok++; R.combo++; const add = 10 + Math.min(10, (R.combo - 1) * 2); R.pts += add; SFX.good(); }
+      else { R.no++; R.combo = 0; SFX.bad(); }
+      $('#aq').querySelectorAll('[data-p]').forEach(e => { const pp = +e.dataset.p; e.classList.add(c.opts[pp] === c.q.c ? 'ok' : pp === p ? 'no' : 'dim'); if (e.tagName === 'BUTTON') e.disabled = true; });
+      msg(ok ? (R.combo > 1 ? 'Chính xác! Combo x' + R.combo : 'Chính xác!') : 'Sai rồi · Đáp án: ' + LET[c.opts.indexOf(c.q.c)], ok);
+      if (R.log.length % 5 === 0) touch(uid);
+      hud(); return ok;
+    },
+    hurt(n){ if (R.over) return; if (act.game === 'temple') { R.chase -= n || 30; SFX.roar(); if (R.chase <= 0) api.end('Khỉ đột đã bắt kịp em!'); }
+      else { R.lives--; SFX.hit(); if (R.lives <= 0) api.end(act.game === 'garden' ? 'Zombie đã vào nhà!' : 'Hết mạng rồi!'); } hud(); },
+    add(n){ R.pts += n; hud(); },
+    energy(v){ const e = $('#hE'); if (e) e.textContent = v; },
+    end(reason){ if (R.over) return; R.over = true; clearInterval(tm); game.stop(); document.body.classList.remove('playing'); SFX.over(); finish(reason); },
+  };
+  let mt = null;
+  function msg(t, ok){ const m = $('#amsg'); if (!m) return; m.textContent = t; m.className = 'arc-msg show ' + (ok ? 'ok' : 'no'); clearTimeout(mt); mt = setTimeout(() => { m.className = 'arc-msg'; }, 1300); }
+  const game = ({ninja: ninjaGame, garden: gardenGame, runner: runGame, temple: runGame})[act.game]($('#cv'), api, act.game);
+  const tm = setInterval(() => { R.t--; const m = Math.floor(R.t / 60), ss = String(R.t % 60).padStart(2, '0'); const h = $('#hT'); if (h) { h.textContent = m + ':' + ss; h.classList.toggle('low', R.t <= 30); } if (R.t <= 10 && R.t > 0) SFX.tick(); if (act.game === 'temple') hud(); if (R.t <= 0) api.end('Hết giờ!'); }, 1000);
+  document.body.classList.add('playing');
+  stop = () => { clearInterval(tm); game.stop(); document.body.classList.remove('playing'); stop = () => {}; };
+  $('#bk').onclick = () => { if (R.log.length) { R.over = true; clearInterval(tm); game.stop(); document.body.classList.remove('playing'); finish('Em đã dừng giữa chừng.'); } else renderUnit(uid); };
+  $('#snd').onclick = () => { $('#snd').textContent = SFX.toggle() ? '🔇' : '🔊'; };
+  app.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); game.move && game.move(b.dataset.mv); }));
+  function finish(reason){
+    const n = R.ok + R.no, acc = n ? Math.round(R.ok / n * 100) : 0;
+    st.gs = {pts: R.pts, ok: R.ok, no: R.no, acc, at: Date.now(), why: reason, sec: 300 - Math.max(0, R.t)};
+    st.hi = Math.max(st.hi || 0, R.pts); st.runs = (st.runs || 0) + 1;
+    const seen = {}; st.gw = R.log.filter(([i, j]) => j !== act.qs[i].c && !seen[i] && (seen[i] = 1)).map(([i, j]) => [i, j]);
+    st.i = 0;
+    if (n) complete(uid, act, st, `${R.pts} điểm · ${R.ok}/${n} đúng (${acc}%)`); else touch(uid);
+    renderArcadeResult(uid, act, reason);
+  }
+  api.newQ(); hud();
+}
+function renderArcadeResult(uid, act, reason){
+  const st = A(uid, act.id), s = subj(UNITS[uid].s), G = GAMES[act.game], g = st.gs || {pts: 0, ok: 0, no: 0, acc: 0};
+  const wrong = (st.gw || []).map(([i, j]) => ({x: act.qs[i], i, j})).filter(z => z.x);
+  shell(`<button class="back" id="bk">← ${esc(s.name)} · Tuần ${UNITS[uid].w}</button>
+  <div class="card" style="margin-top:10px"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(G.name)} · lượt ${st.runs || 1}${reason ? ' · ' + esc(reason) : ''}</span><div class="big">${g.pts} điểm</div>
+  <p>Trả lời ${g.ok + g.no} câu · đúng ${g.ok} · độ chính xác <b>${g.acc}%</b></p><p class="note">Kỷ lục: ${st.hi || 0} điểm · Số câu khác nhau đã làm đúng: ${score(act, st.a)}/${nQ(act)} · +${actStars(act, st)} sao</p></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="again">Chơi lại</button><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button></div></div>
+  ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${esc(z.x.t)}</b><small>Em chọn: ${esc(z.x.o[z.j])} · Đáp án: ${esc(z.x.o[z.x.c])}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p>${z.x.src ? '<small>' + esc(z.x.src) + '</small>' : ''}</div>`).join('')}</div>` : g.ok + g.no ? '<div class="card" style="margin-top:14px"><b>Không sai câu nào. Xuất sắc!</b></div>' : ''}`, 'home');
+  $('#bk').onclick = $('#bk2').onclick = () => renderUnit(uid);
+  $('#again').onclick = () => { SFX.unlock(); playArcade(uid, act); };
+}
+
+/* ---------- Game 1 · Chém trái cây (Toán) ---------- */
+function ninjaGame(cv, api){
+  let W, H, c, raf, alive = true, lastT = 0, waveT = 0, nextAt = 0;
+  const fx = particles(), fruits = [], halves = [], trail = [];
+  const COLS = [['#e53935', '#ff8a80'], ['#fb8c00', '#ffcc80'], ['#43a047', '#a5d6a7'], ['#8e24aa', '#ce93d8']];
+  const resize = () => { [W, H, c] = fitCanvas(cv); };
+  resize(); const ro = new ResizeObserver(resize); ro.observe(cv);
+  const g = () => H * 1.15;
+  function launch(pos, label, delay, bomb){
+    const x = W * (0.15 + Math.random() * 0.7), apex = H * (0.18 + Math.random() * 0.2), vy = -Math.sqrt(2 * g() * (H + 40 - apex));
+    const vx = (W / 2 - x) * (0.25 + Math.random() * 0.35) / 1.6;
+    fruits.push({x, y: H + 40, vx, vy, r: Math.max(30, Math.min(46, W * 0.055)), pos, label, bomb, rot: 0, vr: (Math.random() - 0.5) * 3, wait: delay, gone: false});
+  }
+  function wave(){
+    const cq = api.R.cur; if (!cq) return;
+    const n = cq.opts.length, order = [...Array(n).keys()].sort(() => Math.random() - 0.5);
+    order.forEach((p, k) => launch(p, LET[p], k * 0.45, false));
+    if (api.R.ok + api.R.no >= 2 && Math.random() < 0.45) launch(-1, '', 0.3 + Math.random() * 1.2, true);
+  }
+  function cut(f){
+    if (f.gone) return; f.gone = true; SFX.slice();
+    const [a, b] = f.bomb ? ['#333', '#777'] : COLS[f.pos % 4];
+    for (const sgn of [-1, 1]) halves.push({x: f.x, y: f.y, vx: f.vx + sgn * 120, vy: f.vy * 0.3 - 80, r: f.r, rot: f.rot, vr: sgn * 5, col: a, inner: b, t: 0});
+    if (f.bomb) { SFX.boom(); fx.burst(f.x, f.y, '#ffb300', 40, 420); fx.burst(f.x, f.y, '#555', 25, 300); api.hurt(); return; }
+    fx.burst(f.x, f.y, b, 26, 360);
+    const ok = api.answer(f.pos);
+    if (ok == null) return;
+    fx.text(f.x, f.y - f.r - 8, ok ? '+' + (10 + Math.min(10, (api.R.combo - 1) * 2)) : '✗', ok ? '#fff176' : '#ff5252');
+    if (!ok) api.hurt();
+    fruits.forEach(o => { if (!o.bomb && !o.gone) o.fade = true; });
+    nextAt = waveT + (ok ? 0.9 : 1.6);
+  }
+  function segHit(x1, y1, x2, y2, f){ const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy || 1; let t = ((f.x - x1) * dx + (f.y - y1) * dy) / l; t = Math.max(0, Math.min(1, t)); const px = x1 + t * dx - f.x, py = y1 + t * dy - f.y; return px * px + py * py < f.r * f.r; }
+  let down = false, lp = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  cv.onpointerdown = e => { down = true; lp = pt(e); cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (!down) return; const p = pt(e); trail.push({x: p.x, y: p.y, t: 0}); fruits.forEach(f => { if (!f.gone && f.wait <= 0 && !f.fade && segHit(lp.x, lp.y, p.x, p.y, f)) cut(f); }); lp = p; };
+  cv.onpointerup = cv.onpointercancel = () => { down = false; };
+  const key = e => { const i = 'ABCD'.indexOf(e.key.toUpperCase()); const j = i >= 0 ? i : '1234'.indexOf(e.key); if (j < 0) return; const f = fruits.find(o => o.pos === j && !o.gone && !o.fade && o.wait <= 0 && o.y < H); if (f) { for (let k = 0; k < 6; k++) trail.push({x: f.x - f.r + k * f.r / 2.5, y: f.y + f.r - k * f.r / 2.5, t: 0}); cut(f); } };
+  window.addEventListener('keydown', key);
+  function drawFruit(f){
+    const [a, b] = f.bomb ? ['#263238', '#546e7a'] : COLS[f.pos % 4];
+    c.save(); c.translate(f.x, f.y); c.globalAlpha = f.fade ? 0.35 : 1;
+    c.fillStyle = '#0003'; c.beginPath(); c.ellipse(4, f.r * 0.9, f.r * 0.8, f.r * 0.2, 0, 0, Math.PI * 2); c.fill();
+    c.rotate(f.rot);
+    const gr = c.createRadialGradient(-f.r * 0.35, -f.r * 0.35, f.r * 0.1, 0, 0, f.r); gr.addColorStop(0, b); gr.addColorStop(1, a);
+    c.fillStyle = gr; c.beginPath(); c.arc(0, 0, f.r, 0, Math.PI * 2); c.fill();
+    if (f.bomb) { c.strokeStyle = '#8d6e63'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -f.r); c.quadraticCurveTo(10, -f.r - 14, 4, -f.r - 22); c.stroke(); c.fillStyle = Math.random() < 0.5 ? '#ffeb3b' : '#ff7043'; c.beginPath(); c.arc(4, -f.r - 24, 5, 0, Math.PI * 2); c.fill(); }
+    else { c.fillStyle = '#5d4037'; c.fillRect(-2, -f.r - 8, 4, 10); c.fillStyle = '#66bb6a'; c.beginPath(); c.ellipse(9, -f.r - 4, 10, 5, -0.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffffff55'; c.beginPath(); c.ellipse(-f.r * 0.4, -f.r * 0.45, f.r * 0.22, f.r * 0.13, -0.7, 0, Math.PI * 2); c.fill(); }
+    c.rotate(-f.rot);
+    if (!f.bomb) { c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, f.r * 0.52, 0, Math.PI * 2); c.fill(); c.fillStyle = a; c.font = `900 ${Math.round(f.r * 0.62)}px Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(f.label, 0, 1);
+      const cq = api.R.cur, txt = cq ? short(cq.q.o[cq.opts[f.pos]] || '', 12) : '';
+      if (txt) { c.font = '800 14px Nunito,sans-serif'; const w = c.measureText(txt).width + 12; c.fillStyle = '#000a'; rr(c, -w / 2, f.r + 4, w, 20, 8); c.fill(); c.fillStyle = '#fff'; c.fillText(txt, 0, f.r + 14); } }
+    c.restore();
+  }
+  function frame(t){
+    if (!alive) return; const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t; waveT += dt;
+    const live = fruits.filter(f => !f.gone && !f.bomb && !f.fade);
+    if (api.R.answered && waveT > nextAt && !fruits.some(f => !f.gone && f.y < H + 60 && f.wait <= 0 && !f.fade)) { fruits.length = 0; api.newQ(); wave(); }
+    else if (!api.R.answered && !live.length) { fruits.length = 0; wave(); }
+    fruits.forEach(f => { if (f.wait > 0) { f.wait -= dt; return; } f.vy += g() * dt * (api.R.answered ? 1.6 : 1); f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt; if (f.y > H + 80 && f.vy > 0) f.gone = true; });
+    halves.forEach(h => { h.t += dt; h.vy += g() * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.rot += h.vr * dt; });
+    for (let i = halves.length - 1; i >= 0; i--) if (halves[i].y > H + 80) halves.splice(i, 1);
+    trail.forEach(p => p.t += dt); while (trail.length && trail[0].t > 0.18) trail.shift();
+    fx.step(dt);
+    // vẽ
+    const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#6d4c2f'); bg.addColorStop(1, '#3e2a1a'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.strokeStyle = '#0000002a'; c.lineWidth = 3; for (let x = 0; x < W; x += 70) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 12, H); c.stroke(); }
+    c.fillStyle = '#ffffff10'; for (let y = 30; y < H; y += 90) c.fillRect(0, y, W, 2);
+    halves.forEach(h => { c.save(); c.translate(h.x, h.y); c.rotate(h.rot); c.fillStyle = h.col; c.beginPath(); c.arc(0, 0, h.r, 0, Math.PI); c.fill(); c.fillStyle = h.inner; c.beginPath(); c.ellipse(0, 0, h.r * 0.9, h.r * 0.2, 0, 0, Math.PI * 2); c.fill(); c.restore(); });
+    fruits.forEach(f => { if (!f.gone && f.wait <= 0) drawFruit(f); });
+    if (trail.length > 1) { c.lineCap = 'round'; for (let i = 1; i < trail.length; i++) { const a = 1 - trail[i].t / 0.18; c.strokeStyle = `rgba(200,240,255,${a})`; c.lineWidth = 2 + 9 * a; c.beginPath(); c.moveTo(trail[i - 1].x, trail[i - 1].y); c.lineTo(trail[i].x, trail[i].y); c.stroke(); } }
+    fx.draw(c);
+    raf = requestAnimationFrame(frame);
+  }
+  wave(); raf = requestAnimationFrame(frame);
+  return {stop(){ alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('keydown', key); }};
+}
+
+/* ---------- Game 2 · Vườn chống zombie (Khoa học) ---------- */
+function gardenGame(cv, api){
+  let W, H, c, raf, alive = true, lastT = 0, T = 0, energy = 150, sel = null, spawnAt = 12, wave = 0, nextQAt = -1;
+  const ROWS = 5, COLS = 8, fx = particles(), plants = [], zombies = [], shots = [];
+  const SHOP = [{id: 'shoot', name: 'Súng hạt', cost: 100}, {id: 'wall', name: 'Tường xương rồng', cost: 50}, {id: 'bomb', name: 'Bom dứa', cost: 150}];
+  const resize = () => { [W, H, c] = fitCanvas(cv); };
+  resize(); const ro = new ResizeObserver(resize); ro.observe(cv);
+  const geo = () => { const hx = Math.max(34, W * 0.07), cw = (W - hx) / COLS, ch = H / ROWS; return {hx, cw, ch}; };
+  const shop = $('#shop');
+  const drawShop = () => { shop.innerHTML = SHOP.map(p => `<button class="${sel === p.id ? 'on' : ''}" data-buy="${p.id}" ${energy < p.cost ? 'disabled' : ''}><b>${p.name}</b><small>${p.cost} ⚡</small></button>`).join('') + `<span class="note">${sel ? 'Bấm vào một ô cỏ để trồng' : 'Trả lời đúng: +50 ⚡'}</span>`;
+    shop.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { sel = sel === b.dataset.buy ? null : b.dataset.buy; drawShop(); }); };
+  const setE = v => { energy = v; api.energy(energy); drawShop(); };
+  drawShop();
+  const origAnswer = api.answer;
+  api.answer = p => { const ok = origAnswer(p); if (ok == null) return ok; if (ok) { setE(energy + 50); fx.text(W * 0.5, 30, '+50 ⚡', '#fff176'); } nextQAt = T + (ok ? 0.9 : 1.8); return ok; };
+  const key = e => { const i = '1234'.indexOf(e.key); const j = i >= 0 ? i : 'ABCD'.indexOf(e.key.toUpperCase()); if (j >= 0 && api.R.cur && j < api.R.cur.opts.length) api.answer(j); };
+  window.addEventListener('keydown', key);
+  cv.onpointerdown = e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, {hx, cw, ch} = geo();
+    const col = Math.floor((x - hx) / cw), row = Math.floor(y / ch); if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+    if (!sel) { fx.text(x, y, 'Chọn cây ở dưới trước', '#fff'); return; }
+    const it = SHOP.find(p => p.id === sel); if (energy < it.cost) return;
+    if (plants.some(p => p.row === row && p.col === col)) { fx.text(x, y, 'Ô đã có cây', '#fff'); return; }
+    plants.push({row, col, type: sel, hp: sel === 'wall' ? 36 : sel === 'shoot' ? 8 : 99, cd: 0.5, t: 0}); SFX.place();
+    setE(energy - it.cost); sel = null; drawShop();
+  };
+  function spawn(){ wave++; const row = Math.floor(Math.random() * ROWS), {cw} = geo(); const big = wave > 6 && Math.random() < 0.3;
+    zombies.push({row, x: W + 20, hp: big ? 22 + wave : 10 + wave, max: big ? 22 + wave : 10 + wave, sp: cw / (big ? 9 : 6.5), eat: false, t: Math.random() * 3, big}); if (Math.random() < 0.5) SFX.groan(); }
+  function frame(t){
+    if (!alive) return; const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t; T += dt;
+    const {hx, cw, ch} = geo();
+    if (nextQAt > 0 && T > nextQAt) { nextQAt = -1; api.newQ(); }
+    if (T > spawnAt) { spawn(); if (T > 120 && Math.random() < 0.35) spawn(); spawnAt = T + Math.max(4.5, 13 - T / 25); }
+    plants.forEach(p => { p.t += dt; const px = hx + (p.col + 0.5) * cw, py = (p.row + 0.5) * ch;
+      if (p.type === 'shoot') { p.cd -= dt; if (p.cd <= 0 && zombies.some(z => z.row === p.row && z.x > px && z.x < W)) { shots.push({row: p.row, x: px + cw * 0.3, y: py - ch * 0.12}); p.cd = 1.3; SFX.shoot(); } }
+      if (p.type === 'bomb' && p.t > 0.9) { p.hp = 0; SFX.boom(); fx.burst(px, py, '#ffca28', 50, 420); fx.burst(px, py, '#ff7043', 30, 300);
+        zombies.forEach(z => { const zc = (z.x - hx) / cw; if (Math.abs(z.row - p.row) <= 1 && Math.abs(zc - (p.col + 0.5)) <= 1.6) z.hp -= 30; }); } });
+    shots.forEach(s => { s.x += cw * 6 * dt; const z = zombies.find(z => z.row === s.row && Math.abs(z.x - s.x) < cw * 0.3 && z.hp > 0); if (z) { z.hp -= 1; s.dead = true; SFX.hit(); fx.burst(s.x, s.y, '#9ccc65', 6, 120); } if (s.x > W) s.dead = true; });
+    zombies.forEach(z => { z.t += dt; const col = Math.floor((z.x - hx - cw * 0.25) / cw); const p = plants.find(p => p.row === z.row && p.col === col && p.hp > 0 && p.type !== 'bomb');
+      z.eat = !!p; if (p) { p.hp -= dt * 2; if (Math.random() < dt * 2) fx.burst(z.x - cw * 0.3, (z.row + 0.5) * ch, '#7cb342', 3, 80); } else z.x -= z.sp * dt;
+      if (z.x < hx - 4 && z.hp > 0) { z.hp = 0; z.home = true; fx.burst(hx, (z.row + 0.5) * ch, '#e53935', 30, 300); api.hurt(); } });
+    for (let i = zombies.length - 1; i >= 0; i--) if (zombies[i].hp <= 0) { const z = zombies[i]; if (!z.home) { fx.burst(z.x, (z.row + 0.5) * ch, '#8d9a7b', 22, 260); api.add(5); fx.text(z.x, (z.row + 0.2) * ch, '+5', '#fff'); } zombies.splice(i, 1); }
+    for (let i = plants.length - 1; i >= 0; i--) if (plants[i].hp <= 0) plants.splice(i, 1);
+    for (let i = shots.length - 1; i >= 0; i--) if (shots[i].dead) shots.splice(i, 1);
+    fx.step(dt);
+    // vẽ
+    for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++) { c.fillStyle = (r + k) % 2 ? '#7cc35b' : '#8fd16a'; c.fillRect(hx + k * cw, r * ch, cw + 1, ch + 1); }
+    c.fillStyle = '#c99d6b'; c.fillRect(0, 0, hx, H); c.fillStyle = '#a1764a'; for (let y = 8; y < H; y += 22) c.fillRect(4, y, hx - 8, 12);
+    c.fillStyle = '#e57373'; c.beginPath(); c.moveTo(0, 0); c.lineTo(hx, 0); c.lineTo(hx, 14); c.lineTo(0, 30); c.fill();
+    if (sel) { c.fillStyle = '#ffffff22'; for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++) if (!plants.some(p => p.row === r && p.col === k)) { c.strokeStyle = '#fff6'; c.strokeRect(hx + k * cw + 3, r * ch + 3, cw - 6, ch - 6); } }
+    const u = Math.min(cw, ch);
+    plants.forEach(p => { const x = hx + (p.col + 0.5) * cw, y = (p.row + 0.5) * ch, b = Math.sin(p.t * 4) * 2;
+      c.fillStyle = '#0002'; c.beginPath(); c.ellipse(x, y + u * 0.32, u * 0.3, u * 0.08, 0, 0, Math.PI * 2); c.fill();
+      if (p.type === 'shoot') { c.fillStyle = '#8d6e63'; c.fillRect(x - u * 0.18, y + u * 0.1, u * 0.36, u * 0.22); c.strokeStyle = '#388e3c'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y + u * 0.1); c.lineTo(x, y - u * 0.1); c.stroke();
+        c.fillStyle = '#43a047'; c.beginPath(); c.arc(x, y - u * 0.16 + b, u * 0.2, 0, Math.PI * 2); c.fill(); c.fillStyle = '#2e7d32'; c.fillRect(x + u * 0.08, y - u * 0.22 + b, u * 0.22, u * 0.12); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - u * 0.05, y - u * 0.2 + b, u * 0.05, 0, Math.PI * 2); c.fill(); }
+      else if (p.type === 'wall') { c.fillStyle = '#2e7d32'; rr(c, x - u * 0.2, y - u * 0.3, u * 0.4, u * 0.6, u * 0.18); c.fill(); c.strokeStyle = '#c5e1a5'; c.lineWidth = 2; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(x + i * u * 0.07, y - u * 0.25); c.lineTo(x + i * u * 0.07, y + u * 0.25); c.stroke(); }
+        if (p.hp < 18) { c.strokeStyle = '#3e2723'; c.beginPath(); c.moveTo(x - u * 0.1, y - u * 0.1); c.lineTo(x + u * 0.05, y + u * 0.05); c.stroke(); } }
+      else { const k = 1 + Math.sin(p.t * 20) * 0.08; c.fillStyle = '#f9a825'; c.beginPath(); c.ellipse(x, y, u * 0.2 * k, u * 0.26 * k, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = '#558b2f'; c.beginPath(); c.moveTo(x, y - u * 0.25); c.lineTo(x - u * 0.12, y - u * 0.45); c.lineTo(x, y - u * 0.33); c.lineTo(x + u * 0.12, y - u * 0.45); c.fill(); }
+      if (p.type !== 'bomb') { const mx = p.type === 'wall' ? 36 : 8; if (p.hp < mx) { c.fillStyle = '#0005'; c.fillRect(x - u * 0.25, y - u * 0.45, u * 0.5, 4); c.fillStyle = '#76ff03'; c.fillRect(x - u * 0.25, y - u * 0.45, u * 0.5 * p.hp / mx, 4); } } });
+    shots.forEach(s => { c.fillStyle = '#7cb342'; c.beginPath(); c.arc(s.x, s.y, u * 0.07, 0, Math.PI * 2); c.fill(); c.fillStyle = '#c5e1a5'; c.beginPath(); c.arc(s.x - 2, s.y - 2, u * 0.025, 0, Math.PI * 2); c.fill(); });
+    zombies.forEach(z => { const y = (z.row + 0.5) * ch, x = z.x, s = z.big ? 1.25 : 1, bob = Math.sin(z.t * (z.eat ? 14 : 5)) * 3, lean = z.eat ? 0.15 : 0.05;
+      c.save(); c.translate(x, y + u * 0.32); c.scale(s, s); c.rotate(-lean);
+      c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, u * 0.25, u * 0.07, 0, 0, Math.PI * 2); c.fill();
+      const leg = Math.sin(z.t * 5) * u * 0.08; c.strokeStyle = '#4e5b31'; c.lineWidth = u * 0.08; c.lineCap = 'round'; c.beginPath(); c.moveTo(-u * 0.06, -u * 0.25); c.lineTo(-u * 0.06 + leg, 0); c.moveTo(u * 0.06, -u * 0.25); c.lineTo(u * 0.06 - leg, 0); c.stroke();
+      c.fillStyle = '#6d4c41'; rr(c, -u * 0.15, -u * 0.62 + bob, u * 0.3, u * 0.4, u * 0.06); c.fill();
+      c.strokeStyle = '#9ccc65'; c.lineWidth = u * 0.07; c.beginPath(); c.moveTo(-u * 0.1, -u * 0.5 + bob); c.lineTo(-u * 0.38, -u * 0.48 + bob + (z.eat ? Math.sin(z.t * 14) * 4 : 0)); c.stroke();
+      c.fillStyle = '#9ccc65'; c.beginPath(); c.arc(0, -u * 0.75 + bob, u * 0.17, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(-u * 0.07, -u * 0.78 + bob, u * 0.05, 0, Math.PI * 2); c.arc(u * 0.03, -u * 0.79 + bob, u * 0.04, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#b71c1c'; c.beginPath(); c.arc(-u * 0.07, -u * 0.78 + bob, u * 0.02, 0, Math.PI * 2); c.arc(u * 0.03, -u * 0.79 + bob, u * 0.017, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#33691e'; c.lineWidth = 2; c.beginPath(); c.moveTo(-u * 0.1, -u * 0.67 + bob); c.lineTo(u * 0.05, -u * 0.66 + bob); c.stroke();
+      c.restore();
+      c.fillStyle = '#0006'; c.fillRect(x - u * 0.22, y - u * 0.55 * s, u * 0.44, 4); c.fillStyle = '#ff5252'; c.fillRect(x - u * 0.22, y - u * 0.55 * s, u * 0.44 * Math.max(0, z.hp) / z.max, 4); });
+    if (T < 6) { c.fillStyle = '#0008'; rr(c, W / 2 - 150, H / 2 - 24, 300, 48, 14); c.fill(); c.fillStyle = '#fff'; c.font = '800 16px Nunito,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Mua "Súng hạt" rồi trồng trước khi zombie tới!', W / 2, H / 2); }
+    fx.draw(c);
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+  return {stop(){ alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('keydown', key); }};
+}
+
+/* ---------- Game 3 & 4 · Chạy tàu điện (ESL) / Thoát khỏi khỉ đột (Business) ---------- */
+function runGame(cv, api, kind){
+  const TEMPLE = kind === 'temple';
+  let W, H, c, raf, alive = true, lastT = 0, T = 0, scroll = 0, speed = 13, lane = 1, laneX = 1, jumpV = 0, jumpY = 0, slideT = 0, inv = 0, gateCD = 3.5, obsCD = 1.5, coinCD = 0.6, stumble = 0;
+  const D = 60, F = 7, fx = particles(), objs = [];
+  const resize = () => { [W, H, c] = fitCanvas(cv); };
+  resize(); const ro = new ResizeObserver(resize); ro.observe(cv);
+  const hz = () => H * 0.3, bot = () => H * 0.93;
+  const proj = d => { const s = F / (F + Math.max(-0.9, d)); return {s, y: hz() + (bot() - hz()) * s}; };
+  const lx = (l, s) => W / 2 + (l - 1) * W * 0.27 * s;
+  const gatesOn = () => objs.some(o => o.type === 'gate');
+  function move(m){ if (stumble > 0) return;
+    if (m === 'left' && lane > 0) { lane--; SFX.slide(); } else if (m === 'right' && lane < 2) { lane++; SFX.slide(); }
+    else if (m === 'up' && jumpY <= 0.01) { jumpV = 9; SFX.jump(); } else if (m === 'down') { slideT = 0.7; if (jumpY > 0) jumpV = -12; SFX.slide(); } }
+  const key = e => { const m = {ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ' ': 'up', ArrowDown: 'down', s: 'down'}[e.key]; if (m) { e.preventDefault(); move(m); } };
+  window.addEventListener('keydown', key);
+  let sp = null;
+  cv.onpointerdown = e => { sp = {x: e.clientX, y: e.clientY}; cv.setPointerCapture(e.pointerId); };
+  cv.onpointerup = e => { if (!sp) return; const dx = e.clientX - sp.x, dy = e.clientY - sp.y; sp = null; if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) { const r = cv.getBoundingClientRect(); move(e.clientX - r.left < W / 3 ? 'left' : e.clientX - r.left > W * 2 / 3 ? 'right' : 'up'); return; } move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')); };
+  function spawnGates(){ const cq = api.R.cur; if (!cq) return; const lanes = TEMPLE ? [0, 2] : [0, 1, 2];
+    cq.opts.forEach((_, p) => objs.push({type: 'gate', lane: lanes[p], d: D, pos: p}));
+    if (TEMPLE) objs.push({type: 'pillar', lane: 1, d: D}); }
+  function spawnObs(){ const types = TEMPLE ? ['root', 'branch', 'root', 'fire'] : ['barrier', 'bar', 'train', 'barrier'];
+    const t = types[Math.floor(Math.random() * types.length)], l = Math.floor(Math.random() * 3);
+    objs.push({type: t, lane: l, d: D}); if (T > 60 && Math.random() < 0.3) { const l2 = (l + 1 + Math.floor(Math.random() * 2)) % 3; objs.push({type: types[0], lane: l2, d: D + 6}); } }
+  function hit(o){ if (inv > 0) return; inv = 1.4; stumble = 0.35; fx.burst(lx(laneX, 1), bot() - 60, '#fff', 18, 260); api.hurt(TEMPLE ? 28 : 1); }
+  function frame(t){
+    if (!alive) return; const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t; T += dt;
+    const slow = gatesOn() ? 0.6 : 1, v = speed * slow * (stumble > 0 ? 0.4 : 1);
+    speed = Math.min(22, 13 + T / 30); scroll += v * dt;
+    laneX += (lane - laneX) * Math.min(1, dt * 14);
+    jumpV -= 26 * dt; jumpY = Math.max(0, jumpY + jumpV * dt); if (jumpY === 0 && jumpV < 0) jumpV = 0;
+    slideT -= dt; inv -= dt; stumble -= dt;
+    if (TEMPLE) { api.R.chase = Math.min(100, api.R.chase + dt * 3); }
+    if (api.R.cur && !api.R.answered && !gatesOn()) { gateCD -= dt; if (gateCD <= 0) spawnGates(); }
+    if (api.R.answered && !gatesOn()) { gateCD -= dt; if (gateCD <= 0) { api.newQ(); gateCD = 3.5; } }
+    const nearGate = objs.some(o => (o.type === 'gate') && o.d < D && o.d > -2) || (api.R.cur && !api.R.answered && gateCD < 1.2);
+    obsCD -= dt; if (obsCD <= 0 && !nearGate) { spawnObs(); obsCD = Math.max(0.7, 1.6 - T / 200) + Math.random() * 0.6; }
+    coinCD -= dt; if (coinCD <= 0) { const l = Math.floor(Math.random() * 3); for (let i = 0; i < 4; i++) objs.push({type: 'coin', lane: l, d: D + i * 2.2}); coinCD = 2.4 + Math.random() * 2; }
+    objs.forEach(o => { o.d -= v * dt; });
+    const pl = Math.round(laneX);
+    objs.forEach(o => { if (o.done || o.d > 0.6 || o.d < -0.6) return;
+      if (o.type === 'coin') { if (o.lane === pl && jumpY < 1.6) { o.done = true; SFX.coin(); api.add(1); fx.burst(lx(o.lane, 1), bot() - 40, '#ffd54f', 8, 160); } return; }
+      if (o.type === 'gate') { if (o.lane === pl && !api.R.answered) { o.done = true; const ok = api.answer(o.pos); fx.burst(lx(o.lane, 1), bot() - 80, ok ? '#69f0ae' : '#ff5252', 30, 320); if (ok) { if (TEMPLE) api.R.chase = Math.min(100, api.R.chase + 18); } else hit(o);
+          objs.forEach(g => { if (g.type === 'gate') g.done = true; }); gateCD = 2.5; } return; }
+      if (o.lane !== pl) return; o.done = true;
+      if (o.type === 'pillar') { hit(o); return; }
+      const needJump = o.type === 'barrier' || o.type === 'root' || o.type === 'fire', needSlide = o.type === 'bar' || o.type === 'branch';
+      if ((needJump && jumpY > 1.1) || (needSlide && slideT > 0)) { api.add(2); return; }
+      hit(o); });
+    for (let i = objs.length - 1; i >= 0; i--) if (objs[i].d < -3) { const o = objs[i]; if (o.type === 'gate' && !api.R.answered && !objs.some(g => g.type === 'gate' && g !== o && g.d >= -3)) { /* bỏ lỡ cổng: hỏi lại */ gateCD = 1; } objs.splice(i, 1); }
+    fx.step(dt);
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function draw(){
+    const h0 = hz(), b0 = bot();
+    const sky = c.createLinearGradient(0, 0, 0, h0); if (TEMPLE) { sky.addColorStop(0, '#ffb74d'); sky.addColorStop(1, '#ffe0b2'); } else { sky.addColorStop(0, '#4fc3f7'); sky.addColorStop(1, '#e1f5fe'); }
+    c.fillStyle = sky; c.fillRect(0, 0, W, h0 + 2);
+    if (TEMPLE) { c.fillStyle = '#2e7d32'; for (let i = 0; i < 12; i++) { const x = ((i * 97 - scroll * 2) % (W + 120) + W + 120) % (W + 120) - 60; c.beginPath(); c.arc(x, h0, 40 + (i % 3) * 14, Math.PI, 0); c.fill(); }
+      c.fillStyle = '#8d6e63'; c.fillRect(W / 2 - 40, h0 - 70, 80, 70); c.beginPath(); c.moveTo(W / 2 - 50, h0 - 70); c.lineTo(W / 2, h0 - 105); c.lineTo(W / 2 + 50, h0 - 70); c.fill(); c.fillStyle = '#4e342e'; c.fillRect(W / 2 - 12, h0 - 34, 24, 34); }
+    else { c.fillStyle = '#90a4ae'; for (let i = 0; i < 14; i++) { const x = ((i * 83 - scroll * 1.5) % (W + 100) + W + 100) % (W + 100) - 50, hh = 30 + (i * 37 % 60); c.fillRect(x, h0 - hh, 46, hh); c.fillStyle = '#cfd8dc'; for (let k = 6; k < hh - 6; k += 12) c.fillRect(x + 8, h0 - hh + k, 8, 6); c.fillStyle = '#90a4ae'; } }
+    c.fillStyle = TEMPLE ? '#33691e' : '#8d8d8d'; c.fillRect(0, h0, W, H - h0);
+    const road = (l, s) => lx(l, s);
+    const pA = proj(D), pB = proj(-0.8);
+    c.fillStyle = TEMPLE ? '#bcaaa4' : '#5d5d5d'; c.beginPath(); c.moveTo(road(-0.5, pA.s), pA.y); c.lineTo(road(2.5, pA.s), pA.y); c.lineTo(road(2.5, pB.s), pB.y); c.lineTo(road(-0.5, pB.s), pB.y); c.fill();
+    for (let d = D; d > -1; d -= 2) { const ph = (d + scroll) % 4 < 2; const p1 = proj(d), p2 = proj(d - 2);
+      if (TEMPLE) { c.fillStyle = ph ? '#a1887f' : '#8d6e63'; c.beginPath(); c.moveTo(road(-0.5, p1.s), p1.y); c.lineTo(road(2.5, p1.s), p1.y); c.lineTo(road(2.5, p2.s), p2.y); c.lineTo(road(-0.5, p2.s), p2.y); c.fill(); }
+      else if (ph) { c.fillStyle = '#6d4c41'; for (let l = 0; l < 3; l++) { const w1 = W * 0.1 * p1.s; c.fillRect(road(l, p1.s) - w1, p1.y, w1 * 2, Math.max(1, (p2.y - p1.y) * 0.35)); } } }
+    if (!TEMPLE) { c.strokeStyle = '#cfd8dc'; for (let l = 0; l < 3; l++) for (const off of [-0.07, 0.07]) { c.lineWidth = 1; c.beginPath(); c.moveTo(W / 2 + ((l - 1) * 0.27 + off) * W * pA.s, pA.y); c.lineTo(W / 2 + ((l - 1) * 0.27 + off) * W * pB.s, pB.y); c.lineWidth = 3; c.stroke(); } }
+    else { c.fillStyle = '#1b5e20'; for (let d = D; d > 0; d -= 3) { const p = proj(d - (scroll % 3)); const w = W * 0.06 * p.s; c.beginPath(); c.arc(road(-0.75, p.s), p.y - w, w * 1.4, 0, Math.PI * 2); c.arc(road(2.75, p.s), p.y - w, w * 1.4, 0, Math.PI * 2); c.fill(); } }
+    const list = objs.filter(o => !o.done || o.type === 'gate').sort((a, b) => b.d - a.d);
+    list.forEach(o => { if (o.d > D || o.d < -1) return; const p = proj(o.d), x = road(o.lane, p.s), u = W * 0.12 * p.s; c.save(); drawObj(o, x, p.y, u); c.restore(); });
+    drawRunner();
+    if (TEMPLE) drawApe();
+    fx.draw(c);
+  }
+  function drawObj(o, x, y, u){
+    if (o.type === 'coin') { const w = Math.abs(Math.sin(T * 6 + o.d)) * u * 0.25 + 2; c.fillStyle = '#ffca28'; c.beginPath(); c.ellipse(x, y - u * 0.5, w, u * 0.25, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#ff8f00'; c.lineWidth = 2; c.stroke(); return; }
+    if (o.type === 'gate') { const cq = api.R.cur, col = o.done ? '#9e9e9e' : ['#ff7043', '#42a5f5', '#ab47bc'][o.pos];
+      c.fillStyle = col; c.fillRect(x - u * 0.9, y - u * 1.9, u * 0.15, u * 1.9); c.fillRect(x + u * 0.75, y - u * 1.9, u * 0.15, u * 1.9); rr(c, x - u * 0.95, y - u * 2.3, u * 1.9, u * 0.6, u * 0.12); c.fill();
+      c.fillStyle = '#fff'; c.font = `900 ${Math.max(10, Math.round(u * 0.42))}px Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(LET[o.pos], x, y - u * 2.0);
+      const txt = cq ? cq.q.o[cq.opts[o.pos]] || '' : ''; if (u > 18 && txt) { c.font = `800 ${Math.max(9, Math.round(u * 0.2))}px Nunito,sans-serif`; c.fillStyle = '#fff'; c.strokeStyle = '#0008'; c.lineWidth = 3; const t2 = txt.length > 22 ? txt.slice(0, 21) + '…' : txt; c.strokeText(t2, x, y - u * 1.2); c.fillText(t2, x, y - u * 1.2); }
+      c.globalAlpha = 0.18; c.fillStyle = col; c.fillRect(x - u * 0.75, y - u * 1.7, u * 1.5, u * 1.7); c.globalAlpha = 1; return; }
+    if (o.type === 'pillar') { c.fillStyle = '#795548'; c.fillRect(x - u * 0.5, y - u * 2.4, u, u * 2.4); c.fillStyle = '#5d4037'; for (let i = 1; i < 6; i++) c.fillRect(x - u * 0.5, y - u * 0.4 * i, u, 2); return; }
+    if (o.type === 'barrier') { c.fillStyle = '#fff'; c.fillRect(x - u * 0.8, y - u * 0.7, u * 1.6, u * 0.35); c.fillStyle = '#e53935'; for (let i = 0; i < 4; i++) c.fillRect(x - u * 0.8 + i * u * 0.4, y - u * 0.7, u * 0.2, u * 0.35); c.fillStyle = '#555'; c.fillRect(x - u * 0.7, y - u * 0.35, u * 0.1, u * 0.35); c.fillRect(x + u * 0.6, y - u * 0.35, u * 0.1, u * 0.35); return; }
+    if (o.type === 'bar') { c.fillStyle = '#555'; c.fillRect(x - u * 0.8, y - u * 1.8, u * 0.12, u * 1.8); c.fillRect(x + u * 0.68, y - u * 1.8, u * 0.12, u * 1.8); c.fillStyle = '#fdd835'; c.fillRect(x - u * 0.85, y - u * 1.8, u * 1.7, u * 0.5); c.fillStyle = '#333'; c.font = `900 ${Math.max(8, Math.round(u * 0.3))}px Nunito,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('▼', x, y - u * 1.55); return; }
+    if (o.type === 'train') { c.fillStyle = '#1e88e5'; rr(c, x - u * 0.85, y - u * 2.2, u * 1.7, u * 2.2, u * 0.15); c.fill(); c.fillStyle = '#bbdefb'; c.fillRect(x - u * 0.6, y - u * 1.9, u * 1.2, u * 0.6); c.fillStyle = '#ffeb3b'; c.beginPath(); c.arc(x - u * 0.5, y - u * 0.5, u * 0.1, 0, Math.PI * 2); c.arc(x + u * 0.5, y - u * 0.5, u * 0.1, 0, Math.PI * 2); c.fill(); return; }
+    if (o.type === 'root') { c.strokeStyle = '#5d4037'; c.lineWidth = Math.max(2, u * 0.18); c.lineCap = 'round'; c.beginPath(); c.moveTo(x - u * 0.9, y - u * 0.05); c.quadraticCurveTo(x, y - u * 0.7, x + u * 0.9, y - u * 0.05); c.stroke(); return; }
+    if (o.type === 'fire') { for (let i = 0; i < 3; i++) { const fl = Math.sin(T * 12 + i) * u * 0.1; c.fillStyle = ['#ff7043', '#ffca28', '#fff176'][i]; c.beginPath(); c.moveTo(x - u * (0.6 - i * 0.15), y); c.quadraticCurveTo(x, y - u * (1.1 - i * 0.25) + fl, x + u * (0.6 - i * 0.15), y); c.fill(); } return; }
+    if (o.type === 'branch') { c.fillStyle = '#4e342e'; c.fillRect(x - u * 1.0, y - u * 1.6, u * 2.0, u * 0.28); c.fillStyle = '#388e3c'; for (let i = -2; i <= 2; i++) { c.beginPath(); c.arc(x + i * u * 0.4, y - u * 1.65, u * 0.22, 0, Math.PI * 2); c.fill(); } }
+  }
+  function drawRunner(){
+    const x = lx(laneX, 1), base = bot() - jumpY * H * 0.05, run = T * 14, sl = slideT > 0, u = Math.min(W, H) * 0.09;
+    c.save(); if (inv > 0 && Math.floor(T * 12) % 2) c.globalAlpha = 0.4;
+    c.fillStyle = '#0003'; c.beginPath(); c.ellipse(x, bot(), u * 0.5, u * 0.12, 0, 0, Math.PI * 2); c.fill();
+    c.translate(x, base); if (sl) c.scale(1.15, 0.55); if (stumble > 0) c.rotate(Math.sin(T * 40) * 0.2);
+    const lg = jumpY > 0 ? 0.6 : Math.sin(run);
+    c.strokeStyle = '#263238'; c.lineWidth = u * 0.2; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-u * 0.15, -u * 0.9); c.lineTo(-u * 0.2 + lg * u * 0.25, -u * 0.1); c.moveTo(u * 0.15, -u * 0.9); c.lineTo(u * 0.2 - lg * u * 0.25, -u * 0.1); c.stroke();
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-u * 0.2 + lg * u * 0.25, -u * 0.05, u * 0.16, u * 0.09, 0, 0, Math.PI * 2); c.ellipse(u * 0.2 - lg * u * 0.25, -u * 0.05, u * 0.16, u * 0.09, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = TEMPLE ? '#a1887f' : '#ef5350'; rr(c, -u * 0.38, -u * 1.75, u * 0.76, u * 0.95, u * 0.2); c.fill();
+    c.fillStyle = TEMPLE ? '#6d4c41' : '#1565c0'; rr(c, -u * 0.3, -u * 1.65, u * 0.6, u * 0.62, u * 0.12); c.fill();
+    c.strokeStyle = '#ffcc80'; c.lineWidth = u * 0.16; c.beginPath(); c.moveTo(-u * 0.4, -u * 1.55); c.lineTo(-u * 0.55, -u * 1.15 - lg * u * 0.2); c.moveTo(u * 0.4, -u * 1.55); c.lineTo(u * 0.55, -u * 1.15 + lg * u * 0.2); c.stroke();
+    c.fillStyle = '#ffcc80'; c.beginPath(); c.arc(0, -u * 2.0, u * 0.3, 0, Math.PI * 2); c.fill();
+    c.fillStyle = TEMPLE ? '#c8a165' : '#ffb300'; c.beginPath(); c.arc(0, -u * 2.08, u * 0.31, Math.PI, 0); c.fill(); if (TEMPLE) { c.fillRect(-u * 0.45, -u * 2.1, u * 0.9, u * 0.07); } else { c.fillRect(0, -u * 2.12, u * 0.42, u * 0.08); }
+    c.restore();
+  }
+  function drawApe(){
+    const near = 1 - Math.max(0, api.R.chase) / 100, s = Math.min(W, H) * (0.12 + near * 0.16), x = lx(laneX, 1) + Math.sin(T * 3) * 10, y = H + s * (0.9 - near * 0.7), arm = Math.sin(T * 8) * 0.4;
+    c.save(); c.translate(x, y);
+    c.fillStyle = '#3e2723'; c.beginPath(); c.ellipse(0, 0, s * 1.1, s * 0.9, 0, 0, Math.PI * 2); c.fill();
+    c.save(); c.rotate(-0.6 + arm); c.fillRect(-s * 1.6, -s * 0.3, s * 0.7, s * 0.3); c.restore(); c.save(); c.rotate(0.6 - arm); c.fillRect(s * 0.9, -s * 0.3, s * 0.7, s * 0.3); c.restore();
+    c.beginPath(); c.arc(0, -s * 0.9, s * 0.55, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#8d6e63'; c.beginPath(); c.ellipse(0, -s * 0.75, s * 0.35, s * 0.28, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ff1744'; c.beginPath(); c.arc(-s * 0.18, -s * 1.02, s * 0.07, 0, Math.PI * 2); c.arc(s * 0.18, -s * 1.02, s * 0.07, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; c.fillRect(-s * 0.15, -s * 0.7, s * 0.3, s * 0.06);
+    c.restore();
+    if (near > 0.6) { c.fillStyle = `rgba(183,28,28,${(near - 0.6) * 0.6})`; c.fillRect(0, 0, W, H); }
+  }
+  raf = requestAnimationFrame(frame);
+  return {move, stop(){ alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('keydown', key); }};
 }
 
 /* ---------- Ná bắn đèn lồng ---------- */
@@ -4534,6 +5237,7 @@ function renderPractice(){
 
 /* ---------- Kết quả ---------- */
 function renderResult(uid, act){
+  if (act.type === 'arcade') return renderArcadeResult(uid, act);
   const st = A(uid, act.id), s = subj(UNITS[uid].s), un = UNITS[uid];
   let body = '';
   if (isMixed(act)) {
