@@ -209,6 +209,20 @@ body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
 @media(min-width:1025px){.arc-pad{display:none}}
 @media(max-width:860px){body.playing header.hud,body.playing nav.side{display:none!important}body.playing .layout{padding-bottom:12px!important}.stage.arc.garden{height:44vh}.arc-q .opts{grid-template-columns:1fr 1fr;gap:6px}.arc-q .opt{font-size:13px;padding:6px 8px;min-height:44px}}
 @media(max-width:600px){.stage.arc{height:58vh}.arc-q .qt{font-size:15px}.arc-opts{font-size:13px}}
+.qm{position:fixed;inset:0;z-index:60;background:#14280acc;display:grid;place-items:center;padding:12px;overflow:auto}
+.qm-card{width:min(620px,100%);max-height:100%;overflow:auto;background:#fff8e1;border:5px solid #8b5a2b;border-radius:22px;padding:16px 18px;box-shadow:0 10px 0 #0003;animation:qmpop .25s}
+@keyframes qmpop{from{transform:scale(.85);opacity:0}}
+.qm-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;margin-bottom:8px}.qm-top b{font-size:18px;color:#5e3a16}
+.qm-chip{background:#e8f5e1;color:#2f6b1f;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.qm-q{font-size:18px;font-weight:700;margin-bottom:12px}.qm-gap{display:inline-block;min-width:54px;border-bottom:3px solid #e0a800;text-align:center;color:#e0a800}
+.qm-fill{display:flex;gap:8px;flex-wrap:wrap}.qm-fill input{flex:1 1 200px;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:3px solid #e2cfaf}.qm-fill input.ok{border-color:#2e9e55;background:#dff5e6}.qm-fill input.no{border-color:#d93636;background:#fde2df}
+.qm-built{min-height:52px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:3px dashed #e2cfaf;border-radius:14px;background:#fff;margin-bottom:8px}.qm-built.ok{border-color:#2e9e55}.qm-built.no{border-color:#d93636}
+.qm-tiles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.qm-tile{font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 12px;background:#ffcf33;box-shadow:0 3px 0 #e0a800;cursor:pointer;min-height:42px}.qm-tile.in{background:#cfe9ff;box-shadow:0 3px 0 #8fb9df}
+.qm .opt.ok{background:#c8f2d4}.qm .opt.no{background:#ffd6d6}
+.qm-fb{margin-top:12px;border-radius:14px;padding:10px 12px}.qm-fb.ok{background:#dff5e6}.qm-fb.no{background:#fde2df}.qm-fb b{font-size:19px}.qm-fb p{margin:6px 0}.qm-fb .vi{color:#b23a1f}
+.arc-shop .coin{font-weight:900;font-size:17px;background:#fff3c4;border-radius:12px;padding:6px 12px}
+.arc-shop button.quiz{border-color:#f9a825;background:#fff8d6}.arc-shop button.quiz.boss{border-color:#7e57c2;background:#ede7f6;animation:pulse 1s infinite}
+.stage.arc.kfarm{background:#7cb342}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -236,7 +250,7 @@ const PLAN = {
  math: [
   ['Number I','Phân số, phần trăm, dạng chuẩn, làm tròn & cận'],
   ['Mô phỏng 0580 P2 · Feb/Mar 2021 (nửa đề)','Mini-game Chém trái cây · luyện câu 12–17 · mock câu 1–11 (30 phút, không máy tính)'],
-  ['Algebra I','Khai triển, phân tích nhân tử, hệ phương trình'],
+  ['Mô phỏng 0580 P4 · May/Jun 2021 (nửa đề)','Lý thuyết Vườn zombie · Chém trái cây · luyện câu 1 & 3 · mock câu 4 (20 phút, có máy tính)'],
   ['Algebra II','Phương trình bậc hai, bất phương trình'],
   ['Algebra III','Dãy số, hàm số (hợp, ngược), biến thiên'],
   ['Graphs','Đường thẳng, toạ độ, đồ thị hàm số'],
@@ -261,7 +275,7 @@ const PLAN = {
  sci: [
   ['Cells · States of matter · Motion','Sinh: đặc điểm sống & tế bào · Hoá: trạng thái chất · Lí: chuyển động'],
   ['Mô phỏng 0654 P2 · Feb/Mar 2021 (nửa đề)','Mini-game Vườn chống zombie · luyện câu 1–20 · mock 23 phút'],
-  ['Enzymes · Moles · Forces','Sinh: phân tử sinh học & enzyme · Hoá: hoá học lượng (mol) · Lí: lực, động lượng'],
+  ['Mô phỏng 0654 P4 · May/Jun 2021 (nửa đề)','Lý thuyết Nông trại · Vườn chống zombie · luyện câu 4–6 · mock câu 1–3 (25 phút)'],
   ['Photosynthesis · Electrolysis · Energy','Sinh: dinh dưỡng thực vật · Hoá: điện phân · Lí: năng lượng, công, công suất'],
   ['Human nutrition · Energetics · Pressure','Sinh: dinh dưỡng người · Hoá: năng lượng hoá học · Lí: áp suất & mô hình động học'],
   ['Plant transport · Rates · Thermal','Sinh: vận chuyển ở cây · Hoá: tốc độ phản ứng · Lí: truyền nhiệt'],
@@ -286,7 +300,7 @@ const PLAN = {
  eng: [
   ['4 kỹ năng · tuần 1','Reading Ex 2 Matching · Listening Ex 1 Đoạn ngắn · Writing Ex 5 Email · Speaking thẻ nói'],
   ['Mô phỏng 0510 · Feb/Mar 2021','Mini-game Chạy tàu điện · Reading Ex 1–2 · Listening Ex 1 · Writing Ex 5 · Speaking (không có mock)'],
-  ['4 kỹ năng · tuần 3','Reading Ex 4 Multiple choice · Listening Ex 3 Bài nói · Writing Ex 5 Email · Speaking thẻ nói'],
+  ['Mô phỏng 0510 · May/Jun 2021','Lý thuyết Nông trại · Chạy tàu điện · Reading Ex 3 · Listening Ex 2 · Writing Ex 6 (report) · Speaking'],
   ['4 kỹ năng · tuần 4','Reading Ex 1 Short answers · Listening Ex 4 Ghép người nói · Writing Ex 6 Article/Review · Speaking thẻ nói'],
   ['4 kỹ năng · tuần 5','Reading Ex 2 Matching · Listening Ex 5 Phỏng vấn · Writing Ex 5 Email · Speaking thẻ nói'],
   ['4 kỹ năng · tuần 6','Reading Ex 3 Note-making · Listening Ex 1 Đoạn ngắn · Writing Ex 6 Article/Review · Speaking thẻ nói'],
@@ -311,7 +325,7 @@ const PLAN = {
  bus: [
   ['Business activity','Nhu cầu, khan hiếm, chi phí cơ hội, chuyên môn hoá, giá trị gia tăng, các khu vực kinh tế'],
   ['Mô phỏng 0450 P1 · Feb/Mar 2021 (nửa đề)','Mini-game Thoát khỏi khỉ đột · luyện câu 1 · mock câu 2 (25 phút) · AI chấm'],
-  ['Objectives & stakeholders','Mục tiêu doanh nghiệp, các bên liên quan'],
+  ['Mô phỏng 0450 P2 · May/Jun 2021 (nửa đề)','Lý thuyết Vườn zombie · Thoát khỏi khỉ đột · luyện câu 1 · mock câu 2 (25 phút) · AI chấm'],
   ['Motivation & organisation','Động lực (Maslow, Herzberg, Taylor), cơ cấu tổ chức, quản lí'],
   ['Recruitment & communication','Tuyển dụng, đào tạo, giao tiếp nội bộ'],
   ['Marketing & market research','Vai trò marketing, nghiên cứu thị trường'],
@@ -1123,6 +1137,994 @@ ADD({
 "48 = 2⁴ × 3, 120 = 2³ × 3 × 5 → ƯCLN = 2³ × 3 = 24."
 ],
 "src": "Mô phỏng Cambridge IGCSE 0580/22, Feb/March 2021, Question 11 · format 2027 (không máy tính)"
+}
+]
+}
+]
+}
+});
+
+ADD({
+"math-3": {
+"s": "math",
+"w": 3,
+"topics": {
+"N": "Số học",
+"A": "Đại số",
+"G": "Hình học & đo lường",
+"P": "Thống kê & xác suất"
+},
+"acts": [
+{
+"id": "th",
+"type": "arcade",
+"game": "zgarden",
+"name": "Lý thuyết: Vườn zombie",
+"sub": "20 câu công thức & quy tắc của tuần · trắc nghiệm, điền, sắp xếp",
+"qs": [
+{
+"t": "To find a 15% decrease, multiply by…",
+"o": [
+"0.85",
+"0.15",
+"1.15",
+"85"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"100% − 15% = 85% = 0.85.",
+"Giảm 15% còn 85% = nhân 0.85."
+],
+"src": ""
+},
+{
+"t": "To increase an amount by 12%, multiply it by ___.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"f": "fill",
+"ans": [
+"1.12"
+],
+"ex": [
+"100% + 12% = 112% = 1.12.",
+"Tăng 12% → nhân 1.12."
+],
+"src": ""
+},
+{
+"t": "Share in the ratio 3 : 7 : 5. What fraction is the 7 part?",
+"o": [
+"7/15",
+"7/10",
+"7/12",
+"3/15"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"Total parts = 3 + 7 + 5 = 15.",
+"Tổng số phần = 15 → 7/15."
+],
+"src": ""
+},
+{
+"t": "The upper bound of 18.5 m (correct to 1 d.p.) is…",
+"o": [
+"18.55 m",
+"18.6 m",
+"18.59 m",
+"18.45 m"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"Add half of 0.1: 18.5 + 0.05.",
+"Cộng nửa đơn vị làm tròn: 18.5 + 0.05 = 18.55."
+],
+"src": ""
+},
+{
+"t": "To be SURE there is enough paint, use…",
+"o": [
+"upper bounds of the lengths",
+"lower bounds of the lengths",
+"the rounded values",
+"the mean"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"The biggest possible area needs the most paint.",
+"Diện tích lớn nhất có thể → dùng cận trên."
+],
+"src": ""
+},
+{
+"t": "aᵐ × aⁿ = a^___ (type the rule, e.g. m+n)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"f": "fill",
+"ans": [
+"m+n",
+"n+m"
+],
+"ex": [
+"Multiply powers of the same base: add the indices.",
+"Nhân lũy thừa cùng cơ số: cộng số mũ."
+],
+"src": ""
+},
+{
+"t": "aᵐ ÷ aⁿ = a^___",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"f": "fill",
+"ans": [
+"m-n"
+],
+"ex": [
+"Divide: subtract the indices.",
+"Chia: trừ số mũ."
+],
+"src": ""
+},
+{
+"t": "(a³)⁴ = ?",
+"o": [
+"a¹²",
+"a⁷",
+"a⁸¹",
+"4a³"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"Power of a power: multiply the indices 3 × 4.",
+"Lũy thừa của lũy thừa: nhân số mũ."
+],
+"src": ""
+},
+{
+"t": "a⁰ = ?",
+"o": [
+"1",
+"0",
+"a",
+"undefined"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"Any non-zero number to the power 0 is 1.",
+"Mọi số khác 0 mũ 0 bằng 1."
+],
+"src": ""
+},
+{
+"t": "The HCF uses the ___ power of each common prime.",
+"o": [
+"lowest",
+"highest",
+"sum of the",
+"product of the"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"HCF: lowest powers of the shared primes.",
+"ƯCLN: lấy số mũ nhỏ nhất của thừa số chung."
+],
+"src": ""
+},
+{
+"t": "The LCM uses the ___ power of every prime.",
+"o": [
+"highest",
+"lowest",
+"average",
+"first"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"LCM: highest power of every prime that appears.",
+"BCNN: lấy số mũ lớn nhất của mọi thừa số."
+],
+"src": ""
+},
+{
+"t": "A number is a cube when every prime index is…",
+"o": [
+"a multiple of 3",
+"even",
+"odd",
+"a multiple of 2"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"e.g. 2³ × 5⁶ is a cube.",
+"Mọi số mũ chia hết cho 3 thì là lập phương."
+],
+"src": ""
+},
+{
+"t": "Frequency density = frequency ÷ class ___",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"f": "fill",
+"ans": [
+"width"
+],
+"ex": [
+"Histograms with unequal widths use frequency density.",
+"Mật độ tần số = tần số ÷ độ rộng lớp."
+],
+"src": ""
+},
+{
+"t": "To estimate the mean from grouped data, use each class's…",
+"o": [
+"midpoint",
+"upper bound",
+"lower bound",
+"width"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Midpoint × frequency, add up, divide by total frequency.",
+"Lấy giá trị giữa lớp × tần số, cộng lại rồi chia tổng tần số."
+],
+"src": ""
+},
+{
+"t": "Put the steps in order:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"f": "order",
+"ans": "find midpoints multiply by frequency add divide by total",
+"ex": [
+"Estimated mean: midpoints → × f → Σ → ÷ Σf.",
+"Trung bình ước lượng: giá trị giữa → nhân tần số → cộng → chia tổng tần số."
+],
+"src": ""
+},
+{
+"t": "Picking two parcels WITHOUT replacement, the second probability has…",
+"o": [
+"one fewer in the denominator",
+"the same denominator",
+"one more in the denominator",
+"a denominator of 1"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"After one is taken, there is one item fewer.",
+"Lấy không hoàn lại: mẫu số giảm 1."
+],
+"src": ""
+},
+{
+"t": "P(A then B) for two events in either order is…",
+"o": [
+"2 × P(A) × P(B",
+"A)",
+"P(A) + P(B)",
+"P(A) × P(B) only once",
+"1 − P(A)"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Two possible orders (A,B) and (B,A).",
+"Có 2 thứ tự nên nhân 2."
+],
+"src": ""
+},
+{
+"t": "Interquartile range = upper quartile − ___ quartile",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"f": "fill",
+"ans": [
+"lower"
+],
+"ex": [
+"IQR = UQ − LQ.",
+"IQR = tứ phân vị trên − tứ phân vị dưới."
+],
+"src": ""
+},
+{
+"t": "Removing one value below the median and one above it usually…",
+"o": [
+"leaves the median about the same",
+"doubles the median",
+"makes the median zero",
+"always increases the median"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"The middle position stays in the same place.",
+"Bỏ 1 giá trị dưới và 1 giá trị trên trung vị → trung vị gần như không đổi."
+],
+"src": ""
+},
+{
+"t": "Write the rule for compound decrease:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"f": "order",
+"ans": "amount = original × (1 − r/100) to the power n",
+"ex": [
+"Repeated percentage change uses a power.",
+"Giảm theo phần trăm lặp lại dùng lũy thừa."
+],
+"src": ""
+}
+]
+},
+{
+"id": "arc",
+"type": "arcade",
+"game": "ninja",
+"name": "Mini-game: Chém trái cây",
+"sub": "Ôn nhanh câu hỏi tuần này",
+"qs": [
+{
+"t": "To find a 15% decrease, multiply by…",
+"o": [
+"0.85",
+"0.15",
+"1.15",
+"85"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"100% − 15% = 85% = 0.85.",
+"Giảm 15% còn 85% = nhân 0.85."
+],
+"src": ""
+},
+{
+"t": "Share in the ratio 3 : 7 : 5. What fraction is the 7 part?",
+"o": [
+"7/15",
+"7/10",
+"7/12",
+"3/15"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"Total parts = 3 + 7 + 5 = 15.",
+"Tổng số phần = 15 → 7/15."
+],
+"src": ""
+},
+{
+"t": "The upper bound of 18.5 m (correct to 1 d.p.) is…",
+"o": [
+"18.55 m",
+"18.6 m",
+"18.59 m",
+"18.45 m"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"Add half of 0.1: 18.5 + 0.05.",
+"Cộng nửa đơn vị làm tròn: 18.5 + 0.05 = 18.55."
+],
+"src": ""
+},
+{
+"t": "To be SURE there is enough paint, use…",
+"o": [
+"upper bounds of the lengths",
+"lower bounds of the lengths",
+"the rounded values",
+"the mean"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"The biggest possible area needs the most paint.",
+"Diện tích lớn nhất có thể → dùng cận trên."
+],
+"src": ""
+},
+{
+"t": "(a³)⁴ = ?",
+"o": [
+"a¹²",
+"a⁷",
+"a⁸¹",
+"4a³"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"Power of a power: multiply the indices 3 × 4.",
+"Lũy thừa của lũy thừa: nhân số mũ."
+],
+"src": ""
+},
+{
+"t": "a⁰ = ?",
+"o": [
+"1",
+"0",
+"a",
+"undefined"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"Any non-zero number to the power 0 is 1.",
+"Mọi số khác 0 mũ 0 bằng 1."
+],
+"src": ""
+},
+{
+"t": "The HCF uses the ___ power of each common prime.",
+"o": [
+"lowest",
+"highest",
+"sum of the",
+"product of the"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"HCF: lowest powers of the shared primes.",
+"ƯCLN: lấy số mũ nhỏ nhất của thừa số chung."
+],
+"src": ""
+},
+{
+"t": "The LCM uses the ___ power of every prime.",
+"o": [
+"highest",
+"lowest",
+"average",
+"first"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"LCM: highest power of every prime that appears.",
+"BCNN: lấy số mũ lớn nhất của mọi thừa số."
+],
+"src": ""
+},
+{
+"t": "A number is a cube when every prime index is…",
+"o": [
+"a multiple of 3",
+"even",
+"odd",
+"a multiple of 2"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"e.g. 2³ × 5⁶ is a cube.",
+"Mọi số mũ chia hết cho 3 thì là lập phương."
+],
+"src": ""
+},
+{
+"t": "To estimate the mean from grouped data, use each class's…",
+"o": [
+"midpoint",
+"upper bound",
+"lower bound",
+"width"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Midpoint × frequency, add up, divide by total frequency.",
+"Lấy giá trị giữa lớp × tần số, cộng lại rồi chia tổng tần số."
+],
+"src": ""
+},
+{
+"t": "Picking two parcels WITHOUT replacement, the second probability has…",
+"o": [
+"one fewer in the denominator",
+"the same denominator",
+"one more in the denominator",
+"a denominator of 1"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"After one is taken, there is one item fewer.",
+"Lấy không hoàn lại: mẫu số giảm 1."
+],
+"src": ""
+},
+{
+"t": "P(A then B) for two events in either order is…",
+"o": [
+"2 × P(A) × P(B",
+"A)",
+"P(A) + P(B)",
+"P(A) × P(B) only once",
+"1 − P(A)"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Two possible orders (A,B) and (B,A).",
+"Có 2 thứ tự nên nhân 2."
+],
+"src": ""
+},
+{
+"t": "Removing one value below the median and one above it usually…",
+"o": [
+"leaves the median about the same",
+"doubles the median",
+"makes the median zero",
+"always increases the median"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"The middle position stays in the same place.",
+"Bỏ 1 giá trị dưới và 1 giá trị trên trung vị → trung vị gần như không đổi."
+],
+"src": ""
+},
+{
+"t": "Sale price of $14.40 reduced by 15%?",
+"o": [
+"$12.24",
+"$12.40",
+"$2.16",
+"$16.56"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"14.40 × 0.85 = 12.24.",
+"14.40 × 0.85 = 12.24."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "HCF of 2³×3²×5×7 and 2²×3³×7?",
+"o": [
+"252",
+"7560",
+"36",
+"84"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"Lowest powers: 2²×3²×7.",
+"Số mũ nhỏ nhất: 2²×3²×7 = 252."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "7¹⁵ ÷ 7⁵ = ?",
+"o": [
+"7¹⁰",
+"7³",
+"7²⁰",
+"1³"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"15 − 5 = 10.",
+"15 − 5 = 10."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(a)(ii) · format 2027 (có máy tính)"
+},
+{
+"t": "Frequency density for 14 parcels in 2 < m ≤ 4?",
+"o": [
+"7",
+"14",
+"28",
+"3.5"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"14 ÷ 2 = 7.",
+"14 ÷ 2 = 7."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "IQR when LQ = 2.2 and UQ = 5.4?",
+"o": [
+"3.2",
+"7.6",
+"3.6",
+"2.2"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"5.4 − 2.2.",
+"5.4 − 2.2 = 3.2."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(b)(ii) · format 2027 (có máy tính)"
+}
+]
+},
+{
+"id": "g1",
+"type": "farm",
+"name": "Paper 4 · câu 1 & 3",
+"sub": "Phần trăm, tỉ lệ, cận, lũy thừa, ƯCLN/BCNN · gõ đáp số",
+"qs": [
+{
+"t": "1(a)(i) A 2.5-litre tin of paint costs $14.40. In a sale the price is reduced by 15%. Calculate the sale price of one tin. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"inp": "num",
+"ans": [
+"12.24"
+],
+"show": "$12.24",
+"ex": [
+"14.40 × 0.85 = 12.24.",
+"Giảm 15% → nhân 0.85: 14.40 × 0.85 = 12.24."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "1(a)(ii) Calculate the cost of buying 45 litres of this paint at the sale price. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"inp": "num",
+"ans": [
+"220.32"
+],
+"show": "$220.32",
+"ex": [
+"45 ÷ 2.5 = 18 tins; 18 × 12.24 = 220.32.",
+"45 ÷ 2.5 = 18 hộp; 18 × 12.24 = 220.32."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(ii) · format 2027 (có máy tính)"
+},
+{
+"t": "1(b)(i) Lan buys red, white and green paint in the ratio 3 : 7 : 5. Find the percentage of the paint that is white. Give your answer correct to 1 decimal place. [1]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"inp": "num",
+"ans": [
+"46.7",
+{
+"min": 46.66,
+"max": 46.67
+}
+],
+"show": "46.7%",
+"ex": [
+"7 ÷ (3 + 7 + 5) × 100 = 46.666… ≈ 46.7%.",
+"7 ÷ 15 × 100 = 46.7%."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(b)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "1(b)(ii) Lan buys 24 litres of paint in total. Find the number of litres of green paint. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"inp": "num",
+"ans": [
+"8"
+],
+"show": "8 litres",
+"ex": [
+"24 × 5/15 = 8.",
+"24 × 5/15 = 8 lít."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(b)(ii) · format 2027 (có máy tính)"
+},
+{
+"t": "1(c) A rectangular wall is 18.5 m long and 2.6 m high, both correct to 1 decimal place. One litre of paint covers exactly 8 m². Find the smallest number of 2.5-litre tins needed to be sure of painting the whole wall. [4]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"inp": "num",
+"ans": [
+"3"
+],
+"show": "3 tins",
+"ex": [
+"Upper bounds: 18.55 × 2.65 = 49.1575 m². 49.1575 ÷ 8 = 6.14… litres. 6.14 ÷ 2.5 = 2.46 → 3 tins.",
+"Dùng cận trên: 18.55 × 2.65 = 49.1575 m² → 6.14 lít → 2.46 hộp → cần 3 hộp."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(c) · format 2027 (có máy tính)"
+},
+{
+"t": "3(a)(i) Simplify 7⁵ × 7⁶, giving your answer as a single power of 7 (type e.g. 7^3). [1]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"inp": "num",
+"ans": [
+"7^11"
+],
+"show": "7¹¹",
+"ex": [
+"Add the indices: 5 + 6 = 11.",
+"Nhân cùng cơ số: cộng số mũ 5 + 6 = 11."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(a)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "3(a)(ii) Simplify 7¹⁵ ÷ 7⁵ as a single power of 7. [1]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"inp": "num",
+"ans": [
+"7^10"
+],
+"show": "7¹⁰",
+"ex": [
+"Subtract the indices: 15 − 5 = 10.",
+"Chia cùng cơ số: trừ số mũ 15 − 5 = 10."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(a)(ii) · format 2027 (có máy tính)"
+},
+{
+"t": "3(c)(i) P = 2³ × 3² × 5 × 7 and Q = 756. Find the highest common factor (HCF) of P and Q. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"inp": "num",
+"ans": [
+"252"
+],
+"show": "252",
+"ex": [
+"756 = 2² × 3³ × 7. HCF = 2² × 3² × 7 = 252.",
+"756 = 2² × 3³ × 7. ƯCLN lấy số mũ nhỏ nhất: 2² × 3² × 7 = 252."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "3(c)(ii) Find the lowest common multiple (LCM) of P and Q. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"inp": "num",
+"ans": [
+"7560"
+],
+"show": "7560",
+"ex": [
+"LCM = 2³ × 3³ × 5 × 7 = 7560.",
+"BCNN lấy số mũ lớn nhất: 2³ × 3³ × 5 × 7 = 7560."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(ii) · format 2027 (có máy tính)"
+},
+{
+"t": "3(c)(iii) P × R is a cube number, where R is an integer. Find the smallest possible value of R. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "N",
+"inp": "num",
+"ans": [
+"3675"
+],
+"show": "3675",
+"ex": [
+"Every index must be a multiple of 3: need 3¹ × 5² × 7² = 3675.",
+"Mọi số mũ phải chia hết cho 3: cần thêm 3 × 5² × 7² = 3675."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(iii) · format 2027 (có máy tính)"
+}
+]
+},
+{
+"id": "mock",
+"type": "mock",
+"name": "Mock Paper 4 · câu 4",
+"sub": "Thống kê & xác suất · 6 ý · 20 phút · có máy tính",
+"mins": 20,
+"qs": [
+{
+"t": "4(a)(i) The masses, m kg, of 40 parcels: 0.5 < m ≤ 1: 5 · 1 < m ≤ 2: 6 · 2 < m ≤ 4: 14 · 4 < m ≤ 7: 12 · 7 < m ≤ 12: 3. Find the frequency density for the class 2 < m ≤ 4 (for the histogram). [1 of 3]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"7"
+],
+"show": "7",
+"ex": [
+"Frequency density = frequency ÷ class width = 14 ÷ 2 = 7.",
+"Mật độ tần số = tần số ÷ độ rộng lớp = 14 ÷ 2 = 7."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "4(a)(ii) Calculate an estimate of the mean mass. Give your answer correct to 2 decimal places. [4]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"3.73",
+{
+"min": 3.73,
+"max": 3.735
+}
+],
+"show": "3.73 kg",
+"ex": [
+"Midpoints 0.75, 1.5, 3, 5.5, 9.5. Σfx = 3.75 + 9 + 42 + 66 + 28.5 = 149.25. 149.25 ÷ 40 = 3.73.",
+"Dùng giá trị giữa lớp: Σfx = 149.25; 149.25 ÷ 40 = 3.73."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(ii) · format 2027 (có máy tính)"
+},
+{
+"t": "4(a)(iii) A parcel is picked at random. Find the probability that its mass is 2 kg or less (type a fraction). [1]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"11/40",
+"0.275"
+],
+"show": "11/40",
+"ex": [
+"5 + 6 = 11 parcels out of 40.",
+"5 + 6 = 11 trên 40."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(iii) · format 2027 (có máy tính)"
+},
+{
+"t": "4(a)(iv) Two parcels are picked at random, without replacement, from the parcels over 2 kg. Find the probability that one is over 7 kg and the other is 4 kg or less (type a fraction). [3]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"3/29",
+{
+"min": 0.1034,
+"max": 0.1035
+}
+],
+"show": "3/29",
+"ex": [
+"29 parcels over 2 kg: 3 over 7 kg, 14 between 2 and 4 kg. 2 × (3/29 × 14/28) = 84/812 = 3/29.",
+"29 kiện > 2 kg. P = 2 × (3/29 × 14/28) = 3/29 (nhân 2 vì có 2 thứ tự)."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(iv) · format 2027 (có máy tính)"
+},
+{
+"t": "4(b)(i) A box-and-whisker plot shows parcel masses: minimum 0.8, lower quartile 2.2, median 3.6, upper quartile 5.4, maximum 8.6 (kg). Write down the median. [1]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"3.6"
+],
+"show": "3.6 kg",
+"ex": [
+"The line inside the box is the median.",
+"Vạch giữa hộp là trung vị."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(b)(i) · format 2027 (có máy tính)"
+},
+{
+"t": "4(b)(ii) Find the interquartile range. [1]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"3.2"
+],
+"show": "3.2 kg",
+"ex": [
+"IQR = 5.4 − 2.2 = 3.2.",
+"Khoảng tứ phân vị = 5.4 − 2.2 = 3.2."
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(b)(ii) · format 2027 (có máy tính)"
 }
 ]
 }
@@ -2231,6 +3233,1363 @@ ADD({
 ]
 }
 });
+
+ADD({
+"sci-3": {
+"s": "sci",
+"w": 3,
+"topics": {
+"B": "Sinh học",
+"C": "Hoá học",
+"P": "Vật lý"
+},
+"acts": [
+{
+"id": "th",
+"type": "arcade",
+"game": "kfarm",
+"name": "Lý thuyết: Nông trại kiến thức",
+"sub": "20 câu lý thuyết Sinh · Hoá · Lý · trắc nghiệm, điền, sắp xếp",
+"qs": [
+{
+"t": "Osmosis is the movement of ___ molecules through a partially permeable membrane.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"f": "fill",
+"ans": [
+"water"
+],
+"ex": [
+"Osmosis is about water only.",
+"Thẩm thấu là sự di chuyển của nước."
+],
+"src": ""
+},
+{
+"t": "Water moves by osmosis from…",
+"o": [
+"high to low water potential",
+"low to high water potential",
+"low to high concentration of water",
+"any direction equally"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Like diffusion: high to low water potential.",
+"Từ nơi thế nước cao đến nơi thế nước thấp."
+],
+"src": ""
+},
+{
+"t": "When plant cells lose water and the cytoplasm pulls away from the wall, this is called ___.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"f": "fill",
+"ans": [
+"plasmolysis"
+],
+"ex": [
+"Plasmolysis.",
+"Co nguyên sinh."
+],
+"src": ""
+},
+{
+"t": "A plant cell full of water is…",
+"o": [
+"turgid",
+"flaccid",
+"plasmolysed",
+"lysed"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Turgid = firm and swollen.",
+"Trương nước (cứng, căng)."
+],
+"src": ""
+},
+{
+"t": "Structure in plant cells but NOT animal cells:",
+"o": [
+"cell wall",
+"nucleus",
+"cell membrane",
+"mitochondria"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Plant cells have a cellulose cell wall.",
+"Thành tế bào cellulose."
+],
+"src": ""
+},
+{
+"t": "Order the levels of organisation:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"f": "order",
+"ans": "cell tissue organ organ system organism",
+"ex": [
+"Cells form tissues, tissues form organs…",
+"Tế bào → mô → cơ quan → hệ cơ quan → cơ thể."
+],
+"src": ""
+},
+{
+"t": "Anaerobic respiration in yeast produces…",
+"o": [
+"ethanol and carbon dioxide",
+"lactic acid only",
+"oxygen and water",
+"glucose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Fermentation.",
+"Lên men tạo ethanol và CO₂."
+],
+"src": ""
+},
+{
+"t": "Enzymes are ___ at high temperatures (the active site changes shape).",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"f": "fill",
+"ans": [
+"denatured"
+],
+"ex": [
+"Denatured enzymes stop working.",
+"Enzyme bị biến tính."
+],
+"src": ""
+},
+{
+"t": "Particles in a gas are…",
+"o": [
+"far apart and move randomly at high speed",
+"touching in a regular lattice",
+"touching and slide past each other",
+"not moving"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Gas: far apart, fast, random.",
+"Khí: xa nhau, chuyển động nhanh, hỗn loạn."
+],
+"src": ""
+},
+{
+"t": "Changes of state when heating ice:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "order",
+"ans": "solid melts to liquid then boils to gas",
+"ex": [
+"Solid → liquid → gas.",
+"Rắn → lỏng → khí."
+],
+"src": ""
+},
+{
+"t": "A covalent bond is a shared ___ of electrons.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "fill",
+"ans": [
+"pair"
+],
+"ex": [
+"Each covalent bond = one shared pair.",
+"Liên kết cộng hoá trị = một cặp e dùng chung."
+],
+"src": ""
+},
+{
+"t": "Haber process equation:",
+"o": [
+"N₂ + 3H₂ ⇌ 2NH₃",
+"N₂ + H₂ → NH₃",
+"2N + 3H → NH₃",
+"N₂ + 3H₂O → 2NH₃"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Reversible reaction.",
+"Phản ứng thuận nghịch."
+],
+"src": ""
+},
+{
+"t": "One mole of any gas at r.t.p. has a volume of ___ dm³.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "fill",
+"ans": [
+"24"
+],
+"ex": [
+"Molar gas volume = 24 dm³.",
+"Thể tích mol khí ở đktp = 24 dm³."
+],
+"src": ""
+},
+{
+"t": "Test for oxygen:",
+"o": [
+"glowing splint relights",
+"squeaky pop",
+"limewater milky",
+"red litmus turns blue"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Oxygen relights a glowing splint.",
+"Que đóm còn tàn đỏ bùng cháy."
+],
+"src": ""
+},
+{
+"t": "speed = distance ÷ ___",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"f": "fill",
+"ans": [
+"time"
+],
+"ex": [
+"v = d/t.",
+"Vận tốc = quãng đường ÷ thời gian."
+],
+"src": ""
+},
+{
+"t": "refractive index n = sin i ÷ sin ___",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"f": "fill",
+"ans": [
+"r"
+],
+"ex": [
+"Snell's law.",
+"Định luật khúc xạ: n = sin i / sin r."
+],
+"src": ""
+},
+{
+"t": "Total internal reflection needs the angle of incidence to be…",
+"o": [
+"greater than the critical angle",
+"equal to 0°",
+"less than the critical angle",
+"exactly 90°"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"And the light must go from denser to less dense material.",
+"Góc tới lớn hơn góc tới hạn (từ môi trường chiết quang hơn)."
+],
+"src": ""
+},
+{
+"t": "Best emitter of infrared radiation:",
+"o": [
+"dull black surface",
+"shiny silver surface",
+"white gloss surface",
+"mirror"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Dull black emits and absorbs best.",
+"Bề mặt đen xỉn."
+],
+"src": ""
+},
+{
+"t": "Energy transferred = power × ___",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"f": "fill",
+"ans": [
+"time"
+],
+"ex": [
+"E = Pt (J = W × s).",
+"E = P × t."
+],
+"src": ""
+},
+{
+"t": "Evaporation causes the remaining liquid to…",
+"o": [
+"cool down",
+"heat up",
+"turn solid",
+"become denser in energy"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"The most energetic particles escape, so the average energy falls.",
+"Hạt năng lượng cao thoát ra → chất lỏng còn lại lạnh đi."
+],
+"src": ""
+}
+]
+},
+{
+"id": "arc",
+"type": "arcade",
+"game": "garden",
+"name": "Mini-game: Vườn chống zombie",
+"sub": "Trả lời câu hỏi tuần này để có năng lượng",
+"qs": [
+{
+"t": "Water moves by osmosis from…",
+"o": [
+"high to low water potential",
+"low to high water potential",
+"low to high concentration of water",
+"any direction equally"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Like diffusion: high to low water potential.",
+"Từ nơi thế nước cao đến nơi thế nước thấp."
+],
+"src": ""
+},
+{
+"t": "A plant cell full of water is…",
+"o": [
+"turgid",
+"flaccid",
+"plasmolysed",
+"lysed"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Turgid = firm and swollen.",
+"Trương nước (cứng, căng)."
+],
+"src": ""
+},
+{
+"t": "Structure in plant cells but NOT animal cells:",
+"o": [
+"cell wall",
+"nucleus",
+"cell membrane",
+"mitochondria"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Plant cells have a cellulose cell wall.",
+"Thành tế bào cellulose."
+],
+"src": ""
+},
+{
+"t": "Anaerobic respiration in yeast produces…",
+"o": [
+"ethanol and carbon dioxide",
+"lactic acid only",
+"oxygen and water",
+"glucose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Fermentation.",
+"Lên men tạo ethanol và CO₂."
+],
+"src": ""
+},
+{
+"t": "Particles in a gas are…",
+"o": [
+"far apart and move randomly at high speed",
+"touching in a regular lattice",
+"touching and slide past each other",
+"not moving"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Gas: far apart, fast, random.",
+"Khí: xa nhau, chuyển động nhanh, hỗn loạn."
+],
+"src": ""
+},
+{
+"t": "Haber process equation:",
+"o": [
+"N₂ + 3H₂ ⇌ 2NH₃",
+"N₂ + H₂ → NH₃",
+"2N + 3H → NH₃",
+"N₂ + 3H₂O → 2NH₃"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Reversible reaction.",
+"Phản ứng thuận nghịch."
+],
+"src": ""
+},
+{
+"t": "Test for oxygen:",
+"o": [
+"glowing splint relights",
+"squeaky pop",
+"limewater milky",
+"red litmus turns blue"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Oxygen relights a glowing splint.",
+"Que đóm còn tàn đỏ bùng cháy."
+],
+"src": ""
+},
+{
+"t": "Total internal reflection needs the angle of incidence to be…",
+"o": [
+"greater than the critical angle",
+"equal to 0°",
+"less than the critical angle",
+"exactly 90°"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"And the light must go from denser to less dense material.",
+"Góc tới lớn hơn góc tới hạn (từ môi trường chiết quang hơn)."
+],
+"src": ""
+},
+{
+"t": "Best emitter of infrared radiation:",
+"o": [
+"dull black surface",
+"shiny silver surface",
+"white gloss surface",
+"mirror"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Dull black emits and absorbs best.",
+"Bề mặt đen xỉn."
+],
+"src": ""
+},
+{
+"t": "Evaporation causes the remaining liquid to…",
+"o": [
+"cool down",
+"heat up",
+"turn solid",
+"become denser in energy"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"The most energetic particles escape, so the average energy falls.",
+"Hạt năng lượng cao thoát ra → chất lỏng còn lại lạnh đi."
+],
+"src": ""
+},
+{
+"t": "1(a) Onion cells are placed in a concentrated sugar solution. Compared with the cells, the water potential of the solution is…",
+"o": [
+"lower",
+"higher",
+"the same",
+"zero"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Concentrated solution = less free water = lower water potential.",
+"Dung dịch đặc → thế nước thấp hơn tế bào."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(a) Water therefore moves out of the cells by…",
+"o": [
+"osmosis",
+"active transport",
+"respiration",
+"diffusion of sugar"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Osmosis: water moves through a partially permeable membrane from high to low water potential.",
+"Thẩm thấu: nước đi qua màng bán thấm từ nơi thế nước cao sang thấp."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(a) The cells lose ___ pressure and become soft.",
+"o": [
+"turgor",
+"blood",
+"air",
+"root"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Turgor pressure is water pushing the membrane against the wall.",
+"Áp suất trương nước giảm khi tế bào mất nước."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(a) The cytoplasm pulling away from the cell wall is called…",
+"o": [
+"plasmolysis",
+"lysis",
+"photosynthesis",
+"turgidity"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Plasmolysis happens when plant cells lose a lot of water.",
+"Hiện tượng co nguyên sinh."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(b)(i) Palisade cells contain a structure X that root hair cells do not. X absorbs light. Name X.",
+"o": [
+"chloroplast",
+"nucleus",
+"cell wall",
+"vacuole"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Chloroplasts contain chlorophyll for photosynthesis.",
+"Lục lạp chứa diệp lục để quang hợp."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(b)(i) · format 2027"
+},
+{
+"t": "1(c)(i) A photomicrograph shows small cells with no nucleus and a biconcave disc shape. Name them.",
+"o": [
+"red blood cells",
+"white blood cells",
+"nerve cells",
+"ciliated cells"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Red blood cells have no nucleus and a biconcave shape.",
+"Hồng cầu không nhân, hình đĩa lõm hai mặt."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(c)(i) · format 2027"
+},
+{
+"t": "2(a) Particle diagram 1: particles touching in a regular pattern. Diagram 2: particles touching, random. Diagram 3: particles far apart. Name the states in order.",
+"o": [
+"solid, liquid, gas",
+"liquid, solid, gas",
+"gas, liquid, solid",
+"solid, gas, liquid"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Solid: regular, touching; liquid: random, touching; gas: far apart.",
+"Rắn: xếp đều, sát nhau; lỏng: lộn xộn, sát nhau; khí: xa nhau."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 2(a) · format 2027"
+},
+{
+"t": "2(b) A lump of butter left in a warm kitchen becomes liquid. Name this process.",
+"o": [
+"melting",
+"condensation",
+"boiling",
+"freezing"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Solid → liquid is melting.",
+"Rắn → lỏng là nóng chảy."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 2(b) · format 2027"
+},
+{
+"t": "2(d) In a dot-and-cross diagram of methane, CH₄, how many shared pairs of electrons are there?",
+"o": [
+"4",
+"2",
+"1",
+"8"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Carbon shares one pair with each of the 4 hydrogen atoms.",
+"C góp chung 1 cặp e với mỗi H → 4 cặp."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 2(d) · format 2027"
+},
+{
+"t": "3(a)(ii) Suggest a suitable instrument for timing the delay.",
+"o": [
+"stopwatch",
+"ruler",
+"thermometer",
+"newton meter"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"A stopwatch measures short times.",
+"Đồng hồ bấm giờ."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(a)(ii) · format 2027"
+},
+{
+"t": "3(c)(i) A ray enters an optical fibre along the normal. Why does it not change direction?",
+"o": [
+"angle of incidence is 0°",
+"the glass is very thin",
+"light slows down to zero",
+"it is reflected"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Along the normal there is no bending, only a change of speed.",
+"Đi theo pháp tuyến (góc tới 0°) thì không bị lệch."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(c)(i) · format 2027"
+},
+{
+"t": "4(a) Yeast produced CO₂ in one minute: fructose 18 cm³, glucose 22 cm³, lactose 3 cm³, sucrose 14 cm³. Which sugar gave the most CO₂?",
+"o": [
+"glucose",
+"fructose",
+"sucrose",
+"lactose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"22 cm³ is the largest.",
+"22 cm³ lớn nhất."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(a)(i) · format 2027"
+},
+{
+"t": "4(a)(ii) Name one product of anaerobic respiration in yeast other than CO₂.",
+"o": [
+"ethanol",
+"lactic acid",
+"oxygen",
+"glucose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Yeast: glucose → ethanol + carbon dioxide.",
+"Nấm men: glucose → ethanol + CO₂."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(a)(ii) · format 2027"
+},
+{
+"t": "4(a)(iii) Word equation for anaerobic respiration in muscles:",
+"o": [
+"glucose → lactic acid",
+"glucose → ethanol + carbon dioxide",
+"glucose + oxygen → carbon dioxide + water",
+"lactic acid → glucose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Muscles make lactic acid only.",
+"Cơ chỉ tạo axit lactic."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(a)(iii) · format 2027"
+}
+]
+},
+{
+"id": "g1",
+"type": "farm",
+"name": "Paper 4 · câu 4–6",
+"sub": "Hô hấp, Haber, nhiệt · trắc nghiệm, gõ đáp số, AI chấm",
+"qs": [
+{
+"t": "4(a) Yeast produced CO₂ in one minute: fructose 18 cm³, glucose 22 cm³, lactose 3 cm³, sucrose 14 cm³. Which sugar gave the most CO₂?",
+"o": [
+"glucose",
+"fructose",
+"sucrose",
+"lactose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"22 cm³ is the largest.",
+"22 cm³ lớn nhất."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(a)(i) · format 2027"
+},
+{
+"t": "4(a) How much more CO₂ (cm³) did glucose produce than sucrose?",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"inp": "num",
+"ans": [
+"8"
+],
+"show": "8 cm³",
+"ex": [
+"22 − 14 = 8.",
+"22 − 14 = 8."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(a)(i) · format 2027"
+},
+{
+"t": "4(a)(ii) Name one product of anaerobic respiration in yeast other than CO₂.",
+"o": [
+"ethanol",
+"lactic acid",
+"oxygen",
+"glucose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Yeast: glucose → ethanol + carbon dioxide.",
+"Nấm men: glucose → ethanol + CO₂."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(a)(ii) · format 2027"
+},
+{
+"t": "4(a)(iii) Word equation for anaerobic respiration in muscles:",
+"o": [
+"glucose → lactic acid",
+"glucose → ethanol + carbon dioxide",
+"glucose + oxygen → carbon dioxide + water",
+"lactic acid → glucose"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Muscles make lactic acid only.",
+"Cơ chỉ tạo axit lactic."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(a)(iii) · format 2027"
+},
+{
+"t": "4(b) Explain, using ideas about enzymes, why no CO₂ is made when dough is baked at very high temperature. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"inp": "text",
+"marks": 2,
+"ask": "Explain using enzymes why no CO₂ is produced at very high temperature.",
+"guide": "1: enzymes (in yeast) are denatured; 1: active site changes shape so substrate no longer fits / respiration stops (yeast killed).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 4(b) · format 2027"
+},
+{
+"t": "5(a) In the Haber process, nitrogen comes from…",
+"o": [
+"the air",
+"natural gas",
+"water",
+"sea salt"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Air is about 78% nitrogen.",
+"Không khí có ~78% nitơ."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 5(a) · format 2027"
+},
+{
+"t": "5(a) Conditions used in the Haber process:",
+"o": [
+"about 450 °C, 200 atm, iron catalyst",
+"25 °C, 1 atm, no catalyst",
+"1000 °C, 1 atm, platinum",
+"100 °C, 50 atm, nickel"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"A compromise temperature and high pressure with an iron catalyst.",
+"Khoảng 450 °C, 200 atm, xúc tác sắt."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 5(a) · format 2027"
+},
+{
+"t": "5(a) Most ammonia is used to make…",
+"o": [
+"fertilisers",
+"plastics",
+"fuels",
+"glass"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Ammonia → ammonium salts for fertilisers.",
+"Phần lớn NH₃ dùng làm phân bón."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 5(a) · format 2027"
+},
+{
+"t": "5(b)(i) N₂ + 3H₂ → 2NH₃. Calculate the mass of hydrogen (kg) needed to make 340 kg of ammonia. (Ar: H = 1, N = 14) [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"inp": "num",
+"ans": [
+"60"
+],
+"show": "60 kg",
+"ex": [
+"2 × 17 = 34 kg NH₃ needs 3 × 2 = 6 kg H₂. 340 kg needs 60 kg.",
+"34 kg NH₃ cần 6 kg H₂ → 340 kg cần 60 kg."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 5(b)(i) · format 2027"
+},
+{
+"t": "5(b)(ii) Test for hydrogen gas:",
+"o": [
+"lighted splint gives a squeaky pop",
+"glowing splint relights",
+"limewater turns milky",
+"damp litmus is bleached"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Hydrogen burns with a pop.",
+"Que đóm cháy → tiếng nổ lách tách."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 5(b)(ii) · format 2027"
+},
+{
+"t": "5(b)(iii) Calculate the volume, in dm³, of 280 kg of nitrogen gas at r.t.p. (molar gas volume 24 dm³, Mr N₂ = 28) [3]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"inp": "num",
+"ans": [
+"240000",
+"240 000"
+],
+"show": "240 000 dm³",
+"ex": [
+"280 000 g ÷ 28 = 10 000 mol × 24 = 240 000 dm³.",
+"280 000 g ÷ 28 = 10 000 mol; × 24 = 240 000 dm³."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 5(b)(iii) · format 2027"
+},
+{
+"t": "6(a) Metals are good thermal conductors because of…",
+"o": [
+"free (delocalised) electrons and lattice vibrations",
+"convection currents",
+"large gaps between particles",
+"their shiny surface"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Free electrons carry energy quickly; vibrating ions pass it on too.",
+"Electron tự do và dao động mạng tinh thể truyền nhiệt."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 6(a) · format 2027"
+},
+{
+"t": "6(b) A black can and a shiny can of hot water cool. Which cools faster and why?",
+"o": [
+"black: better emitter of radiation",
+"shiny: better emitter",
+"black: better reflector",
+"they cool at the same rate"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Dull black surfaces are the best emitters of infrared.",
+"Bề mặt đen xỉn phát xạ hồng ngoại tốt nhất."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 6(b) · format 2027"
+},
+{
+"t": "6(c)(i) A 2.0 kW immersion heater is switched on for 90 s. Calculate the energy transferred in J. [3]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"180000",
+"180 000"
+],
+"show": "180 000 J",
+"ex": [
+"E = P × t = 2000 × 90 = 180 000 J.",
+"E = P × t = 2000 W × 90 s = 180 000 J."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 6(c)(i) · format 2027"
+},
+{
+"t": "6(d) A way to increase the rate of evaporation of spilled water:",
+"o": [
+"spread it out to increase surface area",
+"cover it",
+"cool it down",
+"put it in a narrow cup"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Larger surface area, higher temperature and moving air all increase evaporation.",
+"Tăng diện tích mặt thoáng, nhiệt độ, gió → bay hơi nhanh."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 6(d) · format 2027"
+}
+]
+},
+{
+"id": "mock",
+"type": "mock",
+"name": "Mock Paper 4 · câu 1–3",
+"sub": "Tế bào, trạng thái chất, ánh sáng · 19 ý · 25 phút",
+"mins": 25,
+"qs": [
+{
+"t": "1(a) Onion cells are placed in a concentrated sugar solution. Compared with the cells, the water potential of the solution is…",
+"o": [
+"lower",
+"higher",
+"the same",
+"zero"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Concentrated solution = less free water = lower water potential.",
+"Dung dịch đặc → thế nước thấp hơn tế bào."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(a) Water therefore moves out of the cells by…",
+"o": [
+"osmosis",
+"active transport",
+"respiration",
+"diffusion of sugar"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Osmosis: water moves through a partially permeable membrane from high to low water potential.",
+"Thẩm thấu: nước đi qua màng bán thấm từ nơi thế nước cao sang thấp."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(a) The cells lose ___ pressure and become soft.",
+"o": [
+"turgor",
+"blood",
+"air",
+"root"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Turgor pressure is water pushing the membrane against the wall.",
+"Áp suất trương nước giảm khi tế bào mất nước."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(a) The cytoplasm pulling away from the cell wall is called…",
+"o": [
+"plasmolysis",
+"lysis",
+"photosynthesis",
+"turgidity"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Plasmolysis happens when plant cells lose a lot of water.",
+"Hiện tượng co nguyên sinh."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(a) · format 2027"
+},
+{
+"t": "1(b)(i) Palisade cells contain a structure X that root hair cells do not. X absorbs light. Name X.",
+"o": [
+"chloroplast",
+"nucleus",
+"cell wall",
+"vacuole"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Chloroplasts contain chlorophyll for photosynthesis.",
+"Lục lạp chứa diệp lục để quang hợp."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(b)(i) · format 2027"
+},
+{
+"t": "1(b)(ii) Explain why root hair cells do not need structure X. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"inp": "text",
+"marks": 2,
+"ask": "Explain why root hair cells do not need chloroplasts.",
+"guide": "1: root hair cells are underground / receive no light; 1: so they cannot photosynthesise (chloroplasts would have no use).",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(b)(ii) · format 2027"
+},
+{
+"t": "1(b)(iii) State two structures found in root hair cells but not in animal cells. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"inp": "text",
+"marks": 2,
+"ask": "State two structures in root hair cells but not in animal cells.",
+"guide": "1 each: cell wall; (large permanent) vacuole (containing cell sap). Do not accept chloroplast.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(b)(iii) · format 2027"
+},
+{
+"t": "1(c)(i) A photomicrograph shows small cells with no nucleus and a biconcave disc shape. Name them.",
+"o": [
+"red blood cells",
+"white blood cells",
+"nerve cells",
+"ciliated cells"
+],
+"c": 0,
+"tp": "B",
+"ex": [
+"Red blood cells have no nucleus and a biconcave shape.",
+"Hồng cầu không nhân, hình đĩa lõm hai mặt."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(c)(i) · format 2027"
+},
+{
+"t": "1(c)(ii) Describe two adaptations of these cells for their function. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "B",
+"inp": "text",
+"marks": 2,
+"ask": "Describe two adaptations of red blood cells for carrying oxygen.",
+"guide": "1 each: no nucleus so more room for haemoglobin; biconcave shape gives large surface area (for diffusion of oxygen); contain haemoglobin to carry oxygen; small/flexible to pass through capillaries.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 1(c)(ii) · format 2027"
+},
+{
+"t": "2(a) Particle diagram 1: particles touching in a regular pattern. Diagram 2: particles touching, random. Diagram 3: particles far apart. Name the states in order.",
+"o": [
+"solid, liquid, gas",
+"liquid, solid, gas",
+"gas, liquid, solid",
+"solid, gas, liquid"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Solid: regular, touching; liquid: random, touching; gas: far apart.",
+"Rắn: xếp đều, sát nhau; lỏng: lộn xộn, sát nhau; khí: xa nhau."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 2(a) · format 2027"
+},
+{
+"t": "2(b) A lump of butter left in a warm kitchen becomes liquid. Name this process.",
+"o": [
+"melting",
+"condensation",
+"boiling",
+"freezing"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Solid → liquid is melting.",
+"Rắn → lỏng là nóng chảy."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 2(b) · format 2027"
+},
+{
+"t": "2(c) Water is cooled from 15 °C to −5 °C (freezing point 0 °C). Describe how the movement and arrangement of the particles change. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"inp": "text",
+"marks": 2,
+"ask": "Water is cooled from 15 °C to −5 °C. Describe how the movement and arrangement of particles change.",
+"guide": "1: particles move more slowly / lose kinetic energy, only vibrate (in fixed positions) after freezing; 1: arrangement changes from random to regular / fixed lattice.",
+"show": "AI chấm theo thang điểm 2",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 2(c) · format 2027"
+},
+{
+"t": "2(d) In a dot-and-cross diagram of methane, CH₄, how many shared pairs of electrons are there?",
+"o": [
+"4",
+"2",
+"1",
+"8"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Carbon shares one pair with each of the 4 hydrogen atoms.",
+"C góp chung 1 cặp e với mỗi H → 4 cặp."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 2(d) · format 2027"
+},
+{
+"t": "3(a)(i) A student hears thunder 2.50 s after seeing lightning. The speed of sound is 340 m/s. Calculate the distance to the lightning in metres. [2]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"850"
+],
+"show": "850 m",
+"ex": [
+"distance = speed × time = 340 × 2.50 = 850 m.",
+"Quãng đường = vận tốc × thời gian = 850 m."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(a)(i) · format 2027"
+},
+{
+"t": "3(a)(ii) Suggest a suitable instrument for timing the delay.",
+"o": [
+"stopwatch",
+"ruler",
+"thermometer",
+"newton meter"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"A stopwatch measures short times.",
+"Đồng hồ bấm giờ."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(a)(ii) · format 2027"
+},
+{
+"t": "3(a)(iii) Explain why this method cannot be used to measure the speed of light. [1]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "text",
+"marks": 1,
+"ask": "Explain why timing with a stopwatch cannot measure the speed of light.",
+"guide": "1: light travels (far) too fast / the time is too short to measure with a stopwatch / reaction time is much longer.",
+"show": "AI chấm theo thang điểm 1",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(a)(iii) · format 2027"
+},
+{
+"t": "3(b) A ray enters a glass block. Angle of incidence = 50°, angle of refraction = 31°. Calculate the refractive index to 2 significant figures. [3]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"1.5",
+{
+"min": 1.48,
+"max": 1.49
+}
+],
+"show": "1.5",
+"ex": [
+"n = sin i ÷ sin r = sin 50° ÷ sin 31° = 0.766 ÷ 0.515 = 1.49 ≈ 1.5.",
+"n = sin i ÷ sin r = 1.49 ≈ 1.5."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(b) · format 2027"
+},
+{
+"t": "3(c)(i) A ray enters an optical fibre along the normal. Why does it not change direction?",
+"o": [
+"angle of incidence is 0°",
+"the glass is very thin",
+"light slows down to zero",
+"it is reflected"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Along the normal there is no bending, only a change of speed.",
+"Đi theo pháp tuyến (góc tới 0°) thì không bị lệch."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(c)(i) · format 2027"
+},
+{
+"t": "3(c)(ii) Give the full name of the reflection inside an optical fibre: total internal ___",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"f": "fill",
+"ans": [
+"reflection"
+],
+"ex": [
+"Total internal reflection happens when the angle is greater than the critical angle.",
+"Phản xạ toàn phần xảy ra khi góc tới lớn hơn góc tới hạn."
+],
+"src": "Mô phỏng Cambridge IGCSE 0654/42, May/June 2021, Question 3(c)(ii) · format 2027"
+}
+]
+}
+]
+}
+});
 </script>
 <script>
 ADD({
@@ -3278,6 +5637,926 @@ ADD({
 ]
 }
 });
+
+ADD({
+"eng-3": {
+"s": "eng",
+"w": 3,
+"topics": {
+"R3": "Reading · Exercise 3 (note-making)",
+"L": "Listening · Exercise 2 (điền ghi chú)",
+"W": "Writing · Exercise 6 (report)",
+"S": "Speaking",
+"V": "Từ vựng",
+"G": "Ngữ pháp",
+"N": "Kỹ năng ghi chú"
+},
+"acts": [
+{
+"id": "th",
+"type": "arcade",
+"game": "kfarm",
+"name": "Lý thuyết: Nông trại tiếng Anh",
+"sub": "20 câu kỹ năng & ngôn ngữ của tuần · trắc nghiệm, điền, sắp xếp",
+"qs": [
+{
+"t": "In note-making, each note should be…",
+"o": [
+"short – a few words",
+"a full paragraph",
+"copied whole sentences",
+"your opinion"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"Notes are brief key points.",
+"Ghi chú ngắn gọn, vài từ."
+],
+"src": ""
+},
+{
+"t": "Q10 asks for ideas, Q11 for business lessons. Mira's advice 'start small' belongs to…",
+"o": [
+"neither – it's advice to others",
+"Q10",
+"Q11",
+"both"
+],
+"c": 0,
+"tp": "N",
+"ex": [
+"Read the heading carefully; advice to readers is a different point.",
+"Đọc kỹ tiêu đề: lời khuyên cho người khác không thuộc Q10/Q11."
+],
+"src": ""
+},
+{
+"t": "A report usually starts with a clear ___ (e.g. 'Sports Day 2027: Review').",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "W",
+"f": "fill",
+"ans": [
+"title",
+"heading"
+],
+"ex": [
+"Reports use a title and headings.",
+"Báo cáo có tiêu đề rõ ràng."
+],
+"src": ""
+},
+{
+"t": "Best phrase to make a suggestion in a report:",
+"o": [
+"It would be a good idea to…",
+"I hate it when…",
+"Hi guys!",
+"Whatever, it was fine."
+],
+"c": 0,
+"tp": "W",
+"ex": [
+"Use polite, semi-formal language.",
+"Dùng ngôn ngữ lịch sự, bán trang trọng."
+],
+"src": ""
+},
+{
+"t": "Order a report paragraph:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "W",
+"f": "order",
+"ans": "Overall the event was a great success",
+"ex": [
+"Topic sentence for a conclusion.",
+"Câu chủ đề cho đoạn kết."
+],
+"src": ""
+},
+{
+"t": "Which linker adds a point?",
+"o": [
+"In addition",
+"However",
+"Although",
+"Instead"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"In addition = also.",
+"In addition = ngoài ra."
+],
+"src": ""
+},
+{
+"t": "Which linker shows contrast?",
+"o": [
+"However",
+"Furthermore",
+"Therefore",
+"Firstly"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"However = but.",
+"However = tuy nhiên."
+],
+"src": ""
+},
+{
+"t": "I'd always wanted ___ climbing. (try)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"f": "fill",
+"ans": [
+"to try"
+],
+"ex": [
+"want + to + verb.",
+"want + to V."
+],
+"src": ""
+},
+{
+"t": "The cost of the equipment put me ___ at first.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "V",
+"f": "fill",
+"ans": [
+"off"
+],
+"ex": [
+"put someone off = make them not want to do something.",
+"put sb off = làm ai nản."
+],
+"src": ""
+},
+{
+"t": "'Embarrassed' means…",
+"o": [
+"feeling silly in front of others",
+"very happy",
+"very tired",
+"angry"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"-ed adjective for feelings.",
+"Ngượng ngùng."
+],
+"src": ""
+},
+{
+"t": "A patient person…",
+"o": [
+"stays calm and doesn't hurry others",
+"is always late",
+"is ill in hospital",
+"talks a lot"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"patient (adj) ≠ patient (noun = sick person).",
+"Kiên nhẫn (tính từ)."
+],
+"src": ""
+},
+{
+"t": "If you carry ___ like that, you could hurt yourself.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "V",
+"f": "fill",
+"ans": [
+"on"
+],
+"ex": [
+"carry on = continue.",
+"carry on = tiếp tục."
+],
+"src": ""
+},
+{
+"t": "'Abseiling' is…",
+"o": [
+"going down a cliff on a rope",
+"climbing without a rope",
+"swimming underwater",
+"cycling uphill"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"From the listening.",
+"Đu dây xuống vách đá."
+],
+"src": ""
+},
+{
+"t": "Make a sentence:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"f": "order",
+"ans": "What amazed me most was the view",
+"ex": [
+"What + clause + was + noun (cleft sentence).",
+"Câu nhấn mạnh: What … was …"
+],
+"src": ""
+},
+{
+"t": "When she raised her prices, sales went up. 'raised' here means…",
+"o": [
+"increased",
+"lifted a child",
+"grew plants",
+"lowered"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"raise prices = make them higher.",
+"raise = tăng."
+],
+"src": ""
+},
+{
+"t": "She only takes ___ work she can finish properly.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "V",
+"f": "fill",
+"ans": [
+"on"
+],
+"ex": [
+"take on work = accept work.",
+"take on = nhận (việc)."
+],
+"src": ""
+},
+{
+"t": "Correct tense: 'Three years ago she ___ in an office.'",
+"o": [
+"was working",
+"has worked",
+"is working",
+"works"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"'ago' = finished past time.",
+"'ago' → thì quá khứ."
+],
+"src": ""
+},
+{
+"t": "Correct tense: 'She ___ ceramics since 2024.'",
+"o": [
+"has made",
+"made",
+"makes",
+"is making"
+],
+"c": 0,
+"tp": "G",
+"ex": [
+"since + point in time → present perfect.",
+"since → hiện tại hoàn thành."
+],
+"src": ""
+},
+{
+"t": "Listening tip: answers are usually ___ or two words.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"f": "fill",
+"ans": [
+"one"
+],
+"ex": [
+"Write only the words you hear; check spelling.",
+"Thường 1–2 từ; chú ý chính tả."
+],
+"src": ""
+},
+{
+"t": "In the listening, the speaker first mentions 'arms' but the answer for the injury is 'shoulders'. This is called a…",
+"o": [
+"distractor",
+"summary",
+"title",
+"linker"
+],
+"c": 0,
+"tp": "L",
+"ex": [
+"Exam audio often mentions wrong options first.",
+"Bẫy (thông tin gây nhiễu)."
+],
+"src": ""
+}
+]
+},
+{
+"id": "arc",
+"type": "arcade",
+"game": "runner",
+"name": "Mini-game: Chạy tàu điện",
+"sub": "18 câu từ vựng & ngữ pháp của tuần",
+"qs": [
+{
+"t": "Mira converted her ___ into a studio.",
+"o": [
+"garage",
+"garbage",
+"garden gate"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"garage = building for a car.",
+"garage = nhà để xe."
+],
+"src": ""
+},
+{
+"t": "Her pieces are sold ___ four countries.",
+"o": [
+"in",
+"at",
+"on"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"in + country.",
+"in + quốc gia."
+],
+"src": ""
+},
+{
+"t": "Ideas rarely ___ while she is at her wheel.",
+"o": [
+"arrive",
+"arrives",
+"arriving"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Plural subject 'ideas' → arrive.",
+"Chủ ngữ số nhiều → arrive."
+],
+"src": ""
+},
+{
+"t": "She gives herself ___ to fail.",
+"o": [
+"permission",
+"permit",
+"permitted"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Noun needed.",
+"Cần danh từ."
+],
+"src": ""
+},
+{
+"t": "Running a business has ___ her many lessons.",
+"o": [
+"taught",
+"teached",
+"teaching"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"teach – taught – taught.",
+"teach → taught."
+],
+"src": ""
+},
+{
+"t": "She spends half her week ___ emails.",
+"o": [
+"answering",
+"to answer",
+"answer"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"spend time + V-ing.",
+"spend + thời gian + V-ing."
+],
+"src": ""
+},
+{
+"t": "People saw her work as more ___.",
+"o": [
+"valuable",
+"valued",
+"value"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Adjective after 'more'.",
+"Tính từ sau 'more'."
+],
+"src": ""
+},
+{
+"t": "In her first year she was ___ by the summer.",
+"o": [
+"exhausted",
+"exhausting",
+"exhaust"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"-ed for feelings.",
+"-ed chỉ cảm giác."
+],
+"src": ""
+},
+{
+"t": "Keep your day job for as long as you ___.",
+"o": [
+"can",
+"must",
+"should to"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"as long as you can = while it's possible.",
+"Càng lâu càng tốt."
+],
+"src": ""
+},
+{
+"t": "Daniel started at an ___ climbing wall.",
+"o": [
+"indoor",
+"inside of",
+"indoors"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"indoor + noun (adjective).",
+"indoor (tính từ) + danh từ."
+],
+"src": ""
+},
+{
+"t": "People younger than him climbed ___ him easily.",
+"o": [
+"past",
+"passed",
+"pass"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"past (preposition) = beyond.",
+"past = vượt qua."
+],
+"src": ""
+},
+{
+"t": "She never made him ___ slow.",
+"o": [
+"feel",
+"to feel",
+"feeling"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"make + sb + base verb.",
+"make sb + V nguyên mẫu."
+],
+"src": ""
+},
+{
+"t": "He joined a club ___ a year.",
+"o": [
+"after",
+"since",
+"during"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"after a year = when a year had passed.",
+"after a year = sau một năm."
+],
+"src": ""
+},
+{
+"t": "'Go for it!' means…",
+"o": [
+"try it!",
+"stop it!",
+"buy it!"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"An encouraging expression.",
+"Cứ thử đi!"
+],
+"src": ""
+},
+{
+"t": "The report should ___ improvements for next year.",
+"o": [
+"suggest",
+"suggestion",
+"suggesting"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Verb after 'should'.",
+"Động từ sau should."
+],
+"src": ""
+},
+{
+"t": "The food stalls made the day feel ___ a festival.",
+"o": [
+"like",
+"as",
+"such"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"feel like + noun.",
+"feel like + danh từ."
+],
+"src": ""
+},
+{
+"t": "Formal report: 'Students were ___ with the prizes.'",
+"o": [
+"satisfied",
+"satisfying",
+"satisfy"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"-ed adjective for people.",
+"-ed cho người."
+],
+"src": ""
+},
+{
+"t": "'Overall' in a conclusion means…",
+"o": [
+"considering everything",
+"over the wall",
+"at the start",
+"in detail"
+],
+"c": 0,
+"tp": "V",
+"ex": [
+"Used to sum up.",
+"Nhìn chung."
+],
+"src": ""
+}
+]
+},
+{
+"id": "g1",
+"type": "farm",
+"name": "Reading Ex 3",
+"sub": "Note-making · 9 điểm · AI chấm",
+"passages": {
+"R3": "Exercise 3 · From garage to gallery\nRead the article about a young ceramic artist, and then complete the notes.\n\nEvery morning at six, Mira Okafor walks across her back garden to the converted garage where she makes bowls, plates and lamps from clay. Three years ago she was working in an office. Today her pieces are sold in shops in four countries.\n\nMira says that ideas rarely arrive while she is sitting at her wheel. 'I find them when I'm away from the studio,' she explains. Long walks by the river are her favourite source: the shapes of stones and the colours of the water often end up in her designs. She also keeps a notebook by her bed, because some of her best ideas come just before she falls asleep. Looking at very old pottery in museums is another habit – she likes to take a traditional shape and give it a modern twist. Talking to customers helps too. 'A woman once asked me for a bowl that her cat couldn't knock over,' Mira laughs. 'That request led to my best-selling design.' Finally, she gives herself permission to fail. Every Friday she spends the afternoon making pieces she knows will probably go wrong, just to see what happens.\n\nRunning a business, however, has taught Mira lessons she never expected. The first was that being creative is only half the job. 'I spend about half my week answering emails, packing orders and keeping accounts,' she says. She learned that charging too little was a mistake: when she raised her prices, sales actually went up because people saw her work as more valuable. She has also discovered the importance of saying no. In her first year she accepted every order and was exhausted by the summer. Now she only takes on work that she can finish properly. Lastly, she realised she could not do everything alone, so she now pays a student to photograph her work for her website.\n\nFor anyone thinking of turning a hobby into a living, Mira has simple advice: start small, keep your day job for as long as you can, and don't compare yourself with people who have been doing it for twenty years."
+},
+"qs": [
+{
+"t": "10 Notes: the best ways to get ideas · write FIVE points. [5]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "R3",
+"inp": "text",
+"marks": 5,
+"ask": "Make five notes on the best ways Mira finds ideas.",
+"guide": "1 mark each, max 5: long walks (by the river) / being away from the studio; keeping a notebook by her bed (ideas before sleep); looking at old pottery in museums / giving traditional shapes a modern twist; talking to / requests from customers; allowing herself to fail / Friday experiments. Notes must be brief; do not reward repeated points.",
+"show": "AI chấm theo thang điểm 5",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/22, May/June 2021, Exercise 3, Question 10 · format 2027 (bài đọc viết mới cùng chủ đề)",
+"p": "R3"
+},
+{
+"t": "11 Notes: what Mira has learned about running a business · write FOUR points. [4]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "R3",
+"inp": "text",
+"marks": 4,
+"ask": "Make four notes on what Mira has learned about running a business.",
+"guide": "1 mark each, max 4: creativity is only half the job / much time on emails, orders, accounts; charging too little was a mistake / higher prices increased sales; say no / only accept work you can finish properly; cannot do everything alone / pay someone (a student) to help with photos. Do not accept her advice to others (start small, keep day job) for Q11.",
+"show": "AI chấm theo thang điểm 4",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/22, May/June 2021, Exercise 3, Question 11 · format 2027 (bài đọc viết mới cùng chủ đề)",
+"p": "R3"
+}
+]
+},
+{
+"id": "g2",
+"type": "farm",
+"name": "Listening Ex 2",
+"sub": "Bài nói · 8 chỗ trống (1–2 từ) · gõ đáp án",
+"audios": {
+"T": [
+[
+"Speaker",
+"M",
+"Hi, I'm Daniel and today I'm going to talk about my hobby, rock climbing. I actually started at an indoor climbing wall in my town. I'd always wanted to try climbing on real rocks, but the nearest cliffs are a long drive away, and to be honest the cost of the equipment put me off at first. "
+],
+[
+"Speaker",
+"M",
+"My first few sessions were hard. I often felt embarrassed, because people much younger than me were climbing past me so easily. Then I met my instructor, Rosa. What I liked most about her was that she was so patient – she never made me feel slow. "
+],
+[
+"Speaker",
+"M",
+"Rosa told me that the most important thing to improve was my footwork. Most beginners try to pull themselves up with their arms, and that's exactly what I was doing. She warned me that if I carried on like that, I could injure my shoulders. "
+],
+[
+"Speaker",
+"M",
+"Of all the techniques I learned at the wall, the one I enjoyed most was abseiling – coming back down on the rope. It feels like flying! After a year, I joined a club and started climbing outdoors at a quarry about twenty minutes from my home. "
+],
+[
+"Speaker",
+"M",
+"The first time I reached the top of the quarry, I couldn't believe how quiet it was. What amazed me most was the view – you could see right across the valley to the sea. If you're thinking of trying climbing, I'd say just go for it."
+]
+]
+},
+"qs": [
+{
+"t": "5(a) Daniel didn't start on real rocks because of the distance and the cost of the ___. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"equipment",
+"the equipment"
+],
+"show": "equipment",
+"ex": [
+"The cost of the equipment put him off.",
+"Chi phí dụng cụ làm anh ngại."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+},
+{
+"t": "5(b) In his early sessions he often felt ___. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"embarrassed"
+],
+"show": "embarrassed",
+"ex": [
+"Younger people climbed past him easily.",
+"Anh thường thấy ngượng."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+},
+{
+"t": "5(c) The quality he liked most in Rosa: she was very ___. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"patient"
+],
+"show": "patient",
+"ex": [
+"She never made him feel slow.",
+"Cô ấy rất kiên nhẫn."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+},
+{
+"t": "5(d) Rosa said he needed to improve his ___. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"footwork"
+],
+"show": "footwork",
+"ex": [
+"Beginners pull with their arms instead.",
+"Cần cải thiện kỹ thuật chân."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+},
+{
+"t": "5(e) His climbing style could injure his ___. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"shoulders",
+"shoulder"
+],
+"show": "shoulders",
+"ex": [
+"Pulling with the arms strains the shoulders.",
+"Có thể chấn thương vai."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+},
+{
+"t": "5(f) The technique he enjoyed most at the wall was ___. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"abseiling"
+],
+"show": "abseiling",
+"ex": [
+"Coming down on the rope 'feels like flying'.",
+"Kỹ thuật thích nhất: đu dây xuống."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+},
+{
+"t": "5(g) He started climbing outdoors at a ___ near his home. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"quarry"
+],
+"show": "quarry",
+"ex": [
+"About twenty minutes from home.",
+"Ở một mỏ đá gần nhà."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+},
+{
+"t": "5(h) At the top, what amazed him most was the ___. (1–2 words)",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "L",
+"inp": "num",
+"ans": [
+"view"
+],
+"show": "view",
+"ex": [
+"He could see across the valley to the sea.",
+"Điều khiến anh ngạc nhiên nhất là quang cảnh."
+],
+"src": "Mô phỏng Cambridge IGCSE 0510/42, May/June 2021, Exercise 2, Question 5 · format 2027 (bài nghe viết mới cùng chủ đề)",
+"au": "T"
+}
+]
+},
+{
+"id": "write",
+"type": "write",
+"name": "Writing Ex 6",
+"sub": "Report · 150–200 từ · AI chấm",
+"src": "Mô phỏng Cambridge IGCSE 0510/22, May/June 2021, Exercise 6 (report) · format 2027 (bài đọc viết mới cùng chủ đề)",
+"task": "Your school recently held its annual sports day. Your teacher has asked you to write a report about the event: say what went well and suggest how it could be improved next year.",
+"bullets": [
+"Comment 1: \"Too many events were for running only – what about people who are good at other sports?\"",
+"Comment 2: \"The music and the food stalls made it feel like a festival!\"",
+"You can use these ideas or your own."
+],
+"words": [
+150,
+200
+],
+"vi": "Viết báo cáo 150–200 từ gửi giáo viên về ngày hội thể thao của trường: điều gì tốt, cần cải thiện gì cho năm sau. Có thể dùng hai nhận xét của bạn học hoặc ý của em. Văn phong báo cáo (tiêu đề, đoạn rõ ràng, trang trọng vừa phải). Chấm như đề thật: nội dung + ngôn ngữ (web quy về thang 10)."
+},
+{
+"id": "speak",
+"type": "speak",
+"name": "Speaking",
+"sub": "Thẻ nói · 2–3 phút · AI chấm",
+"max": 180,
+"src": "Thẻ nói chủ đề sở thích & học kỹ năng mới (nối tiếp Listening tuần này) · format Speaking 2027",
+"card": "Learning a new skill",
+"prompts": [
+"You want to learn a new skill, for example climbing, cooking or playing an instrument. Compare two ways of learning: (1) taking classes with a teacher, (2) teaching yourself with online videos. Talk about the advantages and disadvantages of each, then say which you would choose and why."
+]
+}
+]
+}
+});
 </script>
 <script>
 ADD({
@@ -3887,6 +7166,680 @@ ADD({
 ]
 }
 });
+
+ADD({
+"bus-3": {
+"s": "bus",
+"w": 3,
+"topics": {
+"Q1": "Loại hình DN & địa điểm",
+"Q2": "Nhập khẩu & kênh phân phối",
+"C": "Lý thuyết tuần"
+},
+"acts": [
+{
+"id": "th",
+"type": "arcade",
+"game": "zgarden",
+"name": "Lý thuyết: Vườn zombie",
+"sub": "20 câu khái niệm Paper 2 · trắc nghiệm, điền, sắp xếp",
+"qs": [
+{
+"t": "A private limited company can sell shares…",
+"o": [
+"only privately, e.g. to family and friends",
+"to the public on the stock exchange",
+"never",
+"only to the government"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Ltd shares are not sold to the public.",
+"Cổ phần công ty TNHH chỉ bán riêng, không ra công chúng."
+],
+"src": ""
+},
+{
+"t": "Owners of a private limited company have limited ___.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "fill",
+"ans": [
+"liability"
+],
+"ex": [
+"They can only lose what they invested.",
+"Trách nhiệm hữu hạn."
+],
+"src": ""
+},
+{
+"t": "A disadvantage of becoming a private limited company:",
+"o": [
+"profits are shared among shareholders",
+"unlimited liability",
+"cannot raise capital",
+"no continuity"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"More owners share profit and decisions.",
+"Lợi nhuận phải chia cho các cổ đông."
+],
+"src": ""
+},
+{
+"t": "A sole trader has…",
+"o": [
+"unlimited liability",
+"limited liability",
+"many shareholders",
+"a board of directors"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"The owner's personal assets are at risk.",
+"Chủ doanh nghiệp tư nhân chịu trách nhiệm vô hạn."
+],
+"src": ""
+},
+{
+"t": "Order business types from least to most owners usually:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "order",
+"ans": "sole trader partnership private limited company public limited company",
+"ex": [
+"Ownership widens as businesses grow.",
+"Số chủ sở hữu tăng dần."
+],
+"src": ""
+},
+{
+"t": "A key location factor for a shop:",
+"o": [
+"where customers are",
+"cheapest raw materials",
+"near a port only",
+"weather for crops"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Retailers locate near their customers.",
+"Cửa hàng bán lẻ đặt gần khách hàng."
+],
+"src": ""
+},
+{
+"t": "High footfall means…",
+"o": [
+"many people pass the shop",
+"low rent",
+"few competitors",
+"cheap labour"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Footfall = number of people passing.",
+"Lượng người qua lại đông."
+],
+"src": ""
+},
+{
+"t": "Rent is a ___ cost because it does not change with output.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "fill",
+"ans": [
+"fixed"
+],
+"ex": [
+"Fixed costs stay the same however much is sold.",
+"Chi phí cố định."
+],
+"src": ""
+},
+{
+"t": "Nearby competitors can…",
+"o": [
+"reduce sales but also attract shoppers to the area",
+"always increase sales",
+"never affect sales",
+"lower rent"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Competition is a two-sided factor.",
+"Đối thủ gần có thể giảm doanh số nhưng cũng kéo khách đến khu vực."
+],
+"src": ""
+},
+{
+"t": "An advantage of importing:",
+"o": [
+"products may be cheaper or better quality",
+"no exchange-rate risk",
+"faster delivery always",
+"no tariffs"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Imports can lower costs.",
+"Hàng nhập có thể rẻ hơn hoặc chất lượng tốt hơn."
+],
+"src": ""
+},
+{
+"t": "A tax on imported goods is called a ___.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "fill",
+"ans": [
+"tariff",
+"import tariff",
+"import tax"
+],
+"ex": [
+"Tariffs raise import prices.",
+"Thuế nhập khẩu."
+],
+"src": ""
+},
+{
+"t": "If the domestic currency depreciates, imports become…",
+"o": [
+"more expensive",
+"cheaper",
+"free",
+"unchanged"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"More local money is needed to buy foreign goods.",
+"Đồng nội tệ mất giá → hàng nhập đắt hơn."
+],
+"src": ""
+},
+{
+"t": "Long channel of distribution:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "order",
+"ans": "manufacturer wholesaler retailer consumer",
+"ex": [
+"Each stage adds a mark-up.",
+"Nhà sản xuất → bán buôn → bán lẻ → người tiêu dùng."
+],
+"src": ""
+},
+{
+"t": "A wholesaler…",
+"o": [
+"buys in bulk and sells in smaller quantities",
+"makes the products",
+"is the final customer",
+"sets government taxes"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Wholesalers break bulk for retailers.",
+"Bán buôn mua số lượng lớn, chia nhỏ cho bán lẻ."
+],
+"src": ""
+},
+{
+"t": "Buying direct from a manufacturer usually means…",
+"o": [
+"lower unit price but large minimum orders",
+"higher price and small orders",
+"no delivery time",
+"free returns always"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Cheaper per unit but more risk.",
+"Giá rẻ hơn nhưng phải đặt số lượng lớn."
+],
+"src": ""
+},
+{
+"t": "Cost of 500 scooters at $24 plus 10% import tax = $___",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "fill",
+"ans": [
+"13200",
+"13 200"
+],
+"ex": [
+"500 × 24 = 12 000; +10% = 13 200.",
+"500 × 24 = 12 000; cộng 10% = 13 200."
+],
+"src": ""
+},
+{
+"t": "Ordering 500 scooters at once may cause a problem with…",
+"o": [
+"cash flow and storage",
+"limited liability",
+"market segmentation",
+"tariffs falling"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Large orders tie up cash and space.",
+"Đặt nhiều gây áp lực dòng tiền và kho bãi."
+],
+"src": ""
+},
+{
+"t": "'Justify your answer' means you must…",
+"o": [
+"give a final decision with reasons",
+"list facts only",
+"define terms only",
+"draw a diagram"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"The 12-mark questions need a supported decision.",
+"Phải đưa quyết định cuối cùng kèm lý do."
+],
+"src": ""
+},
+{
+"t": "Good structure for a 12-mark answer:",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "C",
+"f": "order",
+"ans": "analyse each option then compare then decide with reasons",
+"ex": [
+"Analysis → evaluation → justified decision.",
+"Phân tích từng phương án → so sánh → kết luận có lý do."
+],
+"src": ""
+},
+{
+"t": "Revenue = ?",
+"o": [
+"price × quantity sold",
+"price − cost",
+"profit × quantity",
+"cost × quantity"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Revenue is total income from sales.",
+"Doanh thu = giá × số lượng bán."
+],
+"src": ""
+}
+]
+},
+{
+"id": "arc",
+"type": "arcade",
+"game": "temple",
+"name": "Mini-game: Thoát khỏi khỉ đột",
+"sub": "Khái niệm của tình huống tuần này",
+"qs": [
+{
+"t": "A private limited company can sell shares…",
+"o": [
+"only privately, e.g. to family and friends",
+"to the public on the stock exchange",
+"never",
+"only to the government"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Ltd shares are not sold to the public.",
+"Cổ phần công ty TNHH chỉ bán riêng, không ra công chúng."
+],
+"src": ""
+},
+{
+"t": "A disadvantage of becoming a private limited company:",
+"o": [
+"profits are shared among shareholders",
+"unlimited liability",
+"cannot raise capital",
+"no continuity"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"More owners share profit and decisions.",
+"Lợi nhuận phải chia cho các cổ đông."
+],
+"src": ""
+},
+{
+"t": "A sole trader has…",
+"o": [
+"unlimited liability",
+"limited liability",
+"many shareholders",
+"a board of directors"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"The owner's personal assets are at risk.",
+"Chủ doanh nghiệp tư nhân chịu trách nhiệm vô hạn."
+],
+"src": ""
+},
+{
+"t": "A key location factor for a shop:",
+"o": [
+"where customers are",
+"cheapest raw materials",
+"near a port only",
+"weather for crops"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Retailers locate near their customers.",
+"Cửa hàng bán lẻ đặt gần khách hàng."
+],
+"src": ""
+},
+{
+"t": "High footfall means…",
+"o": [
+"many people pass the shop",
+"low rent",
+"few competitors",
+"cheap labour"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Footfall = number of people passing.",
+"Lượng người qua lại đông."
+],
+"src": ""
+},
+{
+"t": "Nearby competitors can…",
+"o": [
+"reduce sales but also attract shoppers to the area",
+"always increase sales",
+"never affect sales",
+"lower rent"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Competition is a two-sided factor.",
+"Đối thủ gần có thể giảm doanh số nhưng cũng kéo khách đến khu vực."
+],
+"src": ""
+},
+{
+"t": "An advantage of importing:",
+"o": [
+"products may be cheaper or better quality",
+"no exchange-rate risk",
+"faster delivery always",
+"no tariffs"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Imports can lower costs.",
+"Hàng nhập có thể rẻ hơn hoặc chất lượng tốt hơn."
+],
+"src": ""
+},
+{
+"t": "If the domestic currency depreciates, imports become…",
+"o": [
+"more expensive",
+"cheaper",
+"free",
+"unchanged"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"More local money is needed to buy foreign goods.",
+"Đồng nội tệ mất giá → hàng nhập đắt hơn."
+],
+"src": ""
+},
+{
+"t": "A wholesaler…",
+"o": [
+"buys in bulk and sells in smaller quantities",
+"makes the products",
+"is the final customer",
+"sets government taxes"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Wholesalers break bulk for retailers.",
+"Bán buôn mua số lượng lớn, chia nhỏ cho bán lẻ."
+],
+"src": ""
+},
+{
+"t": "Buying direct from a manufacturer usually means…",
+"o": [
+"lower unit price but large minimum orders",
+"higher price and small orders",
+"no delivery time",
+"free returns always"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Cheaper per unit but more risk.",
+"Giá rẻ hơn nhưng phải đặt số lượng lớn."
+],
+"src": ""
+},
+{
+"t": "Ordering 500 scooters at once may cause a problem with…",
+"o": [
+"cash flow and storage",
+"limited liability",
+"market segmentation",
+"tariffs falling"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Large orders tie up cash and space.",
+"Đặt nhiều gây áp lực dòng tiền và kho bãi."
+],
+"src": ""
+},
+{
+"t": "'Justify your answer' means you must…",
+"o": [
+"give a final decision with reasons",
+"list facts only",
+"define terms only",
+"draw a diagram"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"The 12-mark questions need a supported decision.",
+"Phải đưa quyết định cuối cùng kèm lý do."
+],
+"src": ""
+},
+{
+"t": "Revenue = ?",
+"o": [
+"price × quantity sold",
+"price − cost",
+"profit × quantity",
+"cost × quantity"
+],
+"c": 0,
+"tp": "C",
+"ex": [
+"Revenue is total income from sales.",
+"Doanh thu = giá × số lượng bán."
+],
+"src": ""
+}
+]
+},
+{
+"id": "g1",
+"type": "farm",
+"name": "Paper 2 · câu 1",
+"sub": "Little Wheels · 20 điểm · AI chấm",
+"passages": {
+"C": "Case study · Little Wheels (LW)\nLan Pham owns Little Wheels (LW), a small retailer that sells children's bicycles, scooters and car seats. LW has 4 employees and one shop. Last year revenue was $210 000. Lan has just changed LW from a sole trader to a private limited company because she wants to expand. Her brother and two friends bought shares.\n\nLW's lease ends soon and Lan must choose a new shop location (Appendix 1). Most of LW's car seats are imported from country Q because they are cheaper and meet high safety standards. Lan also wants to sell a new range of toy scooters. She can buy them from a wholesaler or directly from a manufacturer in country Q (Appendix 2).\n\nAppendix 1 · Possible locations\nLocation A · city centre street: about 6 000 shoppers pass each day; rent $3 500 per month; nearby: clothes shops, cafés, a large toy shop.\nLocation B · new housing estate: about 1 500 shoppers per day, many young families; rent $1 400 per month; nearby: supermarket, school, nursery.\nLocation C · retail park outside town: about 3 000 shoppers per day (mainly by car); rent $2 200 per month; nearby: furniture and DIY stores, a baby equipment store.\n\nAppendix 2 · Buying toy scooters\nWholesaler (in Lan's country): price $38 per scooter; minimum order 20; delivery 2 days; can return unsold items.\nManufacturer (country Q): price $24 per scooter; minimum order 500; delivery 6 weeks; no returns; LW pays import tax of 10%."
+},
+"qs": [
+{
+"t": "1(a) Explain two advantages and two disadvantages for Lan of setting up LW as a private limited company. [8]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "Q1",
+"inp": "text",
+"marks": 8,
+"ask": "Explain two advantages and two disadvantages for Lan of setting up Little Wheels as a private limited company.",
+"guide": "For each of 4 points: 1 identify + 1 explain/apply to LW. Advantages: limited liability (personal assets safe); easier to raise capital by selling shares to family/friends (brother and two friends); continuity; status with suppliers/banks. Disadvantages: must share profits/control with other shareholders; cannot sell shares to the public; legal paperwork and costs to set up; accounts must be published/less privacy.",
+"show": "AI chấm theo thang điểm 8",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0450/22, May/June 2021, Question 1(a) · format Paper 2 (tình huống viết mới)",
+"p": "C"
+},
+{
+"t": "1(b) Consider the following factors: number of shoppers, rent, and types of shops nearby. Which location in Appendix 1 should Lan choose for LW's shop? Justify your answer. [12]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "Q1",
+"inp": "text",
+"marks": 12,
+"ask": "Consider number of shoppers, rent and nearby shops. Which location (A city centre, B housing estate, C retail park) should Little Wheels choose? Justify.",
+"guide": "Levels: L1 (1–4) knowledge/identifies points; L2 (5–8) explains points applied to LW's case; L3 (9–12) analyses both sides of all three options/factors with case data and makes a justified final decision. A: most shoppers but highest rent ($42 000/yr) and a large toy shop competitor. B: cheapest rent, young families = target market, school/nursery bring parents, but fewer shoppers. C: medium rent, car access suits bulky bikes/car seats, baby equipment store attracts parents but is also a competitor. Any choice accepted if justified with comparison.",
+"show": "AI chấm theo thang điểm 12",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0450/22, May/June 2021, Question 1(b) · format Paper 2 (tình huống viết mới)",
+"p": "C"
+}
+]
+},
+{
+"id": "mock",
+"type": "mock",
+"name": "Mock Paper 2 · câu 2",
+"sub": "Little Wheels · 20 điểm · 25 phút · AI chấm",
+"mins": 25,
+"passages": {
+"C": "Case study · Little Wheels (LW)\nLan Pham owns Little Wheels (LW), a small retailer that sells children's bicycles, scooters and car seats. LW has 4 employees and one shop. Last year revenue was $210 000. Lan has just changed LW from a sole trader to a private limited company because she wants to expand. Her brother and two friends bought shares.\n\nLW's lease ends soon and Lan must choose a new shop location (Appendix 1). Most of LW's car seats are imported from country Q because they are cheaper and meet high safety standards. Lan also wants to sell a new range of toy scooters. She can buy them from a wholesaler or directly from a manufacturer in country Q (Appendix 2).\n\nAppendix 1 · Possible locations\nLocation A · city centre street: about 6 000 shoppers pass each day; rent $3 500 per month; nearby: clothes shops, cafés, a large toy shop.\nLocation B · new housing estate: about 1 500 shoppers per day, many young families; rent $1 400 per month; nearby: supermarket, school, nursery.\nLocation C · retail park outside town: about 3 000 shoppers per day (mainly by car); rent $2 200 per month; nearby: furniture and DIY stores, a baby equipment store.\n\nAppendix 2 · Buying toy scooters\nWholesaler (in Lan's country): price $38 per scooter; minimum order 20; delivery 2 days; can return unsold items.\nManufacturer (country Q): price $24 per scooter; minimum order 500; delivery 6 weeks; no returns; LW pays import tax of 10%."
+},
+"qs": [
+{
+"t": "2(a) Explain one likely advantage and one likely disadvantage for Lan of importing the car seats LW sells. [8]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "Q2",
+"inp": "text",
+"marks": 8,
+"ask": "Explain one advantage and one disadvantage for Lan of importing car seats from country Q.",
+"guide": "Advantage (max 4): identify, explain, apply, develop, e.g. cheaper so higher profit margin / meet high safety standards → customer trust. Disadvantage (max 4): e.g. exchange-rate changes raise costs; long delivery/supply delays; import tariffs; harder to check quality/communicate. Must apply to LW.",
+"show": "AI chấm theo thang điểm 8",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0450/22, May/June 2021, Question 2(a) · format Paper 2 (tình huống viết mới)",
+"p": "C"
+},
+{
+"t": "2(b) Consider the advantages and disadvantages of LW buying toy scooters from a wholesaler or from the manufacturer. Which channel of distribution should LW choose? Justify your answer. [12]",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "Q2",
+"inp": "text",
+"marks": 12,
+"ask": "Consider advantages and disadvantages of buying toy scooters from a wholesaler or from the manufacturer (Appendix 2). Which should LW choose? Justify.",
+"guide": "Levels: L1 (1–4) knowledge/identifies points; L2 (5–8) explains points applied to LW's case; L3 (9–12) analyses both sides of all three options/factors with case data and makes a justified final decision. Wholesaler: $38 each, small orders (20), fast delivery, can return unsold → low risk for a new range, but higher cost per unit. Manufacturer: $24 + 10% tax = $26.40, much cheaper, but must buy 500 (≈$13 200), 6 weeks, no returns → high risk/storage/cash-flow. Good answers calculate costs and link to LW being small and testing a new product.",
+"show": "AI chấm theo thang điểm 12",
+"ex": [
+"Compare your answer with the examiner-style feedback above.",
+"Đối chiếu câu trả lời với nhận xét của AI ở trên."
+],
+"src": "Mô phỏng Cambridge IGCSE 0450/22, May/June 2021, Question 2(b) · format Paper 2 (tình huống viết mới)",
+"p": "C"
+}
+]
+}
+]
+}
+});
 </script>
 
 <script>
@@ -3927,7 +7880,8 @@ const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^
 function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed || qq.inp) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const DAY = 864e5;
 const BREAKS = [[2, 2]];   // [tuần bắt đầu sau kỳ nghỉ, số tuần nghỉ] · nghỉ thi cuối kỳ 7–20/12/2026, Tuần 2 mở 21/12
-const weekStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + ((w - 1) + BREAKS.reduce((n, [from, k]) => n + (w >= from ? k : 0), 0)) * 7 * DAY);
+const EARLY = {2: '2026-12-14', 3: '2026-12-14'};   // mở sớm theo yêu cầu GV ngày 15/12
+const weekStart = w => EARLY[w] ? new Date(EARLY[w] + 'T00:00:00') : new Date(new Date(START_DATE + 'T00:00:00').getTime() + ((w - 1) + BREAKS.reduce((n, [from, k]) => n + (w >= from ? k : 0), 0)) * 7 * DAY);
 const isTester = n => /\(test\)|^GV\b|giáo viên/i.test(n || '');
 const isOpen = w => (!LIVE && w === 1) || (S && isTester(S.name)) || Date.now() >= weekStart(w).getTime();
 const dmy = d => d.toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'});
@@ -4261,7 +8215,7 @@ function renderHome(){
   shell(`<div class="banner"><span class="cls">${CLASS}</span><b>IGCSE Learning Arena</b></div>
   <div class="scene">${SCENE}${plates}</div><div class="isles">${isles}</div>
   <div class="path" id="path">${nodes}</div>
-  <div class="bottom"><div class="panel"><h3>Thử thách tuần ${w}</h3>${onBreak() ? '<div class="dtx"><b>Nghỉ ôn thi cuối kỳ.</b> Tuần ' + (curWeek() + 1) + ' mở ngày ' + dmy(weekStart(curWeek() + 1)) + '. Trong lúc chờ, em có thể làm lại Tuần ' + curWeek() + ' để tăng % đã học.</div>' : ''}<p class="note">Bấm vào một đảo để bắt đầu. Mỗi môn mỗi tuần khoảng 45–60 phút: 1 mini-game 5 phút, bài luyện và bài làm đề.</p><div class="dtx"><b>Lưu ý:</b> Phần trăm <b>“Em đã học”</b> được lấy làm <b>điểm thường xuyên</b>: trung bình 4 tuần học = 1 cột điểm thường xuyên cho cả 4 môn. Hãy học đều mỗi tuần nhé!</div><div class="counts">${counts}</div></div>
+  <div class="bottom"><div class="panel"><h3>Thử thách tuần ${w}</h3>${onBreak() ? '<div class="dtx"><b>Tuần ' + (curWeek() + 1) + ' mở ngày ' + dmy(weekStart(curWeek() + 1)) + '.</b> Trong lúc chờ, em hoàn thành các tuần đang mở (Tuần 1–' + curWeek() + ') để tăng % đã học.</div>' : ''}<p class="note">Bấm vào một đảo để bắt đầu. Mỗi môn mỗi tuần khoảng 45–60 phút: 1 mini-game 5 phút, bài luyện và bài làm đề.</p><div class="dtx"><b>Lưu ý:</b> Phần trăm <b>“Em đã học”</b> được lấy làm <b>điểm thường xuyên</b>: trung bình 4 tuần học = 1 cột điểm thường xuyên cho cả 4 môn. Hãy học đều mỗi tuần nhé!</div><div class="counts">${counts}</div></div>
   <div class="panel"><h3>Rương tuần</h3><div class="reward">${CHEST}<div style="flex:1"><div class="meter"><i style="width:${Math.min(100, ws / WEEK_GOAL * 100)}%"></i><em>${Math.min(ws, WEEK_GOAL)} / ${WEEK_GOAL} sao</em></div>
   <p class="note">${claimed ? 'Đã mở rương tuần này!' : ws >= WEEK_GOAL ? 'Đủ sao rồi, mở rương thôi!' : 'Gom ' + WEEK_GOAL + ' sao trong tuần để mở rương.'}</p>${!claimed && ws >= WEEK_GOAL ? '<button class="btn" id="claim">Mở rương</button>' : ''}</div></div></div></div>`, 'home');
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => goUnit(b.dataset.s, w));
@@ -4558,6 +8512,8 @@ const GAMES = {
   ninja: {name: 'Chém trái cây', how: 'Đọc câu hỏi, rồi vuốt ngón tay hoặc kéo chuột thật nhanh để chém trái cây mang đáp án đúng. Trên máy tính có thể bấm phím A, B, C, D. Né bom nhé!', lives: 5},
   garden: {name: 'Vườn chống zombie', how: 'Trả lời đúng để nhận năng lượng ⚡. Dùng năng lượng mua cây (súng hạt, tường xương rồng, bom dứa), bấm vào ô cỏ để trồng và chặn zombie. Để zombie lọt vào nhà 3 lần là thua.', lives: 3},
   runner: {name: 'Chạy tàu điện', how: 'Vuốt trái/phải để đổi làn, vuốt lên để nhảy, vuốt xuống để trượt (máy tính: phím mũi tên). Né rào chắn, ăn xu. Khi có câu hỏi, chạy vào cổng mang đáp án đúng.', lives: 3},
+  kfarm: {name: 'Nông trại kiến thức', how: 'Ôn lý thuyết kiểu nông trại: bấm ô đất để gieo hạt, trả lời đúng thì cây mọc, chín rồi bấm để thu hoạch lấy xu. Cho gà ăn để nhặt trứng. Dùng xu mở thêm ô đất, mua thêm gà. Câu hỏi có 3 dạng: trắc nghiệm, điền từ, sắp xếp câu.', lives: 0, modal: true},
+  zgarden: {name: 'Vườn zombie lý thuyết', how: 'Bấm nút ⚡ Câu hỏi để trả lời lý thuyết lấy năng lượng (trò chơi tạm dừng khi em trả lời). Mua cây trồng chặn zombie. Cuối lượt có Zombie Trùm mang khiên chữ: bấm Phá khiên và trả lời 3 câu. Câu hỏi có 3 dạng: trắc nghiệm, điền từ, sắp xếp câu.', lives: 3, modal: true},
   temple: {name: 'Thoát khỏi khỉ đột', how: 'Chạy trốn con khỉ đột khổng lồ! Vuốt để đổi làn, nhảy qua rễ cây, trượt dưới cành. Tới ngã rẽ, rẽ vào đường mang đáp án đúng. Sai hoặc vấp ngã thì khỉ đột đuổi sát hơn.', lives: 0},
 };
 const LET = 'ABCD';
@@ -4612,10 +8568,10 @@ function playArcade(uid, act){
   const next = deck(act, k);
   const R = {t: 300, pts: 0, ok: 0, no: 0, combo: 0, lives: G.lives, chase: 70, log: [], cur: null, over: false, answered: false};
   const lifeHtml = () => act.game === 'temple' ? `<span class="chase" title="Khoảng cách với khỉ đột"><i style="width:${Math.max(0, R.chase)}%"></i></span>` : '❤'.repeat(Math.max(0, R.lives)) + '<span style="opacity:.25">' + '❤'.repeat(Math.max(0, G.lives - R.lives)) + '</span>';
-  shell(`<div class="arc-hud"><button class="back" id="bk" style="margin:0">← Thoát</button><b id="hT">5:00</b><span>⭐ <b id="hP">0</b></span><span id="hL">${lifeHtml()}</span><span class="note" id="hA">✓ 0 · ✗ 0</span>${act.game === 'garden' ? '<span>⚡ <b id="hE">150</b></span>' : ''}<button class="btn ghost sm" id="snd">${SFX.isMuted() ? '🔇' : '🔊'}</button></div>
-  ${act.game === 'garden' ? '' : '<div class="arc-q" id="aq"></div>'}
+  shell(`<div class="arc-hud"><button class="back" id="bk" style="margin:0">← Thoát</button><b id="hT">5:00</b><span>⭐ <b id="hP">0</b></span><span id="hL">${lifeHtml()}</span><span class="note" id="hA">✓ 0 · ✗ 0</span>${act.game === 'garden' || act.game === 'zgarden' ? '<span>⚡ <b id="hE">150</b></span>' : ''}<button class="btn ghost sm" id="snd">${SFX.isMuted() ? '🔇' : '🔊'}</button></div>
+  ${act.game === 'garden' || G.modal ? '' : '<div class="arc-q" id="aq"></div>'}
   <div class="stage arc ${act.game}"><canvas id="cv" aria-label="${esc(G.name)}"></canvas><div class="arc-msg" id="amsg"></div></div>
-  ${act.game === 'garden' ? '<div class="arc-shop" id="shop"></div><div class="arc-q" id="aq"></div>' : ''}
+  ${act.game === 'garden' ? '<div class="arc-shop" id="shop"></div><div class="arc-q" id="aq"></div>' : G.modal ? '<div class="arc-shop" id="shop"></div>' : ''}
   ${act.game === 'runner' || act.game === 'temple' ? '<div class="arc-pad"><button data-mv="left" aria-label="Sang trái">◀</button><button data-mv="up" aria-label="Nhảy">▲</button><button data-mv="down" aria-label="Trượt">▼</button><button data-mv="right" aria-label="Sang phải">▶</button></div>' : ''}`, 'home');
   const hud = () => { $('#hP').textContent = R.pts; $('#hL').innerHTML = lifeHtml(); $('#hA').textContent = `✓ ${R.ok} · ✗ ${R.no}`; };
   const showQ = () => {
@@ -4624,30 +8580,40 @@ function playArcade(uid, act){
     $('#aq').innerHTML = `<div class="qt">${esc(c.q.t)}</div><div class="${btns ? 'opts' : 'arc-opts'}">${c.opts.map((j, p) => btns ? `<button class="opt" data-p="${p}"><b>${LET[p]}</b> ${esc(c.q.o[j])}</button>` : `<span data-p="${p}"><b>${LET[p]}</b> ${esc(c.q.o[j])}</span>`).join('')}</div>`;
     if (btns) $('#aq').querySelectorAll('[data-p]').forEach(b => b.onclick = () => api.answer(+b.dataset.p));
   };
+  let qpool = [];
+  const pickQ = () => { if (!qpool.length) qpool = act.qs.map((_, i) => i).sort(() => Math.random() - 0.5); return qpool.shift(); };
   const api = {
-    R, G,
+    R, G, paused: false,
+    record(i, j, ok){
+      st.a[i] = j; R.log.push([i, j]);
+      if (ok) { R.ok++; R.combo++; R.pts += 10 + Math.min(10, (R.combo - 1) * 2); } else { R.no++; R.combo = 0; }
+      if (R.log.length % 5 === 0) touch(uid); hud();
+    },
+    async quiz(title){
+      if (R.over || api.paused) return null; api.paused = true;
+      const i = pickQ(), res = await askQ(act.qs[i], title);
+      api.paused = false; if (R.over) return null;
+      api.record(i, res.j, res.ok); msg(res.ok ? (R.combo > 1 ? 'Chính xác! Combo x' + R.combo : 'Chính xác!') : 'Chưa đúng, cố lên!', res.ok); return res.ok;
+    },
     newQ(){ R.cur = next(); R.answered = false; showQ(); return R.cur; },
     clearQ(){ R.cur = null; showQ(); },
     answer(p){
       if (!R.cur || R.answered || R.over) return null; R.answered = true;
       const c = R.cur, j = c.opts[p], ok = j === c.q.c;
-      st.a[c.i] = j; R.log.push([c.i, j]);
-      if (ok) { R.ok++; R.combo++; const add = 10 + Math.min(10, (R.combo - 1) * 2); R.pts += add; SFX.good(); }
-      else { R.no++; R.combo = 0; SFX.bad(); }
+      api.record(c.i, j, ok); ok ? SFX.good() : SFX.bad();
       $('#aq').querySelectorAll('[data-p]').forEach(e => { const pp = +e.dataset.p; e.classList.add(c.opts[pp] === c.q.c ? 'ok' : pp === p ? 'no' : 'dim'); if (e.tagName === 'BUTTON') e.disabled = true; });
       msg(ok ? (R.combo > 1 ? 'Chính xác! Combo x' + R.combo : 'Chính xác!') : 'Sai rồi · Đáp án: ' + LET[c.opts.indexOf(c.q.c)], ok);
-      if (R.log.length % 5 === 0) touch(uid);
-      hud(); return ok;
+      return ok;
     },
     hurt(n){ if (R.over) return; if (act.game === 'temple') { R.chase -= n || 30; SFX.roar(); if (R.chase <= 0) api.end('Khỉ đột đã bắt kịp em!'); }
-      else { R.lives--; SFX.hit(); if (R.lives <= 0) api.end(act.game === 'garden' ? 'Zombie đã vào nhà!' : 'Hết mạng rồi!'); } hud(); },
+      else { R.lives--; SFX.hit(); if (R.lives <= 0) api.end(act.game === 'garden' || act.game === 'zgarden' ? 'Zombie đã vào nhà!' : 'Hết mạng rồi!'); } hud(); },
     add(n){ R.pts += n; hud(); },
     energy(v){ const e = $('#hE'); if (e) e.textContent = v; },
     end(reason){ if (R.over) return; R.over = true; clearInterval(tm); game.stop(); document.body.classList.remove('playing'); SFX.over(); finish(reason); },
   };
   let mt = null;
   function msg(t, ok){ const m = $('#amsg'); if (!m) return; m.textContent = t; m.className = 'arc-msg show ' + (ok ? 'ok' : 'no'); clearTimeout(mt); mt = setTimeout(() => { m.className = 'arc-msg'; }, 1300); }
-  const game = ({ninja: ninjaGame, garden: gardenGame, runner: runGame, temple: runGame})[act.game]($('#cv'), api, act.game);
+  const game = ({ninja: ninjaGame, garden: gardenGame, zgarden: gardenGame, kfarm: farmGame, runner: runGame, temple: runGame})[act.game]($('#cv'), api, act.game);
   const tm = setInterval(() => { R.t--; const m = Math.floor(R.t / 60), ss = String(R.t % 60).padStart(2, '0'); const h = $('#hT'); if (h) { h.textContent = m + ':' + ss; h.classList.toggle('low', R.t <= 30); } if (R.t <= 10 && R.t > 0) SFX.tick(); if (act.game === 'temple') hud(); if (R.t <= 0) api.end('Hết giờ!'); }, 1000);
   document.body.classList.add('playing');
   stop = () => { clearInterval(tm); game.stop(); document.body.classList.remove('playing'); stop = () => {}; };
@@ -4663,7 +8629,7 @@ function playArcade(uid, act){
     if (n) complete(uid, act, st, `${R.pts} điểm · ${R.ok}/${n} đúng (${acc}%)`); else touch(uid);
     renderArcadeResult(uid, act, reason);
   }
-  api.newQ(); hud();
+  if (!G.modal) api.newQ(); hud();
 }
 function renderArcadeResult(uid, act, reason){
   const st = A(uid, act.id), s = subj(UNITS[uid].s), G = GAMES[act.game], g = st.gs || {pts: 0, ok: 0, no: 0, acc: 0};
@@ -4672,7 +8638,7 @@ function renderArcadeResult(uid, act, reason){
   <div class="card" style="margin-top:10px"><div class="row">${mascot(s.id, 96)}<div><span class="note">${esc(G.name)} · lượt ${st.runs || 1}${reason ? ' · ' + esc(reason) : ''}</span><div class="big">${g.pts} điểm</div>
   <p>Trả lời ${g.ok + g.no} câu · đúng ${g.ok} · độ chính xác <b>${g.acc}%</b></p><p class="note">Kỷ lục: ${st.hi || 0} điểm · Số câu khác nhau đã làm đúng: ${score(act, st.a)}/${nQ(act)} · +${actStars(act, st)} sao</p></div></div>
   <div class="row" style="margin-top:14px"><button class="btn" id="again">Chơi lại</button><button class="btn navy" id="bk2">Về đảo ${esc(s.name)}</button></div></div>
-  ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${esc(z.x.t)}</b><small>Em chọn: ${esc(z.x.o[z.j])} · Đáp án: ${esc(z.x.o[z.x.c])}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p>${z.x.src ? '<small>' + esc(z.x.src) + '</small>' : ''}</div>`).join('')}</div>` : g.ok + g.no ? '<div class="card" style="margin-top:14px"><b>Không sai câu nào. Xuất sắc!</b></div>' : ''}`, 'home');
+  ${wrong.length ? `<div class="card" style="margin-top:14px"><h3>Xem lại câu sai · giải thích song ngữ</h3>${wrong.map(z => `<div class="review"><b>${esc(z.x.t)}</b><small>${z.x.f ? 'Em trả lời chưa đúng' : 'Em chọn: ' + esc(z.x.o[z.j])} · Đáp án: ${esc(qAnsText(z.x))}</small><p class="en">EN · ${esc(z.x.ex[0])}</p><p class="vi">VI · ${esc(z.x.ex[1])}</p>${z.x.src ? '<small>' + esc(z.x.src) + '</small>' : ''}</div>`).join('')}</div>` : g.ok + g.no ? '<div class="card" style="margin-top:14px"><b>Không sai câu nào. Xuất sắc!</b></div>' : ''}`, 'home');
   $('#bk').onclick = $('#bk2').onclick = () => renderUnit(uid);
   $('#again').onclick = () => { SFX.unlock(); playArcade(uid, act); };
 }
@@ -4758,7 +8724,8 @@ function ninjaGame(cv, api){
 }
 
 /* ---------- Game 2 · Vườn chống zombie (Khoa học) ---------- */
-function gardenGame(cv, api){
+function gardenGame(cv, api, kind){
+  const MODAL = kind === 'zgarden'; let boss = null, nextGift = 12;
   let W, H, c, raf, alive = true, lastT = 0, T = 0, energy = 150, sel = null, spawnAt = 12, wave = 0, nextQAt = -1;
   const ROWS = 5, COLS = 8, fx = particles(), plants = [], zombies = [], shots = [];
   const SHOP = [{id: 'shoot', name: 'Súng hạt', cost: 100}, {id: 'wall', name: 'Tường xương rồng', cost: 50}, {id: 'bomb', name: 'Bom dứa', cost: 150}];
@@ -4766,17 +8733,20 @@ function gardenGame(cv, api){
   resize(); const ro = new ResizeObserver(resize); ro.observe(cv);
   const geo = () => { const hx = Math.max(34, W * 0.07), cw = (W - hx) / COLS, ch = H / ROWS; return {hx, cw, ch}; };
   const shop = $('#shop');
-  const drawShop = () => { shop.innerHTML = SHOP.map(p => `<button class="${sel === p.id ? 'on' : ''}" data-buy="${p.id}" ${energy < p.cost ? 'disabled' : ''}><b>${p.name}</b><small>${p.cost} ⚡</small></button>`).join('') + `<span class="note">${sel ? 'Bấm vào một ô cỏ để trồng' : 'Trả lời đúng: +50 ⚡'}</span>`;
-    shop.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { sel = sel === b.dataset.buy ? null : b.dataset.buy; drawShop(); }); };
+  const drawShop = () => { shop.innerHTML = (MODAL ? `<button class="quiz" data-quiz="1"><b>⚡ Câu hỏi</b><small>đúng +50 ⚡</small></button>` + (boss && boss.shield > 0 && boss.hp > 0 ? `<button class="quiz boss" data-shield="1"><b>Phá khiên</b><small>còn ${boss.shield}/3</small></button>` : '') : '') + SHOP.map(p => `<button class="${sel === p.id ? 'on' : ''}" data-buy="${p.id}" ${energy < p.cost ? 'disabled' : ''}><b>${p.name}</b><small>${p.cost} ⚡</small></button>`).join('') + `<span class="note">${sel ? 'Bấm vào một ô cỏ để trồng' : 'Trả lời đúng: +50 ⚡'}</span>`;
+    shop.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { sel = sel === b.dataset.buy ? null : b.dataset.buy; drawShop(); });
+    const qb = shop.querySelector('[data-quiz]'); if (qb) qb.onclick = async () => { const ok = await api.quiz('Câu hỏi năng lượng'); if (ok) { setE(energy + 50); fx.text(W * 0.5, 30, '+50 ⚡', '#fff176'); } };
+    const sb = shop.querySelector('[data-shield]'); if (sb) sb.onclick = async () => { for (let k = 0; k < 3 && boss && boss.shield > 0; k++) { const ok = await api.quiz('Phá khiên Zombie Trùm · câu ' + (k + 1)); if (ok == null) break; if (ok) { boss.shield--; SFX.boom(); fx.burst(boss.x, (boss.row + 0.3) * geo().ch, '#b388ff', 30, 300); } } drawShop(); }; };
   const setE = v => { energy = v; api.energy(energy); drawShop(); };
   drawShop();
   const origAnswer = api.answer;
-  api.answer = p => { const ok = origAnswer(p); if (ok == null) return ok; if (ok) { setE(energy + 50); fx.text(W * 0.5, 30, '+50 ⚡', '#fff176'); } nextQAt = T + (ok ? 0.9 : 1.8); return ok; };
+  if (!MODAL) api.answer = p => { const ok = origAnswer(p); if (ok == null) return ok; if (ok) { setE(energy + 50); fx.text(W * 0.5, 30, '+50 ⚡', '#fff176'); } nextQAt = T + (ok ? 0.9 : 1.8); return ok; };
   const key = e => { const i = '1234'.indexOf(e.key); const j = i >= 0 ? i : 'ABCD'.indexOf(e.key.toUpperCase()); if (j >= 0 && api.R.cur && j < api.R.cur.opts.length) api.answer(j); };
   window.addEventListener('keydown', key);
   cv.onpointerdown = e => {
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, {hx, cw, ch} = geo();
     const col = Math.floor((x - hx) / cw), row = Math.floor(y / ch); if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+    if (api.paused) return;
     if (!sel) { fx.text(x, y, 'Chọn cây ở dưới trước', '#fff'); return; }
     const it = SHOP.find(p => p.id === sel); if (energy < it.cost) return;
     if (plants.some(p => p.row === row && p.col === col)) { fx.text(x, y, 'Ô đã có cây', '#fff'); return; }
@@ -4786,19 +8756,23 @@ function gardenGame(cv, api){
   function spawn(){ wave++; const row = Math.floor(Math.random() * ROWS), {cw} = geo(); const big = wave > 6 && Math.random() < 0.3;
     zombies.push({row, x: W + 20, hp: big ? 22 + wave : 10 + wave, max: big ? 22 + wave : 10 + wave, sp: cw / (big ? 9 : 6.5), eat: false, t: Math.random() * 3, big}); if (Math.random() < 0.5) SFX.groan(); }
   function frame(t){
-    if (!alive) return; const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t; T += dt;
+    if (!alive) return; const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
+    if (api.paused) { raf = requestAnimationFrame(frame); return; }
+    T += dt;
     const {hx, cw, ch} = geo();
-    if (nextQAt > 0 && T > nextQAt) { nextQAt = -1; api.newQ(); }
+    if (MODAL && T > nextGift) { nextGift = T + 12; setE(energy + 25); fx.text(hx + 40, 20, '+25 ⚡', '#fff59d'); }
+    if (MODAL && !boss && T > 150) { const {cw: w2} = geo(); boss = {row: 2, x: W + 30, hp: 70, max: 70, sp: w2 / 9, eat: false, t: 0, big: true, boss: true, shield: 3}; zombies.push(boss); SFX.roar(); drawShop(); }
+    if (!MODAL && nextQAt > 0 && T > nextQAt) { nextQAt = -1; api.newQ(); }
     if (T > spawnAt) { spawn(); if (T > 120 && Math.random() < 0.35) spawn(); spawnAt = T + Math.max(4.5, 13 - T / 25); }
     plants.forEach(p => { p.t += dt; const px = hx + (p.col + 0.5) * cw, py = (p.row + 0.5) * ch;
       if (p.type === 'shoot') { p.cd -= dt; if (p.cd <= 0 && zombies.some(z => z.row === p.row && z.x > px && z.x < W)) { shots.push({row: p.row, x: px + cw * 0.3, y: py - ch * 0.12}); p.cd = 1.3; SFX.shoot(); } }
       if (p.type === 'bomb' && p.t > 0.9) { p.hp = 0; SFX.boom(); fx.burst(px, py, '#ffca28', 50, 420); fx.burst(px, py, '#ff7043', 30, 300);
         zombies.forEach(z => { const zc = (z.x - hx) / cw; if (Math.abs(z.row - p.row) <= 1 && Math.abs(zc - (p.col + 0.5)) <= 1.6) z.hp -= 30; }); } });
-    shots.forEach(s => { s.x += cw * 6 * dt; const z = zombies.find(z => z.row === s.row && Math.abs(z.x - s.x) < cw * 0.3 && z.hp > 0); if (z) { z.hp -= 1; s.dead = true; SFX.hit(); fx.burst(s.x, s.y, '#9ccc65', 6, 120); } if (s.x > W) s.dead = true; });
+    shots.forEach(s => { s.x += cw * 6 * dt; const z = zombies.find(z => z.row === s.row && Math.abs(z.x - s.x) < cw * 0.3 && z.hp > 0); if (z) { z.hp -= z.shield ? 0.25 : 1; s.dead = true; SFX.hit(); fx.burst(s.x, s.y, '#9ccc65', 6, 120); } if (s.x > W) s.dead = true; });
     zombies.forEach(z => { z.t += dt; const col = Math.floor((z.x - hx - cw * 0.25) / cw); const p = plants.find(p => p.row === z.row && p.col === col && p.hp > 0 && p.type !== 'bomb');
       z.eat = !!p; if (p) { p.hp -= dt * 2; if (Math.random() < dt * 2) fx.burst(z.x - cw * 0.3, (z.row + 0.5) * ch, '#7cb342', 3, 80); } else z.x -= z.sp * dt;
       if (z.x < hx - 4 && z.hp > 0) { z.hp = 0; z.home = true; fx.burst(hx, (z.row + 0.5) * ch, '#e53935', 30, 300); api.hurt(); } });
-    for (let i = zombies.length - 1; i >= 0; i--) if (zombies[i].hp <= 0) { const z = zombies[i]; if (!z.home) { fx.burst(z.x, (z.row + 0.5) * ch, '#8d9a7b', 22, 260); api.add(5); fx.text(z.x, (z.row + 0.2) * ch, '+5', '#fff'); } zombies.splice(i, 1); }
+    for (let i = zombies.length - 1; i >= 0; i--) if (zombies[i].hp <= 0) { const z = zombies[i]; if (!z.home) { fx.burst(z.x, (z.row + 0.5) * ch, '#8d9a7b', 22, 260); api.add(z.boss ? 50 : 5); if (z.boss) { SFX.win(); fx.text(z.x, (z.row) * ch, 'Hạ Zombie Trùm! +50', '#fff'); setTimeout(drawShop, 0); } fx.text(z.x, (z.row + 0.2) * ch, '+5', '#fff'); } zombies.splice(i, 1); }
     for (let i = plants.length - 1; i >= 0; i--) if (plants[i].hp <= 0) plants.splice(i, 1);
     for (let i = shots.length - 1; i >= 0; i--) if (shots[i].dead) shots.splice(i, 1);
     fx.step(dt);
@@ -4817,7 +8791,7 @@ function gardenGame(cv, api){
       else { const k = 1 + Math.sin(p.t * 20) * 0.08; c.fillStyle = '#f9a825'; c.beginPath(); c.ellipse(x, y, u * 0.2 * k, u * 0.26 * k, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = '#558b2f'; c.beginPath(); c.moveTo(x, y - u * 0.25); c.lineTo(x - u * 0.12, y - u * 0.45); c.lineTo(x, y - u * 0.33); c.lineTo(x + u * 0.12, y - u * 0.45); c.fill(); }
       if (p.type !== 'bomb') { const mx = p.type === 'wall' ? 36 : 8; if (p.hp < mx) { c.fillStyle = '#0005'; c.fillRect(x - u * 0.25, y - u * 0.45, u * 0.5, 4); c.fillStyle = '#76ff03'; c.fillRect(x - u * 0.25, y - u * 0.45, u * 0.5 * p.hp / mx, 4); } } });
     shots.forEach(s => { c.fillStyle = '#7cb342'; c.beginPath(); c.arc(s.x, s.y, u * 0.07, 0, Math.PI * 2); c.fill(); c.fillStyle = '#c5e1a5'; c.beginPath(); c.arc(s.x - 2, s.y - 2, u * 0.025, 0, Math.PI * 2); c.fill(); });
-    zombies.forEach(z => { const y = (z.row + 0.5) * ch, x = z.x, s = z.big ? 1.25 : 1, bob = Math.sin(z.t * (z.eat ? 14 : 5)) * 3, lean = z.eat ? 0.15 : 0.05;
+    zombies.forEach(z => { const y = (z.row + 0.5) * ch, x = z.x, s = z.boss ? 1.6 : z.big ? 1.25 : 1, bob = Math.sin(z.t * (z.eat ? 14 : 5)) * 3, lean = z.eat ? 0.15 : 0.05;
       c.save(); c.translate(x, y + u * 0.32); c.scale(s, s); c.rotate(-lean);
       c.fillStyle = '#0003'; c.beginPath(); c.ellipse(0, 0, u * 0.25, u * 0.07, 0, 0, Math.PI * 2); c.fill();
       const leg = Math.sin(z.t * 5) * u * 0.08; c.strokeStyle = '#4e5b31'; c.lineWidth = u * 0.08; c.lineCap = 'round'; c.beginPath(); c.moveTo(-u * 0.06, -u * 0.25); c.lineTo(-u * 0.06 + leg, 0); c.moveTo(u * 0.06, -u * 0.25); c.lineTo(u * 0.06 - leg, 0); c.stroke();
@@ -4828,6 +8802,7 @@ function gardenGame(cv, api){
       c.fillStyle = '#b71c1c'; c.beginPath(); c.arc(-u * 0.07, -u * 0.78 + bob, u * 0.02, 0, Math.PI * 2); c.arc(u * 0.03, -u * 0.79 + bob, u * 0.017, 0, Math.PI * 2); c.fill();
       c.strokeStyle = '#33691e'; c.lineWidth = 2; c.beginPath(); c.moveTo(-u * 0.1, -u * 0.67 + bob); c.lineTo(u * 0.05, -u * 0.66 + bob); c.stroke();
       c.restore();
+      if (z.boss && z.shield > 0) { c.strokeStyle = '#b388ff'; c.fillStyle = '#b388ff33'; c.lineWidth = 3; c.beginPath(); c.arc(x, y - u * 0.25, u * 0.75, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.font = '900 12px Nunito,sans-serif'; c.textAlign = 'center'; c.fillText('KHIÊN ' + z.shield + '/3', x, y - u * 1.05); }
       c.fillStyle = '#0006'; c.fillRect(x - u * 0.22, y - u * 0.55 * s, u * 0.44, 4); c.fillStyle = '#ff5252'; c.fillRect(x - u * 0.22, y - u * 0.55 * s, u * 0.44 * Math.max(0, z.hp) / z.max, 4); });
     if (T < 6) { c.fillStyle = '#0008'; rr(c, W / 2 - 150, H / 2 - 24, 300, 48, 14); c.fill(); c.fillStyle = '#fff'; c.font = '800 16px Nunito,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Mua "Súng hạt" rồi trồng trước khi zombie tới!', W / 2, H / 2); }
     fx.draw(c);
@@ -4959,6 +8934,154 @@ function runGame(cv, api, kind){
   }
   raf = requestAnimationFrame(frame);
   return {move, stop(){ alive = false; cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('keydown', key); }};
+}
+
+/* ================= GAME LÝ THUYẾT: câu hỏi dạng thẻ (trắc nghiệm · điền từ · sắp xếp câu) ================= */
+const normTxt = s => String(s == null ? '' : s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:"]+/g, ' ').replace(/\s+/g, ' ').trim();
+const qAnsText = q => q.f === 'fill' ? q.ans[0] : q.f === 'order' ? q.ans : q.o[q.c];
+const qFmt = q => q.f === 'fill' ? 'Điền vào chỗ trống' : q.f === 'order' ? 'Sắp xếp thành câu đúng' : 'Chọn đáp án đúng';
+function askQ(q, title){
+  return new Promise(resolve => {
+    const m = document.createElement('div'); m.className = 'qm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `<div class="qm-card"><div class="qm-top"><b>${esc(title)}</b><span class="qm-chip">${qFmt(q)}</span></div><div class="qm-q">${esc(q.t).replace(/_{2,}/g, '<span class="qm-gap">&nbsp;?&nbsp;</span>')}</div><div id="qmB"></div><div id="qmF"></div></div>`;
+    document.body.appendChild(m);
+    const B = m.querySelector('#qmB'), F = m.querySelector('#qmF'); let done = false;
+    const fin = (ok, j) => {
+      if (done) return; done = true; ok ? SFX.good() : SFX.bad();
+      F.innerHTML = `<div class="qm-fb ${ok ? 'ok' : 'no'}"><b>${ok ? 'Chính xác!' : 'Chưa đúng'}</b>${ok ? '' : `<p>Đáp án: <b>${esc(qAnsText(q))}</b></p>`}<p class="en">EN · ${esc(q.ex[0])}</p><p class="vi">VI · ${esc(q.ex[1])}</p><button class="btn" id="qmGo">Tiếp tục</button></div>`;
+      const go = F.querySelector('#qmGo'); go.focus(); go.onclick = () => { m.remove(); resolve({ok, j}); };
+    };
+    if (q.f === 'fill') {
+      B.innerHTML = `<div class="qm-fill"><input id="qmIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án"><button class="btn" id="qmChk">Kiểm tra</button></div>`;
+      const inp = B.querySelector('#qmIn'), go = () => { const v = inp.value; if (!v.trim()) return; inp.disabled = true; B.querySelector('#qmChk').disabled = true;
+        const ok = q.ans.some(a => normTxt(a) === normTxt(v)) || checkNum(q, v); inp.classList.add(ok ? 'ok' : 'no'); fin(ok, ok ? 1 : 0); };
+      B.querySelector('#qmChk').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => inp.focus(), 60);
+    } else if (q.f === 'order') {
+      const words = String(q.ans).replace(/[.?!]$/, '').split(' ');
+      let tiles = words.map((w, i) => ({w, i})).sort(() => Math.random() - 0.5); if (tiles.every((t, i) => t.i === i)) tiles.reverse();
+      const built = [];
+      const draw = () => {
+        B.innerHTML = `<div class="qm-built">${built.map((t, k) => `<button class="qm-tile in" data-b="${k}">${esc(t.w)}</button>`).join('') || '<span class="note">Bấm các từ bên dưới theo đúng thứ tự</span>'}</div><div class="qm-tiles">${tiles.map((t, k) => built.includes(t) ? '' : `<button class="qm-tile" data-t="${k}">${esc(t.w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="qmClr">Làm lại</button><button class="btn" id="qmChk" ${built.length === tiles.length ? '' : 'disabled'}>Kiểm tra</button></div>`;
+        B.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (!done) { built.push(tiles[+b.dataset.t]); draw(); } });
+        B.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { if (!done) { built.splice(+b.dataset.b, 1); draw(); } });
+        B.querySelector('#qmClr').onclick = () => { if (!done) { built.length = 0; draw(); } };
+        B.querySelector('#qmChk').onclick = () => { const ok = normTxt(built.map(t => t.w).join(' ')) === normTxt(words.join(' ')); B.querySelector('.qm-built').classList.add(ok ? 'ok' : 'no'); B.querySelector('#qmChk').disabled = true; fin(ok, ok ? 1 : 0); };
+      };
+      draw();
+    } else {
+      const order = q.o.map((_, i) => i).sort(() => Math.random() - 0.5);
+      B.innerHTML = `<div class="opts">${order.map((i, k) => `<button class="opt" data-i="${i}"><b>${LET[k]}</b> ${esc(q.o[i])}</button>`).join('')}</div>`;
+      B.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (done) return; const i = +b.dataset.i;
+        B.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.i === q.c) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+        fin(i === q.c, i); });
+    }
+  });
+}
+
+/* ---------- Nông trại kiến thức (kiểu Happy Farm) ---------- */
+function farmGame(cv, api){
+  let W, H, c, raf, alive = true, lastT = 0, T = 0, coins = 20, xp = 0, lvl = 1;
+  const fx = particles(), CROPS = [
+    {n: 'Cà rốt', col: '#ff8f00', leaf: '#43a047', grow: 14, val: 10},
+    {n: 'Ngô', col: '#fdd835', leaf: '#558b2f', grow: 16, val: 15},
+    {n: 'Cà chua', col: '#e53935', leaf: '#2e7d32', grow: 18, val: 20},
+    {n: 'Bí ngô', col: '#fb8c00', leaf: '#33691e', grow: 22, val: 30}];
+  const plots = Array.from({length: 8}, (_, i) => ({i, open: i < 3, st: 'empty', t0: 0, crop: 0}));
+  const hens = [{x: 0.82, y: 0.7, tx: 0.82, ty: 0.7, egg: 0, fed: 0, t: 0}];
+  const crows = [];
+  const resize = () => { [W, H, c] = fitCanvas(cv); };
+  resize(); const ro = new ResizeObserver(resize); ro.observe(cv);
+  const shop = $('#shop');
+  const drawShop = () => {
+    const next = plots.find(p => !p.open);
+    shop.innerHTML = `<span class="coin">🪙 <b>${coins}</b></span><span class="note">Cấp ${lvl} · ${CROPS[Math.min(lvl, 4) - 1].n}</span>` +
+      (next ? `<button data-buy="plot" ${coins < 25 ? 'disabled' : ''}><b>Mở ô đất</b><small>25 🪙</small></button>` : '') +
+      (hens.length < 4 ? `<button data-buy="hen" ${coins < 40 ? 'disabled' : ''}><b>Mua gà</b><small>40 🪙</small></button>` : '') +
+      `<span class="note">Bấm ô đất để gieo hạt (trả lời câu hỏi) · bấm gà để cho ăn</span>`;
+    shop.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+      if (b.dataset.buy === 'plot' && coins >= 25) { const p = plots.find(p => !p.open); p.open = true; coins -= 25; SFX.place(); }
+      if (b.dataset.buy === 'hen' && coins >= 40) { hens.push({x: 0.8, y: 0.62, tx: 0.8, ty: 0.62, egg: 0, fed: 0, t: 0}); coins -= 40; SFX.place(); }
+      drawShop(); });
+  };
+  drawShop();
+  const geo = () => { const fw = W * 0.62, cols = 4, pw = Math.min(fw / cols - 10, 120), ph = Math.min(pw * 0.72, (H * 0.62) / 2 - 12), x0 = W * 0.04, y0 = H * 0.3;
+    return {pw, ph, at: i => ({x: x0 + (i % cols) * (pw + 10), y: y0 + Math.floor(i / cols) * (ph + 14)})}; };
+  const gain = (n, x, y, label) => { coins += n; api.add(n); xp++; fx.text(x, y, '+' + n + ' 🪙', '#fff59d'); fx.burst(x, y, '#ffd54f', 16, 220); SFX.coin();
+    if (xp >= lvl * 4 && lvl < 4) { lvl++; xp = 0; SFX.win(); fx.text(W / 2, H * 0.2, 'Lên cấp ' + lvl + ': mở khoá ' + CROPS[lvl - 1].n + '!', '#fff'); for (let k = 0; k < 4; k++) fx.burst(W * (0.2 + k * 0.2), H * 0.2, ['#ff7043', '#66bb6a', '#42a5f5', '#ffca28'][k], 20, 300); }
+    drawShop(); };
+  async function quizPlot(p, x, y){
+    const ok = await api.quiz('Gieo hạt ' + CROPS[Math.min(lvl, 4) - 1].n);
+    if (ok == null) return;
+    if (ok) { p.st = 'grow'; p.t0 = T; p.crop = Math.min(lvl, 4) - 1; SFX.place(); fx.burst(x, y, '#8d6e63', 12, 160); }
+    else { crows.push({x: -40, y: H * 0.15, tx: x, ty: y, t: 0, p}); }
+    drawShop();
+  }
+  async function quizHen(h){
+    const ok = await api.quiz('Cho gà ăn');
+    if (ok) { h.fed = T; SFX.place(); } drawShop();
+  }
+  cv.onpointerdown = e => {
+    if (api.paused) return;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, g = geo();
+    for (const h of hens) { const hx = h.x * W, hy = h.y * H;
+      if (h.egg && Math.hypot(x - (hx + 18), y - (hy + 10)) < 22) { h.egg = 0; gain(8, hx, hy - 20); return; }
+      if (Math.hypot(x - hx, y - hy) < 28) { if (h.fed) { fx.text(hx, hy - 30, 'Gà đang no', '#fff'); return; } quizHen(h); return; } }
+    for (const p of plots) { const a = g.at(p.i); if (x < a.x || x > a.x + g.pw || y < a.y || y > a.y + g.ph) continue;
+      if (!p.open) { fx.text(x, y, 'Mở ô đất ở thanh bên dưới', '#fff'); return; }
+      if (p.st === 'empty') return quizPlot(p, x, y);
+      if (p.st === 'ripe') { p.st = 'empty'; gain(CROPS[p.crop].val, a.x + g.pw / 2, a.y + g.ph / 2); return; }
+      fx.text(x, y, 'Đang lớn…', '#fff'); return; }
+  };
+  function frame(t){
+    if (!alive) return; const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
+    if (!api.paused) { T += dt;
+      plots.forEach(p => { if (p.st === 'grow' && T - p.t0 >= CROPS[p.crop].grow) { p.st = 'ripe'; } });
+      hens.forEach(h => { h.t += dt; if (Math.hypot(h.tx - h.x, h.ty - h.y) < 0.01) { h.tx = 0.72 + Math.random() * 0.22; h.ty = 0.55 + Math.random() * 0.35; }
+        h.x += Math.sign(h.tx - h.x) * Math.min(Math.abs(h.tx - h.x), dt * 0.04); h.y += Math.sign(h.ty - h.y) * Math.min(Math.abs(h.ty - h.y), dt * 0.04);
+        if (h.fed && T - h.fed > 8) { h.fed = 0; h.egg = 1; SFX.coin(); } });
+      crows.forEach(k => { k.t += dt; const f = Math.min(1, k.t / 1.2); k.x = -40 + (k.tx + 40) * f; k.y = H * 0.1 + (k.ty - H * 0.1) * f - Math.sin(f * Math.PI) * 40; if (k.t > 1.2 && !k.gone) { k.gone = true; fx.burst(k.tx, k.ty, '#5d4037', 10, 150); } });
+      for (let i = crows.length - 1; i >= 0; i--) if (crows[i].t > 2.4) crows.splice(i, 1);
+      fx.step(dt); }
+    // vẽ
+    const sky = c.createLinearGradient(0, 0, 0, H * 0.3); sky.addColorStop(0, '#81d4fa'); sky.addColorStop(1, '#e1f5fe'); c.fillStyle = sky; c.fillRect(0, 0, W, H * 0.3);
+    c.fillStyle = '#ffeb3b'; c.beginPath(); c.arc(W * 0.9, H * 0.08, 22, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { const cx = ((T * 12 + i * W / 3) % (W + 120)) - 60, cy = H * (0.06 + i * 0.05); c.beginPath(); c.arc(cx, cy, 16, 0, 7); c.arc(cx + 18, cy - 6, 20, 0, 7); c.arc(cx + 38, cy, 15, 0, 7); c.fill(); }
+    c.fillStyle = '#7cb342'; c.fillRect(0, H * 0.28, W, H); c.fillStyle = '#8bc34a'; for (let x = 0; x < W; x += 26) for (let y = H * 0.3; y < H; y += 30) c.fillRect(x + ((y / 30) % 2) * 13, y, 3, 6);
+    // chuồng gà + nhà kho
+    c.fillStyle = '#a1887f'; c.fillRect(W * 0.7, H * 0.5, W * 0.28, H * 0.46); c.fillStyle = '#c5e1a5'; c.fillRect(W * 0.71, H * 0.51, W * 0.26, H * 0.44);
+    c.strokeStyle = '#6d4c41'; c.lineWidth = 3; for (let x = W * 0.7; x <= W * 0.98; x += 18) { c.beginPath(); c.moveTo(x, H * 0.5); c.lineTo(x, H * 0.96); c.stroke(); }
+    c.fillStyle = '#c62828'; c.fillRect(W * 0.76, H * 0.2, W * 0.16, H * 0.26); c.fillStyle = '#8e0000'; c.beginPath(); c.moveTo(W * 0.74, H * 0.21); c.lineTo(W * 0.84, H * 0.1); c.lineTo(W * 0.94, H * 0.21); c.fill();
+    c.fillStyle = '#fff'; c.fillRect(W * 0.81, H * 0.32, W * 0.06, H * 0.14); c.strokeStyle = '#c62828'; c.beginPath(); c.moveTo(W * 0.81, H * 0.32); c.lineTo(W * 0.87, H * 0.46); c.moveTo(W * 0.87, H * 0.32); c.lineTo(W * 0.81, H * 0.46); c.stroke();
+    // ô đất
+    const g = geo();
+    plots.forEach(p => { const a = g.at(p.i);
+      c.fillStyle = p.open ? '#6d4c41' : '#a5d6a7'; rr(c, a.x, a.y, g.pw, g.ph, 10); c.fill();
+      if (!p.open) { c.fillStyle = '#2e7d32'; c.font = '800 13px Nunito,sans-serif'; c.textAlign = 'center'; c.fillText('🔒 25 🪙', a.x + g.pw / 2, a.y + g.ph / 2 + 4); return; }
+      c.strokeStyle = '#5d4037'; c.lineWidth = 2; for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(a.x + 6, a.y + g.ph * k / 4); c.lineTo(a.x + g.pw - 6, a.y + g.ph * k / 4); c.stroke(); }
+      if (p.st === 'empty') { c.fillStyle = '#ffffffcc'; c.font = '800 13px Nunito,sans-serif'; c.textAlign = 'center'; c.fillText('Gieo hạt', a.x + g.pw / 2, a.y + g.ph / 2 + 4); return; }
+      const cr = CROPS[p.crop], prog = p.st === 'ripe' ? 1 : Math.min(1, (T - p.t0) / cr.grow);
+      for (let k = 0; k < 3; k++) { const px = a.x + g.pw * (0.22 + k * 0.28), py = a.y + g.ph * 0.72, s = 6 + prog * g.ph * 0.28, sway = Math.sin(T * 2 + k) * 2;
+        c.strokeStyle = cr.leaf; c.lineWidth = 3; c.beginPath(); c.moveTo(px, py); c.lineTo(px + sway, py - s); c.stroke();
+        c.fillStyle = cr.leaf; c.beginPath(); c.ellipse(px - s * 0.25 + sway, py - s * 0.6, s * 0.28, s * 0.12, -0.6, 0, 7); c.ellipse(px + s * 0.25 + sway, py - s * 0.7, s * 0.28, s * 0.12, 0.6, 0, 7); c.fill();
+        if (p.st === 'ripe') { c.fillStyle = cr.col; c.beginPath(); c.arc(px + sway, py - s - 4, 7 + p.crop * 2, 0, 7); c.fill(); c.fillStyle = '#ffffff88'; c.beginPath(); c.arc(px + sway - 2, py - s - 7, 2.5, 0, 7); c.fill(); } }
+      if (p.st === 'grow') { c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.arc(a.x + g.pw - 14, a.y + 14, 9, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2); c.stroke(); }
+      if (p.st === 'ripe') { const b = Math.sin(T * 5) * 3; c.fillStyle = '#ffeb3b'; c.font = '900 14px Nunito,sans-serif'; c.textAlign = 'center'; c.fillText('Thu hoạch!', a.x + g.pw / 2, a.y - 4 + b); } });
+    // gà
+    hens.forEach(h => { const x = h.x * W, y = h.y * H, b = Math.sin(h.t * 8) * 2, dir = h.tx > h.x ? 1 : -1;
+      c.fillStyle = '#0002'; c.beginPath(); c.ellipse(x, y + 16, 16, 4, 0, 0, 7); c.fill();
+      c.strokeStyle = '#ff8f00'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 4, y + 8); c.lineTo(x - 4 + b, y + 16); c.moveTo(x + 4, y + 8); c.lineTo(x + 4 - b, y + 16); c.stroke();
+      c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x, y, 16, 12, 0, 0, 7); c.fill(); c.beginPath(); c.arc(x + dir * 12, y - 10 + b, 8, 0, 7); c.fill();
+      c.fillStyle = '#e53935'; c.beginPath(); c.arc(x + dir * 12, y - 19 + b, 4, 0, 7); c.fill(); c.fillStyle = '#ffa000'; c.beginPath(); c.moveTo(x + dir * 19, y - 11 + b); c.lineTo(x + dir * 25, y - 9 + b); c.lineTo(x + dir * 19, y - 7 + b); c.fill();
+      c.fillStyle = '#222'; c.beginPath(); c.arc(x + dir * 14, y - 12 + b, 1.5, 0, 7); c.fill();
+      if (h.fed) { c.fillStyle = '#fff59d'; c.font = '800 11px Nunito,sans-serif'; c.textAlign = 'center'; c.fillText('…', x, y - 26); }
+      if (h.egg) { c.fillStyle = '#fff8e1'; c.strokeStyle = '#d7ccc8'; c.beginPath(); c.ellipse(x + 18, y + 10, 7, 9, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#ffeb3b'; c.font = '900 11px Nunito,sans-serif'; c.fillText('Nhặt!', x + 18, y - 4); } });
+    crows.forEach(k => { c.fillStyle = '#212121'; c.beginPath(); c.ellipse(k.x, k.y, 14, 8, 0, 0, 7); c.fill(); const w = Math.sin(k.t * 20) * 8; c.beginPath(); c.moveTo(k.x - 4, k.y); c.lineTo(k.x - 16, k.y - 6 - w); c.lineTo(k.x + 4, k.y); c.fill(); c.fillStyle = '#ffb300'; c.beginPath(); c.moveTo(k.x + 12, k.y - 2); c.lineTo(k.x + 20, k.y); c.lineTo(k.x + 12, k.y + 2); c.fill(); });
+    if (T < 5) { c.fillStyle = '#0008'; rr(c, W / 2 - 170, H * 0.16 - 18, 340, 36, 12); c.fill(); c.fillStyle = '#fff'; c.font = '800 14px Nunito,sans-serif'; c.textAlign = 'center'; c.fillText('Bấm vào ô đất để gieo hạt bằng một câu trả lời đúng!', W / 2, H * 0.16 + 5); }
+    fx.draw(c);
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+  return {stop(){ alive = false; cancelAnimationFrame(raf); ro.disconnect(); }};
 }
 
 /* ---------- Ná bắn đèn lồng ---------- */
@@ -5205,7 +9328,7 @@ function practicePool(){
   const weakSet = new Set(); Object.keys(UNITS).forEach(uid => { if (!isOpen(UNITS[uid].w)) return; const tp = topicStats(uid); Object.keys(tp).forEach(k => { if (tp[k][1] >= 3 && tp[k][0] / tp[k][1] < 0.6) weakSet.add(uid + '|' + k); }); });
   Object.keys(UNITS).forEach(uid => { const un = UNITS[uid]; if (!isOpen(un.w)) return; const u = S.units[uid] || {};
     un.acts.forEach(act => { if (!act.qs) return; const st = u[act.id]; const arr = st ? (st.ba || st.a || []) : [];
-      act.qs.forEach((q, i) => { if (q.inp) return; const key = uid + act.id + i; const wrong = arr[i] != null && arr[i] !== q.c;
+      act.qs.forEach((q, i) => { if (q.inp || q.f) return; const key = uid + act.id + i; const wrong = arr[i] != null && arr[i] !== q.c;
         if ((wrong || weakSet.has(uid + '|' + q.tp)) && !seen.has(key)) { seen.add(key); pool.push({uid, act, q, i, wrong}); } }); }); });
   return pool;
 }
