@@ -1675,659 +1675,782 @@ ADD({
 "s": "math",
 "w": 3,
 "topics": {
-"N": "Số học",
-"A": "Đại số",
-"G": "Hình học & đo lường",
-"P": "Thống kê & xác suất"
+"P": "Probability",
+"N": "Number",
+"A": "Algebra",
+"G": "Geometry & trigonometry",
+"S": "Statistics"
 },
 "acts": [
 {
-"id": "th",
-"type": "arcade",
-"game": "zgarden",
-"name": "Lý thuyết: Vườn zombie",
-"sub": "20 câu công thức & quy tắc của tuần · trắc nghiệm, điền, sắp xếp",
+"id": "t1",
+"type": "lesson",
+"name": "Theory + Quiz",
+"sub": "Probability · bilingual theory + 10 questions",
+"est": 25,
+"theory": "<h4>1. Basic probability · <i>Xác suất cơ bản</i></h4><div class=\"en\"><p>P(event) = number of favourable outcomes ÷ total number of equally likely outcomes. Probabilities are between 0 (impossible) and 1 (certain). Write them as fractions, decimals or percentages — never as \"3 out of 5\" or a ratio.</p><ol><li>All probabilities of the possible outcomes add up to 1.</li><li>P(not A) = 1 − P(A).</li></ol></div><div class=\"vi\"><p>P(biến cố) = số kết quả thuận lợi ÷ tổng số kết quả đồng khả năng. Xác suất từ 0 (không thể) đến 1 (chắc chắn). Viết dạng phân số, số thập phân hoặc %, không viết \"3 trên 5\" hay tỉ số.</p><ol><li>Tổng xác suất của mọi kết quả = 1.</li><li>P(không A) = 1 − P(A).</li></ol></div><h4>2. Missing values in a probability table · <i>Tìm ô trống trong bảng xác suất</i></h4><div class=\"en\"><p>Subtract the known probabilities from 1. If two missing values are linked (\"red is 4 times green\"), call the smaller one x: x + 4x = what is left.</p></div><div class=\"vi\"><p>Lấy 1 trừ các xác suất đã biết. Nếu hai ô liên hệ (\"đỏ gấp 4 lần xanh\"), đặt ô nhỏ là x: x + 4x = phần còn lại.</p></div><h4>3. Expected frequency & relative frequency · <i>Tần suất kỳ vọng & tần suất tương đối</i></h4><div class=\"en\"><p><b>Expected frequency</b> = probability × number of trials (0.3 × 400 = 120). <b>Relative frequency</b> = frequency ÷ total trials; it is an estimate of the probability, and <b>more trials give a better estimate</b>.</p></div><div class=\"vi\"><p><b>Tần suất kỳ vọng</b> = xác suất × số lần thử. <b>Tần suất tương đối</b> = số lần xảy ra ÷ tổng số lần thử; là ước lượng của xác suất, <b>càng nhiều lần thử càng chính xác</b>.</p></div><h4>4. Venn diagrams · <i>Biểu đồ Venn</i></h4><div class=\"en\"><p>A ∩ B = in both. A ∪ B = in A or B or both. A′ = not in A. Fill a Venn diagram from the <b>middle (intersection) outwards</b>. For \"given that\" questions the denominator is only the set you are told about: P(S | F) = n(S ∩ F) ÷ n(F).</p></div><div class=\"vi\"><p>A ∩ B = thuộc cả hai; A ∪ B = thuộc A hoặc B; A′ = không thuộc A. Điền Venn từ <b>phần giao ra ngoài</b>. Câu \"biết rằng\": mẫu số chỉ là tập được cho: P(S | F) = n(S ∩ F) ÷ n(F).</p></div><h4>5. Tree diagrams: AND / OR · <i>Sơ đồ cây: VÀ / HOẶC</i></h4><div class=\"en\"><p>Each pair of branches adds to 1. <b>Multiply along</b> the branches (AND); <b>add</b> the end results of different paths (OR). For \"at least one\", use 1 − P(none).</p><div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:6px 0;font-size:14px\"><tr><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">Event</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">Rule</th></tr><tr><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">A and B (independent)</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">P(A) × P(B)</td></tr><tr><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">A or B (cannot both happen)</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">P(A) + P(B)</td></tr><tr><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">at least one</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">1 − P(none)</td></tr></table></div></div><div class=\"vi\"><p>Mỗi cặp nhánh cộng lại = 1. <b>Nhân dọc</b> theo nhánh (VÀ); <b>cộng</b> kết quả các đường khác nhau (HOẶC). \"Ít nhất một\" = 1 − P(không có cái nào).</p></div><h4>6. Without replacement · <i>Không hoàn lại</i></h4><div class=\"en\"><p>When the first item is <b>not replaced</b>, the second fraction changes: both the top (if the same colour) and the bottom go down by 1. Example: 12 red, 8 blue: P(red, red) = 12/20 × 11/19. For \"one of each\", remember both orders: RB + BR.</p></div><div class=\"vi\"><p>Khi <b>không hoàn lại</b>, phân số thứ hai thay đổi: tử (nếu cùng màu) và mẫu đều giảm 1. Ví dụ 12 đỏ, 8 xanh: P(đỏ, đỏ) = 12/20 × 11/19. \"Mỗi màu một\" nhớ cả hai thứ tự: ĐX + XĐ.</p></div>",
 "qs": [
 {
-"t": "To find a 15% decrease, multiply by…",
+"t": "A bag has 3 red and 5 blue counters. P(red) =",
 "o": [
-"0.85",
+"3 : 5",
+"3/8",
+"5/8",
+"3/5"
+],
+"c": 1,
+"tp": "P",
+"ex": [
+"3 red out of 8 counters in total.",
+"3 đỏ trên tổng 8 viên."
+],
+"hint": [
+"<b>Remember:</b> P = favourable ÷ total.",
+"<b>Nhớ:</b> P = thuận lợi ÷ tổng."
+],
+"src": "Theory check · Probability"
+},
+{
+"t": "P(it rains) = 0.35. P(it does not rain) =",
+"o": [
+"0.35",
+"0.65",
+"0.7",
+"1.35"
+],
+"c": 1,
+"tp": "P",
+"ex": [
+"1 − 0.35 = 0.65.",
+"1 − 0.35 = 0.65."
+],
+"hint": [
+"<b>Remember:</b> P(not A) = 1 − P(A).",
+"<b>Nhớ:</b> P(không A) = 1 − P(A)."
+],
+"src": "Theory check · Probability"
+},
+{
+"t": "Which value cannot be a probability?",
+"o": [
+"7/9",
+"0.99",
+"1.2",
+"0"
+],
+"c": 2,
+"tp": "P",
+"ex": [
+"Probabilities are never greater than 1.",
+"Xác suất không thể lớn hơn 1."
+],
+"hint": [
+"<b>Remember:</b> 0 ≤ P ≤ 1.",
+"<b>Nhớ:</b> 0 ≤ P ≤ 1."
+],
+"src": "Theory check · Probability"
+},
+{
+"t": "A biased coin lands heads with probability 0.6. It is thrown 250 times. Expected number of heads?",
+"o": [
+"250",
+"100",
+"150",
+"60"
+],
+"c": 2,
+"tp": "P",
+"ex": [
+"0.6 × 250 = 150.",
+"0.6 × 250 = 150."
+],
+"hint": [
+"<b>Remember:</b> expected frequency = P × number of trials.",
+"<b>Nhớ:</b> tần suất kỳ vọng = P × số lần thử."
+],
+"src": "Theory check · Probability"
+},
+{
+"t": "Which set of results gives the best estimate of the probability?",
+"o": [
+"the one with the fewest trials",
+"the one with the most heads",
+"they are all equally good",
+"the one with the most trials"
+],
+"c": 3,
+"tp": "P",
+"ex": [
+"More trials give a more reliable relative frequency.",
+"Càng nhiều lần thử, ước lượng càng tin cậy."
+],
+"hint": [
+"<b>Remember:</b> relative frequency improves with more trials.",
+"<b>Nhớ:</b> tần suất tương đối tốt hơn khi thử nhiều."
+],
+"src": "Theory check · Probability"
+},
+{
+"t": "In a Venn diagram, A ∩ B means…",
+"o": [
+"in both A and B",
+"in A or B",
+"in neither",
+"not in A"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"∩ = intersection = both.",
+"∩ = giao = thuộc cả hai."
+],
+"hint": [
+"<b>Remember:</b> ∩ looks like a bridge joining both.",
+"<b>Nhớ:</b> ∩ = phần chung."
+],
+"src": "Theory check · Probability"
+},
+{
+"t": "20 students play football (F); 8 of them also play tennis. A footballer is chosen. P(plays tennis | plays football) =",
+"o": [
+"8/20",
+"12/20",
+"8/30",
+"20/30"
+],
+"c": 0,
+"tp": "P",
+"ex": [
+"Given football → denominator 20.",
+"Biết là đá bóng → mẫu số 20."
+],
+"hint": [
+"<b>Remember:</b> \"given that\" changes the denominator.",
+"<b>Nhớ:</b> \"biết rằng\" đổi mẫu số."
+],
+"src": "Theory check · Probability"
+},
+{
+"t": "P(A) = 0.3 and P(B) = 0.5 for independent events. P(A and B) =",
+"o": [
+"0.8",
 "0.15",
-"1.15",
-"85"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"100% − 15% = 85% = 0.85.",
-"Giảm 15% còn 85% = nhân 0.85."
-],
-"src": ""
-},
-{
-"t": "To increase an amount by 12%, multiply it by ___.",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "N",
-"f": "fill",
-"ans": [
-"1.12"
-],
-"ex": [
-"100% + 12% = 112% = 1.12.",
-"Tăng 12% → nhân 1.12."
-],
-"src": ""
-},
-{
-"t": "Share in the ratio 3 : 7 : 5. What fraction is the 7 part?",
-"o": [
-"7/15",
-"7/10",
-"7/12",
-"3/15"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"Total parts = 3 + 7 + 5 = 15.",
-"Tổng số phần = 15 → 7/15."
-],
-"src": ""
-},
-{
-"t": "The upper bound of 18.5 m (correct to 1 d.p.) is…",
-"o": [
-"18.55 m",
-"18.6 m",
-"18.59 m",
-"18.45 m"
-],
-"c": 0,
-"tp": "G",
-"ex": [
-"Add half of 0.1: 18.5 + 0.05.",
-"Cộng nửa đơn vị làm tròn: 18.5 + 0.05 = 18.55."
-],
-"src": ""
-},
-{
-"t": "To be SURE there is enough paint, use…",
-"o": [
-"upper bounds of the lengths",
-"lower bounds of the lengths",
-"the rounded values",
-"the mean"
-],
-"c": 0,
-"tp": "G",
-"ex": [
-"The biggest possible area needs the most paint.",
-"Diện tích lớn nhất có thể → dùng cận trên."
-],
-"src": ""
-},
-{
-"t": "aᵐ × aⁿ = a^___ (type the rule, e.g. m+n)",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "A",
-"f": "fill",
-"ans": [
-"m+n",
-"n+m"
-],
-"ex": [
-"Multiply powers of the same base: add the indices.",
-"Nhân lũy thừa cùng cơ số: cộng số mũ."
-],
-"src": ""
-},
-{
-"t": "aᵐ ÷ aⁿ = a^___",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "A",
-"f": "fill",
-"ans": [
-"m-n"
-],
-"ex": [
-"Divide: subtract the indices.",
-"Chia: trừ số mũ."
-],
-"src": ""
-},
-{
-"t": "(a³)⁴ = ?",
-"o": [
-"a¹²",
-"a⁷",
-"a⁸¹",
-"4a³"
-],
-"c": 0,
-"tp": "A",
-"ex": [
-"Power of a power: multiply the indices 3 × 4.",
-"Lũy thừa của lũy thừa: nhân số mũ."
-],
-"src": ""
-},
-{
-"t": "a⁰ = ?",
-"o": [
-"1",
-"0",
-"a",
-"undefined"
-],
-"c": 0,
-"tp": "A",
-"ex": [
-"Any non-zero number to the power 0 is 1.",
-"Mọi số khác 0 mũ 0 bằng 1."
-],
-"src": ""
-},
-{
-"t": "The HCF uses the ___ power of each common prime.",
-"o": [
-"lowest",
-"highest",
-"sum of the",
-"product of the"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"HCF: lowest powers of the shared primes.",
-"ƯCLN: lấy số mũ nhỏ nhất của thừa số chung."
-],
-"src": ""
-},
-{
-"t": "The LCM uses the ___ power of every prime.",
-"o": [
-"highest",
-"lowest",
-"average",
-"first"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"LCM: highest power of every prime that appears.",
-"BCNN: lấy số mũ lớn nhất của mọi thừa số."
-],
-"src": ""
-},
-{
-"t": "A number is a cube when every prime index is…",
-"o": [
-"a multiple of 3",
-"even",
-"odd",
-"a multiple of 2"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"e.g. 2³ × 5⁶ is a cube.",
-"Mọi số mũ chia hết cho 3 thì là lập phương."
-],
-"src": ""
-},
-{
-"t": "Frequency density = frequency ÷ class ___",
-"o": [
-"✗",
-"✓"
+"0.2",
+"0.35"
 ],
 "c": 1,
 "tp": "P",
-"f": "fill",
-"ans": [
-"width"
-],
 "ex": [
-"Histograms with unequal widths use frequency density.",
-"Mật độ tần số = tần số ÷ độ rộng lớp."
+"AND → multiply: 0.3 × 0.5.",
+"VÀ → nhân."
 ],
-"src": ""
+"hint": [
+"<b>Remember:</b> multiply along the branches.",
+"<b>Nhớ:</b> nhân dọc theo nhánh."
+],
+"src": "Theory check · Probability"
 },
 {
-"t": "To estimate the mean from grouped data, use each class's…",
+"t": "A bag has 5 red and 4 green sweets. Two are taken without replacement. P(both red) =",
 "o": [
-"midpoint",
-"upper bound",
-"lower bound",
-"width"
+"5/9 × 4/8",
+"5/9 × 4/9",
+"5/9 + 4/8",
+"5/9 × 5/9"
 ],
 "c": 0,
 "tp": "P",
 "ex": [
-"Midpoint × frequency, add up, divide by total frequency.",
-"Lấy giá trị giữa lớp × tần số, cộng lại rồi chia tổng tần số."
+"After one red is taken, 4 red are left out of 8.",
+"Lấy 1 đỏ rồi còn 4 đỏ trên 8."
 ],
-"src": ""
+"hint": [
+"<b>Remember:</b> without replacement → top and bottom go down by 1.",
+"<b>Nhớ:</b> không hoàn lại → tử và mẫu giảm 1."
+],
+"src": "Theory check · Probability"
 },
 {
-"t": "Put the steps in order:",
+"t": "P(machine part is faulty) = 0.1 for each of two machines. P(at least one faulty) =",
 "o": [
-"✗",
-"✓"
+"0.1 × 0.1",
+"0.9 × 0.9",
+"0.1 + 0.1",
+"1 − 0.9 × 0.9"
 ],
-"c": 1,
-"tp": "P",
-"f": "order",
-"ans": "find midpoints multiply by frequency add divide by total",
-"ex": [
-"Estimated mean: midpoints → × f → Σ → ÷ Σf.",
-"Trung bình ước lượng: giá trị giữa → nhân tần số → cộng → chia tổng tần số."
-],
-"src": ""
-},
-{
-"t": "Picking two parcels WITHOUT replacement, the second probability has…",
-"o": [
-"one fewer in the denominator",
-"the same denominator",
-"one more in the denominator",
-"a denominator of 1"
-],
-"c": 0,
+"c": 3,
 "tp": "P",
 "ex": [
-"After one is taken, there is one item fewer.",
-"Lấy không hoàn lại: mẫu số giảm 1."
+"1 − P(none faulty) = 1 − 0.81 = 0.19.",
+"1 − P(không cái nào hỏng)."
 ],
-"src": ""
-},
-{
-"t": "P(A then B) for two events in either order is…",
-"o": [
-"2 × P(A) × P(B",
-"A)",
-"P(A) + P(B)",
-"P(A) × P(B) only once",
-"1 − P(A)"
+"hint": [
+"<b>Remember:</b> at least one = 1 − P(none).",
+"<b>Nhớ:</b> ít nhất một = 1 − P(không có)."
 ],
-"c": 0,
-"tp": "P",
-"ex": [
-"Two possible orders (A,B) and (B,A).",
-"Có 2 thứ tự nên nhân 2."
-],
-"src": ""
-},
-{
-"t": "Interquartile range = upper quartile − ___ quartile",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"f": "fill",
-"ans": [
-"lower"
-],
-"ex": [
-"IQR = UQ − LQ.",
-"IQR = tứ phân vị trên − tứ phân vị dưới."
-],
-"src": ""
-},
-{
-"t": "Removing one value below the median and one above it usually…",
-"o": [
-"leaves the median about the same",
-"doubles the median",
-"makes the median zero",
-"always increases the median"
-],
-"c": 0,
-"tp": "P",
-"ex": [
-"The middle position stays in the same place.",
-"Bỏ 1 giá trị dưới và 1 giá trị trên trung vị → trung vị gần như không đổi."
-],
-"src": ""
-},
-{
-"t": "Write the rule for compound decrease:",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "N",
-"f": "order",
-"ans": "amount = original × (1 − r/100) to the power n",
-"ex": [
-"Repeated percentage change uses a power.",
-"Giảm theo phần trăm lặp lại dùng lũy thừa."
-],
-"src": ""
+"src": "Theory check · Probability"
 }
 ]
 },
 {
-"id": "arc",
-"type": "arcade",
-"game": "ninja",
-"name": "Mini-game: Chém trái cây",
-"sub": "Ôn nhanh câu hỏi tuần này",
+"id": "t2",
+"type": "sheet",
+"name": "Worksheet",
+"sub": "20 questions · basic probability (12) + Venn & tree (6) + without replacement (2) · hints available",
+"est": 45,
+"src": "Teacher's worksheets (Save My Exams: Basic Probability – Calculator & Non-calculator; Probability Diagrams; Conditional Probability)",
 "qs": [
 {
-"t": "To find a 15% decrease, multiply by…",
+"t": "A box contains 4 blue pens, 5 red pens and 9 green pens only. A pen is chosen at random. Find the probability that it is green.",
 "o": [
-"0.85",
-"0.15",
-"1.15",
-"85"
+"✗",
+"✓"
 ],
-"c": 0,
-"tp": "N",
-"ex": [
-"100% − 15% = 85% = 0.85.",
-"Giảm 15% còn 85% = nhân 0.85."
-],
-"src": ""
-},
-{
-"t": "Share in the ratio 3 : 7 : 5. What fraction is the 7 part?",
-"o": [
-"7/15",
-"7/10",
-"7/12",
-"3/15"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"Total parts = 3 + 7 + 5 = 15.",
-"Tổng số phần = 15 → 7/15."
-],
-"src": ""
-},
-{
-"t": "The upper bound of 18.5 m (correct to 1 d.p.) is…",
-"o": [
-"18.55 m",
-"18.6 m",
-"18.59 m",
-"18.45 m"
-],
-"c": 0,
-"tp": "G",
-"ex": [
-"Add half of 0.1: 18.5 + 0.05.",
-"Cộng nửa đơn vị làm tròn: 18.5 + 0.05 = 18.55."
-],
-"src": ""
-},
-{
-"t": "To be SURE there is enough paint, use…",
-"o": [
-"upper bounds of the lengths",
-"lower bounds of the lengths",
-"the rounded values",
-"the mean"
-],
-"c": 0,
-"tp": "G",
-"ex": [
-"The biggest possible area needs the most paint.",
-"Diện tích lớn nhất có thể → dùng cận trên."
-],
-"src": ""
-},
-{
-"t": "(a³)⁴ = ?",
-"o": [
-"a¹²",
-"a⁷",
-"a⁸¹",
-"4a³"
-],
-"c": 0,
-"tp": "A",
-"ex": [
-"Power of a power: multiply the indices 3 × 4.",
-"Lũy thừa của lũy thừa: nhân số mũ."
-],
-"src": ""
-},
-{
-"t": "a⁰ = ?",
-"o": [
-"1",
-"0",
-"a",
-"undefined"
-],
-"c": 0,
-"tp": "A",
-"ex": [
-"Any non-zero number to the power 0 is 1.",
-"Mọi số khác 0 mũ 0 bằng 1."
-],
-"src": ""
-},
-{
-"t": "The HCF uses the ___ power of each common prime.",
-"o": [
-"lowest",
-"highest",
-"sum of the",
-"product of the"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"HCF: lowest powers of the shared primes.",
-"ƯCLN: lấy số mũ nhỏ nhất của thừa số chung."
-],
-"src": ""
-},
-{
-"t": "The LCM uses the ___ power of every prime.",
-"o": [
-"highest",
-"lowest",
-"average",
-"first"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"LCM: highest power of every prime that appears.",
-"BCNN: lấy số mũ lớn nhất của mọi thừa số."
-],
-"src": ""
-},
-{
-"t": "A number is a cube when every prime index is…",
-"o": [
-"a multiple of 3",
-"even",
-"odd",
-"a multiple of 2"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"e.g. 2³ × 5⁶ is a cube.",
-"Mọi số mũ chia hết cho 3 thì là lập phương."
-],
-"src": ""
-},
-{
-"t": "To estimate the mean from grouped data, use each class's…",
-"o": [
-"midpoint",
-"upper bound",
-"lower bound",
-"width"
-],
-"c": 0,
+"c": 1,
 "tp": "P",
-"ex": [
-"Midpoint × frequency, add up, divide by total frequency.",
-"Lấy giá trị giữa lớp × tần số, cộng lại rồi chia tổng tần số."
+"inp": "num",
+"ans": [
+"1/2",
+{
+"min": 0.4994,
+"max": 0.5006
+}
 ],
-"src": ""
+"show": "9/18 = 1/2",
+"ex": [
+"9 green out of 4 + 5 + 9 = 18 pens.",
+"9 bút xanh lá trên tổng 18 bút."
+],
+"hint": [
+"<b>Remember:</b> P = favourable ÷ total.<ol><li>Total = 4 + 5 + 9.</li><li>Simplify if you can.</li></ol>",
+"<b>Nhớ:</b> P = thuận lợi ÷ tổng.<ol><li>Tổng = 4 + 5 + 9.</li><li>Rút gọn nếu được.</li></ol>"
+],
+"mk": 1,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed",
+"quick": true
 },
 {
-"t": "Picking two parcels WITHOUT replacement, the second probability has…",
+"t": "The probability that a biscuit made in a factory is broken is 0.0035. One day the factory makes 24 000 biscuits. Calculate the number of biscuits expected to be broken.",
 "o": [
-"one fewer in the denominator",
-"the same denominator",
-"one more in the denominator",
-"a denominator of 1"
+"✗",
+"✓"
 ],
-"c": 0,
+"c": 1,
 "tp": "P",
-"ex": [
-"After one is taken, there is one item fewer.",
-"Lấy không hoàn lại: mẫu số giảm 1."
-],
-"src": ""
-},
-{
-"t": "P(A then B) for two events in either order is…",
-"o": [
-"2 × P(A) × P(B",
-"A)",
-"P(A) + P(B)",
-"P(A) × P(B) only once",
-"1 − P(A)"
-],
-"c": 0,
-"tp": "P",
-"ex": [
-"Two possible orders (A,B) and (B,A).",
-"Có 2 thứ tự nên nhân 2."
-],
-"src": ""
-},
-{
-"t": "Removing one value below the median and one above it usually…",
-"o": [
-"leaves the median about the same",
-"doubles the median",
-"makes the median zero",
-"always increases the median"
-],
-"c": 0,
-"tp": "P",
-"ex": [
-"The middle position stays in the same place.",
-"Bỏ 1 giá trị dưới và 1 giá trị trên trung vị → trung vị gần như không đổi."
-],
-"src": ""
-},
-{
-"t": "Sale price of $14.40 reduced by 15%?",
-"o": [
-"$12.24",
-"$12.40",
-"$2.16",
-"$16.56"
-],
-"c": 0,
-"tp": "N",
-"ex": [
-"14.40 × 0.85 = 12.24.",
-"14.40 × 0.85 = 12.24."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(i) · format 2027 (có máy tính)"
-},
-{
-"t": "HCF of 2³×3²×5×7 and 2²×3³×7?",
-"o": [
-"252",
-"7560",
-"36",
+"inp": "num",
+"ans": [
 "84"
 ],
-"c": 0,
-"tp": "N",
+"show": "84",
 "ex": [
-"Lowest powers: 2²×3²×7.",
-"Số mũ nhỏ nhất: 2²×3²×7 = 252."
+"0.0035 × 24 000 = 84.",
+"0.0035 × 24 000 = 84."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(i) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> expected number = probability × number made.",
+"<b>Nhớ:</b> số kỳ vọng = xác suất × số lượng."
+],
+"mk": 2,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed",
+"quick": true
 },
 {
-"t": "7¹⁵ ÷ 7⁵ = ?",
+"t": "The probability that a seed will grow is 0.65. What is the probability that a seed will <b>not</b> grow?",
 "o": [
-"7¹⁰",
-"7³",
-"7²⁰",
-"1³"
+"✗",
+"✓"
 ],
-"c": 0,
-"tp": "A",
-"ex": [
-"15 − 5 = 10.",
-"15 − 5 = 10."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(a)(ii) · format 2027 (có máy tính)"
-},
-{
-"t": "Frequency density for 14 parcels in 2 < m ≤ 4?",
-"o": [
-"7",
-"14",
-"28",
-"3.5"
-],
-"c": 0,
+"c": 1,
 "tp": "P",
-"ex": [
-"14 ÷ 2 = 7.",
-"14 ÷ 2 = 7."
+"inp": "num",
+"ans": [
+"0.35",
+"35%",
+"7/20"
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(i) · format 2027 (có máy tính)"
+"show": "0.35",
+"ex": [
+"1 − 0.65 = 0.35.",
+"1 − 0.65 = 0.35."
+],
+"hint": [
+"<b>Remember:</b> P(not A) = 1 − P(A).",
+"<b>Nhớ:</b> P(không A) = 1 − P(A)."
+],
+"mk": 1,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed",
+"quick": true
 },
 {
-"t": "IQR when LQ = 2.2 and UQ = 5.4?",
+"t": "The table shows the time, t minutes, that 150 students took to finish a puzzle. A student is chosen at random. Find the probability that this student took more than 40 minutes.",
 "o": [
-"3.2",
-"7.6",
-"3.6",
-"2.2"
+"✗",
+"✓"
 ],
-"c": 0,
+"c": 1,
 "tp": "P",
-"ex": [
-"5.4 − 2.2.",
-"5.4 − 2.2 = 3.2."
+"inp": "num",
+"ans": [
+"1/15",
+{
+"min": 0.066067,
+"max": 0.067267
+}
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(b)(ii) · format 2027 (có máy tính)"
+"show": "10/150 = 1/15",
+"ex": [
+"Only the 40 < t ≤ 45 group: 10 out of 150.",
+"Chỉ nhóm 40 < t ≤ 45: 10 trên 150."
+],
+"hint": [
+"<b>Remember:</b> \"more than 40\" = the groups above 40 only.<ol><li>Add the frequencies above 40.</li><li>Divide by the total 150.</li></ol>",
+"<b>Nhớ:</b> \"hơn 40\" = chỉ các nhóm trên 40.<ol><li>Cộng tần số các nhóm > 40.</li><li>Chia cho tổng 150.</li></ol>"
+],
+"mk": 1,
+"h": "The table shows the time, <i>t</i> minutes, that 150 students took to finish a puzzle.<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:6px 0;font-size:14px\"><tr><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">Time (t min)</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">20 < t ≤ 25</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">25 < t ≤ 30</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">30 < t ≤ 35</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">35 < t ≤ 40</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">40 < t ≤ 45</th></tr><tr><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">Frequency</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">52</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">40</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">30</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">18</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">10</td></tr></table></div>A student is chosen at random. Find the probability that this student took more than 40 minutes.",
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "A biased dice: P(2)=0.16, P(4)=0.2, P(5)=0.12, P(6)=0.14, and P(1)=P(3). It is rolled 250 times. Estimate the total number of times it lands on 1 or on 3.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"95"
+],
+"show": "95",
+"ex": [
+"P(1 or 3) = 1 − (0.16 + 0.2 + 0.12 + 0.14) = 0.38; 0.38 × 250 = 95.",
+"P(1 hoặc 3) = 1 − 0.62 = 0.38; × 250 = 95."
+],
+"hint": [
+"<b>Remember:</b> all probabilities add up to 1.<ol><li>Find what is left for 1 and 3 together.</li><li>Multiply by 250.</li></ol>",
+"<b>Nhớ:</b> tổng xác suất = 1.<ol><li>Tìm phần còn lại cho 1 và 3.</li><li>Nhân 250.</li></ol>"
+],
+"mk": 3,
+"h": "The table shows the probabilities that a biased dice lands on each number. P(1) = P(3).<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:6px 0;font-size:14px\"><tr><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">Number</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">1</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">2</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">3</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">4</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">5</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">6</th></tr><tr><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">Probability</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\"></td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">0.16</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\"></td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">0.2</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">0.12</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">0.14</td></tr></table></div>The dice is rolled 250 times. Work out an estimate for the total number of times it lands on 1 or on 3.",
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "A teacher is chosen at random. The probability that the teacher is female is 3/7. There are 48 male teachers. Work out the total number of teachers.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"84"
+],
+"show": "84",
+"ex": [
+"P(male) = 4/7, so 4/7 of the total = 48 → total = 48 ÷ 4 × 7 = 84.",
+"P(nam) = 4/7 → 4 phần = 48 → 7 phần = 84."
+],
+"hint": [
+"<b>Remember:</b> P(male) = 1 − 3/7 = 4/7.<ol><li>4 parts = 48 teachers.</li><li>7 parts = ?</li></ol>",
+"<b>Nhớ:</b> P(nam) = 4/7.<ol><li>4 phần = 48.</li><li>7 phần = ?</li></ol>"
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "The probability that Rhea loses a game is 0.28 and the probability that she draws is 0.07. She plays 300 games. Estimate how many she wins.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"195"
+],
+"show": "195",
+"ex": [
+"P(win) = 1 − 0.28 − 0.07 = 0.65; 0.65 × 300 = 195.",
+"P(thắng) = 0.65; × 300 = 195."
+],
+"hint": [
+"<b>Remember:</b> win, lose and draw add up to 1.",
+"<b>Nhớ:</b> thắng + thua + hòa = 1."
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "A bag has only blue, green, red and yellow counters. P(blue)=0.35, P(yellow)=0.25. There are 3 times as many red counters as green counters. Find P(red).",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"0.3",
+"3/10",
+"30%"
+],
+"show": "0.3",
+"ex": [
+"Left for green + red: 1 − 0.6 = 0.4; x + 3x = 0.4 → x = 0.1, red = 0.3.",
+"Còn lại 0.4; x + 3x = 0.4 → x = 0.1; đỏ = 0.3."
+],
+"hint": [
+"<b>Remember:</b> let P(green) = x, so P(red) = 3x.<ol><li>x + 3x = 1 − 0.35 − 0.25.</li></ol>",
+"<b>Nhớ:</b> đặt P(xanh lá) = x, P(đỏ) = 3x.<ol><li>x + 3x = 0.4.</li></ol>"
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "A bag has 4 red counters, 8 blue counters and some yellow counters. The probability of taking a yellow counter is 2/5. How many yellow counters are in the bag?",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"8"
+],
+"show": "8",
+"ex": [
+"Non-yellow (12) is 3/5 of the bag → bag = 20, yellow = 8.",
+"12 viên không vàng = 3/5 túi → túi 20 viên, vàng 8."
+],
+"hint": [
+"<b>Remember:</b> the 12 red + blue counters make 1 − 2/5 = 3/5 of the bag.<ol><li>3 parts = 12 → 1 part = 4.</li><li>Yellow = 2 parts.</li></ol>",
+"<b>Nhớ:</b> 12 viên đỏ + xanh = 3/5 túi.<ol><li>3 phần = 12 → 1 phần = 4.</li><li>Vàng = 2 phần.</li></ol>"
+],
+"mk": 2,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "A fair 12-sided dice is numbered 1 to 12. A player wins if it lands on a multiple of 5. Each game costs 40p and the prize for a win is £1.50. The game is played 120 times. Estimate how much money (in £) the organiser makes.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"18",
+"18.00",
+"£18"
+],
+"show": "£18",
+"ex": [
+"P(win) = 2/12 = 1/6 → 20 wins → prizes £30; takings 120 × £0.40 = £48; profit £18.",
+"P(thắng) = 1/6 → 20 lần thắng → trả £30; thu £48; lãi £18."
+],
+"hint": [
+"<b>Remember:</b> multiples of 5 up to 12: 5 and 10.<ol><li>Money in = 120 × £0.40.</li><li>Money out = expected wins × £1.50.</li></ol>",
+"<b>Nhớ:</b> bội của 5 đến 12: 5 và 10.<ol><li>Thu = 120 × £0.40.</li><li>Chi = số lần thắng kỳ vọng × £1.50.</li></ol>"
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "A bag has only blue, yellow and green cubes. There are 3 times as many blue cubes as yellow cubes and twice as many green cubes as blue cubes. A cube is taken at random. Find the probability that it is yellow.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"1/10",
+{
+"min": 0.0994,
+"max": 0.1006
+}
+],
+"show": "1/10",
+"ex": [
+"yellow y, blue 3y, green 6y → total 10y → P = 1/10.",
+"vàng y, lam 3y, lục 6y → 10y → 1/10."
+],
+"hint": [
+"<b>Remember:</b> call the number of yellow cubes y.",
+"<b>Nhớ:</b> đặt số khối vàng là y."
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "Carla spins a spinner 90 times: J 42 times, K 30 times, L 18 times. Dan spins the same spinner 400 times. Estimate the number of times he gets L.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"80"
+],
+"show": "80",
+"ex": [
+"Relative frequency of L = 18/90 = 0.2; 0.2 × 400 = 80.",
+"Tần suất tương đối của L = 0.2; × 400 = 80."
+],
+"hint": [
+"<b>Remember:</b> relative frequency = 18 ÷ 90.",
+"<b>Nhớ:</b> tần suất tương đối = 18 ÷ 90."
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Basic Probability) · same question type, numbers changed"
+},
+{
+"t": "ℰ = {odd numbers less than 25}, A = {3, 9, 15, 21}, B = {5, 15}. A number is chosen at random from ℰ. Find P(A ∪ B).",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"5/12",
+{
+"min": 0.416067,
+"max": 0.417267
+}
+],
+"show": "5/12",
+"ex": [
+"ℰ has 12 numbers (1, 3, …, 23); A ∪ B = {3, 5, 9, 15, 21} has 5.",
+"ℰ có 12 số; A ∪ B có 5 số."
+],
+"hint": [
+"<b>Remember:</b> list ℰ first and count it.<ol><li>A ∪ B: everything in A or B — count 15 once.</li></ol>",
+"<b>Nhớ:</b> liệt kê ℰ và đếm.<ol><li>A ∪ B: đếm 15 một lần.</li></ol>"
+],
+"mk": 2,
+"src": "Teacher's worksheet (Save My Exams · Probability Diagrams: Venn & tree) · same question type, numbers changed"
+},
+{
+"t": "In a class of 30 students, 4 study no language, 14 study French (F) and 17 study Spanish (S). A student who studies French is chosen at random. Find the probability that this student also studies Spanish.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"5/14",
+{
+"min": 0.356543,
+"max": 0.357743
+}
+],
+"show": "5/14",
+"ex": [
+"Students in F ∪ S = 26, so both = 14 + 17 − 26 = 5; given French → 5/14.",
+"F ∪ S = 26 → cả hai = 5; biết học Pháp → 5/14."
+],
+"hint": [
+"<b>Remember:</b> find the intersection first: 14 + 17 − (30 − 4).<ol><li>\"who studies French\" → denominator 14.</li></ol>",
+"<b>Nhớ:</b> tìm phần giao: 14 + 17 − 26.<ol><li>\"học Pháp\" → mẫu số 14.</li></ol>"
+],
+"mk": 2,
+"svg": "<svg viewBox=\"0 0 300 170\" width=\"100%\" style=\"max-width:300px\" font-family=\"Inter,sans-serif\" font-size=\"15\"><rect x=\"2\" y=\"2\" width=\"296\" height=\"166\" fill=\"none\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"10\" y=\"22\" font-weight=\"700\">ℰ</text><circle cx=\"115\" cy=\"88\" r=\"58\" fill=\"rgba(52,152,219,.12)\" stroke=\"#2980b9\" stroke-width=\"1.8\"/><circle cx=\"185\" cy=\"88\" r=\"58\" fill=\"rgba(231,76,60,.10)\" stroke=\"#c0392b\" stroke-width=\"1.8\"/><text x=\"70\" y=\"40\" font-weight=\"700\" fill=\"#2980b9\">F</text><text x=\"222\" y=\"40\" font-weight=\"700\" fill=\"#c0392b\">S</text><text x=\"85\" y=\"94\" font-weight=\"700\">?</text><text x=\"143\" y=\"94\" font-weight=\"700\">?</text><text x=\"200\" y=\"94\" font-weight=\"700\">?</text><text x=\"260\" y=\"156\" font-weight=\"700\">4</text></svg>",
+"src": "Teacher's worksheet (Save My Exams · Probability Diagrams: Venn & tree) · same question type, numbers changed"
+},
+{
+"t": "P(rain) = 1/4. If it rains, P(Amir goes fishing) = 2/5. If it does not rain, P(goes fishing) = 4/5. Find the probability that Amir goes fishing on a given day.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"7/10",
+{
+"min": 0.6994,
+"max": 0.7006
+},
+"0.7"
+],
+"show": "7/10",
+"ex": [
+"1/4 × 2/5 + 3/4 × 4/5 = 1/10 + 3/5 = 7/10.",
+"1/4 × 2/5 + 3/4 × 4/5 = 7/10."
+],
+"hint": [
+"<b>Remember:</b> two paths end in \"fish\": rain-fish and no rain-fish.<ol><li>Multiply along each path.</li><li>Add the two results.</li></ol>",
+"<b>Nhớ:</b> hai đường dẫn tới \"câu cá\".<ol><li>Nhân dọc mỗi đường.</li><li>Cộng hai kết quả.</li></ol>"
+],
+"mk": 3,
+"svg": "<svg viewBox=\"0 0 360 210\" width=\"100%\" style=\"max-width:360px\" font-family=\"Inter,sans-serif\" font-size=\"13\"><line x1=\"14\" y1=\"105.0\" x2=\"120\" y2=\"56.7\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"58\" y=\"72.85\" fill=\"#c0392b\" font-weight=\"700\">1/4</text><text x=\"126\" y=\"61.7\" font-weight=\"700\">Rain</text><line x1=\"164\" y1=\"56.7\" x2=\"270\" y2=\"29.400000000000002\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"206\" y=\"36.050000000000004\" fill=\"#c0392b\" font-weight=\"700\">2/5</text><text x=\"276\" y=\"34.400000000000006\">Fish</text><line x1=\"164\" y1=\"56.7\" x2=\"270\" y2=\"84.0\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"206\" y=\"85.35\" fill=\"#c0392b\" font-weight=\"700\">3/5</text><text x=\"276\" y=\"89.0\">No fish</text><line x1=\"14\" y1=\"105.0\" x2=\"120\" y2=\"153.29999999999998\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"58\" y=\"145.14999999999998\" fill=\"#c0392b\" font-weight=\"700\">3/4</text><text x=\"126\" y=\"158.29999999999998\" font-weight=\"700\">No rain</text><line x1=\"188\" y1=\"153.29999999999998\" x2=\"270\" y2=\"125.99999999999999\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"218\" y=\"132.64999999999998\" fill=\"#c0392b\" font-weight=\"700\">4/5</text><text x=\"276\" y=\"131.0\">Fish</text><line x1=\"188\" y1=\"153.29999999999998\" x2=\"270\" y2=\"180.6\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"218\" y=\"181.95\" fill=\"#c0392b\" font-weight=\"700\">1/5</text><text x=\"276\" y=\"185.6\">No fish</text></svg>",
+"src": "Teacher's worksheet (Save My Exams · Probability Diagrams: Venn & tree) · same question type, numbers changed"
+},
+{
+"t": "The probability that a bottle made by machine A is faulty is 0.03; for machine B it is 0.04. One bottle from each machine is taken. Find the probability that at least one bottle is faulty.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"0.0688",
+{
+"min": 0.06875,
+"max": 0.06885
+}
+],
+"show": "0.0688",
+"ex": [
+"1 − 0.97 × 0.96 = 1 − 0.9312 = 0.0688.",
+"1 − 0.97 × 0.96 = 0.0688."
+],
+"hint": [
+"<b>Remember:</b> at least one = 1 − P(neither faulty).",
+"<b>Nhớ:</b> ít nhất một = 1 − P(không cái nào hỏng)."
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Probability Diagrams: Venn & tree) · same question type, numbers changed"
+},
+{
+"t": "A team plays on Saturday and Sunday. P(win Saturday) = 0.4. If they win on Saturday, P(win Sunday) = 0.7; if not, P(win Sunday) = 0.3. Find the probability that they win exactly one of the two matches.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"0.3",
+"0.30",
+"3/10"
+],
+"show": "0.3",
+"ex": [
+"Win-lose: 0.4 × 0.3 = 0.12; lose-win: 0.6 × 0.3 = 0.18; total 0.30.",
+"Thắng-thua 0.12 + thua-thắng 0.18 = 0.30."
+],
+"hint": [
+"<b>Remember:</b> exactly one = (W then L) or (L then W).<ol><li>After a win, P(lose Sunday) = 1 − 0.7.</li></ol>",
+"<b>Nhớ:</b> đúng một = (T rồi B) hoặc (B rồi T).<ol><li>Sau khi thắng, P(thua CN) = 0.3.</li></ol>"
+],
+"mk": 3,
+"svg": "<svg viewBox=\"0 0 360 210\" width=\"100%\" style=\"max-width:360px\" font-family=\"Inter,sans-serif\" font-size=\"13\"><line x1=\"14\" y1=\"105.0\" x2=\"120\" y2=\"56.7\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"58\" y=\"72.85\" fill=\"#c0392b\" font-weight=\"700\">0.4</text><text x=\"126\" y=\"61.7\" font-weight=\"700\">Win</text><line x1=\"156\" y1=\"56.7\" x2=\"270\" y2=\"29.400000000000002\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"202\" y=\"36.050000000000004\" fill=\"#c0392b\" font-weight=\"700\">0.7</text><text x=\"276\" y=\"34.400000000000006\">Win</text><line x1=\"156\" y1=\"56.7\" x2=\"270\" y2=\"84.0\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"202\" y=\"85.35\" fill=\"#c0392b\" font-weight=\"700\">0.3</text><text x=\"276\" y=\"89.0\">Lose</text><line x1=\"14\" y1=\"105.0\" x2=\"120\" y2=\"153.29999999999998\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"58\" y=\"145.14999999999998\" fill=\"#c0392b\" font-weight=\"700\">0.6</text><text x=\"126\" y=\"158.29999999999998\" font-weight=\"700\">Lose</text><line x1=\"164\" y1=\"153.29999999999998\" x2=\"270\" y2=\"125.99999999999999\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"206\" y=\"132.64999999999998\" fill=\"#c0392b\" font-weight=\"700\">0.3</text><text x=\"276\" y=\"131.0\">Win</text><line x1=\"164\" y1=\"153.29999999999998\" x2=\"270\" y2=\"180.6\" stroke=\"#1d2b53\" stroke-width=\"1.6\"/><text x=\"206\" y=\"181.95\" fill=\"#c0392b\" font-weight=\"700\">0.7</text><text x=\"276\" y=\"185.6\">Lose</text></svg>",
+"src": "Teacher's worksheet (Save My Exams · Probability Diagrams: Venn & tree) · same question type, numbers changed"
+},
+{
+"t": "45% of students use bus route A, 30% route B and the rest route C. A buses are late 6% of the time, B buses 10% and C buses 8%. Find the probability that a student is late.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"0.077",
+"7.7%",
+{
+"min": 0.07695,
+"max": 0.07705
+}
+],
+"show": "0.077",
+"ex": [
+"0.45 × 0.06 + 0.30 × 0.10 + 0.25 × 0.08 = 0.027 + 0.03 + 0.02 = 0.077.",
+"0.027 + 0.03 + 0.02 = 0.077."
+],
+"hint": [
+"<b>Remember:</b> route C = 100% − 45% − 30% = 25%.<ol><li>Multiply each route by its \"late\" probability.</li><li>Add the three results.</li></ol>",
+"<b>Nhớ:</b> tuyến C = 25%.<ol><li>Nhân từng tuyến với xác suất trễ.</li><li>Cộng ba kết quả.</li></ol>"
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Probability Diagrams: Venn & tree) · same question type, numbers changed"
+},
+{
+"t": "A box contains 6 black pens and 9 orange pens. Two pens are chosen at random without replacement. Find the probability that at least one orange pen is chosen.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"6/7",
+{
+"min": 0.856543,
+"max": 0.857743
+}
+],
+"show": "6/7",
+"ex": [
+"1 − P(both black) = 1 − 6/15 × 5/14 = 1 − 1/7 = 6/7.",
+"1 − 6/15 × 5/14 = 6/7."
+],
+"hint": [
+"<b>Remember:</b> at least one orange = 1 − P(no orange).<ol><li>P(black, black) = 6/15 × 5/14.</li></ol>",
+"<b>Nhớ:</b> ít nhất một cam = 1 − P(không cam).<ol><li>P(đen, đen) = 6/15 × 5/14.</li></ol>"
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Conditional Probability) · same question type, numbers changed"
+},
+{
+"t": "Ravi has a bag with 12 red balls and 8 blue balls. He takes two balls at random without replacement. Find the probability that one ball is red and one is blue.",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "P",
+"inp": "num",
+"ans": [
+"48/95",
+{
+"min": 0.504663,
+"max": 0.505863
+}
+],
+"show": "48/95",
+"ex": [
+"12/20 × 8/19 + 8/20 × 12/19 = 192/380 = 48/95.",
+"ĐX + XĐ = 2 × 96/380 = 48/95."
+],
+"hint": [
+"<b>Remember:</b> two orders: red then blue, or blue then red.<ol><li>Second fraction has denominator 19.</li></ol>",
+"<b>Nhớ:</b> hai thứ tự: đỏ rồi xanh, xanh rồi đỏ.<ol><li>Phân số thứ hai mẫu 19.</li></ol>"
+],
+"mk": 3,
+"src": "Teacher's worksheet (Save My Exams · Conditional Probability) · same question type, numbers changed"
 }
 ]
 },
 {
-"id": "g1",
-"type": "farm",
-"name": "Paper 4 · câu 1 & 3",
-"sub": "Phần trăm, tỉ lệ, cận, lũy thừa, ƯCLN/BCNN · gõ đáp số",
+"id": "t3",
+"type": "paper",
+"name": "Mock Paper",
+"sub": "15 parts mirroring 0580/42 May/June 2021 (calculator) · topics other than probability",
+"mins": 45,
+"est": 45,
+"src": "Cambridge IGCSE 0580/42 May/June 2021 · Q1, 3, 4(a)(ii), 6, 10 · numbers changed",
 "qs": [
 {
-"t": "1(a)(i) A 2.5-litre tin of paint costs $14.40. In a sale the price is reduced by 15%. Calculate the sale price of one tin. [2]",
+"t": "1(a)(i) A 2.5-litre tin of paint costs $16.40. In a sale the price is reduced by 15%. Calculate the sale price.",
 "o": [
 "✗",
 "✓"
@@ -2336,17 +2459,23 @@ ADD({
 "tp": "N",
 "inp": "num",
 "ans": [
-"12.24"
+"13.94",
+"$13.94"
 ],
-"show": "$12.24",
+"show": "$13.94",
 "ex": [
-"14.40 × 0.85 = 12.24.",
-"Giảm 15% → nhân 0.85: 14.40 × 0.85 = 12.24."
+"16.40 × 0.85 = 13.94.",
+"16.40 × 0.85 = 13.94."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(i) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> Reduce by 15% → multiply by 0.85.<ol><li>16.40 × 0.85.</li></ol>",
+"<b>Nhớ:</b> Giảm 15% → nhân 0.85.<ol><li>16.40 × 0.85.</li></ol>"
+],
+"mk": 2,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(i) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "1(a)(ii) Calculate the cost of buying 45 litres of this paint at the sale price. [2]",
+"t": "1(a)(ii) Calculate the cost of 37.5 litres of paint at the sale price.",
 "o": [
 "✗",
 "✓"
@@ -2355,17 +2484,24 @@ ADD({
 "tp": "N",
 "inp": "num",
 "ans": [
-"220.32"
+"209.10",
+"209.1",
+"$209.10"
 ],
-"show": "$220.32",
+"show": "$209.10",
 "ex": [
-"45 ÷ 2.5 = 18 tins; 18 × 12.24 = 220.32.",
-"45 ÷ 2.5 = 18 hộp; 18 × 12.24 = 220.32."
+"37.5 ÷ 2.5 = 15 tins; 15 × 13.94 = 209.10.",
+"15 hộp × 13.94 = 209.10."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(ii) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> How many 2.5-litre tins make 37.5 litres?<ol><li>37.5 ÷ 2.5.</li><li>× sale price.</li></ol>",
+"<b>Nhớ:</b> Bao nhiêu hộp 2.5 lít thành 37.5 lít?<ol><li>37.5 ÷ 2.5.</li><li>× giá giảm.</li></ol>"
+],
+"mk": 2,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(a)(ii) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "1(b)(i) Lan buys red, white and green paint in the ratio 3 : 7 : 5. Find the percentage of the paint that is white. Give your answer correct to 1 decimal place. [1]",
+"t": "1(b)(i) Paint is bought in the ratio blue : white : yellow = 3 : 7 : 5. What percentage of the paint is white? (3 s.f.)",
 "o": [
 "✗",
 "✓"
@@ -2375,20 +2511,26 @@ ADD({
 "inp": "num",
 "ans": [
 "46.7",
+"46.7%",
 {
-"min": 46.66,
-"max": 46.67
+"min": 46.63,
+"max": 46.71
 }
 ],
 "show": "46.7%",
 "ex": [
-"7 ÷ (3 + 7 + 5) × 100 = 46.666… ≈ 46.7%.",
+"7 ÷ 15 × 100 = 46.7%.",
 "7 ÷ 15 × 100 = 46.7%."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(b)(i) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> Total parts = 3 + 7 + 5.<ol><li>White = 7 parts.</li><li>7 ÷ 15 × 100.</li></ol>",
+"<b>Nhớ:</b> Tổng phần = 15.<ol><li>Trắng = 7 phần.</li><li>7 ÷ 15 × 100.</li></ol>"
+],
+"mk": 1,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(b)(i) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "1(b)(ii) Lan buys 24 litres of paint in total. Find the number of litres of green paint. [2]",
+"t": "1(b)(ii) A total of 27 litres is bought in this ratio. How many litres of yellow paint are bought?",
 "o": [
 "✗",
 "✓"
@@ -2397,36 +2539,46 @@ ADD({
 "tp": "N",
 "inp": "num",
 "ans": [
-"8"
+"9"
 ],
-"show": "8 litres",
+"show": "9 litres",
 "ex": [
-"24 × 5/15 = 8.",
-"24 × 5/15 = 8 lít."
+"27 ÷ 15 × 5 = 9.",
+"27 ÷ 15 × 5 = 9."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(b)(ii) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> One part = 27 ÷ 15.<ol><li>Yellow = 5 parts.</li></ol>",
+"<b>Nhớ:</b> Một phần = 27 ÷ 15.<ol><li>Vàng = 5 phần.</li></ol>"
+],
+"mk": 2,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(b)(ii) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "1(c) A rectangular wall is 18.5 m long and 2.6 m high, both correct to 1 decimal place. One litre of paint covers exactly 8 m². Find the smallest number of 2.5-litre tins needed to be sure of painting the whole wall. [4]",
+"t": "1(c) A wall is 18.4 m long and 2.6 m high, both correct to 1 decimal place. One litre of paint covers exactly 8 m². Find the smallest number of 2.5-litre tins needed to be certain of painting the wall.",
 "o": [
 "✗",
 "✓"
 ],
 "c": 1,
-"tp": "G",
+"tp": "N",
 "inp": "num",
 "ans": [
 "3"
 ],
 "show": "3 tins",
 "ex": [
-"Upper bounds: 18.55 × 2.65 = 49.1575 m². 49.1575 ÷ 8 = 6.14… litres. 6.14 ÷ 2.5 = 2.46 → 3 tins.",
-"Dùng cận trên: 18.55 × 2.65 = 49.1575 m² → 6.14 lít → 2.46 hộp → cần 3 hộp."
+"Upper bounds: 18.45 × 2.65 = 48.89 m² → 6.11 litres → 2.44 tins → 3 tins.",
+"Cận trên: 18.45 × 2.65 = 48.89 m² → 6.11 lít → 2.44 hộp → 3 hộp."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(c) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> \"Certain\" → use UPPER bounds (± 0.05).<ol><li>Area = 18.45 × 2.65.</li><li>Litres = area ÷ 8.</li><li>Tins = litres ÷ 2.5, then round UP.</li></ol>",
+"<b>Nhớ:</b> \"Chắc chắn\" → dùng CẬN TRÊN (± 0.05).<ol><li>Diện tích = 18.45 × 2.65.</li><li>Lít = diện tích ÷ 8.</li><li>Hộp = lít ÷ 2.5 rồi làm tròn LÊN.</li></ol>"
+],
+"mk": 4,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 1(c) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "3(a)(i) Simplify 7⁵ × 7⁶, giving your answer as a single power of 7 (type e.g. 7^3). [1]",
+"t": "3(a) (5⁴)³ ÷ 5⁵ = 5ⁿ. Find n.",
 "o": [
 "✗",
 "✓"
@@ -2435,36 +2587,23 @@ ADD({
 "tp": "A",
 "inp": "num",
 "ans": [
-"7^11"
+"7"
 ],
-"show": "7¹¹",
+"show": "n = 7",
 "ex": [
-"Add the indices: 5 + 6 = 11.",
-"Nhân cùng cơ số: cộng số mũ 5 + 6 = 11."
+"(5⁴)³ = 5¹²; 5¹² ÷ 5⁵ = 5⁷.",
+"5¹² ÷ 5⁵ = 5⁷."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(a)(i) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> (aᵐ)ⁿ = aᵐⁿ and aᵐ ÷ aⁿ = aᵐ⁻ⁿ.",
+"<b>Nhớ:</b> (aᵐ)ⁿ = aᵐⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ."
+],
+"mk": 1,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(a) · format 2027 (có máy tính) · numbers changed",
+"quick": true
 },
 {
-"t": "3(a)(ii) Simplify 7¹⁵ ÷ 7⁵ as a single power of 7. [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "A",
-"inp": "num",
-"ans": [
-"7^10"
-],
-"show": "7¹⁰",
-"ex": [
-"Subtract the indices: 15 − 5 = 10.",
-"Chia cùng cơ số: trừ số mũ 15 − 5 = 10."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(a)(ii) · format 2027 (có máy tính)"
-},
-{
-"t": "3(c)(i) P = 2³ × 3² × 5 × 7 and Q = 756. Find the highest common factor (HCF) of P and Q. [2]",
+"t": "3(c)(i) P = 2³ × 3² × 5 and Q = 2² × 3³ × 7. Find the highest common factor (HCF) of P and Q.",
 "o": [
 "✗",
 "✓"
@@ -2473,17 +2612,22 @@ ADD({
 "tp": "N",
 "inp": "num",
 "ans": [
-"252"
+"36"
 ],
-"show": "252",
+"show": "36",
 "ex": [
-"756 = 2² × 3³ × 7. HCF = 2² × 3² × 7 = 252.",
-"756 = 2² × 3³ × 7. ƯCLN lấy số mũ nhỏ nhất: 2² × 3² × 7 = 252."
+"Lowest powers of the common primes: 2² × 3² = 36.",
+"Số mũ nhỏ nhất của thừa số chung: 2² × 3² = 36."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(i) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> HCF: common primes, LOWEST powers.<ol><li>Common primes: 2 and 3.</li></ol>",
+"<b>Nhớ:</b> ƯCLN: thừa số chung, số mũ NHỎ nhất.<ol><li>Thừa số chung: 2 và 3.</li></ol>"
+],
+"mk": 2,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(i) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "3(c)(ii) Find the lowest common multiple (LCM) of P and Q. [2]",
+"t": "3(c)(ii) Find the lowest common multiple (LCM) of P and Q.",
 "o": [
 "✗",
 "✓"
@@ -2496,13 +2640,18 @@ ADD({
 ],
 "show": "7560",
 "ex": [
-"LCM = 2³ × 3³ × 5 × 7 = 7560.",
-"BCNN lấy số mũ lớn nhất: 2³ × 3³ × 5 × 7 = 7560."
+"Highest powers of all primes: 2³ × 3³ × 5 × 7 = 7560.",
+"Số mũ lớn nhất: 2³ × 3³ × 5 × 7 = 7560."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(ii) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> LCM: every prime, HIGHEST powers.<ol><li>2³ × 3³ × 5 × 7.</li></ol>",
+"<b>Nhớ:</b> BCNN: mọi thừa số, số mũ LỚN nhất.<ol><li>2³ × 3³ × 5 × 7.</li></ol>"
+],
+"mk": 2,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(ii) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "3(c)(iii) P × R is a cube number, where R is an integer. Find the smallest possible value of R. [2]",
+"t": "3(c)(iii) Find the smallest positive integer R so that P × R is a cube number.",
 "o": [
 "✗",
 "✓"
@@ -2511,146 +2660,168 @@ ADD({
 "tp": "N",
 "inp": "num",
 "ans": [
-"3675"
+"75"
 ],
-"show": "3675",
+"show": "75",
 "ex": [
-"Every index must be a multiple of 3: need 3¹ × 5² × 7² = 3675.",
-"Mọi số mũ phải chia hết cho 3: cần thêm 3 × 5² × 7² = 3675."
+"P = 2³ × 3² × 5 needs 3¹ × 5² more → R = 75.",
+"Cần thêm 3 × 5² = 75 để mọi số mũ chia hết cho 3."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(iii) · format 2027 (có máy tính)"
-}
-]
+"hint": [
+"<b>Remember:</b> A cube has every power a multiple of 3.<ol><li>2³ is fine; 3² needs 3¹; 5¹ needs 5².</li></ol>",
+"<b>Nhớ:</b> Lập phương: mọi số mũ chia hết cho 3.<ol><li>2³ đủ; 3² cần thêm 3; 5 cần thêm 5².</li></ol>"
+],
+"mk": 2,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(c)(iii) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"id": "mock",
-"type": "mock",
-"name": "Mock Paper 4 · câu 4",
-"sub": "Thống kê & xác suất · 6 ý · 20 phút · có máy tính",
-"mins": 20,
-"qs": [
+"t": "3(d) Factorise completely: 6ab − 9b + 4a − 6",
+"o": [
+"(3a − 2)(2b + 3)",
+"(2a − 3)(3b + 2)",
+"3b(2a − 3) + 2",
+"(2a + 3)(3b − 2)"
+],
+"c": 1,
+"tp": "A",
+"ex": [
+"3b(2a − 3) + 2(2a − 3) = (2a − 3)(3b + 2).",
+"Nhóm: 3b(2a − 3) + 2(2a − 3)."
+],
+"hint": [
+"<b>Remember:</b> Group in pairs and take out common factors.<ol><li>6ab − 9b = 3b(2a − 3).</li><li>4a − 6 = 2(2a − 3).</li></ol>",
+"<b>Nhớ:</b> Nhóm từng cặp, đặt nhân tử chung.<ol><li>6ab − 9b = 3b(2a − 3).</li><li>4a − 6 = 2(2a − 3).</li></ol>"
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(d)(ii) · format 2027 (có máy tính) · numbers changed"
+},
 {
-"t": "4(a)(i) The masses, m kg, of 40 parcels: 0.5 < m ≤ 1: 5 · 1 < m ≤ 2: 6 · 2 < m ≤ 4: 14 · 4 < m ≤ 7: 12 · 7 < m ≤ 12: 3. Find the frequency density for the class 2 < m ≤ 4 (for the histogram). [1 of 3]",
+"t": "3(e) x = (3y + 2)/(y − 4). Make y the subject.",
+"o": [
+"y = (4x + 2)/(x − 3)",
+"y = (4x − 2)/(x + 3)",
+"y = (x − 2)/(3 − 4x)",
+"y = (3x + 2)/(x − 4)"
+],
+"c": 0,
+"tp": "A",
+"ex": [
+"xy − 4x = 3y + 2 → xy − 3y = 4x + 2 → y(x − 3) = 4x + 2.",
+"Nhân chéo, gom y một vế, đặt nhân tử chung y."
+],
+"hint": [
+"<b>Remember:</b> Multiply both sides by (y − 4), then collect the y terms.<ol><li>Factorise y out.</li><li>Divide.</li></ol>",
+"<b>Nhớ:</b> Nhân hai vế với (y − 4), gom các hạng tử chứa y.<ol><li>Đặt y ra ngoài.</li><li>Chia.</li></ol>"
+],
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 3(e) · format 2027 (có máy tính) · numbers changed"
+},
+{
+"t": "4(a)(ii) The masses of 40 parcels: 0 < m ≤ 1: 5, 1 < m ≤ 2: 8, 2 < m ≤ 4: 14, 4 < m ≤ 7: 9, 7 < m ≤ 12: 4. Calculate an estimate of the mean mass (kg).",
 "o": [
 "✗",
 "✓"
 ],
 "c": 1,
-"tp": "P",
+"tp": "S",
 "inp": "num",
 "ans": [
-"7"
-],
-"show": "7",
-"ex": [
-"Frequency density = frequency ÷ class width = 14 ÷ 2 = 7.",
-"Mật độ tần số = tần số ÷ độ rộng lớp = 14 ÷ 2 = 7."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(i) · format 2027 (có máy tính)"
-},
-{
-"t": "4(a)(ii) Calculate an estimate of the mean mass. Give your answer correct to 2 decimal places. [4]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"inp": "num",
-"ans": [
-"3.73",
-{
-"min": 3.73,
-"max": 3.735
-}
-],
-"show": "3.73 kg",
-"ex": [
-"Midpoints 0.75, 1.5, 3, 5.5, 9.5. Σfx = 3.75 + 9 + 42 + 66 + 28.5 = 149.25. 149.25 ÷ 40 = 3.73.",
-"Dùng giá trị giữa lớp: Σfx = 149.25; 149.25 ÷ 40 = 3.73."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(ii) · format 2027 (có máy tính)"
-},
-{
-"t": "4(a)(iii) A parcel is picked at random. Find the probability that its mass is 2 kg or less (type a fraction). [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"inp": "num",
-"ans": [
-"11/40",
-"0.275"
-],
-"show": "11/40",
-"ex": [
-"5 + 6 = 11 parcels out of 40.",
-"5 + 6 = 11 trên 40."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(iii) · format 2027 (có máy tính)"
-},
-{
-"t": "4(a)(iv) Two parcels are picked at random, without replacement, from the parcels over 2 kg. Find the probability that one is over 7 kg and the other is 4 kg or less (type a fraction). [3]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"inp": "num",
-"ans": [
-"3/29",
-{
-"min": 0.1034,
-"max": 0.1035
-}
-],
-"show": "3/29",
-"ex": [
-"29 parcels over 2 kg: 3 over 7 kg, 14 between 2 and 4 kg. 2 × (3/29 × 14/28) = 84/812 = 3/29.",
-"29 kiện > 2 kg. P = 2 × (3/29 × 14/28) = 3/29 (nhân 2 vì có 2 thứ tự)."
-],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(iv) · format 2027 (có máy tính)"
-},
-{
-"t": "4(b)(i) A box-and-whisker plot shows parcel masses: minimum 0.8, lower quartile 2.2, median 3.6, upper quartile 5.4, maximum 8.6 (kg). Write down the median. [1]",
-"o": [
-"✗",
-"✓"
-],
-"c": 1,
-"tp": "P",
-"inp": "num",
-"ans": [
-"3.6"
+"3.6",
+"3.60"
 ],
 "show": "3.6 kg",
 "ex": [
-"The line inside the box is the median.",
-"Vạch giữa hộp là trung vị."
+"Σfx = 0.5×5 + 1.5×8 + 3×14 + 5.5×9 + 9.5×4 = 144; 144 ÷ 40 = 3.6.",
+"Dùng giá trị giữa lớp: Σfx = 144; ÷ 40 = 3.6."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(b)(i) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> Use the midpoint of each group.<ol><li>Σfx ÷ Σf.</li></ol>",
+"<b>Nhớ:</b> Dùng giá trị giữa mỗi lớp.<ol><li>Σfx ÷ Σf.</li></ol>"
+],
+"mk": 4,
+"h": "<b>4(a)(ii)</b> The table shows the masses, <i>m</i> kg, of 40 parcels.<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:6px 0;font-size:14px\"><tr><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">Mass (m kg)</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">0 < m ≤ 1</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">1 < m ≤ 2</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">2 < m ≤ 4</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">4 < m ≤ 7</th><th style=\"border:1px solid #bbb;padding:4px 8px;background:#f2f4f8\">7 < m ≤ 12</th></tr><tr><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">Frequency</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">5</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">8</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">14</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">9</td><td style=\"border:1px solid #bbb;padding:4px 8px;text-align:center\">4</td></tr></table></div>Calculate an estimate of the mean mass.",
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(a)(ii) · format 2027 (có máy tính) · numbers changed"
 },
 {
-"t": "4(b)(ii) Find the interquartile range. [1]",
+"t": "6(a) In triangle ABD, AB = 30 m, AD = 17 m and angle BAD = 58°. Calculate BD (1 d.p.).",
 "o": [
 "✗",
 "✓"
 ],
 "c": 1,
-"tp": "P",
+"tp": "G",
 "inp": "num",
 "ans": [
-"3.2"
+"25.5",
+{
+"min": 25.43,
+"max": 25.51
+}
 ],
-"show": "3.2 kg",
+"show": "25.5 m",
 "ex": [
-"IQR = 5.4 − 2.2 = 3.2.",
-"Khoảng tứ phân vị = 5.4 − 2.2 = 3.2."
+"BD² = 30² + 17² − 2 × 30 × 17 × cos 58° = 648.5 → BD = 25.5.",
+"Định lý cos: BD² = 648.5 → BD = 25.5."
 ],
-"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 4(b)(ii) · format 2027 (có máy tính)"
+"hint": [
+"<b>Remember:</b> Two sides and the angle between them → cosine rule.<ol><li>a² = b² + c² − 2bc cos A.</li></ol>",
+"<b>Nhớ:</b> Hai cạnh và góc xen giữa → định lý cos.<ol><li>a² = b² + c² − 2bc cos A.</li></ol>"
+],
+"mk": 3,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 6(a) · format 2027 (có máy tính) · numbers changed"
+},
+{
+"t": "6(c) Calculate the area of triangle ABD (3 s.f.).",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "G",
+"inp": "num",
+"ans": [
+"216",
+{
+"min": 215.75,
+"max": 216.75
+}
+],
+"show": "216 m²",
+"ex": [
+"½ × 30 × 17 × sin 58° = 216 m².",
+"½ab sin C = 216 m²."
+],
+"hint": [
+"<b>Remember:</b> Area = ½ab sin C.<ol><li>Use the two given sides and the 58° angle.</li></ol>",
+"<b>Nhớ:</b> Diện tích = ½ab sin C.<ol><li>Dùng hai cạnh và góc 58°.</li></ol>"
+],
+"mk": 2,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 6(c) · format 2027 (có máy tính) · numbers changed"
+},
+{
+"t": "10 Find the nth term of the sequence 7, 13, 19, 25, …",
+"o": [
+"✗",
+"✓"
+],
+"c": 1,
+"tp": "A",
+"inp": "num",
+"ans": [
+"6n+1",
+"6n + 1",
+"1+6n",
+"1 + 6n"
+],
+"show": "6n + 1",
+"ex": [
+"Difference 6 → 6n; 6 × 1 = 6, so add 1.",
+"Hiệu 6 → 6n; cộng thêm 1."
+],
+"hint": [
+"<b>Remember:</b> Constant difference d → nth term = dn + c.<ol><li>d = 6.</li><li>Check n = 1.</li></ol>",
+"<b>Nhớ:</b> Hiệu không đổi d → số hạng tổng quát = dn + c.<ol><li>d = 6.</li><li>Thử n = 1.</li></ol>"
+],
+"mk": 1,
+"src": "Mô phỏng Cambridge IGCSE 0580/42, May/June 2021, Question 10 · format 2027 (có máy tính) · numbers changed"
 }
 ]
 }
@@ -9515,7 +9686,7 @@ const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^
 function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed || qq.inp) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const DAY = 864e5;
 const BREAKS = [[2, 2]];   // [tuần bắt đầu sau kỳ nghỉ, số tuần nghỉ] · nghỉ thi cuối kỳ 7–20/12/2026, Tuần 2 mở 21/12
-const EARLY = {2: '2026-12-14', 3: '2026-12-14'};   // mở sớm theo yêu cầu GV ngày 15/12
+const EARLY = {2: '2026-12-14'};   // Week 2 mở sớm (GV 15/12); Week 3 mở 28/12 (GV 16/12)
 const weekStart = w => EARLY[w] ? new Date(EARLY[w] + 'T00:00:00') : new Date(new Date(START_DATE + 'T00:00:00').getTime() + ((w - 1) + BREAKS.reduce((n, [from, k]) => n + (w >= from ? k : 0), 0)) * 7 * DAY);
 const isTester = n => /\(test\)|^GV\b|giáo viên/i.test(n || '');
 const isOpen = w => (!LIVE && w === 1) || (S && isTester(S.name)) || Date.now() >= weekStart(w).getTime();
