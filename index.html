@@ -9686,13 +9686,18 @@ const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^
 function order(qq){ const o = qq.o.map((_, i) => i); if (qq.fixed || qq.inp) return o; let h = hash(qq.t); for (let i = o.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; }
 const DAY = 864e5;
 const BREAKS = [[2, 2]];   // [tuần bắt đầu sau kỳ nghỉ, số tuần nghỉ] · nghỉ thi cuối kỳ 7–20/12/2026, Tuần 2 mở 21/12
-const EARLY = {2: '2026-12-14'};   // Week 2 mở sớm (GV 15/12); Week 3 mở 28/12 (GV 16/12)
+const EARLY = {2: '2026-12-16'};   // Week 2 mở 16/12 (GV 16/12)
+const CLOSE = {2: '2026-12-27'};   // Week 2 đóng CN 27/12 23:59; từ Week 3: mở 0:00 thứ Hai, đóng 23:59 Chủ nhật
 const weekStart = w => EARLY[w] ? new Date(EARLY[w] + 'T00:00:00') : new Date(new Date(START_DATE + 'T00:00:00').getTime() + ((w - 1) + BREAKS.reduce((n, [from, k]) => n + (w >= from ? k : 0), 0)) * 7 * DAY);
+const weekEnd = w => new Date((CLOSE[w] ? new Date(CLOSE[w] + 'T00:00:00').getTime() : nomStartW(w).getTime() + 6 * DAY) + DAY - 1000);
+const nomStartW = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + ((w - 1) + BREAKS.reduce((n, [from, k]) => n + (w >= from ? k : 0), 0)) * 7 * DAY);
+const isClosed = w => w >= 2 && !(S && isTester(S.name)) && Date.now() > weekEnd(w).getTime();
+const hm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 const isTester = n => /\(test\)|^GV\b|giáo viên/i.test(n || '');
 const isOpen = w => (!LIVE && w === 1) || (S && isTester(S.name)) || Date.now() >= weekStart(w).getTime();
 const dmy = d => d.toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'});
 const curWeek = () => { let w = 1; for (let k = 2; k <= TOTAL_WEEKS; k++) if (Date.now() >= weekStart(k).getTime()) w = k; return w; };
-const onBreak = () => { const w = curWeek(); return w < TOTAL_WEEKS && Date.now() >= weekStart(w).getTime() + 7 * DAY; };
+const onBreak = () => { const w = curWeek(); return w < TOTAL_WEEKS && Date.now() > weekEnd(w).getTime(); };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 const blobToB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(b); });
@@ -9724,6 +9729,7 @@ const P = () => { const p = U('profile'); p.days = p.days || []; p.claimed = p.c
 function touch(uid){
   U(uid)._upd = Date.now(); dirty.add(uid);
   const p = P(), d = today(); if (p.days[p.days.length - 1] !== d) { p.days.push(d); if (p.days.length > 400) p.days.shift(); }
+  if (UNITS[uid] && UNITS[uid].w >= 2) { p.wd = p.wd || []; if (p.wd[p.wd.length - 1] !== d) { p.wd.push(d); if (p.wd.length > 400) p.wd.shift(); } }
   p._upd = Date.now(); dirty.add('profile');
   store.set('ar-local-' + S.name, S.units); showSync();
 }
@@ -9815,6 +9821,16 @@ function streak(){
   while (true) { const k = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); if (!d.has(k)) break; n++; t.setDate(t.getDate() - 1); }
   return n;
 }
+const MAX_TRIES = 3, BONUS_DAYS = 7, BONUS = 10;
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const workDays = w => { const a = ymd(weekStart(w)), b = ymd(weekEnd(w)); return new Set((P().wd || []).filter(d => d >= a && d <= b)).size; };
+function actPct(act, st){   // 0..1: best attempt; while the first attempt is in progress, the answers so far
+  if (!st || !isQ(act)) return st && st.done ? 1 : 0;
+  const n = nQ(act); let v = st.best != null ? st.best / n : 0;
+  if (!isTestOpen(act, st) && Array.isArray(st.a)) v = Math.max(v, score(act, st.a) / n);
+  return Math.min(1, v);
+}
+const weekScore = uid => { const un = UNITS[uid]; if (!un || !un.acts.length) return 0; const u = U(uid); return Math.round(un.acts.reduce((t, a) => t + actPct(a, u[a.id]), 0) / un.acts.length * 100); };
 const unitActsDone = uid => UNITS[uid] ? UNITS[uid].acts.filter(a => U(uid)[a.id] && U(uid)[a.id].done).length : 0;
 function allActs(){ const r = []; Object.keys(UNITS).forEach(uid => UNITS[uid].acts.forEach(a => r.push([uid, a, (S.units[uid] || {})[a.id]]))); return r; }
 function badges(){
@@ -9849,7 +9865,7 @@ function summary(uid, ev){
   const todo = un.acts.filter(a => !(u[a.id] && u[a.id].done)).map(a => a.name);
   if (weak.length) todo.push('Practise: ' + weak.join(', '));
   const p = unitPct(uid);
-  return { v: un.acts.every(isTask) ? 2 : 1, tasks: un.acts.every(isTask) ? taskRows(uid) : [], subject: subj(un.s).vi, week: un.w, current: cur, lastDone, doneCount: done + '/' + un.acts.length,
+  return { v: un.acts.every(isTask) ? 2 : 1, tasks: un.acts.every(isTask) ? taskRows(uid) : [], subject: subj(un.s).vi, week: un.w, current: cur, lastDone, doneCount: done + '/' + un.acts.length, wscore: un.w >= 2 ? weekScore(uid) : '', wdays: un.w >= 2 ? workDays(un.w) : '',
     scores, pct: p == null ? '' : p, weak: weak.join(', '), todo: todo.join('; '), stars: unitStars(uid),
     events: ev.map(e => [e.name, e.score, e.note || '']) };
 }
@@ -10024,7 +10040,7 @@ function renderHome(){
   <div class="scene">${SCENE}${plates}</div><div class="isles">${isles}</div>
   <div class="path" id="path">${nodes}</div>
   <button class="gsbtn" id="gsgo"><span style="font-size:34px">🎮</span><span><b>Game Station</b><br><span>Zombie Garden & Gorilla Escape · optional, just for fun</span></span></button>
-  <div class="bottom"><div class="panel"><h3>Week ${w} challenges</h3>${onBreak() ? '<div class="dtx"><b>Week ' + (curWeek() + 1) + ' opens on ' + dmy(weekStart(curWeek() + 1)) + '.</b> Meanwhile, finish the open weeks (Weeks 1–' + curWeek() + ') to raise your % learned.</div>' : ''}<p class="note">Tap an island to start. Each subject takes about 45–60 minutes a week: Theory + Quiz, Worksheet and Mock Paper.</p><div class="dtx"><b style="color:#d62828">Every 2 weeks = 1 coursework mark (CAT 2) for each subject:</b> Coursework 1 = Week 2, Coursework 2 = Weeks 3–4, then Weeks 5–6, 7–8… Each mark = your average <b>“% learned”</b> in those weeks (out of 10). <b style="color:#d62828">A week you do not start counts as 0%.</b> See your marks on the Leaderboard page. <b style="color:#d62828">Cứ 2 tuần = 1 cột điểm thường xuyên — hãy học đều mỗi tuần!</b></div><div class="counts">${counts}</div></div>
+  <div class="bottom"><div class="panel"><h3>Week ${w} challenges</h3>${onBreak() ? '<div class="dtx"><b>Week ' + (curWeek() + 1) + ' opens on ' + dmy(weekStart(curWeek() + 1)) + '.</b> Meanwhile, finish the open weeks (Weeks 1–' + curWeek() + ') to raise your % learned.</div>' : ''}<p class="note">Tap an island to start. Each subject takes about 45–60 minutes a week: Theory + Quiz, Worksheet and Mock Paper.</p><div class="dtx"><b style="color:#d62828">Every 2 weeks = 1 coursework mark (CAT 2) for each subject:</b> Coursework 1 = Week 2, Coursework 2 = Weeks 3–4, then Weeks 5–6, 7–8… Each week opens <b>Monday 00:00</b> and closes <b>Sunday 23:59</b> (Week 2: 16/12 – 27/12). After that the week is review only. Each mission allows <b>up to 3 attempts — your best score counts</b>. Week score = average of your best scores in the 3 missions. <b>Bonus +10%:</b> do some work on 7 different days of the week (every day Monday–Sunday). <b style="color:#d62828">A week you do not start counts as 0%.</b> See your marks on the Leaderboard page.<br><span class="vi" style="color:#7a1717">Mỗi tuần mở <b>0:00 thứ Hai</b>, đóng <b>23:59 Chủ nhật</b> (Tuần 2: 16/12 – 27/12); sau đó chỉ xem lại. Mỗi nhiệm vụ được làm <b>tối đa 3 lần, lấy điểm cao nhất</b>. Điểm tuần = trung bình điểm cao nhất của 3 nhiệm vụ. <b>Thưởng +10%:</b> vào làm bài mỗi ngày (đủ 7 ngày trong tuần). <b>Cứ 2 tuần = 1 cột điểm thường xuyên — hãy học đều mỗi ngày!</b></span></div><div class="counts">${counts}</div></div>
   <div class="panel"><h3>Week chest</h3><div class="reward">${CHEST}<div style="flex:1"><div class="meter"><i style="width:${Math.min(100, ws / WEEK_GOAL * 100)}%"></i><em>${Math.min(ws, WEEK_GOAL)} / ${WEEK_GOAL} stars</em></div>
   <p class="note">${claimed ? 'Week chest opened!' : ws >= WEEK_GOAL ? 'Enough stars – open the chest!' : 'Collect ' + WEEK_GOAL + ' stars this week to open the chest.'}</p>${!claimed && ws >= WEEK_GOAL ? '<button class="btn" id="claim">Open chest</button>' : ''}</div></div></div></div>`, 'home');
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => goUnit(b.dataset.s, w));
@@ -10051,7 +10067,7 @@ function renderChallenges(){
       '<table class="stack"><thead><tr><th>Activity</th><th>Status</th><th></th></tr></thead><tbody>' + un.acts.map(a => { const [t] = actStatus(a, U(uid)[a.id]);
         return `<tr><td><b>${esc(a.name)}</b><br><span class="note">${esc(a.sub)}</span></td><td>${esc(t)}</td><td><button class="btn navy" data-u="${uid}" data-a="${a.id}">Open</button></td></tr>`; }).join('') + '</tbody></table>';
     return `<div class="card" style="margin-bottom:12px;border-top:6px solid ${s.col}"><div class="row">${mascot(s.id, 52)}<h3>${s.name} · ${esc((PLAN[s.id][w - 1] || [''])[0])}</h3></div>${body}</div>`; }).join('');
-  shell(`<h2>Week ${w} challenges</h2><p class="note">From ${dmy(weekStart(w))} to ${dmy(new Date(weekStart(w).getTime() + 6 * DAY))}. Change week on the path on the Home page.</p>${blocks}`, 'chal');
+  shell(`<h2>Week ${w} challenges</h2><p class="note">Open ${ddmm(weekStart(w))} 00:00 – ${ddmm(weekEnd(w))} 23:59${isClosed(w) ? ' · <b>closed</b> (review only)' : ''}. Change week on the path on the Home page.</p>${blocks}`, 'chal');
   app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => openAct(b.dataset.u, b.dataset.a));
 }
 
@@ -10066,11 +10082,16 @@ function catData(rows, names){
   const D = {}, sv = {}; SUBJ.forEach(x => sv[x.vi] = x.id);
   names.forEach(n => { D[n] = {}; SUBJ.forEach(x => D[n][x.id] = {}); });
   (rows || []).forEach(r => { if (!D[r.name] || !sv[r.s] || !(+r.w >= 1)) return;
-    const m = String(r.d || '').match(/(\d+)\s*\/\s*(\d+)/); if (m && +m[2]) D[r.name][sv[r.s]][+r.w] = Math.min(1, +m[1] / +m[2]); });
-  if (D[S.name]) Object.keys(UNITS).forEach(u => { const un = UNITS[u]; if (un.acts.length) D[S.name][un.s][un.w] = unitActsDone(u) / un.acts.length; });
+    const m = String(r.d || '').match(/(\d+)\s*\/\s*(\d+)/), w = +r.w;
+    let v = r.sc !== '' && r.sc != null && !isNaN(+r.sc) ? +r.sc / 100 : (m && +m[2] ? +m[1] / +m[2] : null); if (v == null) return;
+    const bon = w >= 2 && +r.days >= BONUS_DAYS; D[r.name][sv[r.s]][w] = {v: Math.min(1, v + (bon ? BONUS / 100 : 0)), base: v, days: +r.days || 0, bon}; });
+  if (D[S.name]) Object.keys(UNITS).forEach(u => { const un = UNITS[u]; if (!un.acts.length) return;
+    if (un.w < 2) { D[S.name][un.s][un.w] = {v: unitActsDone(u) / un.acts.length}; return; }
+    const v = weekScore(u) / 100, d = workDays(un.w), bon = d >= BONUS_DAYS; D[S.name][un.s][un.w] = {v: Math.min(1, v + (bon ? BONUS / 100 : 0)), base: v, days: d, bon}; });
   return D;
 }
-const catWeekVal = (D, n, sid, w) => !isOpen(w) ? null : (D[n][sid][w] != null ? D[n][sid][w] : 0);
+const catWeekVal = (D, n, sid, w) => !isOpen(w) ? null : (D[n][sid][w] ? D[n][sid][w].v : 0);
+const catWeekTxt = (D, n, sid, w) => { const e = D[n][sid][w]; if (!e) return '0%'; return Math.round((e.base != null ? e.base : e.v) * 100) + '%' + (e.bon ? ' +' + BONUS + '🔥' : e.days != null && w >= 2 ? ' · ' + e.days + 'd' : ''); };
 function cwScore(D, n, sid, p){ const ws = p.filter(isOpen); if (!ws.length) return null; return ws.reduce((t, w) => t + catWeekVal(D, n, sid, w), 0) / ws.length * 10; }
 const cwShown = () => { const k = CW.findIndex(p => !isOpen(p[0])); return k < 0 ? CW : CW.slice(0, k + 1); };   // started periods + the next one
 const cwProv = p => p.some(w => !isOpen(w)) && p.some(isOpen);
@@ -10080,29 +10101,29 @@ function catHtml(D, names){
   const P = cwShown();
   const tabs = [['all', 'All subjects', '#d62828']].concat(SUBJ.map(x => [x.id, x.name, x.col])).map(([k, l, c]) => `<button class="pill${catTab === k ? ' on' : ''}" style="--c:${c}" data-cat="${k}">${l}</button>`).join('');
   const who = n => `<td><span class="who">${mascot(SUBJ[hash(n) % 4].id, 30)}${esc(n)}</span></td>`;
-  const ph = (p, i) => `<th class="catcol">Coursework ${i + 1}<small>${cwLabel(p)} · from ${ddmm(nomStart(p[0]))}${cwProv(p) ? ' · <b>so far</b>' : ''}</small></th>`;
+  const ph = (p, i) => `<th class="catcol">Coursework ${i + 1}<small>${cwLabel(p)} · from ${ddmm(weekStart(p[0]))}${cwProv(p) ? ' · <b>so far</b>' : ''}</small></th>`;
   let head, body;
   if (catTab === 'all') {
     head = '<tr><th>Student</th>' + P.map(ph).join('') + '</tr>';
     body = names.map(n => `<tr class="${n === S.name ? 'mine' : ''}">${who(n)}${P.map(p => isOpen(p[0])
       ? `<td class="catcol"><div class="cw4">${SUBJ.map(x => `<span title="${x.name}"><em style="color:${x.col}">${x.name.slice(0, 3)}</em>${catPill(cwScore(D, n, x.id, p), 1)}</span>`).join('')}</div></td>`
-      : `<td class="catcol"><span class="note">opens ${ddmm(nomStart(p[0]))}</span></td>`).join('')}</tr>`).join('');
+      : `<td class="catcol"><span class="note">opens ${ddmm(weekStart(p[0]))}</span></td>`).join('')}</tr>`).join('');
   } else {
     const x = SUBJ.find(y => y.id === catTab);
-    head = `<tr><th>Student</th><th class="trial">Week 1<small>from ${ddmm(nomStart(1))} · trial</small></th>` + P.map(ph).join('') + '</tr>';
+    head = `<tr><th>Student</th><th class="trial">Week 1<small>from ${ddmm(weekStart(1))} · trial</small></th>` + P.map(ph).join('') + '</tr>';
     body = names.map(n => { const v1 = catWeekVal(D, n, x.id, 1);
       return `<tr class="${n === S.name ? 'mine' : ''}">${who(n)}<td class="trial">${v1 == null ? '—' : Math.round(v1 * 100) + '%'}</td>${P.map(p => !isOpen(p[0])
-        ? `<td class="catcol"><span class="note">opens ${ddmm(nomStart(p[0]))}</span></td>`
-        : `<td class="catcol">${catPill(cwScore(D, n, x.id, p))}<div class="cwk">${p.map(w => { const v = catWeekVal(D, n, x.id, w); return `<span>W${w}: ${v == null ? 'opens ' + ddmm(nomStart(w)) : Math.round(v * 100) + '%'}</span>`; }).join('')}</div></td>`).join('')}</tr>`; }).join('');
+        ? `<td class="catcol"><span class="note">opens ${ddmm(weekStart(p[0]))}</span></td>`
+        : `<td class="catcol">${catPill(cwScore(D, n, x.id, p))}<div class="cwk">${p.map(w => { const v = catWeekVal(D, n, x.id, w); return `<span>W${w}: ${v == null ? 'opens ' + ddmm(weekStart(w)) : catWeekTxt(D, n, x.id, w)}</span>`; }).join('')}</div></td>`).join('')}</tr>`; }).join('');
   }
   return `<div class="card catbox"><h2 style="color:#d62828">Coursework marks · CAT 2</h2>
   <div class="catwarn"><b>⚠ EVERY 2 WEEKS = 1 COURSEWORK MARK (CAT 2) FOR EACH SUBJECT.</b><br>
-  <b>Coursework 1 = Week 2 · Coursework 2 = Weeks 3–4 · then Weeks 5–6, 7–8, …</b> Each mark = your average “% learned” in those weeks, out of 10. Week 1 was a trial and does not count.<br>
+  <b>Coursework 1 = Week 2 · Coursework 2 = Weeks 3–4 · then Weeks 5–6, 7–8, …</b> Each mark = the average of your week scores, out of 10. Week 1 was a trial and does not count.<br>Each week opens <b>Monday 00:00</b> and closes <b>Sunday 23:59</b> (Week 2: 16/12 – 27/12). After that the week is review only. Each mission allows <b>up to 3 attempts — your best score counts</b>. Week score = average of your best scores in the 3 missions. <b>Bonus +10%:</b> do some work on 7 different days of the week (every day Monday–Sunday).<br>
   <b>A week you do not finish lowers your mark — a week you do not start counts as 0%!</b><br>
-  <span class="vi"><b>CỨ 2 TUẦN = 1 CỘT ĐIỂM THƯỜNG XUYÊN (CAT 2) CHO MỖI MÔN.</b> Cột 1 = Tuần 2 · Cột 2 = Tuần 3–4 · sau đó Tuần 5–6, 7–8… Điểm = trung bình % đã học của các tuần đó (thang 10). Tuần 1 là thử nghiệm, không tính. <b>Tuần nào bỏ dở sẽ bị trừ điểm, tuần không làm = 0%. Hãy học đều mỗi tuần!</b></span></div>
+  <span class="vi"><b>CỨ 2 TUẦN = 1 CỘT ĐIỂM THƯỜNG XUYÊN (CAT 2) CHO MỖI MÔN.</b> Cột 1 = Tuần 2 · Cột 2 = Tuần 3–4 · sau đó Tuần 5–6, 7–8… Điểm = trung bình điểm các tuần (thang 10). Mỗi tuần mở <b>0:00 thứ Hai</b>, đóng <b>23:59 Chủ nhật</b> (Tuần 2: 16/12 – 27/12); sau đó chỉ xem lại. Mỗi nhiệm vụ được làm <b>tối đa 3 lần, lấy điểm cao nhất</b>. Điểm tuần = trung bình điểm cao nhất của 3 nhiệm vụ. <b>Thưởng +10%:</b> vào làm bài mỗi ngày (đủ 7 ngày trong tuần). Tuần 1 là thử nghiệm, không tính. <b>Tuần nào bỏ dở sẽ bị trừ điểm, tuần không làm = 0%. Hãy học đều mỗi tuần!</b></span></div>
   <div class="cattabs">${tabs}</div>
   <div class="scroll"><table class="lb cat"><thead>${head}</thead><tbody>${body}</tbody></table></div>
-  <p class="note"><span class="cpill a">8–10</span> <span class="cpill b">6.5–7.9</span> <span class="cpill c">5–6.4</span> <span class="cpill d">below 5</span> · “so far” = some weeks of that coursework are not open yet.</p></div>`;
+  <p class="note"><span class="cpill a">8–10</span> <span class="cpill b">6.5–7.9</span> <span class="cpill c">5–6.4</span> <span class="cpill d">below 5</span> · “so far” = some weeks of that coursework are not open yet · 🔥 = +10% bonus for working 7 days · “3d” = days worked that week.</p></div>`;
 }
 function bindCat(D, names){ app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { catTab = b.dataset.cat; $('#catwrap').innerHTML = catHtml(D, names); bindCat(D, names); }); }
 
@@ -10140,7 +10161,7 @@ function renderProgress(){
     return `<div class="card" style="border-top:6px solid ${s.col}"><div class="row">${mascot(s.id, 48)}<h3>${s.name}</h3></div>${rows || '<p class="note">No data yet.</p>'}<p class="note">${weak.length ? 'Needs work: ' + esc(weak.join(', ')) : 'No weak topics found.'}</p></div>`;
   }).join('');
   const acts = allActs(), done = acts.filter(x => x[2] && x[2].done).length, o = overall();
-  shell(`<h2>My progress</h2><div class="dtx"><b style="color:#d62828">Every 2 weeks = 1 coursework mark (CAT 2) for each subject:</b> Coursework 1 = Week 2, Coursework 2 = Weeks 3–4, then Weeks 5–6, 7–8… Each mark = your average <b>“% learned”</b> in those weeks (out of 10). <b style="color:#d62828">A week you do not start counts as 0%.</b> See your marks on the Leaderboard page. <b style="color:#d62828">Cứ 2 tuần = 1 cột điểm thường xuyên — hãy học đều mỗi tuần!</b></div><div class="counts" style="margin:10px 0 6px"><div class="count" style="border-color:var(--navy);color:var(--navy)">% learned<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Accuracy<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#7d8096;color:#4b4f66">Activities done<b>${o.done}/${o.total}</b></div><div class="count" style="border-color:#8a4fd8;color:#6a35b0">Extra practice quiz<b>${(P().practice || {n:0}).n}</b></div></div>${suggestHtml(o)}<div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Activities done<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Day streak<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
+  shell(`<h2>My progress</h2><div class="dtx"><b style="color:#d62828">Every 2 weeks = 1 coursework mark (CAT 2) for each subject:</b> Coursework 1 = Week 2, Coursework 2 = Weeks 3–4, then Weeks 5–6, 7–8… Each week opens <b>Monday 00:00</b> and closes <b>Sunday 23:59</b> (Week 2: 16/12 – 27/12). After that the week is review only. Each mission allows <b>up to 3 attempts — your best score counts</b>. Week score = average of your best scores in the 3 missions. <b>Bonus +10%:</b> do some work on 7 different days of the week (every day Monday–Sunday). <b style="color:#d62828">A week you do not start counts as 0%.</b> See your marks on the Leaderboard page.<br><span class="vi" style="color:#7a1717">Mỗi tuần mở <b>0:00 thứ Hai</b>, đóng <b>23:59 Chủ nhật</b> (Tuần 2: 16/12 – 27/12); sau đó chỉ xem lại. Mỗi nhiệm vụ được làm <b>tối đa 3 lần, lấy điểm cao nhất</b>. Điểm tuần = trung bình điểm cao nhất của 3 nhiệm vụ. <b>Thưởng +10%:</b> vào làm bài mỗi ngày (đủ 7 ngày trong tuần). <b>Cứ 2 tuần = 1 cột điểm thường xuyên — hãy học đều mỗi ngày!</b></span></div><div class="counts" style="margin:10px 0 6px"><div class="count" style="border-color:var(--navy);color:var(--navy)">% learned<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Accuracy<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#7d8096;color:#4b4f66">Activities done<b>${o.done}/${o.total}</b></div><div class="count" style="border-color:#8a4fd8;color:#6a35b0">Extra practice quiz<b>${(P().practice || {n:0}).n}</b></div></div>${suggestHtml(o)}<div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Activities done<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Day streak<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
   <div class="acts">${cards}</div>`, 'prog');
   bindSuggest();
 }
@@ -10206,41 +10227,47 @@ function taskState(act, st){
 const TSTATE = {todo: 'Not started', doing: 'In progress', done: 'Done'};
 function taskScoreText(act, st){
   if (!st) return '—';
-  if (act.type === 'paper' && st.best != null) return st.best + '/' + nQ(act) + (st.bmode ? ' · ' + (st.bmode === 'test' ? 'Test' : 'Practice') : '');
+  if (act.type === 'paper' && st.best != null) return 'best ' + st.best + '/' + nQ(act) + ' · ' + (st.tries || 1) + '/' + MAX_TRIES + ' tries';
+  if (st.best != null && st.done) return 'best ' + st.best + '/' + nQ(act) + ' · ' + (st.tries || 1) + '/' + MAX_TRIES + ' tries';
   if (isTestOpen(act, st)) return ansCount(act, st) + '/' + nQ(act) + ' answered';
   return answered(st) ? score(act, st.a) + '/' + answered(st) + ' correct' : '—';
 }
 function missionCards(uid){
   const un = UNITS[uid], u = U(uid), s = subj(un.s);
   const pend = (un.pending || []).map(t => `<div class="mission todo off" style="--c:${s.col}"><span class="mno">Mission ${TASK_NO[t]}</span><b>${t === 'lesson' ? 'Theory + Quiz' : 'Worksheet'}</b><small>Coming soon</small><span class="mmeta"><span>${t === 'lesson' ? 10 : 20} questions</span></span></div>`);
-  return `<h3 class="mh">This week's missions</h3><div class="missions">${pend.join('')}${un.acts.map(act => {
+  const wd = workDays(un.w), clo = isClosed(un.w);
+  const info = `<div class="dtx"><b>Open ${ddmm(weekStart(un.w))} 00:00 – ${ddmm(weekEnd(un.w))} 23:59</b>${clo ? ' · <b style="color:#d62828">closed — review only</b>' : ''} · Up to ${MAX_TRIES} attempts per mission, best score counts · Week score: <b>${weekScore(uid)}%</b> · Days worked this week: <b>${wd}/${BONUS_DAYS}</b>${wd >= BONUS_DAYS ? ' 🔥 <b>+' + BONUS + '% bonus!</b>' : ' — work every day for a <b>+' + BONUS + '% bonus</b>'}</div>`;
+  return `<h3 class="mh">This week's missions</h3>${info}<div class="missions">${pend.join('')}${un.acts.map(act => {
     const st = u[act.id], ts = taskState(act, st), n = ansCount(act, st);
     return `<button class="mission ${ts}" data-a="${act.id}" style="--c:${s.col}">
       <span class="mno">Mission ${TASK_NO[act.type]}</span><b>${esc(act.name)}</b><small>${esc(act.sub || '')}</small>
       <span class="mmeta"><span>${nQ(act)} questions</span><span>≈ ${TASK_EST(act)} min</span></span>
       <span class="mbar"><i style="width:${Math.round(n / nQ(act) * 100)}%"></i></span>
-      <span class="mfoot"><em class="chip-${ts}">${TSTATE[ts]}</em><span>Score: <b>${taskScoreText(act, st)}</b></span></span></button>`; }).join('')}</div>`;
+      <span class="mfoot"><em class="chip-${ts}">${clo && ts !== 'done' ? 'Closed' : TSTATE[ts]}</em><span>Score: <b>${taskScoreText(act, st)}</b></span></span></button>`; }).join('')}</div>`;
 }
 
 /* ---------- one page with all questions ---------- */
 let TT = null;   // timer
 let CUR_ACT = null;
+let CUR_UID = null;
 function renderTask(uid, act){
-  CUR_ACT = act;
+  CUR_ACT = act; CUR_UID = uid;
   const st = A(uid, act.id), un = UNITS[uid], s = subj(un.s);
   if (!Array.isArray(st.a) || st.a.length !== nQ(act)) st.a = Array(nQ(act)).fill(null);
   st.tx = st.tx || {}; st.fb = st.fb || {}; st.pts = st.pts || {};
-  if (act.type === 'paper' && !st.mode) return renderModePick(uid, act);
+  if (act.type === 'paper' && !st.mode && !isClosed(un.w)) return renderModePick(uid, act);
+  if (act.type === 'paper' && !st.mode) st.mode = 'practice';
   const test = isTestOpen(act, st);
   const head = `<button class="back" id="bk">← ${esc(s.name)} · Week ${un.w}</button>
     <div class="thead" style="--c:${s.col}"><span>Mission ${TASK_NO[act.type]} · ${esc(s.name)} · Week ${un.w}</span><h2>${esc(act.name)}</h2>
     <p>${nQ(act)} questions · ≈ ${TASK_EST(act)} min${act.type === 'paper' ? ' · ' + (st.mode === 'test' ? 'Test mode' : 'Practice mode') : ''}${act.src ? ' · ' + esc(act.src) : ''}</p>
     ${test ? `<div class="timer" id="tmr">--:--</div>` : ''}</div>`;
   const theory = act.type === 'lesson' && act.theory ? `<details class="theory" ${answered(st) ? '' : 'open'}><summary>📘 Theory · Lý thuyết <small>(tap to open or close)</small></summary><div class="tbody">${act.theory}</div></details>
-    <h3 class="mh">Quiz · ${nQ(act)} questions</h3><p class="note">Read the theory first. Each answer shows the explanation straight away; your first answer is the one that counts.</p>` : '';
-  const intro = act.type === 'sheet' ? `<p class="note">Answer in any order. After each answer you see the correct answer and a bilingual explanation. Your first answer is the one that counts.</p>`
+    <h3 class="mh">Quiz · ${nQ(act)} questions</h3><p class="note">Read the theory first. Each answer shows the explanation straight away. You have up to 3 attempts; your best score counts.</p>` : '';
+  const intro = act.type === 'sheet' ? `<p class="note">Answer in any order. After each answer you see the correct answer and a bilingual explanation. You have up to 3 attempts; your best score counts.</p>`
     : act.type === 'paper' ? (test ? `<p class="note">Test mode: no ticks or crosses until you submit. You can change answers before submitting.</p>` : `<p class="note">Practice mode: check each answer as you go.</p>`) : '';
-  shell(`${head}<div class="qnav" id="qnav">${navHtml(act, st)}</div>${theory}${intro}
+  const cl = isClosed(un.w) ? `<div class="catwarn"><b>Week ${un.w} closed on ${ddmm(weekEnd(un.w))} at 23:59.</b> You can review the questions and explanations, but answers and scores no longer change. <span class="vi">Tuần này đã đóng — chỉ xem lại.</span></div>` : '';
+  shell(`${head}${cl}<div class="qnav" id="qnav">${navHtml(act, st)}</div>${theory}${intro}
     <div class="qlist">${act.qs.map((q, i) => `<section class="qc" id="q${i}">${cardHtml(uid, act, st, i)}</section>`).join('')}</div>
     <div class="tfoot" id="tfoot">${footHtml(act, st)}</div>`, 'home');
   $('#bk').onclick = () => renderUnit(uid);
@@ -10257,8 +10284,11 @@ function navHtml(act, st){
 function footHtml(act, st){
   const n = ansCount(act, st), N = nQ(act);
   if (isTestOpen(act, st)) return `<p class="note">${n}/${N} answered</p><button class="btn" id="submit">Submit paper</button>`;
-  if (act.type === 'paper' && st.fin) return `<div class="tres"><b>Score: ${score(act, st.a)}/${N}</b><span class="note">Best: ${st.best}/${N}</span></div><button class="btn navy" id="again">Try again (choose mode)</button>`;
-  return `<div class="tres"><b>${n}/${N} answered · ${score(act, st.a)} correct</b>${st.done ? '<span class="note">Mission complete ✓</span>' : ''}</div>`;
+  const tries = st.tries || 0, left = MAX_TRIES - tries, closed = CUR_UID && isClosed(UNITS[CUR_UID].w);
+  const again = lbl => closed ? '<span class="note">This week is closed — review only.</span>' : left > 0 ? `<button class="btn navy" id="again">${lbl} · attempt ${tries + 1} of ${MAX_TRIES}</button><span class="note">Your best score is kept.</span>` : `<span class="note">You have used all ${MAX_TRIES} attempts.</span>`;
+  if (act.type === 'paper' && st.fin) return `<div class="tres"><b>Score: ${score(act, st.a)}/${N}</b><span class="note">Best: ${st.best}/${N} · attempt ${tries} of ${MAX_TRIES}</span></div>${again('Try again (choose mode)')}`;
+  if (st.fin) return `<div class="tres"><b>This attempt: ${score(act, st.a)}/${N}</b><span class="note">Best: ${st.best}/${N} · attempt ${tries} of ${MAX_TRIES} · Mission complete ✓</span></div>${again('Try again')}`;
+  return `<div class="tres"><b>${n}/${N} answered · ${score(act, st.a)} correct</b>${st.done ? `<span class="note">Attempt ${tries + 1} of ${MAX_TRIES} · best so far ${st.best}/${N}</span>` : ''}</div>`;
 }
 function cardHtml(uid, act, st, i){
   const q = act.qs[i], test = isTestOpen(act, st), a = st.a[i], shown = !test && a != null;
@@ -10320,12 +10350,14 @@ function refreshCard(uid, act, st, i){
 }
 function afterAnswer(uid, act, st, i){
   st.cur = i; touch(uid);
-  if (act.type !== 'paper' && !st.done && answered(st) === nQ(act)) { complete(uid, act, st, score(act, st.a) + '/' + nQ(act) + ' correct'); toast('Mission complete!'); }
+  if (act.type !== 'paper' && !st.fin && answered(st) === nQ(act)) { complete(uid, act, st, score(act, st.a) + '/' + nQ(act) + ' correct'); toast('Mission complete!'); }
   else if (act.type === 'paper' && st.mode === 'practice' && !st.fin && answered(st) === nQ(act)) finishPaper(uid, act, st);
   refreshCard(uid, act, st, i);
 }
 function bindTask(uid, act){
   const st = A(uid, act.id), test = isTestOpen(act, st);
+  if (isClosed(UNITS[uid].w)) { app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const el = $('#q' + b.dataset.go); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+    app.querySelectorAll('.qlist [data-o], .qlist input, .qlist textarea, .qlist [data-chk], .qlist [data-ai], .qlist [data-wai], .qlist [data-rec], #submit').forEach(e => { e.disabled = true; e.onclick = null; }); return; }
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const el = $('#q' + b.dataset.go); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
   app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
     const i = +b.dataset.q, j = +b.dataset.o;
@@ -10382,7 +10414,7 @@ function bindTask(uid, act){
     catch(e) { toast('Microphone not available — upload a recording instead.'); } });
   app.querySelectorAll('[data-file]').forEach(f => f.onchange = () => { const i = +f.dataset.file; if (f.files[0]) sendSpeak(i, f.files[0]); });
   const sb = $('#submit'); if (sb) sb.onclick = () => submitPaper(uid, act, st);
-  const ag = $('#again'); if (ag) ag.onclick = () => { st.a = Array(nQ(act)).fill(null); st.tx = {}; st.fb = {}; st.pts = {}; st.mode = null; st.fin = false; st.cur = 0; touch(uid); renderTask(uid, act); };
+  const ag = $('#again'); if (ag) ag.onclick = () => { if ((st.tries || 0) >= MAX_TRIES || isClosed(UNITS[uid].w)) return; st.a = Array(nQ(act)).fill(null); st.tx = {}; st.fb = {}; st.pts = {}; st.hn = {}; if (act.type === 'paper') st.mode = null; st.fin = false; st.cur = 0; touch(uid); renderTask(uid, act); window.scrollTo(0, 0); };
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => { const lines = act.audios[b.dataset.play]; if (TTS.ok) speakLines(lines, () => {}); });
 }
 const SREC = {i: null, rec: null};
