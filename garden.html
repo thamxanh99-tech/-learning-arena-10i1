@@ -1,0 +1,763 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zombie Garden · 10I1 Game Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#bfe8ff;--sky2:#e9f8ff;--wood:#8b5a2b;--wood-dark:#5e3a16;--paper:#fff8e1;--ink:#23180c;--muted:#6b5a45;--sun:#ffcf33;--sun-dark:#e0a800;--red:#e8453c;--blue:#2f80ed;--ok:#1f9d4c;--bad:#d63a2f;--vi:#b23a1f;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--sky)}
+body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;background:linear-gradient(var(--sky),var(--sky2) 60%,#d9f2c7)}
+button{font:inherit;cursor:pointer;border:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#root{max-width:1180px;margin:0 auto;padding:10px 12px 24px}
+.disp{font-family:var(--display);line-height:1.05}.vi{color:var(--vi)}.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font-family:var(--display);font-weight:700;font-size:18px;border-radius:14px;padding:8px 18px;background:var(--sun);color:#3a2600;box-shadow:0 5px 0 var(--sun-dark)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun-dark)}
+.btn.green{background:#3cb043;color:#fff;box-shadow:0 5px 0 #217a27}.btn.wood{background:var(--wood);color:#fff;box-shadow:0 5px 0 var(--wood-dark)}
+.btn.ghost{background:#fff;color:var(--wood-dark);box-shadow:0 4px 0 #d6c3a5}.btn.small{font-size:15px;padding:6px 12px;border-radius:11px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--paper);border:4px solid var(--wood);border-radius:20px;padding:16px;box-shadow:0 8px 0 rgba(94,58,22,.25)}
+.screen{display:grid;gap:14px}
+.logo{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,64px);line-height:.9;color:#5bd03c;-webkit-text-stroke:3px #1e5b12;paint-order:stroke fill;text-shadow:0 6px 0 #1e5b12;text-align:center}
+.logo small{display:block;font-size:.42em;color:var(--sun);-webkit-text-stroke:2px #6b4600;text-shadow:0 4px 0 #6b4600}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:3px solid var(--wood);border-radius:99px;padding:3px 12px;font-weight:600}
+.chip svg{width:18px;height:18px}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.world{position:relative;text-align:left;border-radius:18px;padding:12px;min-height:160px;display:grid;align-content:space-between;gap:6px;color:#fff;border:4px solid rgba(0,0,0,.25);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.world h3{margin:0;font-family:var(--display);font-size:24px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.35)}.world .n{font-family:var(--display);font-size:14px;opacity:.9}
+.world p{margin:0;font-size:13px;text-shadow:0 1px 0 rgba(0,0,0,.35)}.world .stars{font-size:22px;letter-spacing:2px}
+.world.locked{filter:grayscale(.85);opacity:.75;cursor:not-allowed}.world .lock{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.45);border-radius:99px;padding:2px 10px;font-size:12px}
+.stars .on{color:var(--sun)}.stars .off{color:rgba(255,255,255,.35)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+#battle{display:grid;gap:8px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--wood);border-radius:14px;padding:6px 10px;color:#fff}
+.hud-l{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;min-width:0}.hud-l b{font-family:var(--display);font-size:20px}
+.clock{font-family:var(--display);font-size:22px;background:#fff;color:var(--wood-dark);border-radius:10px;padding:0 10px}.clock.low{color:var(--bad);animation:pulse 1s infinite}
+.wavebar{width:120px;height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}.wavebar div{height:100%;width:0;background:linear-gradient(90deg,#9be15d,#e8453c);transition:width .4s}
+.hud-r{display:flex;flex-wrap:wrap;gap:6px}
+.hbtn{font-family:var(--display);font-weight:700;font-size:16px;border-radius:11px;padding:5px 12px;background:#fff;color:var(--wood-dark);box-shadow:0 3px 0 #d6c3a5;display:inline-flex;gap:6px;align-items:center}
+.hbtn.sunb{background:var(--sun);color:#3a2600;box-shadow:0 3px 0 var(--sun-dark)}.hbtn.storm{background:#7b5cff;color:#fff;box-shadow:0 3px 0 #4b2fc7}
+.hbtn.boss{background:var(--red);color:#fff;box-shadow:0 3px 0 #9b1f17;animation:pulse 1s infinite}.hbtn:disabled{opacity:.5;cursor:not-allowed;animation:none}.hbtn svg{width:18px;height:18px}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.stage{position:relative;width:100%;max-width:calc((100vh - 120px) * 1.6);margin:0 auto;aspect-ratio:960/600;border-radius:14px;overflow:hidden;border:4px solid var(--wood);background:#3d8b37}
+.stage #game{position:absolute;inset:0}.stage canvas{display:block}
+.tipline{min-height:22px;text-align:center;font-weight:600;color:var(--wood-dark)}
+.rotate-tip{background:#fff3c4;border:2px dashed var(--wood);border-radius:12px;padding:8px 12px;text-align:center;font-size:14px}
+@media (orientation:landscape),(min-width:760px){.rotate-tip{display:none}}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,40,10,.55);display:grid;place-items:center;padding:12px;overflow:auto}
+.qcard{width:min(640px,100%);max-height:100%;overflow:auto;background:var(--paper);border:5px solid var(--wood);border-radius:22px;padding:16px 18px;display:grid;gap:12px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}.qhead h2{margin:0;font-family:var(--display);font-size:26px;color:var(--wood-dark)}
+.qsub{font-size:14px;color:var(--muted);margin:-6px 0 0}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:14px;border-radius:50%;background:#e6d8bf;display:block}.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.cur{background:var(--sun);box-shadow:0 0 0 2px var(--wood)}
+.tag{display:inline-block;background:#e8f5e1;color:#2f6b1f;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.qtext{font-size:18px;font-weight:600}.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--sun-dark);text-align:center}
+.qtext .cv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;padding:0 6px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:9px;line-height:1.15}
+.qtext .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.92em;line-height:1.1}.qtext .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.opts{display:grid;gap:8px}.opt{text-align:left;background:#fff;border:3px solid #e2cfaf;border-radius:14px;padding:10px 14px;font-size:17px;font-weight:600;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--wood)}.opt.right{background:#dff5e6;border-color:var(--ok)}.opt.wrong{background:#fde2df;border-color:var(--bad)}.opt:disabled{cursor:default}
+.fillrow{display:flex;flex-wrap:wrap;gap:8px}.fillrow input{font:inherit;font-size:18px;padding:9px 12px;border-radius:12px;border:3px solid #e2cfaf;background:#fff;min-width:0;flex:1 1 200px}
+.fb{border-radius:14px;padding:10px 12px;display:grid;gap:4px}.fb.ok{background:#dff5e6}.fb.bad{background:#fde2df}.fb .v{font-family:var(--display);font-size:22px}.fb.ok .v{color:var(--ok)}.fb.bad .v{color:var(--bad)}.fb p{margin:0}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--wood-dark)}
+.bigstars{font-size:48px;letter-spacing:4px}.bigstars .on{color:var(--sun);text-shadow:0 3px 0 var(--sun-dark)}.bigstars .off{color:#e6d8bf}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stat{background:#fff;border-radius:12px;padding:8px 10px;border:2px solid #e2cfaf}.stat b{display:block;font-family:var(--display);font-size:24px}
+.list{display:grid;gap:8px;text-align:left}.item{background:#fff;border:2px solid #e2cfaf;border-left:6px solid var(--red);border-radius:12px;padding:8px 12px;font-size:14px}
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.achv{background:#fff;border:3px solid #e2cfaf;border-radius:14px;padding:10px;display:grid;gap:2px}.achv.got{border-color:var(--sun-dark);background:#fff6cf}.achv b{font-family:var(--display);font-size:19px}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:var(--wood-dark);color:#fff;border-radius:99px;padding:8px 18px;font-weight:600;max-width:92vw;text-align:center}
+@media (prefers-reduced-motion: reduce){.hbtn.boss{animation:none}}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
+<script>
+"use strict";
+/* Zombie Garden · adapted for 10I1 Game Station. Questions come from the parent page (postMessage). */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const rnd = (a,b) => a + Math.random()*(b-a);
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const norm = s => String(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").replace(/\s*([×x*+\-=/^()])\s*/g,"$1").trim();
+const LIMIT = 5*60*1000;   // 5 minutes of play per battle
+
+/* ---------- data from the parent page ---------- */
+let BANK = [], LABEL = "", NAME = "";
+let SAVE = {coins:0, worlds:{}, up:{}, ach:{}, stats:{answered:0,correct:0,sun:0,kills:0}, mistakes:[], music:true};
+const post = m => { try { parent.postMessage(Object.assign({src:"zg"}, m), "*"); } catch(e){} };
+function persist(){ post({type:"save", save:SAVE}); }
+
+let DECK = [];
+function nextQ(){ if (!DECK.length) DECK = shuffle(BANK); return DECK.pop(); }
+
+/* ---------- worlds (each one harder), plants, zombies ---------- */
+const WORLDS = [
+  {n:1, name:"Sunny Garden", sub:"Level 1 · Easy", color:"linear-gradient(160deg,#6fd35a,#2f9e44)", speed:1, gap:4600, prep:18000, locked:["frost"], night:false,
+   waves:[["w","w"],["w","w","w"],["w","w","h","w","w"],["w","w","w","h","w","w","h","cap"]]},
+  {n:2, name:"School Invasion", sub:"Level 2 · Runners", color:"linear-gradient(160deg,#ffb347,#e8590c)", speed:1.08, gap:4200, prep:16000, locked:["frost","double","berry"], night:false,
+   waves:[["w","w","r"],["w","h","w","r"],["w","w","h","h","r","r"],["w","h","r","w","h","r","w"],["w","w","h","h","r","r","w","h","cap"]]},
+  {n:3, name:"Night Garden", sub:"Level 3 · Bookworms at night", color:"linear-gradient(160deg,#5f5fc4,#24245e)", speed:1.12, gap:4000, prep:16000, locked:["frost","double","berry","melon"], night:true,
+   waves:[["w","w","h"],["w","b","r","w"],["h","h","w","r","b"],["w","b","h","r","w","r","h"],["b","b","h","h","w","w","r","r","cap"]]},
+  {n:4, name:"Survival Field", sub:"Level 4 · Big waves", color:"linear-gradient(160deg,#20c997,#0b7285)", speed:1.17, gap:3700, prep:15000, locked:["frost","double","berry","melon","corn"], night:false,
+   waves:[["w","r","h"],["w","w","b","r","h"],["h","b","r","r","w","w"],["b","h","h","r","w","w","r"],["b","b","h","r","r","w","w","h"],["b","b","h","h","r","r","w","w","w","cap","cap"]]},
+  {n:5, name:"Final Boss", sub:"Level 5 · The Giant", color:"linear-gradient(160deg,#c92a2a,#4a0d0d)", speed:1.22, gap:3400, prep:15000, locked:["frost","double","berry","melon","corn"], night:true,
+   waves:[["w","w","h","r"],["h","b","r","w","w","r"],["b","b","h","h","r","w","w"],["b","h","r","r","w","w","h","b"],["b","b","h","h","r","r","w","w","w","h","giant"]]}
+];
+const BASE_PLANTS = ["sun","seed","pump"];
+const PLANTS = {
+  sun:{name:"Sun Daisy",vi:"Hoa Mặt Trời",cost:50,hp:300,cd:7500,info:"Makes 25 sun every 20 s."},
+  seed:{name:"Seed Shooter",vi:"Súng Hạt",cost:100,hp:300,cd:7500,rate:1500,dmg:20,info:"Shoots seeds down its lane."},
+  pump:{name:"Pumpkin Shield",vi:"Khiên Bí Ngô",cost:50,hp:4000,cd:25000,info:"A tough wall that zombies must chew."},
+  frost:{name:"Frost Bean",vi:"Đậu Băng",cost:175,hp:300,cd:7500,rate:1500,dmg:20,info:"Icy seeds slow zombies down."},
+  double:{name:"Double Bean",vi:"Đậu Đôi",cost:200,hp:300,cd:7500,rate:1500,dmg:20,info:"Shoots two seeds at a time."},
+  berry:{name:"Berry Boom",vi:"Dâu Nổ",cost:150,hp:9999,cd:40000,info:"Explodes and hits zombies in a 3×3 area."},
+  melon:{name:"Melon Lobber",vi:"Máy Ném Dưa",cost:300,hp:300,cd:10000,rate:3000,dmg:80,info:"Lobs heavy melons with splash damage."},
+  corn:{name:"Tri-Corn",vi:"Bắp Ba Đầu",cost:325,hp:300,cd:10000,rate:1500,dmg:20,info:"Shoots into three lanes at once."}
+};
+const ZOMBIES = {
+  w:{name:"Walker",hp:200,armor:0,speed:15,bite:100,acc:null},
+  h:{name:"Helmet",hp:200,armor:370,speed:15,bite:100,acc:"helmet"},
+  b:{name:"Bookworm",hp:200,armor:900,speed:13,bite:100,acc:"book"},
+  r:{name:"Runner",hp:180,armor:0,speed:30,bite:100,acc:"band"},
+  cap:{name:"Captain Zombie",hp:1500,armor:0,speed:8,bite:300,acc:"cap",boss:true,scale:1.3},
+  giant:{name:"The Giant",hp:4200,armor:0,speed:7,bite:700,acc:"crown",boss:true,scale:1.65}
+};
+const UPGRADES = [
+  {id:"sunStart",name:"Sunny Start",vi:"Bắt đầu với nhiều nắng",desc:"+50 sun at the start of every battle.",price:120,max:2},
+  {id:"quiz",name:"Bright Mind",vi:"Trí tuệ sáng",desc:"Sun Quiz gives +10 extra sun.",price:100,max:2},
+  {id:"tough",name:"Strong Roots",vi:"Rễ khỏe",desc:"All plants have +25% health.",price:180,max:1},
+  {id:"fast",name:"Quick Seeds",vi:"Hạt nhanh",desc:"Seed card cooldowns are 20% shorter.",price:180,max:1}
+];
+const ACH = [
+  {id:"first",name:"First Harvest",vi:"Mùa gặt đầu tiên",desc:"Win any battle."},
+  {id:"streak5",name:"On Fire",vi:"Bùng cháy",desc:"Answer 5 questions correctly in a row."},
+  {id:"streak10",name:"Brain Wizard",vi:"Phù thủy trí tuệ",desc:"Answer 10 questions correctly in a row."},
+  {id:"unlock",name:"Plant Scientist",vi:"Nhà khoa học cây",desc:"Unlock every locked plant in one battle."},
+  {id:"boss",name:"Boss Breaker",vi:"Hạ gục trùm",desc:"Defeat a boss zombie."},
+  {id:"perfect",name:"Perfect Defence",vi:"Phòng thủ hoàn hảo",desc:"Win without using a lawn mower."},
+  {id:"c100",name:"Century",vi:"Một trăm câu đúng",desc:"Answer 100 questions correctly (all battles)."},
+  {id:"sun",name:"Sun Collector",vi:"Nhà sưu tầm nắng",desc:"Collect 5,000 sun (all battles)."},
+  {id:"champ",name:"Garden Champion",vi:"Nhà vô địch khu vườn",desc:"Clear all five worlds."}
+];
+function upLevel(id){ return SAVE.up[id]||0; }
+function giveAch(id){ if (SAVE.ach[id]) return; SAVE.ach[id] = Date.now(); persist(); const a = ACH.find(x=>x.id===id); toast("Achievement: " + a.name + " · " + a.vi); SFX.play("win"); }
+
+/* ---------- sound: music + effects ---------- */
+const SFX = {
+  ctx:null, master:null, musicOn:true, timer:null, step:0, next:0,
+  init(){ if (this.ctx) return true; try { const C = window.AudioContext||window.webkitAudioContext; this.ctx = new C(); this.master = this.ctx.createGain(); this.master.gain.value = .9; this.master.connect(this.ctx.destination); return true; } catch(e){ return false; } },
+  tone(freq,dur,type="triangle",vol=.12,slide=0,when=0){ if (!this.ctx) return; const t = this.ctx.currentTime + when; const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq,t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40,freq+slide),t+dur);
+    g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0005,t+dur); o.connect(g).connect(this.master); o.start(t); o.stop(t+dur+.02); },
+  noise(dur,vol=.2){ if (!this.ctx) return; const n = this.ctx.sampleRate*dur, buf = this.ctx.createBuffer(1,n,this.ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i=0;i<n;i++) d[i] = (Math.random()*2-1)*(1-i/n); const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = buf; g.gain.value = vol; s.connect(g).connect(this.master); s.start(); },
+  play(k){ if (!this.musicOn || !this.init()) return; if (this.ctx.state === "suspended") this.ctx.resume();
+    switch(k){
+      case "shoot": this.tone(520,.07,"square",.025,-200); break; case "hit": this.tone(180,.06,"square",.03,-60); break;
+      case "sun": this.tone(880,.08,"sine",.08); this.tone(1320,.12,"sine",.07,0,.07); break; case "plant": this.tone(300,.1,"triangle",.1,200); break;
+      case "chomp": this.tone(120,.08,"sawtooth",.04,-40); break; case "boom": this.noise(.6,.35); this.tone(90,.5,"sine",.25,-60); break;
+      case "ok": this.tone(660,.1,"triangle",.12); this.tone(990,.16,"triangle",.12,0,.1); break; case "bad": this.tone(220,.25,"sawtooth",.07,-90); break;
+      case "groan": this.tone(150,.5,"sawtooth",.05,-50); break; case "mower": this.noise(.8,.15); this.tone(110,.8,"square",.05,30); break;
+      case "win": [523,659,784,1047].forEach((f,i)=>this.tone(f,.18,"triangle",.11,0,i*.12)); break;
+      case "lose": [392,330,262,196].forEach((f,i)=>this.tone(f,.28,"sawtooth",.06,0,i*.2)); break;
+      case "storm": for (let i=0;i<6;i++) this.tone(400+i*120,.12,"square",.04,300,i*.06); break; } },
+  MEL:[0,4,7,12,7,4,9,null,7,4,0,4,2,null,null,null,0,4,7,12,14,12,9,7,5,7,4,2,0,null,null,null],
+  startMusic(){ if (!this.musicOn || !this.init() || this.timer) return; if (this.ctx.state==="suspended") this.ctx.resume(); this.next = this.ctx.currentTime+.1; this.step = 0;
+    this.timer = setInterval(() => { while (this.next < this.ctx.currentTime + .25){ const s = this.step % this.MEL.length, n = this.MEL[s], base = 261.6;
+      if (n !== null) this.tone(base*Math.pow(2,n/12),.16,"triangle",.028,0,this.next - this.ctx.currentTime);
+      if (s % 4 === 0) this.tone(base/2*Math.pow(2,[0,0,5,7][Math.floor(s/8)%4]/12),.3,"sine",.05,0,this.next - this.ctx.currentTime);
+      this.next += .19; this.step++; } }, 60); },
+  stopMusic(){ clearInterval(this.timer); this.timer = null; },
+  toggle(){ this.musicOn = !this.musicOn; SAVE.music = this.musicOn; persist(); if (!this.musicOn) this.stopMusic(); else if (BS && !BS.over) this.startMusic(); return this.musicOn; }
+};
+
+/* ---------- small UI helpers ---------- */
+let toastTimer = null;
+function toast(msg){ let t = $("#toast"); if (!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ t.hidden = true; }, 2600); }
+const ICON = {
+  sun:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#ffcf33" stroke="#e0a800" stroke-width="1.5"/><g stroke="#e0a800" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2 2M17.8 17.8l2 2M4.2 19.8l2-2M17.8 6.2l2-2"/></g></svg>`,
+  coin:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffcf33" stroke="#b07d00" stroke-width="2"/><path d="M12 7v10M9 9.5h4.5a1.75 1.75 0 010 3.5h-3a1.75 1.75 0 000 3.5H15" fill="none" stroke="#b07d00" stroke-width="1.8"/></svg>`,
+  bolt:`<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#fff"/></svg>`,
+  book:`<svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-5a3 3 0 00-1 .2V20a2 2 0 012-2h4z" fill="#fff"/></svg>`
+};
+const starHTML = n => [0,1,2].map(i => `<span class="${i<n?"on":"off"}">★</span>`).join("");
+
+/* ====================== QUESTION MODAL ====================== */
+const RUN = {streak:0,best:0,answered:0,correct:0,wrong:[]};
+function answerText(q){ return q.f === "fill" ? (q.show || q.a[0]) : q.o[q.a]; }
+function recordAnswer(q, ok, given){
+  RUN.answered++; SAVE.stats.answered++;
+  if (ok){ RUN.correct++; SAVE.stats.correct++; RUN.streak++; RUN.best = Math.max(RUN.best, RUN.streak);
+    if (RUN.streak >= 5) giveAch("streak5"); if (RUN.streak >= 10) giveAch("streak10"); if (SAVE.stats.correct >= 100) giveAch("c100"); }
+  else { RUN.streak = 0; RUN.wrong.push({q:q.qt || q.q, h:q.h || "", given:String(given), ans:answerText(q), x:q.x, v:q.v}); }
+  updateHudStats();
+}
+function qPrompt(q){ return q.h || esc(q.q).replace(/_{2,}/g, m => `<span class="blank">${"&nbsp;".repeat(Math.max(4, m.length))}</span>`); }
+function askOne(q, head){
+  return new Promise(resolve => {
+    const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true");
+    m.innerHTML = `<div class="qcard"><div class="qhead"><h2>${esc(head.title)}</h2><div class="dots">${head.dots||""}</div></div>
+      ${head.sub ? `<p class="qsub">${head.sub}</p>` : ""}
+      <div class="row"><span class="tag">${q.f === "fill" ? "Type the answer" : "Choose the answer"}</span>${q.topic ? `<span class="tag">${esc(q.topic)}</span>` : ""}</div>
+      <div class="qtext">${qPrompt(q)}</div>${q.svg ? `<div style="text-align:center">${q.svg}</div>` : ""}<div id="qbody"></div><div id="qfb"></div></div>`;
+    document.body.appendChild(m);
+    const body = m.querySelector("#qbody"), fb = m.querySelector("#qfb"); let done = false;
+    function finish(ok, given){
+      if (done) return; done = true; recordAnswer(q, ok, given); SFX.play(ok ? "ok" : "bad");
+      fb.innerHTML = `<div class="fb ${ok?"ok":"bad"}"><span class="v">${ok ? "Correct! · Đúng rồi!" : "Not quite · Chưa đúng"}</span>
+        ${ok ? "" : `<p><span class="lbl">Answer</span><b>${q.ah || esc(answerText(q))}</b></p>`}
+        <p><span class="lbl">Why</span>${esc(q.x)}</p>${q.v ? `<p class="vi"><span class="lbl">VI</span>${esc(q.v)}</p>` : ""}
+        <div class="row" style="margin-top:6px"><button class="btn green" type="button" id="qnext">${esc(head.next||"Continue")}</button></div></div>`;
+      const nb = fb.querySelector("#qnext"); nb.focus(); nb.addEventListener("click", () => { m.remove(); resolve({ok}); });
+    }
+    if (q.f === "fill"){
+      body.innerHTML = `<div class="fillrow"><input id="qin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer"><button class="btn" type="button" id="qchk">Check</button></div>`;
+      const inp = body.querySelector("#qin"), chk = body.querySelector("#qchk");
+      const go = () => { const v = inp.value; if (!norm(v)) return; inp.disabled = chk.disabled = true; finish(q.a.some(a => norm(a) === norm(v)), v); };
+      chk.addEventListener("click", go); inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); setTimeout(()=>inp.focus(), 50);
+    } else {
+      const order = q.fixed ? q.o.map((o,i)=>i) : shuffle(q.o.map((o,i)=>i));
+      body.innerHTML = `<div class="opts">${order.map((i,k)=>`<button type="button" class="opt" data-i="${i}">${"ABCD"[k]}. ${q.oh ? q.oh[i] : esc(q.o[i])}</button>`).join("")}</div>`;
+      body.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+        if (done) return; const i = +b.dataset.i;
+        body.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (+x.dataset.i === q.a) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); });
+        finish(i === q.a, q.o[i]); }));
+    }
+  });
+}
+let CHALLENGE_OPEN = false;
+async function runChallenge({title, sub, n, onEach}){
+  if (CHALLENGE_OPEN) return 0; CHALLENGE_OPEN = true; pauseBattle(true);
+  const res = [];
+  for (let i=0;i<n;i++){
+    const q = nextQ(); const dots = Array.from({length:n},(_,k)=>`<i class="${k<i ? (res[k]?"ok":"bad") : k===i ? "cur" : ""}"></i>`).join("");
+    const r = await askOne(q, {title, sub, dots, next: i < n-1 ? "Next question" : "Back to the garden"});
+    res.push(r.ok); if (onEach) onEach(r.ok, i);
+    if (BS && BS.over) break;
+  }
+  CHALLENGE_OPEN = false; pauseBattle(false);
+  return res.filter(Boolean).length;
+}
+
+/* ====================== PHASER BATTLE ====================== */
+const X0 = 96, CW = 88, Y0 = 100, RH = 100, COLS = 9, ROWS = 5;
+const cellX = c => X0 + c*CW + CW/2;
+const rowFeet = r => Y0 + r*RH + RH - 8;
+let GAME = null, BS = null;
+
+function makeTextures(s){
+  if (s.textures.exists("p_sun")) return;
+  const G = () => s.make.graphics({x:0,y:0,add:false});
+  const done = (g,k,w,h) => { g.generateTexture(k,w,h); g.destroy(); };
+  const leaves = g => { g.fillStyle(0x2f9e44); g.fillEllipse(24,80,32,12); g.fillEllipse(56,80,32,12); g.fillStyle(0x37b24d); g.fillRect(37,46,6,34); };
+  const eye = (g,x,y,r=5) => { g.fillStyle(0xffffff); g.fillCircle(x,y,r); g.fillStyle(0x111111); g.fillCircle(x+1.5,y,r*.5); };
+  let g;
+  g = G(); leaves(g); g.fillStyle(0xffd43b); for (let i=0;i<12;i++){ const a=i/12*Math.PI*2; g.fillCircle(40+Math.cos(a)*20,30+Math.sin(a)*20,9); }
+  g.fillStyle(0xf59f00); for (let i=0;i<12;i++){ const a=(i+.5)/12*Math.PI*2; g.fillCircle(40+Math.cos(a)*15,30+Math.sin(a)*15,5); }
+  g.fillStyle(0xa0522d); g.fillCircle(40,30,14); g.fillStyle(0x111111); g.fillCircle(35,27,2.6); g.fillCircle(45,27,2.6);
+  g.lineStyle(2.4,0x111111); g.beginPath(); g.arc(40,31,6,.25,Math.PI-.25); g.strokePath(); g.fillStyle(0xff8787,.7); g.fillCircle(31,33,3); g.fillCircle(49,33,3);
+  done(g,"p_sun",80,88);
+  const shooter = (key,head,dark,extra) => { const g = G(); leaves(g);
+    g.fillStyle(dark); g.fillTriangle(22,20,6,10,20,36); g.fillTriangle(20,30,4,34,22,42);
+    g.fillStyle(head); g.fillCircle(36,32,19); g.fillRect(46,23,20,18); g.fillCircle(66,32,10);
+    g.fillStyle(dark); g.fillCircle(68,32,5.5); eye(g,38,25,6); g.fillStyle(0xffffff,.35); g.fillCircle(29,24,5);
+    if (extra) extra(g); done(g,key,80,88); };
+  shooter("p_seed",0x69db7c,0x2b8a3e);
+  shooter("p_frost",0x99e9f2,0x1c7ed6,g => { g.fillStyle(0xffffff); g.fillTriangle(24,16,28,2,32,16); g.fillTriangle(32,14,37,0,41,14); g.fillTriangle(40,15,45,3,48,17); });
+  shooter("p_double",0x40c057,0x1b5e20,g => { g.lineStyle(3,0x1b5e20); g.lineBetween(31,16,44,20); g.fillStyle(0x1b5e20); g.fillTriangle(12,12,2,2,16,24); g.fillRect(56,22,4,20); });
+  for (let k=0;k<3;k++){ g = G(); g.fillStyle(0x2f9e44); g.fillRect(36,8,8,14); g.fillStyle(0xf08c00); g.fillEllipse(40,52,70,62);
+    g.fillStyle(0xe8590c); g.fillEllipse(40,52,40,62); g.fillStyle(0xf08c00); g.fillEllipse(40,52,18,60); g.fillStyle(0xffffff,.25); g.fillEllipse(22,40,10,18);
+    g.fillStyle(0x3b1f00); g.fillTriangle(24,44,32,36,34,48); g.fillTriangle(56,44,48,36,46,48);
+    if (k===0){ g.lineStyle(3,0x3b1f00); g.beginPath(); g.arc(40,58,10,.3,Math.PI-.3); g.strokePath(); } else { g.lineStyle(3,0x3b1f00); g.lineBetween(30,64,50,62); }
+    if (k>=1){ g.lineStyle(2.5,0x5c2b00); g.lineBetween(52,24,60,38); g.lineBetween(60,38,56,46); }
+    if (k>=2){ g.lineBetween(14,50,26,60); g.lineBetween(26,60,22,72); g.lineBetween(44,70,52,82); }
+    done(g,"p_pump"+k,80,88); }
+  g = G(); g.lineStyle(4,0x2b8a3e); g.lineBetween(26,40,40,14); g.lineBetween(54,40,40,14); g.fillStyle(0x2f9e44); g.fillEllipse(44,12,22,10);
+  [26,54].forEach(x => { g.fillStyle(0xc92a2a); g.fillCircle(x,56,19); g.fillStyle(0xff8787,.5); g.fillCircle(x-6,48,5); g.fillStyle(0x111111);
+    g.fillTriangle(x-9,50,x-2,53,x-9,55); g.fillTriangle(x+9,50,x+2,53,x+9,55); g.fillRect(x-5,62,10,3); });
+  done(g,"p_berry",80,88);
+  g = G(); g.fillStyle(0x2f9e44); g.fillEllipse(40,78,64,20); g.fillStyle(0x51cf66); g.fillRoundedRect(28,40,26,40,10);
+  eye(g,36,52,5); eye(g,47,52,5); g.lineStyle(6,0x8d5524); g.lineBetween(40,44,18,22); g.fillStyle(0x8d5524); g.fillEllipse(16,22,24,10);
+  g.fillStyle(0x37b24d); g.fillCircle(16,13,10); g.lineStyle(2,0x1b5e20); g.lineBetween(10,6,10,20); g.lineBetween(16,3,16,23); g.lineBetween(22,6,22,20);
+  done(g,"p_melon",80,88);
+  g = G(); leaves(g); [[20,38],[40,26],[60,38]].forEach(([x,y]) => { g.fillStyle(0x51cf66); g.fillTriangle(x-12,y+18,x,y-6,x-2,y+20); g.fillTriangle(x+12,y+18,x,y-6,x+2,y+20);
+    g.fillStyle(0xffd43b); g.fillEllipse(x,y,18,30); g.fillStyle(0xf59f00); for (let i=-1;i<=1;i++) for (let j=-2;j<=2;j++) g.fillCircle(x+i*5,y+j*5,1.6); g.fillStyle(0x111111); g.fillCircle(x+3,y-4,2.2); });
+  done(g,"p_corn",80,88);
+  const ball = (k,c,r) => { const g = G(); g.fillStyle(c); g.fillCircle(r,r,r); g.fillStyle(0xffffff,.55); g.fillCircle(r-r*.35,r-r*.35,r*.35); done(g,k,r*2,r*2); };
+  ball("pea",0x69db7c,8); ball("frostpea",0x74c0fc,8); ball("cornpea",0xffd43b,7);
+  g = G(); g.fillStyle(0x37b24d); g.fillCircle(14,14,14); g.lineStyle(2.5,0x1b5e20); g.lineBetween(7,3,7,25); g.lineBetween(14,0,14,28); g.lineBetween(21,3,21,25); done(g,"melonball",28,28);
+  g = G(); g.fillStyle(0xfff3a3,.45); g.fillCircle(30,30,30); g.fillStyle(0xffd43b); for (let i=0;i<10;i++){ const a=i/10*Math.PI*2; g.fillTriangle(30+Math.cos(a-.18)*18,30+Math.sin(a-.18)*18,30+Math.cos(a)*28,30+Math.sin(a)*28,30+Math.cos(a+.18)*18,30+Math.sin(a+.18)*18); }
+  g.fillStyle(0xffc107); g.fillCircle(30,30,18); g.fillStyle(0xffe066); g.fillCircle(26,26,8); g.fillStyle(0x7a4b00); g.fillCircle(25,29,2); g.fillCircle(35,29,2);
+  g.lineStyle(2,0x7a4b00); g.beginPath(); g.arc(30,33,5,.3,Math.PI-.3); g.strokePath(); done(g,"sun",60,60);
+  g = G(); g.fillStyle(0x868e96); g.fillRect(44,2,4,22); g.fillRect(40,2,14,4); g.fillStyle(0xe03131); g.fillRoundedRect(6,18,50,20,6); g.fillStyle(0xff8787); g.fillRect(12,21,20,5);
+  g.fillStyle(0xadb5bd); g.fillRect(2,34,10,6); g.fillStyle(0x212529); g.fillCircle(16,40,7); g.fillCircle(48,40,7); g.fillStyle(0xdee2e6); g.fillCircle(16,40,3); g.fillCircle(48,40,3); done(g,"mower",62,48);
+  const zparts = (sfx,skin,shirt,pants) => {
+    let g = G(); g.fillStyle(pants); g.fillRect(3,0,14,28); g.fillStyle(0x5c3d2e); g.fillRoundedRect(0,26,20,9,4); done(g,"z_leg"+sfx,20,36);
+    g = G(); g.fillStyle(shirt); g.fillRoundedRect(0,0,40,48,10); g.fillStyle(0xf1f3f5); g.fillTriangle(12,0,20,12,28,0); g.fillStyle(0xc92a2a); g.fillTriangle(17,6,23,6,20,30);
+    g.fillStyle(0x495057,.35); g.fillCircle(30,32,4); g.fillRect(6,40,10,4); done(g,"z_body"+sfx,40,48);
+    g = G(); g.fillStyle(skin); g.fillCircle(24,25,21); g.fillStyle(0x000000,.12); g.fillCircle(30,32,10);
+    g.fillStyle(0xffffff); g.fillCircle(14,20,7); g.fillCircle(29,18,9); g.fillStyle(0x111111); g.fillCircle(12,21,3); g.fillCircle(27,19,3.5);
+    g.fillStyle(0x3b0d0d); g.fillRoundedRect(10,31,20,9,3); g.fillStyle(0xfff9db); g.fillRect(13,31,4,4); g.fillRect(21,31,4,4); g.fillRect(17,36,4,4);
+    g.lineStyle(2.5,0x343a40); g.lineBetween(20,4,16,-2); g.lineBetween(26,4,28,-1); g.lineBetween(32,6,36,1); done(g,"z_head"+sfx,48,48);
+    g = G(); g.fillStyle(shirt); g.fillRect(9,2,26,10); g.fillStyle(skin); g.fillCircle(7,7,7); done(g,"z_arm"+sfx,36,14);
+  };
+  zparts("",0x9fca8a,0x8a7f72,0x364fc7); zparts("b",0xb69ae0,0x5f3dc4,0x212529);
+  g = G(); g.fillStyle(0xff922b); g.beginPath(); g.arc(25,28,23,Math.PI,0); g.closePath(); g.fillPath(); g.fillStyle(0xffffff,.8); g.fillRect(14,8,4,18); g.fillRect(24,5,4,22); g.fillRect(34,8,4,18);
+  g.fillStyle(0x495057); g.fillRect(0,26,52,5); done(g,"a_helmet",52,32);
+  g = G(); g.fillStyle(0xc92a2a); g.fillRoundedRect(0,0,30,46,4); g.fillStyle(0xfff9db); g.fillRect(26,3,5,40); g.fillStyle(0xffd43b); g.fillRect(6,8,16,4); g.fillRect(6,16,12,3); g.fillRect(6,22,14,3); done(g,"a_book",32,46);
+  g = G(); g.fillStyle(0xe03131); g.fillRect(0,0,46,9); g.fillTriangle(40,0,52,-6,50,10); done(g,"a_band",54,12);
+  g = G(); g.fillStyle(0x1c3d7a); g.fillRoundedRect(4,6,44,18,6); g.fillRect(0,20,54,6); g.fillStyle(0xffd43b); g.fillCircle(26,14,5); done(g,"a_cap",56,28);
+  g = G(); g.fillStyle(0xfab005); g.fillPoints([{x:0,y:30},{x:0,y:8},{x:12,y:20},{x:24,y:0},{x:36,y:20},{x:48,y:8},{x:48,y:30}], true);
+  g.fillStyle(0xe03131); g.fillCircle(24,22,4); g.fillStyle(0x339af0); g.fillCircle(10,24,3); g.fillCircle(38,24,3); done(g,"a_crown",48,32);
+  g = G(); g.fillStyle(0xffffff); g.fillCircle(6,6,6); done(g,"spark",12,12);
+}
+
+class Battle extends Phaser.Scene {
+  constructor(){ super("battle"); }
+  init(d){ this.W = WORLDS[d.world-1]; }
+  create(){
+    BS = this; makeTextures(this); const W = this.W;
+    this.t = 0; this.over = false; this.paused = false;
+    this.sun = 150 + 50*upLevel("sunStart");
+    this.plants = []; this.zombies = []; this.bullets = []; this.suns = [];
+    this.grid = Array.from({length:ROWS}, () => Array(COLS).fill(null));
+    this.selected = null; this.shovel = false;
+    this.stats = {kills:0,sunGot:0,mowers:0,unlocked:0,boss:0};
+    this.unlocked = new Set(BASE_PLANTS); this.cardTypes = BASE_PLANTS.concat(W.locked); this.cd = {}; this.unlockWait = {};
+    this.waveIdx = -1; this.spawnQueue = []; this.nextSpawn = W.prep; this.lastSpawn = 0; this.waveBreakUntil = 0; this.allSpawned = false;
+    this.nextSky = 6000; this.stormReadyAt = 25000; this.quizReadyAt = 0; this.bossPrompted = false;
+    Object.assign(RUN, {streak:0,best:0,answered:0,correct:0,wrong:[]});
+    this.drawLawn();
+    this.mowers = Array.from({length:ROWS}, (_,r) => ({row:r, state:"ready", spr:this.add.image(X0-34, rowFeet(r)-14, "mower").setDepth(20+r*10)}));
+    this.buildBar();
+    this.ghost = this.add.image(0,0,"p_seed").setOrigin(.5,1).setAlpha(.45).setVisible(false).setDepth(900);
+    this.input.on("pointermove", p => this.onMove(p));
+    this.input.on("pointerdown", (p, over) => { if (!over.length) this.onLawnClick(p); });
+    this.banner(W.name, "Plant your garden! The zombies are coming…");
+    updateHudAll();
+  }
+  drawLawn(){
+    const W = this.W, g = this.add.graphics().setDepth(0);
+    g.fillStyle(W.night ? 0x1b2a4a : 0x87ceeb); g.fillRect(0,0,960,Y0);
+    g.fillStyle(0x8b5a2b); g.fillRect(0,0,960,94); g.fillStyle(0xa0703c); g.fillRect(0,0,960,6); g.fillStyle(0x5e3a16); g.fillRect(0,90,960,6);
+    const a = W.night ? [0x2f6b3a,0x285c31] : [0x7ccf5f,0x69bf4e], b = W.night ? [0x29603a,0x22522e] : [0x6cc452,0x5cb246];
+    for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++){ g.fillStyle(((r+c)%2 ? a : b)[r%2]); g.fillRect(X0+c*CW, Y0+r*RH, CW, RH); }
+    g.fillStyle(W.night ? 0x5a4632 : 0xc8a27a); g.fillRect(0,Y0,X0,RH*ROWS);
+    g.fillStyle(W.night ? 0x4a3a28 : 0xb08968); for (let i=0;i<10;i++) g.fillRect(0,Y0+i*50,X0,3);
+    g.fillStyle(W.night ? 0x46505a : 0x9aa5ae); g.fillRect(X0+COLS*CW,Y0,960-(X0+COLS*CW),RH*ROWS);
+    g.fillStyle(W.night ? 0x3a434c : 0x86919a); for (let r=0;r<ROWS;r++) g.fillRect(X0+COLS*CW,Y0+r*RH+RH-4,960,4);
+    if (W.night){ g.fillStyle(0x000020,.18); g.fillRect(X0,Y0,COLS*CW,RH*ROWS); }
+    for (let i=0;i<8;i++){ g.fillStyle([0xff6b6b,0xffd43b,0xffffff,0xb197fc][i%4]); g.fillCircle(10+(i%2)*16, Y0+30+i*60, 4); }
+  }
+  buildBar(){
+    const g = this.add.graphics().setDepth(1000);
+    g.fillStyle(0xfff3bf); g.fillRoundedRect(6,8,82,78,12); g.lineStyle(3,0x5e3a16); g.strokeRoundedRect(6,8,82,78,12);
+    this.add.image(47,38,"sun").setScale(.75).setDepth(1001);
+    this.sunText = this.add.text(47,62,String(this.sun),{fontFamily:"'Baloo 2', sans-serif",fontSize:"24px",fontStyle:"bold",color:"#3b2a10"}).setOrigin(.5,0).setDepth(1001);
+    this.cards = this.cardTypes.map((type,i) => {
+      const x = 96+i*82, y = 6, c = this.add.container(x,y).setDepth(1000), def = PLANTS[type];
+      const bg = this.add.graphics(); bg.fillStyle(0xfff9e6); bg.fillRoundedRect(0,0,76,84,10); bg.lineStyle(3,0x5e3a16); bg.strokeRoundedRect(0,0,76,84,10);
+      const icon = this.add.image(38,40,"p_"+(type==="pump"?"pump0":type)).setScale(.56);
+      const cost = this.add.text(38,62,String(def.cost),{fontFamily:"'Baloo 2', sans-serif",fontSize:"17px",fontStyle:"bold",color:"#3b2a10"}).setOrigin(.5,0);
+      const cdr = this.add.rectangle(0,0,76,0,0x000000,.45).setOrigin(0,0);
+      const sel = this.add.graphics(); sel.lineStyle(4,0x2f80ed); sel.strokeRoundedRect(-2,-2,80,88,12); sel.setVisible(false);
+      const lock = this.add.container(0,0); const lb = this.add.graphics(); lb.fillStyle(0x343a40,.82); lb.fillRoundedRect(0,0,76,84,10);
+      const lt = this.add.text(38,22,"LOCKED",{fontFamily:"'Baloo 2', sans-serif",fontSize:"15px",fontStyle:"bold",color:"#ffd43b"}).setOrigin(.5);
+      const lt2 = this.add.text(38,52,"Answer to\nunlock",{fontFamily:"Lexend, sans-serif",fontSize:"11px",color:"#ffffff",align:"center"}).setOrigin(.5);
+      lock.add([lb,lt,lt2]); lock.setVisible(!this.unlocked.has(type));
+      const hit = this.add.rectangle(0,0,76,84,0xffffff,0.001).setOrigin(0,0).setInteractive({useHandCursor:true});
+      hit.on("pointerdown", () => this.pickCard(type));
+      c.add([bg,icon,cost,cdr,sel,lock,hit]);
+      return {type,c,cdr,sel,lock,lt2,icon,cost};
+    });
+    const sx = 96 + this.cardTypes.length*82 + 6, sc = this.add.container(sx,14).setDepth(1000);
+    const sg = this.add.graphics(); sg.fillStyle(0xd9c7a6); sg.fillRoundedRect(0,0,64,64,12); sg.lineStyle(3,0x5e3a16); sg.strokeRoundedRect(0,0,64,64,12);
+    sg.fillStyle(0x8b5a2b); sg.fillRect(30,10,5,30); sg.fillStyle(0xadb5bd); sg.fillRoundedRect(22,36,21,18,6);
+    this.shovelSel = this.add.graphics(); this.shovelSel.lineStyle(4,0x2f80ed); this.shovelSel.strokeRoundedRect(-2,-2,68,68,12); this.shovelSel.setVisible(false);
+    const sh = this.add.rectangle(0,0,64,64,0xffffff,0.001).setOrigin(0,0).setInteractive({useHandCursor:true});
+    sh.on("pointerdown", () => { this.shovel = !this.shovel; this.selected = null; this.refreshCards(); });
+    sc.add([sg,this.shovelSel,sh]);
+    this.add.text(sx+32,80,"dig up",{fontFamily:"Lexend, sans-serif",fontSize:"10px",color:"#fff3bf"}).setOrigin(.5,0).setDepth(1000);
+  }
+  cdTotal(type){ return PLANTS[type].cd * (upLevel("fast") ? .8 : 1); }
+  pickCard(type){
+    if (this.over) return;
+    if (!this.unlocked.has(type)){ unlockPlant(type); return; }
+    this.shovel = false;
+    if ((this.cd[type]||0) > this.t){ tip("That seed is still growing."); return; }
+    if (this.sun < PLANTS[type].cost){ tip("Not enough sun! Try a Sun Quiz."); return; }
+    this.selected = this.selected === type ? null : type; this.refreshCards();
+  }
+  refreshCards(){
+    for (const k of this.cards){ const ready = (this.cd[k.type]||0) <= this.t, afford = this.sun >= PLANTS[k.type].cost;
+      k.sel.setVisible(this.selected === k.type); k.lock.setVisible(!this.unlocked.has(k.type));
+      const wait = this.unlockWait[k.type] && this.unlockWait[k.type] > Date.now();
+      const lab = wait ? "Try again\nin " + Math.ceil((this.unlockWait[k.type]-Date.now())/1000) + "s" : "Answer to\nunlock";
+      if (k._lab !== lab){ k._lab = lab; k.lt2.setText(lab); }
+      k.icon.setAlpha(ready && afford ? 1 : .5); if (k._aff !== afford){ k._aff = afford; k.cost.setColor(afford ? "#3b2a10" : "#c92a2a"); }
+      const left = Math.max(0,(this.cd[k.type]||0) - this.t), tot = this.cdTotal(k.type); k.cdr.height = 84 * (left/tot); }
+    this.shovelSel.setVisible(this.shovel);
+    if (this._sunShown !== this.sun){ this._sunShown = this.sun; this.sunText.setText(String(this.sun)); }
+  }
+  cellAt(p){ const c = Math.floor((p.x - X0)/CW), r = Math.floor((p.y - Y0)/RH); return (c>=0 && c<COLS && r>=0 && r<ROWS) ? {r,c} : null; }
+  onMove(p){ const cell = this.cellAt(p);
+    if (this.selected && cell && !this.grid[cell.r][cell.c]) this.ghost.setTexture("p_"+(this.selected==="pump"?"pump0":this.selected)).setPosition(cellX(cell.c), rowFeet(cell.r)).setVisible(true);
+    else this.ghost.setVisible(false); }
+  onLawnClick(p){
+    if (this.over) return; const cell = this.cellAt(p); if (!cell) return;
+    if (this.shovel){ const pl = this.grid[cell.r][cell.c]; if (pl){ this.killPlant(pl); SFX.play("plant"); } this.shovel = false; this.refreshCards(); return; }
+    if (this.selected){ if (this.grid[cell.r][cell.c]){ tip("That square is taken."); return; } this.place(this.selected, cell.r, cell.c); }
+  }
+  place(type,r,c){
+    const def = PLANTS[type]; if (this.sun < def.cost) return;
+    this.sun -= def.cost; this.cd[type] = this.t + this.cdTotal(type); this.selected = null; this.ghost.setVisible(false);
+    const x = cellX(c), y = rowFeet(r);
+    const img = this.add.image(0,0,"p_"+(type==="pump"?"pump0":type)).setOrigin(.5,1);
+    const cont = this.add.container(x,y,[img]).setDepth(15+r*10);
+    const hp = def.hp * (upLevel("tough") ? 1.25 : 1);
+    const p = {type,r,c,x,y,hp,maxhp:hp,cont,img,next:this.t + (type==="sun" ? 7000 : 900),dead:false};
+    this.grid[r][c] = p; this.plants.push(p);
+    this.tweens.add({targets:img, scaleY:{from:.2,to:1}, scaleX:{from:1.3,to:1}, duration:260, ease:"Back.out"});
+    if (type !== "berry") p.idle = this.tweens.add({targets:img, scaleY:1.04, scaleX:.97, duration:700+Math.random()*300, yoyo:true, repeat:-1, ease:"Sine.inOut", delay:300});
+    SFX.play("plant");
+    if (type === "berry"){ this.tweens.add({targets:img, scale:1.35, duration:900, ease:"Quad.in"}); this.time.delayedCall(950, () => this.berryBoom(p)); }
+    this.refreshCards();
+  }
+  berryBoom(p){ if (p.dead) return; const x = p.x;
+    for (const z of this.zombies) if (!z.dead && Math.abs(z.row - p.r) <= 1 && Math.abs(z.x - x) < CW*1.6) this.hurt(z, z.boss ? 900 : 1800, {boom:true});
+    this.explosion(x, p.y-40, 0xff6b6b, 1.6); SFX.play("boom"); this.cameras.main.shake(250,.008); this.killPlant(p); }
+  explosion(x,y,color,scale=1){
+    const c = this.add.circle(x,y,20,color,.85).setDepth(950); this.tweens.add({targets:c, scale:4*scale, alpha:0, duration:450, onComplete:()=>c.destroy()});
+    const em = this.add.particles(x,y,"spark",{speed:{min:120,max:320}, lifespan:500, scale:{start:1.4,end:0}, tint:[color,0xffd43b,0xffffff], quantity:22, emitting:false}).setDepth(951);
+    em.explode(22); this.time.delayedCall(700, () => em.destroy()); }
+  killPlant(p){ if (p.dead) return; p.dead = true; this.grid[p.r][p.c] = null; if (p.idle) p.idle.stop();
+    this.tweens.add({targets:p.cont, scaleY:0, alpha:0, duration:220, onComplete:()=>p.cont.destroy()}); }
+  spawnZombie(type){
+    const d = ZOMBIES[type], row = Math.floor(Math.random()*ROWS), sfx = type === "giant" ? "b" : "";
+    const z = {type,row,x:990,hp:d.hp,maxhp:d.hp,armor:d.armor,speed:d.speed*this.W.speed*(type==="r"?1:rnd(.9,1.1)),bite:d.bite,boss:!!d.boss,
+      slowUntil:0,stunUntil:0,eating:false,dead:false,flashUntil:0,armLost:false,lastChomp:0,shield:!!d.boss,shieldOffUntil:0};
+    const legB = this.add.image(7,-36,"z_leg"+sfx).setOrigin(.5,0).setTint(0xb0b0b0), legF = this.add.image(-6,-36,"z_leg"+sfx).setOrigin(.5,0);
+    const armB = this.add.image(4,-66,"z_arm"+sfx).setOrigin(1,.5).setTint(0xa0a0a0);
+    const body = this.add.image(0,-58,"z_body"+sfx), head = this.add.image(-4,-96,"z_head"+sfx), arm = this.add.image(-4,-64,"z_arm"+sfx).setOrigin(1,.5);
+    const parts = [legB,armB,legF,body,head]; let acc = null;
+    if (d.acc === "helmet") acc = this.add.image(-4,-114,"a_helmet"); if (d.acc === "band") acc = this.add.image(-2,-104,"a_band");
+    if (d.acc === "cap") acc = this.add.image(-4,-118,"a_cap"); if (d.acc === "crown") acc = this.add.image(-4,-124,"a_crown");
+    if (acc) parts.push(acc); parts.push(arm);
+    if (d.acc === "book"){ acc = this.add.image(-30,-58,"a_book"); parts.push(acc); }
+    const c = this.add.container(z.x, rowFeet(row), parts).setScale(.88*(d.scale||1)).setDepth(18+row*10);
+    Object.assign(z,{c,legF,legB,head,arm,armB,body,acc,parts});
+    const sp = Math.max(.6, z.speed/15);
+    z.tw = [this.tweens.add({targets:legF, angle:{from:-22,to:22}, duration:520/sp, yoyo:true, repeat:-1, ease:"Sine.inOut"}),
+      this.tweens.add({targets:legB, angle:{from:22,to:-22}, duration:520/sp, yoyo:true, repeat:-1, ease:"Sine.inOut"}),
+      this.tweens.add({targets:[head], angle:{from:-6,to:6}, duration:900, yoyo:true, repeat:-1, ease:"Sine.inOut"}),
+      this.tweens.add({targets:[arm,armB], angle:{from:-10,to:8}, duration:600, yoyo:true, repeat:-1, ease:"Sine.inOut"})];
+    if (z.boss){ z.shieldG = this.add.graphics().setDepth(c.depth+1); z.barG = this.add.graphics().setDepth(c.depth+2);
+      z.label = this.add.text(z.x,0,d.name,{fontFamily:"'Baloo 2', sans-serif",fontSize:"16px",fontStyle:"bold",color:"#ffffff",stroke:"#000000",strokeThickness:4}).setOrigin(.5).setDepth(c.depth+2);
+      this.banner(d.name + " is coming!", "Answer questions to break its Brain Shield."); SFX.play("groan"); setBossButton(true); }
+    if (Math.random() < .3) SFX.play("groan");
+    this.zombies.push(z); return z;
+  }
+  setEating(z,on){ z.eating = on; z.tw.forEach(t => on ? t.pause() : t.resume());
+    if (on){ z.legF.angle = -5; z.legB.angle = 5; z.chompTw = this.tweens.add({targets:[z.head], angle:{from:-14,to:10}, duration:240, yoyo:true, repeat:-1});
+      z.chompArm = this.tweens.add({targets:[z.arm], angle:{from:-30,to:10}, duration:240, yoyo:true, repeat:-1}); }
+    else { if (z.chompTw) z.chompTw.stop(); if (z.chompArm) z.chompArm.stop(); z.head.angle = 0; } }
+  tintZombie(z){ const t = this.t;
+    if (z.flashUntil > t) z.parts.forEach(p => p.setTintFill && p.setTintFill(0xffffff));
+    else if (z.slowUntil > t) z.parts.forEach(p => p.setTint(0x8fd3ff));
+    else z.parts.forEach(p => p.clearTint());
+    if (z.flashUntil <= t && z.slowUntil <= t){ z.legB.setTint(0xb0b0b0); z.armB.setTint(0xa0a0a0); } }
+  hurt(z,dmg,o={}){
+    if (z.dead) return;
+    if (z.boss && z.shield && !o.quiz) dmg *= .25;
+    if (o.slow) z.slowUntil = this.t + 4000;
+    if (z.armor > 0 && !o.quiz){ z.armor -= dmg; if (z.armor <= 0){ dmg = -z.armor; z.armor = 0; this.dropPart(z.acc); z.acc = null; } else dmg = 0; }
+    z.hp -= dmg; z.flashUntil = this.t + 70;
+    if (!z.boss && !z.armLost && z.hp < z.maxhp*.45){ z.armLost = true; this.dropPart(z.arm); }
+    if (z.hp <= 0) this.killZombie(z); }
+  dropPart(img){ if (!img || !img.visible) return; const m = img.getWorldTransformMatrix(), copy = this.add.image(m.tx, m.ty, img.texture.key).setScale(img.parentContainer ? img.parentContainer.scale : 1).setDepth(800);
+    img.setVisible(false); this.tweens.add({targets:copy, y:copy.y+50, angle:rnd(-120,120), alpha:0, duration:700, onComplete:()=>copy.destroy()}); }
+  killZombie(z){
+    if (z.dead) return; z.dead = true; this.stats.kills++; SAVE.stats.kills++;
+    z.tw.forEach(t => t.stop()); if (z.chompTw) z.chompTw.stop(); if (z.chompArm) z.chompArm.stop();
+    if (z.boss){ this.stats.boss++; [z.shieldG, z.barG, z.label].forEach(o => o && o.destroy()); this.explosion(z.x, rowFeet(z.row)-60, 0xb197fc, 2); SFX.play("boom");
+      this.banner(ZOMBIES[z.type].name + " defeated!", "Great brain power! · Giỏi lắm!"); giveAch("boss"); if (!this.zombies.some(o => o.boss && !o.dead)) setBossButton(false); }
+    this.tweens.add({targets:z.c, angle:75, alpha:0, y:z.c.y+6, duration:650, ease:"Quad.in", onComplete:()=>z.c.destroy()}); }
+  makeSun(x,y,toY,value){
+    const s = this.add.image(x,y,"sun").setDepth(1100).setInteractive({useHandCursor:true, hitArea:new Phaser.Geom.Circle(30,30,34), hitAreaCallback:Phaser.Geom.Circle.Contains});
+    s.value = value; s.alive = true; this.suns.push(s);
+    this.tweens.add({targets:s, angle:360, duration:6000, repeat:-1});
+    if (toY !== null) this.tweens.add({targets:s, y:toY, duration:(toY-y)*14, ease:"Linear"});
+    s.expire = this.time.delayedCall(toY !== null ? 14000 : 10000, () => { if (s.alive){ s.alive = false; this.tweens.add({targets:s, alpha:0, duration:400, onComplete:()=>s.destroy()}); } });
+    s.on("pointerdown", () => this.collectSun(s)); return s; }
+  collectSun(s){ if (!s.alive) return; s.alive = false; s.disableInteractive(); SFX.play("sun"); this.tweens.killTweensOf(s);
+    this.tweens.add({targets:s, x:47, y:38, scale:.5, duration:500, ease:"Quad.in", onComplete:()=>{ s.destroy(); this.addSun(s.value); }}); }
+  addSun(v){ this.sun += v; this.stats.sunGot += v; SAVE.stats.sun = (SAVE.stats.sun||0) + v; if (SAVE.stats.sun >= 5000) giveAch("sun");
+    this.tweens.add({targets:this.sunText, scale:{from:1.35,to:1}, duration:250}); this.refreshCards(); }
+  flySun(v){ const s = this.add.image(480,300,"sun").setDepth(1100).setScale(1.3); SFX.play("sun");
+    this.tweens.add({targets:s, x:47, y:38, scale:.5, duration:700, ease:"Quad.in", onComplete:()=>{ s.destroy(); this.addSun(v); }}); }
+  hasTarget(p){ const rows = p.type === "corn" ? [p.r-1,p.r,p.r+1] : [p.r]; return this.zombies.some(z => !z.dead && rows.includes(z.row) && z.x > p.x - 10 && z.x < 972); }
+  bullet(row,x,key,dmg,slow){ const y = rowFeet(row) - 60; const s = this.add.image(x,y,key).setDepth(19+row*10); this.bullets.push({row,s,dmg,slow,dead:false}); }
+  fire(p){
+    this.tweens.add({targets:p.img, scaleX:{from:.85,to:1}, duration:140}); SFX.play("shoot");
+    if (p.type === "seed") this.bullet(p.r, p.x+28, "pea", 20);
+    else if (p.type === "frost") this.bullet(p.r, p.x+28, "frostpea", 20, true);
+    else if (p.type === "double"){ this.bullet(p.r, p.x+28, "pea", 20); this.time.delayedCall(170, () => { if (!p.dead) this.bullet(p.r, p.x+28, "pea", 20); }); }
+    else if (p.type === "corn"){ for (const r of [p.r-1,p.r,p.r+1]) if (r>=0 && r<ROWS) this.bullet(r, p.x+24, "cornpea", 20); }
+    else if (p.type === "melon"){
+      const tgt = this.zombies.filter(z => !z.dead && z.row === p.r && z.x > p.x).sort((a,b)=>a.x-b.x)[0]; if (!tgt) return;
+      const sx = p.x-18, sy = p.y-70, tx = Math.min(940, tgt.x - tgt.speed*.9), ty = rowFeet(p.r)-50;
+      const m = this.add.image(sx,sy,"melonball").setDepth(900); const o = {k:0};
+      this.tweens.add({targets:o, k:1, duration:900, onUpdate:()=>{ m.x = sx + (tx-sx)*o.k; m.y = sy + (ty-sy)*o.k - Math.sin(o.k*Math.PI)*140; m.angle += 8; },
+        onComplete:()=>{ m.destroy(); this.splat(tx,ty,0x51cf66);
+          for (const z of this.zombies) if (!z.dead){ const d = Math.abs(z.x - tx); if (z.row === p.r && d < 34) this.hurt(z,80); else if (Math.abs(z.row - p.r) <= 1 && d < 90) this.hurt(z,26); } }});
+    } }
+  splat(x,y,color){ const c = this.add.circle(x,y,8,color,.9).setDepth(950); this.tweens.add({targets:c, scale:2.4, alpha:0, duration:220, onComplete:()=>c.destroy()}); }
+  updateWaves(t){
+    if (this.allSpawned) return;
+    if (this.spawnQueue.length){
+      if (t >= this.nextSpawn){ const type = this.spawnQueue.shift(); this.spawnZombie(type); this.lastSpawn = t;
+        this.nextSpawn = t + this.W.gap*rnd(.6,1.25) * (this.waveIdx === this.W.waves.length-1 ? .55 : 1);
+        if (!this.spawnQueue.length && this.waveIdx === this.W.waves.length-1) this.allSpawned = true; }
+      return; }
+    const alive = this.zombies.filter(z => !z.dead).length;
+    if (this.waveIdx === -1 ? t >= this.nextSpawn : (alive === 0 || t - this.lastSpawn > 22000)){
+      if (!this.waveBreakUntil){ this.waveBreakUntil = t + (this.waveIdx === -1 ? 0 : 4000);
+        const nextN = this.waveIdx + 2, last = nextN === this.W.waves.length;
+        this.banner(last ? "Final wave!" : "Wave " + nextN + " of " + this.W.waves.length, last ? "A huge wave is coming!" : "Here they come!"); }
+      if (t >= this.waveBreakUntil){ this.waveBreakUntil = 0; this.waveIdx++; this.spawnQueue = shuffle(this.W.waves[this.waveIdx]);
+        const bi = this.spawnQueue.findIndex(x => ZOMBIES[x].boss); if (bi >= 0){ const [b] = this.spawnQueue.splice(bi,1); this.spawnQueue.push(b); }
+        this.nextSpawn = t + 800; updateHudAll(); } } }
+  banner(title,sub){
+    const c = this.add.container(480,300).setDepth(2000).setAlpha(0);
+    const t1 = this.add.text(0,-10,title,{fontFamily:"'Baloo 2', sans-serif",fontSize:"52px",fontStyle:"bold",color:"#ffe066",stroke:"#5e3a16",strokeThickness:10}).setOrigin(.5);
+    const t2 = this.add.text(0,40,sub||"",{fontFamily:"Lexend, sans-serif",fontSize:"20px",color:"#ffffff",stroke:"#000000",strokeThickness:5}).setOrigin(.5);
+    c.add([t1,t2]); this.tweens.add({targets:c, alpha:1, scale:{from:.6,to:1}, duration:350, ease:"Back.out", hold:1500, yoyo:true, onComplete:()=>c.destroy()}); }
+  update(_, dms){
+    if (this.over || this.paused) return;
+    const dt = Math.min(dms,60)/1000; this.t += dt*1000; const t = this.t;
+    if (t >= LIMIT){ this.timeUp(); return; }
+    if (t >= this.nextSky){ this.makeSun(rnd(X0+30, X0+COLS*CW-30), -30, rnd(Y0+60, Y0+RH*ROWS-40), 25); this.nextSky = t + (this.W.night ? 15000 : 9000) + rnd(0,3000); }
+    this.updateWaves(t);
+    for (const p of this.plants){ if (p.dead) continue; const d = PLANTS[p.type];
+      if (p.type === "sun"){ if (t >= p.next){ p.next = t + 20000; this.tweens.add({targets:p.img, scale:{from:1.15,to:1}, duration:300}); this.makeSun(p.x+rnd(-10,10), p.y-60, p.y-20, 25); } }
+      else if (d.rate && t >= p.next && this.hasTarget(p)){ this.fire(p); p.next = t + d.rate; } }
+    for (const b of this.bullets){ if (b.dead) continue; b.s.x += 420*dt;
+      if (b.s.x > 990){ b.dead = true; continue; }
+      let hit = null; for (const z of this.zombies) if (!z.dead && z.row === b.row && z.x < 975 && Math.abs(z.x - 10 - b.s.x) < 22 && (!hit || z.x < hit.x)) hit = z;
+      if (hit){ b.dead = true; this.hurt(hit, b.dmg, {slow:b.slow}); SFX.play("hit"); this.splat(b.s.x, b.s.y, b.slow ? 0x74c0fc : 0x69db7c); } }
+    this.bullets = this.bullets.filter(b => { if (b.dead){ b.s.destroy(); return false; } return true; });
+    for (const z of this.zombies){ if (z.dead) continue;
+      if (z.boss) this.drawBoss(z);
+      if (z.stunUntil > t){ this.tintZombie(z); continue; }
+      const front = z.x - 24; let victim = null;
+      for (const p of this.plants) if (!p.dead && p.r === z.row && p.x + 32 >= front && p.x - 30 <= front + 8){ victim = p; break; }
+      if (victim){ if (!z.eating) this.setEating(z,true);
+        victim.hp -= z.bite * dt; if (t - z.lastChomp > 500){ z.lastChomp = t; SFX.play("chomp"); victim.img.setTintFill(0xff8787); this.time.delayedCall(80, () => { if (victim.img && victim.img.active) victim.img.clearTint(); }); }
+        if (victim.type === "pump"){ const k = victim.hp < victim.maxhp/3 ? 2 : victim.hp < victim.maxhp*2/3 ? 1 : 0; victim.img.setTexture("p_pump"+k); }
+        if (victim.hp <= 0) this.killPlant(victim); }
+      else { if (z.eating) this.setEating(z,false); z.x -= z.speed * (z.slowUntil > t ? .5 : 1) * dt; z.c.x = z.x; }
+      this.tintZombie(z);
+      if (z.x < X0 - 6){ const m = this.mowers[z.row]; if (m.state === "ready"){ m.state = "run"; this.stats.mowers++; SFX.play("mower"); tip("Lawn mower!"); } else if (m.state !== "run" && z.x < 26){ this.lose(); return; } } }
+    for (const m of this.mowers){ if (m.state !== "run") continue; m.spr.x += 460*dt; m.spr.angle = Math.sin(t/40)*3;
+      for (const z of this.zombies) if (!z.dead && z.row === m.row && z.x < m.spr.x + 36 && z.x > m.spr.x - 80){ if (z.boss){ m.hit = m.hit || new Set(); if (!m.hit.has(z)){ m.hit.add(z); this.hurt(z,1200,{quiz:true}); z.x += 60; z.c.x = z.x; } } else this.killZombie(z); }
+      if (m.spr.x > 1010){ m.state = "gone"; m.spr.destroy(); } }
+    if (this.zombies.length > 40) this.zombies = this.zombies.filter(z => !z.dead || z.c.active);
+    if (!this.bossPrompted){ const b = this.zombies.find(z => z.boss && !z.dead && z.x < 860); if (b){ this.bossPrompted = true; this.time.delayedCall(400, () => bossChallenge()); } }
+    for (const z of this.zombies) if (z.boss && !z.dead && !z.shield && z.shieldOffUntil && t > z.shieldOffUntil){ z.shield = true; z.shieldOffUntil = 0; tip("The Brain Shield is back! Press Break Shield."); setBossButton(true); }
+    if (this.allSpawned && this.zombies.every(z => z.dead)){ this.win(); return; }
+    this.refreshCards();
+    if (Math.floor(t/500) !== this._hudTick){ this._hudTick = Math.floor(t/500); updateHudAll(); }
+  }
+  drawBoss(z){ const s = z.c.scale, top = rowFeet(z.row) - 150*s, g = z.shieldG, bar = z.barG;
+    g.clear(); if (z.shield){ g.lineStyle(4,0x9775fa,.9); g.fillStyle(0xb197fc,.22); g.fillCircle(z.x-2, rowFeet(z.row)-62*s, 72*s); g.strokeCircle(z.x-2, rowFeet(z.row)-62*s, 72*s); }
+    bar.clear(); bar.fillStyle(0x000000,.6); bar.fillRect(z.x-50, top, 100, 10); bar.fillStyle(z.shield ? 0x9775fa : 0xff4d4f); bar.fillRect(z.x-49, top+1, 98*Math.max(0,z.hp/z.maxhp), 8);
+    z.label.setPosition(z.x, top-14).setText(ZOMBIES[z.type].name + (z.shield ? " · SHIELD" : "")); }
+  win(){ if (this.over) return; this.over = true; SFX.stopMusic(); SFX.play("win"); this.banner("You saved the garden!", "Victory! · Chiến thắng!"); this.time.delayedCall(1800, () => endBattle(true)); }
+  lose(){ if (this.over) return; this.over = true; SFX.stopMusic(); SFX.play("lose"); this.cameras.main.shake(400,.01); this.banner("The zombies got in!", "Try again! · Thử lại nhé!"); this.time.delayedCall(1800, () => endBattle(false)); }
+  timeUp(){ if (this.over) return; this.over = true; SFX.stopMusic(); SFX.play("lose"); this.banner("Time's up!", "5 minutes are over · Hết 5 phút"); this.time.delayedCall(1800, () => endBattle(false, true)); }
+}
+
+/* ====================== LEARNING SYSTEMS ====================== */
+function pauseBattle(on){ if (!GAME || !BS) return; BS.paused = on;
+  if (on){ GAME.scene.pause("battle"); SFX.stopMusic(); } else if (!BS.over){ GAME.scene.resume("battle"); SFX.startMusic(); } }
+async function sunQuiz(){
+  if (!BS || BS.over || CHALLENGE_OPEN || BS.t < BS.quizReadyAt) return;
+  const reward = 50 + 10*upLevel("quiz");
+  const got = await runChallenge({title:"Sun Quiz", sub:`Correct = +${reward} sun. Three in a row = bonus! · Đúng được +${reward} nắng.`, n:1});
+  if (!BS) return;
+  if (got){ let v = reward; if (RUN.streak > 0 && RUN.streak % 3 === 0){ v += 50; toast(`Streak bonus! +50 sun`); } BS.flySun(v); }
+  BS.quizReadyAt = BS.t + 2500;
+}
+async function wordStorm(){
+  if (!BS || BS.over || CHALLENGE_OPEN || BS.t < BS.stormReadyAt) return;
+  const got = await runChallenge({title:"Brain Storm", sub:"Each correct answer makes the storm stronger. · Mỗi câu đúng làm cơn bão mạnh hơn.", n:3});
+  if (!BS) return;
+  BS.stormReadyAt = BS.t + 40000;
+  if (!got){ tip("No storm this time. Read the explanations and try again!"); return; }
+  SFX.play("storm"); BS.cameras.main.flash(300,180,160,255);
+  const words = shuffle(BANK.map(q => q.f === "fill" ? String(q.show || q.a[0]) : q.o[q.a]).filter(w => w && w.length <= 18)).slice(0,14);
+  words.forEach((w,i) => { const tx = BS.add.text(rnd(X0,900), -30, w, {fontFamily:"'Baloo 2', sans-serif", fontSize:"26px", fontStyle:"bold", color:"#ffffff", stroke:"#5f3dc4", strokeThickness:6}).setDepth(1500);
+    BS.tweens.add({targets:tx, y:rnd(150,560), angle:rnd(-20,20), delay:i*60, duration:700, ease:"Quad.in", onComplete:()=>{ BS.splat(tx.x, tx.y, 0x9775fa); BS.tweens.add({targets:tx, alpha:0, duration:300, onComplete:()=>tx.destroy()}); }}); });
+  BS.time.delayedCall(800, () => { for (const z of BS.zombies) if (!z.dead){ BS.hurt(z, 140*got, {quiz:true}); z.slowUntil = BS.t + 3000; } });
+  toast(`Brain Storm ×${got}!`);
+}
+async function unlockPlant(type){
+  if (!BS || BS.over || CHALLENGE_OPEN) return;
+  if (BS.unlockWait[type] && BS.unlockWait[type] > Date.now()){ tip("Read the explanations, then try again soon."); return; }
+  const d = PLANTS[type];
+  const got = await runChallenge({title:"Unlock " + d.name, sub:`Get 2 of 3 right to unlock this plant. · Đúng 2/3 câu để mở khóa ${d.vi}.<br><b>${esc(d.info)}</b>`, n:3});
+  if (!BS) return;
+  if (got >= 2){ BS.unlocked.add(type); BS.stats.unlocked++; SFX.play("win"); toast(d.name + " unlocked!"); if (BS.cardTypes.every(k => BS.unlocked.has(k))) giveAch("unlock"); }
+  else { BS.unlockWait[type] = Date.now() + 15000; tip(`${got}/3 correct. You need 2.`); }
+  BS.refreshCards();
+}
+async function bossChallenge(){
+  if (!BS || BS.over || CHALLENGE_OPEN) return;
+  const boss = BS.zombies.find(z => z.boss && !z.dead && z.shield); if (!boss){ setBossButton(false); return; }
+  const name = ZOMBIES[boss.type].name;
+  const got = await runChallenge({title:"Break the Brain Shield!", sub:`Every correct answer hits ${name}. Get 2 of 3 to break the shield.`, n:3,
+    onEach:(ok) => { if (ok && !boss.dead){ BS.hurt(boss, boss.maxhp*.13, {quiz:true}); boss.stunUntil = BS.t + 1800; } }});
+  if (!BS || boss.dead) return;
+  BS.explosion(boss.x, rowFeet(boss.row)-70, 0x9775fa, 1.2);
+  if (got >= 2){ boss.shield = false; boss.shieldOffUntil = BS.t + 18000; setBossButton(false); toast("Shield broken! Attack now!"); }
+  else { tip("The shield holds. Try again!"); setBossButton(true); }
+}
+
+/* ====================== HUD ====================== */
+let tipTimer = null;
+function tip(msg){ const el = $("#h-tip"); if (!el) return; el.textContent = msg; clearTimeout(tipTimer); tipTimer = setTimeout(()=>{ el.textContent = ""; }, 3500); }
+function setBossButton(on){ const b = $("#b-boss"); if (b) b.hidden = !on; }
+function updateHudStats(){ const a = $("#h-acc"); if (a) a.textContent = RUN.answered ? `${Math.round(RUN.correct/RUN.answered*100)}% · streak ${RUN.streak}` : "no answers yet"; }
+function updateHudAll(){
+  if (!BS) return; const W = BS.W, wave = Math.max(0, BS.waveIdx+1);
+  $("#h-wave").textContent = BS.waveIdx < 0 ? "Get ready…" : `Wave ${wave}/${W.waves.length}`;
+  $("#h-wavebar").style.width = (wave / W.waves.length * 100) + "%";
+  const left = Math.max(0, Math.ceil((LIMIT - BS.t)/1000)), ck = $("#h-clock"); ck.textContent = Math.floor(left/60) + ":" + String(left%60).padStart(2,"0"); ck.classList.toggle("low", left <= 30);
+  const q = $("#b-quiz"), s = $("#b-storm");
+  if (q){ q.disabled = BS.quizReadyAt - BS.t > 0; }
+  if (s){ const w = Math.ceil((BS.stormReadyAt - BS.t)/1000); s.disabled = w > 0; s.querySelector("span").textContent = w > 0 ? `Brain Storm ${w}s` : "Brain Storm!"; }
+  updateHudStats();
+}
+
+/* ====================== SCREENS ====================== */
+function show(html){ stopBattle(); $("#screen").innerHTML = html; $("#screen").hidden = false; $("#battle").hidden = true; window.scrollTo({top:0}); }
+function stopBattle(){ if (GAME && (GAME.scene.isActive("battle") || GAME.scene.isPaused("battle"))) GAME.scene.stop("battle"); SFX.stopMusic(); BS = null; document.querySelectorAll(".modal").forEach(m=>m.remove()); CHALLENGE_OPEN = false; }
+function coinsChip(){ return `<span class="chip">${ICON.coin}<b>${SAVE.coins}</b> coins</span>`; }
+function worldOpen(n){ return n === 1 || (SAVE.worlds[n-1] && SAVE.worlds[n-1].cleared); }
+function mapScreen(){
+  const acc = SAVE.stats.answered ? Math.round(SAVE.stats.correct/SAVE.stats.answered*100) : 0;
+  show(`<section class="screen">
+    <div class="logo">ZOMBIE GARDEN<small>${esc(LABEL)}</small></div>
+    <div class="topbar"><div><h2 class="disp" style="margin:0;font-size:28px;color:#1e5b12">Hi, ${esc(NAME)}!</h2><div class="muted">Choose a world. Each world is harder than the one before. · Mỗi màn khó hơn màn trước.</div></div>
+      <div class="row">${coinsChip()}<span class="chip">Accuracy <b>${acc}%</b></span><span class="chip">★ <b>${Object.values(SAVE.worlds).reduce((s,w)=>s+(w.stars||0),0)}</b>/15</span></div></div>
+    ${BANK.length < 4 ? `<div class="panel">There are not enough questions for this choice yet. Go back and pick another week or subject.</div>` : ""}
+    <div class="worlds">${WORLDS.map(w => { const s = SAVE.worlds[w.n] || {}, open = worldOpen(w.n);
+      return `<button type="button" class="world ${open?"":"locked"}" data-w="${w.n}" style="background:${w.color}">
+        ${open ? "" : `<span class="lock">Clear world ${w.n-1} first</span>`}
+        <div><div class="n">WORLD ${w.n}</div><h3>${w.name}</h3></div><p>${w.sub}</p>
+        <div class="row" style="justify-content:space-between"><span class="stars">${starHTML(s.stars||0)}</span><span style="font-size:12px">${s.best ? "Best " + s.best : ""}</span></div></button>`; }).join("")}</div>
+    <div class="menu-grid"><button class="btn wood" id="m-shop" type="button">Shop</button><button class="btn wood" id="m-ach" type="button">Achievements</button><button class="btn ghost" id="m-how" type="button">How to play</button></div></section>`);
+  document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const n = +b.dataset.w; if (BANK.length < 4) return toast("Not enough questions yet."); if (worldOpen(n)) startBattle(n); else toast("Win the world before it first."); });
+  $("#m-shop").onclick = shopScreen; $("#m-ach").onclick = achScreen; $("#m-how").onclick = howScreen;
+}
+function howScreen(){
+  show(`<section class="screen"><div class="panel" style="display:grid;gap:10px"><h2 class="disp" style="margin:0;font-size:32px">How to play · Cách chơi</h2>
+    <ol style="margin:0;padding-left:20px;display:grid;gap:6px">
+      <li><b>Pick a seed card, then tap a square on the lawn.</b> Each plant costs sun. <span class="vi">Chọn thẻ cây rồi chạm vào ô cỏ để trồng.</span></li>
+      <li><b>Tap falling suns</b> to collect them. Sun Daisies make more sun. <span class="vi">Chạm vào mặt trời để thu nắng.</span></li>
+      <li><b>Sun Quiz</b>: answer one question for +50 sun. <span class="vi">Trả lời đúng được +50 nắng.</span></li>
+      <li><b>Locked plants</b>: tap them and get 2 of 3 questions right to unlock. <span class="vi">Trả lời đúng để mở khóa cây mạnh.</span></li>
+      <li><b>Brain Storm</b>: answer 3 questions to hit every zombie. <span class="vi">Trả lời 3 câu để tạo cơn bão.</span></li>
+      <li><b>Bosses</b> have a Brain Shield. Correct answers break it. <span class="vi">Trả lời đúng để phá khiên của trùm.</span></li>
+      <li>Each battle lasts <b>at most 5 minutes</b>. The clock stops while you answer. <span class="vi">Mỗi lượt tối đa 5 phút, đồng hồ dừng khi em trả lời.</span></li>
+    </ol>
+    <div class="row"><button class="btn" id="bk" type="button">Back</button></div></div></section>`);
+  $("#bk").onclick = mapScreen;
+}
+function shopScreen(){
+  show(`<section class="screen"><div class="topbar"><h2 class="disp" style="margin:0;font-size:32px">Garden Shop</h2>${coinsChip()}</div>
+    <p class="muted" style="margin:0">Earn coins by winning battles and answering correctly. <span class="vi">Thắng và trả lời đúng để nhận xu.</span></p>
+    <div class="shop">${UPGRADES.map(u => { const lv = upLevel(u.id), maxed = lv >= u.max;
+      return `<div class="panel" style="display:grid;gap:6px"><b class="disp" style="font-size:22px">${u.name}</b><span class="vi">${u.vi}</span><span>${u.desc}</span><span class="muted">Level ${lv}/${u.max}</span>
+        <button class="btn ${maxed?"ghost":""}" type="button" data-u="${u.id}" ${maxed || SAVE.coins < u.price ? "disabled" : ""}>${maxed ? "Maxed" : "Buy · " + u.price + " coins"}</button></div>`; }).join("")}</div>
+    <div class="row"><button class="btn ghost" id="bk" type="button">Back to map</button></div></section>`);
+  document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { const u = UPGRADES.find(x => x.id === b.dataset.u); if (SAVE.coins < u.price || upLevel(u.id) >= u.max) return;
+    SAVE.coins -= u.price; SAVE.up[u.id] = upLevel(u.id)+1; persist(); SFX.play("ok"); toast("Bought " + u.name + "!"); shopScreen(); });
+  $("#bk").onclick = mapScreen;
+}
+function achScreen(){
+  show(`<section class="screen"><h2 class="disp" style="margin:0;font-size:32px">Achievements</h2>
+    <div class="ach">${ACH.map(a => `<div class="achv ${SAVE.ach[a.id]?"got":""}"><b>${SAVE.ach[a.id] ? "★ " : ""}${a.name}</b><span class="vi">${a.vi}</span><span>${a.desc}</span></div>`).join("")}</div>
+    <div class="row"><button class="btn ghost" id="bk" type="button">Back to map</button></div></section>`);
+  $("#bk").onclick = mapScreen;
+}
+function ensureGame(cb){
+  if (GAME){ cb(); return; }
+  GAME = new Phaser.Game({type:Phaser.AUTO, parent:"game", width:960, height:600, backgroundColor:"#3d8b37",
+    scale:{mode:Phaser.Scale.FIT, autoCenter:Phaser.Scale.CENTER_BOTH}, input:{activePointers:2}, render:{antialias:true}, scene:[], audio:{noAudio:true}});
+  GAME.scene.add("battle", Battle, false); GAME.events.once("ready", cb);
+}
+function startBattle(n){
+  stopBattle(); const W = WORLDS[n-1];
+  $("#screen").hidden = true; $("#battle").hidden = false;
+  $("#h-world").textContent = `World ${n}: ${W.name}`; setBossButton(false);
+  ensureGame(() => { GAME.scene.start("battle", {world:n}); SFX.startMusic(); $("#b-music span").textContent = SFX.musicOn ? "Sound on" : "Sound off"; });
+  window.scrollTo({top:0});
+}
+function endBattle(won, timeup){
+  if (!BS) return; const S = BS, W = S.W, st = S.stats;
+  const acc = RUN.answered ? RUN.correct/RUN.answered : 0;
+  const stars = won ? 1 + (RUN.answered >= 4 && acc >= .7 ? 1 : 0) + (st.mowers === 0 ? 1 : 0) : 0;
+  const score = st.kills*10 + RUN.correct*25 + (won ? 500 : 0) + S.mowers.filter(m => m.state === "ready").length*60 + st.boss*200;
+  const coins = Math.round(score/20) + stars*10; SAVE.coins += coins;
+  const w = SAVE.worlds[W.n] || {}; SAVE.worlds[W.n] = {stars:Math.max(w.stars||0, stars), best:Math.max(w.best||0, score), cleared:!!(w.cleared || won)};
+  persist();
+  if (won){ giveAch("first"); if (st.mowers === 0) giveAch("perfect"); if ([1,2,3,4,5].every(n => SAVE.worlds[n] && SAVE.worlds[n].cleared)) giveAch("champ"); }
+  post({type:"result", world:W.n, won, score, stars, q:RUN.answered, c:RUN.correct});
+  const wrong = RUN.wrong.slice(), next = won && W.n < 5;
+  show(`<section class="screen"><div class="panel" style="display:grid;gap:12px;text-align:center;justify-items:center">
+    <h2 class="disp" style="margin:0;font-size:40px;color:${won?"#1e7a2e":"#b4231a"}">${won ? "Victory! · Chiến thắng!" : timeup ? "Time's up! · Hết giờ!" : "The zombies got in! · Thua rồi!"}</h2>
+    <div class="bigstars">${starHTML(stars)}</div><div class="big">${score}</div>
+    <div class="muted">★ Win · ★ 70%+ accuracy (4+ answers) · ★ no lawn mower used</div>
+    <div class="statgrid" style="width:100%"><div class="stat">Accuracy<b>${RUN.answered ? Math.round(acc*100) + "%" : "–"}</b></div><div class="stat">Correct<b>${RUN.correct}/${RUN.answered}</b></div>
+      <div class="stat">Best streak<b>${RUN.best}</b></div><div class="stat">Zombies<b>${st.kills}</b></div><div class="stat">Coins<b>+${coins}</b></div></div>
+    <div class="row" style="justify-content:center">${next ? `<button class="btn green" id="nx" type="button">Next world</button>` : ""}<button class="btn" id="rt" type="button">${won ? "Play again" : "Try again"}</button><button class="btn ghost" id="mp" type="button">Map</button></div></div>
+    ${wrong.length ? `<div class="panel" style="display:grid;gap:8px"><h3 class="disp" style="margin:0;font-size:26px">Questions to review · Câu cần xem lại</h3><div class="list">${wrong.map(m => `<div class="item"><div><b>${m.h || esc(m.q)}</b></div><div>Your answer: <s>${esc(m.given)}</s> · Correct: <b>${esc(m.ans)}</b></div><div>EN · ${esc(m.x)}</div>${m.v ? `<div class="vi">VI · ${esc(m.v)}</div>` : ""}</div>`).join("")}</div></div>` : RUN.answered ? `<div class="panel">No mistakes this time. Excellent! · Không sai câu nào!</div>` : ""}</section>`);
+  if (next) $("#nx").onclick = () => startBattle(W.n+1);
+  $("#rt").onclick = () => startBattle(W.n); $("#mp").onclick = mapScreen;
+}
+function pauseMenu(){
+  if (!BS || BS.over || CHALLENGE_OPEN) return; pauseBattle(true);
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="qcard" style="text-align:center;justify-items:center"><h2 class="disp" style="margin:0;font-size:34px">Paused</h2>
+    <div class="row" style="justify-content:center"><button class="btn green" id="p-go" type="button">Resume</button><button class="btn" id="p-re" type="button">Restart</button><button class="btn wood" id="p-map" type="button">Quit to map</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#p-go").onclick = () => { m.remove(); pauseBattle(false); };
+  m.querySelector("#p-re").onclick = () => { m.remove(); startBattle(BS.W.n); };
+  m.querySelector("#p-map").onclick = () => { m.remove(); mapScreen(); };
+}
+function shell(){
+  $("#root").innerHTML = `<div id="screen"></div>
+  <div id="battle" hidden>
+    <div class="hud"><div class="hud-l"><b id="h-world"></b><span class="clock" id="h-clock">5:00</span><div class="wavebar"><div id="h-wavebar"></div></div><span id="h-wave"></span><span style="color:#ffe8c2">Accuracy: <span id="h-acc">–</span></span></div>
+      <div class="hud-r"><button class="hbtn sunb" id="b-quiz" type="button">${ICON.sun}<span>Sun Quiz +50</span></button><button class="hbtn storm" id="b-storm" type="button">${ICON.bolt}<span>Brain Storm</span></button>
+        <button class="hbtn boss" id="b-boss" type="button" hidden>${ICON.book}<span>Break Shield</span></button><button class="hbtn" id="b-music" type="button"><span>Sound on</span></button><button class="hbtn" id="b-pause" type="button"><span>Pause</span></button></div></div>
+    <div class="rotate-tip">Turn your device sideways for a bigger garden. · Xoay ngang thiết bị để chơi dễ hơn.</div>
+    <div class="stage"><div id="game"></div></div><div class="tipline" id="h-tip" aria-live="polite"></div></div>`;
+  $("#b-quiz").onclick = sunQuiz; $("#b-storm").onclick = wordStorm; $("#b-boss").onclick = bossChallenge; $("#b-pause").onclick = pauseMenu;
+  $("#b-music").onclick = () => { const on = SFX.toggle(); $("#b-music span").textContent = on ? "Sound on" : "Sound off"; };
+  document.addEventListener("visibilitychange", () => { if (document.hidden && BS && !BS.over && !CHALLENGE_OPEN && !document.querySelector(".modal")) pauseMenu(); });
+}
+/* ---------- boot: wait for the question bank from the parent page ---------- */
+shell();
+$("#screen").innerHTML = `<div class="panel" style="text-align:center">Loading questions…</div>`;
+window.addEventListener("message", e => {
+  const d = e.data || {}; if (d.src !== "arena" || d.type !== "init") return;
+  BANK = (d.bank || []).filter(q => q && q.q && (q.f === "fill" ? (q.a||[]).length : (q.o||[]).length >= 2)); DECK = [];
+  LABEL = d.label || ""; NAME = d.name || "Player";
+  if (d.save && typeof d.save === "object") SAVE = Object.assign(SAVE, d.save);
+  SFX.musicOn = SAVE.music !== false;
+  mapScreen();
+});
+post({type:"ready"});
+</script></body></html>
