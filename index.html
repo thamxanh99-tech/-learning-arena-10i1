@@ -163,6 +163,13 @@ th{font-size:13px;color:var(--mut)}
 .badge.off{filter:grayscale(1);opacity:.5}
 .lb td:first-child{font:800 20px 'Baloo 2',sans-serif;width:44px}
 .lb tr.mine{background:#fff4cc}
+.catbox{margin:14px 0;border-top:6px solid #d62828}.catwarn{background:#fde8e8;border:2px solid #d62828;color:#9b1c1c;border-radius:14px;padding:10px 14px;margin:8px 0 12px;line-height:1.5}.catwarn .vi{color:#7a1717}
+.cattabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.lb.cat th small{display:block;font-weight:600;color:#7a8096;font-size:11px}.lb.cat td{vertical-align:middle;text-align:center}.lb.cat td:first-child{text-align:left;font:inherit;width:auto}
+.lb.cat .trial{background:repeating-linear-gradient(135deg,#f3f4f8 0 8px,#fafbfd 8px 16px);color:#8a8fa3}.lb.cat .catcol{background:#fff1f1;border-left:3px solid #d62828;border-right:3px solid #d62828}.lb.cat th.catcol{color:#d62828}
+.cpill{display:inline-block;min-width:46px;padding:3px 8px;border-radius:999px;font-weight:900;color:#fff;font-size:15px;text-align:center}.cpill.a{background:#1f9d55}.cpill.b{background:#2f6fde}.cpill.c{background:#e09a00}.cpill.d{background:#d62828}.cpill.na{background:#b8bccb}
+.cweeks{display:flex;gap:3px;justify-content:center;margin-top:4px}.cweeks i{width:10px;height:18px;border-radius:3px;background:linear-gradient(to top,var(--c) var(--h),#e7e9f0 var(--h))}
+.cbar{height:6px;background:#e7e9f0;border-radius:4px;margin-top:3px;overflow:hidden}.cbar i{display:block;height:100%}
+
 .lb .who{display:flex;align-items:center;gap:8px}.lb .who svg{width:36px;height:36px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;z-index:50;max-width:90vw;box-shadow:0 8px 20px #0004}
 .login{max-width:460px;margin:-70px auto 0;position:relative;display:grid;gap:12px}
@@ -8029,6 +8036,7 @@ const API = {
   },
   board: () => LIVE ? call('getLeaderboard') : Promise.resolve(null),
   gameBoard: () => LIVE ? call('getGameBoard') : Promise.resolve(null),
+  cat: () => LIVE ? call('getCAT') : Promise.resolve(null),
   gradeWriting: (n, uid, task, text) => call('gradeWriting', n, uid, task, text),
   gradeSpeaking: (n, uid, i, prompt, b64, mime) => call('gradeSpeaking', n, uid, i, prompt, b64, mime),
   gradeShort: (n, uid, item) => call('gradeShort', n, uid, item),
@@ -8345,7 +8353,7 @@ function renderHome(){
   <div class="scene">${SCENE}${plates}</div><div class="isles">${isles}</div>
   <div class="path" id="path">${nodes}</div>
   <button class="gsbtn" id="gsgo"><span style="font-size:34px">🎮</span><span><b>Game Station</b><br><span>Zombie Garden & Gorilla Escape · optional, just for fun</span></span></button>
-  <div class="bottom"><div class="panel"><h3>Week ${w} challenges</h3>${onBreak() ? '<div class="dtx"><b>Week ' + (curWeek() + 1) + ' opens on ' + dmy(weekStart(curWeek() + 1)) + '.</b> Meanwhile, finish the open weeks (Weeks 1–' + curWeek() + ') to raise your % learned.</div>' : ''}<p class="note">Tap an island to start. Each subject takes about 45–60 minutes a week: Theory + Quiz, Worksheet and Mock Paper.</p><div class="dtx"><b>Note:</b> your <b>“% learned”</b> is used for your <b>continuous assessment</b>: the average of every 4 weeks = 1 continuous-assessment mark for all 4 subjects. Study a little every week!</div><div class="counts">${counts}</div></div>
+  <div class="bottom"><div class="panel"><h3>Week ${w} challenges</h3>${onBreak() ? '<div class="dtx"><b>Week ' + (curWeek() + 1) + ' opens on ' + dmy(weekStart(curWeek() + 1)) + '.</b> Meanwhile, finish the open weeks (Weeks 1–' + curWeek() + ') to raise your % learned.</div>' : ''}<p class="note">Tap an island to start. Each subject takes about 45–60 minutes a week: Theory + Quiz, Worksheet and Mock Paper.</p><div class="dtx"><b style="color:#d62828">CAT 2 continuous assessment:</b> your <b>“% learned”</b> in <b>Weeks 2, 3 and 4</b> is averaged for each subject = your <b style="color:#d62828">CAT 2 mark (điểm thường xuyên)</b>. Week 1 was a trial and does not count. See the table on the Leaderboard page. Study a little every week!</div><div class="counts">${counts}</div></div>
   <div class="panel"><h3>Week chest</h3><div class="reward">${CHEST}<div style="flex:1"><div class="meter"><i style="width:${Math.min(100, ws / WEEK_GOAL * 100)}%"></i><em>${Math.min(ws, WEEK_GOAL)} / ${WEEK_GOAL} stars</em></div>
   <p class="note">${claimed ? 'Week chest opened!' : ws >= WEEK_GOAL ? 'Enough stars – open the chest!' : 'Collect ' + WEEK_GOAL + ' stars this week to open the chest.'}</p>${!claimed && ws >= WEEK_GOAL ? '<button class="btn" id="claim">Open chest</button>' : ''}</div></div></div></div>`, 'home');
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => goUnit(b.dataset.s, w));
@@ -8377,10 +8385,51 @@ function renderChallenges(){
 }
 
 /* ================= BẢNG XẾP HẠNG ================= */
+/* ================= CONTINUOUS ASSESSMENT · CAT 2 (Weeks 2–4; Week 1 = trial) ================= */
+const CAT_WEEKS = [1, 2, 3, 4], CAT_COUNT = [2, 3, 4];
+const nomStart = w => new Date(new Date(START_DATE + 'T00:00:00').getTime() + ((w - 1) + BREAKS.reduce((n, [from, k]) => n + (w >= from ? k : 0), 0)) * 7 * DAY);
+const ddmm = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+let catTab = 'all';
+function catData(rows, names){
+  const D = {}, sv = {}; SUBJ.forEach(x => sv[x.vi] = x.id);
+  names.forEach(n => { D[n] = {}; SUBJ.forEach(x => D[n][x.id] = {}); });
+  (rows || []).forEach(r => { if (!D[r.name] || !sv[r.s] || !(+r.w >= 1 && +r.w <= 4)) return;
+    const m = String(r.d || '').match(/(\d+)\s*\/\s*(\d+)/); if (m && +m[2]) D[r.name][sv[r.s]][+r.w] = Math.min(1, +m[1] / +m[2]); });
+  if (D[S.name]) Object.keys(UNITS).forEach(u => { const un = UNITS[u]; if (un.w <= 4 && un.acts.length) D[S.name][un.s][un.w] = unitActsDone(u) / un.acts.length; });
+  return D;
+}
+const catWeekVal = (D, n, sid, w) => !isOpen(w) ? null : (D[n][sid][w] != null ? D[n][sid][w] : 0);
+function catScore(D, n, sid){ const ws = CAT_COUNT.filter(isOpen); if (!ws.length) return null; return ws.reduce((t, w) => t + catWeekVal(D, n, sid, w), 0) / ws.length * 10; }
+const catBand = v => v == null ? 'na' : v >= 8 ? 'a' : v >= 6.5 ? 'b' : v >= 5 ? 'c' : 'd';
+const catPill = v => `<span class="cpill ${catBand(v)}">${v == null ? '—' : v.toFixed(1)}</span>`;
+function catHtml(D, names){
+  const prov = CAT_COUNT.filter(isOpen).length < CAT_COUNT.length;
+  const tabs = [['all', 'CAT 2 summary', '#d62828']].concat(SUBJ.map(x => [x.id, x.name, x.col])).map(([k, l, c]) => `<button class="pill${catTab === k ? ' on' : ''}" style="--c:${c}" data-cat="${k}">${l}</button>`).join('');
+  const who = n => `<td><span class="who">${mascot(SUBJ[hash(n) % 4].id, 30)}${esc(n)}</span></td>`;
+  let head, body;
+  if (catTab === 'all') {
+    head = '<tr><th>Student</th>' + SUBJ.map(x => `<th style="color:${x.col}">${x.name}<small>CAT 2 · W2 W3 W4</small></th>`).join('') + '</tr>';
+    body = names.map(n => `<tr class="${n === S.name ? 'mine' : ''}">${who(n)}${SUBJ.map(x => `<td>${catPill(catScore(D, n, x.id))}<div class="cweeks">${CAT_COUNT.map(w => { const v = catWeekVal(D, n, x.id, w); return `<i title="Week ${w}: ${v == null ? 'not open' : Math.round(v * 100) + '%'}" style="--h:${v == null ? 0 : Math.round(v * 100)}%;--c:${x.col}"></i>`; }).join('')}</div></td>`).join('')}</tr>`).join('');
+  } else {
+    const x = SUBJ.find(y => y.id === catTab);
+    head = `<tr><th>Student</th><th class="catcol">CAT 2<small>avg W2–W4 /10</small></th>` + CAT_WEEKS.map(w => `<th class="${w === 1 ? 'trial' : ''}">Week ${w}<small>from ${ddmm(nomStart(w))}${w === 1 ? ' · trial' : ''}</small></th>`).join('') + '</tr>';
+    body = names.map(n => `<tr class="${n === S.name ? 'mine' : ''}">${who(n)}<td class="catcol">${catPill(catScore(D, n, x.id))}</td>${CAT_WEEKS.map(w => { const v = catWeekVal(D, n, x.id, w);
+      return `<td class="${w === 1 ? 'trial' : ''}">${v == null ? '<span class="note">opens ' + ddmm(nomStart(w)) + '</span>' : `<b>${Math.round(v * 100)}%</b><div class="cbar"><i style="width:${Math.round(v * 100)}%;background:${w === 1 ? '#b8bccb' : x.col}"></i></div>`}</td>`; }).join('')}</tr>`).join('');
+  }
+  return `<div class="card catbox"><h2 style="color:#d62828">Continuous assessment · CAT 2</h2>
+  <div class="catwarn"><b>⚠ These marks are your CAT 2 continuous-assessment marks (điểm thường xuyên CAT 2).</b><br>
+  Each subject: <b>average “% learned” of Week 2 (from ${ddmm(nomStart(2))}), Week 3 (from ${ddmm(nomStart(3))}) and Week 4 (from ${ddmm(nomStart(4))})</b>, out of 10. Week 1 (from ${ddmm(nomStart(1))}) was a trial week and does not count.<br>
+  <span class="vi">Mỗi môn: trung bình % đã học của Tuần 2, 3, 4 (thang điểm 10) = <b>điểm thường xuyên CAT 2</b>. Tuần 1 là tuần thử nghiệm, không tính.${prov ? ' Tuần 4 chưa mở nên điểm hiện tại là <b>tạm tính</b>.' : ''}</span></div>
+  <div class="cattabs">${tabs}</div>
+  <div class="scroll"><table class="lb cat"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+  <p class="note"><span class="cpill a">8–10</span> <span class="cpill b">6.5–7.9</span> <span class="cpill c">5–6.4</span> <span class="cpill d">below 5</span> · An open week you have not started counts as 0%.</p></div>`;
+}
+function bindCat(D, names){ app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { catTab = b.dataset.cat; $('#catwrap').innerHTML = catHtml(D, names); bindCat(D, names); }); }
+
 async function renderBoard(){
   shell('<h2>Leaderboard</h2><p class="note">Loading…</p>', 'board');
   sync();
-  let rows = null; try { rows = await API.board(); } catch(e) {}
+  let rows = null, catRows = null; try { [rows, catRows] = await Promise.all([API.board(), API.cat().catch(() => null)]); } catch(e) {}
   let note = '';
   if (!rows) {
     note = '<p class="note">Preview: other students’ scores are samples. The live site uses the whole class from Google Sheets.</p>';
@@ -8394,8 +8443,11 @@ async function renderBoard(){
   <div class="card scroll"><table class="lb stack"><thead><tr><th>#</th><th>Student</th><th>Week stars</th><th>Learned</th><th>Accuracy</th><th>Total stars</th><th>Streak</th><th>Last seen</th></tr></thead><tbody>${rows.map((r, i) =>
     `<tr class="${r.me ? 'mine' : ''}"><td>${i + 1}</td><td><span class="who">${mascot(subs[hash(r.name) % 4], 36)}${esc(r.name)}</span></td><td>${+r.week || 0}</td><td>${num(r.pct)}</td><td>${num(r.acc)}</td><td>${+r.stars || 0}</td><td>${+r.streak || 0} days</td><td>${r.me ? 'online now' : ago(+r.last)}</td></tr>`).join('')}</tbody></table>
   <p class="note">“Learned” = activities finished out of all activities in open weeks. “Accuracy” = share of questions answered correctly.</p></div>
+  <div id="catwrap"></div>
   ${suggestHtml(o)}`;
   $('#main').innerHTML = main; bindSuggest();
+  const cnames = rows.map(r => r.name).sort((a, b) => a.localeCompare(b)), CD = catData(catRows, cnames);
+  $('#catwrap').innerHTML = catHtml(CD, cnames); bindCat(CD, cnames);
 }
 
 /* ================= TIẾN ĐỘ ================= */
@@ -8408,7 +8460,7 @@ function renderProgress(){
     return `<div class="card" style="border-top:6px solid ${s.col}"><div class="row">${mascot(s.id, 48)}<h3>${s.name}</h3></div>${rows || '<p class="note">No data yet.</p>'}<p class="note">${weak.length ? 'Needs work: ' + esc(weak.join(', ')) : 'No weak topics found.'}</p></div>`;
   }).join('');
   const acts = allActs(), done = acts.filter(x => x[2] && x[2].done).length, o = overall();
-  shell(`<h2>My progress</h2><div class="dtx"><b>Note:</b> your <b>“% learned”</b> is used for your <b>continuous assessment</b>: the average of every 4 weeks = 1 continuous-assessment mark for all 4 subjects. Study a little every week!</div><div class="counts" style="margin:10px 0 6px"><div class="count" style="border-color:var(--navy);color:var(--navy)">% learned<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Accuracy<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#7d8096;color:#4b4f66">Activities done<b>${o.done}/${o.total}</b></div><div class="count" style="border-color:#8a4fd8;color:#6a35b0">Extra practice quiz<b>${(P().practice || {n:0}).n}</b></div></div>${suggestHtml(o)}<div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Activities done<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Day streak<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
+  shell(`<h2>My progress</h2><div class="dtx"><b style="color:#d62828">CAT 2 continuous assessment:</b> your <b>“% learned”</b> in <b>Weeks 2, 3 and 4</b> is averaged for each subject = your <b style="color:#d62828">CAT 2 mark (điểm thường xuyên)</b>. Week 1 was a trial and does not count. See the table on the Leaderboard page. Study a little every week!</div><div class="counts" style="margin:10px 0 6px"><div class="count" style="border-color:var(--navy);color:var(--navy)">% learned<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Accuracy<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#7d8096;color:#4b4f66">Activities done<b>${o.done}/${o.total}</b></div><div class="count" style="border-color:#8a4fd8;color:#6a35b0">Extra practice quiz<b>${(P().practice || {n:0}).n}</b></div></div>${suggestHtml(o)}<div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Activities done<b>${done}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Tổng sao<b>${totalStars()}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Day streak<b>${streak()}</b></div><div class="count" style="border-color:#1e88c7;color:#1e6fa8">Huy hiệu<b>${badges().filter(b => b.ok).length}</b></div></div>
   <div class="acts">${cards}</div>`, 'prog');
   bindSuggest();
 }
