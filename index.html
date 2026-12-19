@@ -10103,17 +10103,23 @@ const cwShown = () => { const k = CW.findIndex(p => !isOpen(p[0])); return k < 0
 const cwProv = p => p.some(w => !isOpen(w)) && p.some(isOpen);
 const catBand = v => v == null ? 'na' : v >= 8 ? 'a' : v >= 6.5 ? 'b' : v >= 5 ? 'c' : 'd';
 const catPill = (v, small) => `<span class="cpill ${catBand(v)}${small ? ' sm' : ''}">${v == null ? '—' : v.toFixed(1)}</span>`;
-function catHtml(D, names){
-  const P = cwShown();
+function catHtml(D, names, wk){
+  wk = wk || curWeek();
+  if (wk === 1) {
+    const who1 = n => `<td><span class="who">${mascot(SUBJ[hash(n) % 4].id, 30)}${esc(n)}</span></td>`;
+    return `<div class="card catbox"><h2 style="color:#d62828">Coursework marks · CAT 2</h2>
+    <div class="catwarn"><b>Week 1 (30/11 – 06/12) was a trial week and does not count for CAT 2.</b> Coursework 1 starts with Week 2. Tap Week 2 above to see it.<br><span class="vi"><b>Tuần 1 là tuần thử nghiệm, không tính điểm thường xuyên.</b> Cột 1 bắt đầu từ Tuần 2.</span></div>
+    <div class="scroll"><table class="lb cat"><thead><tr><th>Student</th>${SUBJ.map(x => `<th class="catcol" style="color:${x.col}">${x.name}<small>Week 1 · trial</small></th>`).join('')}</tr></thead><tbody>${names.map(n => `<tr class="${n === S.name ? 'mine' : ''}">${who1(n)}${SUBJ.map(x => { const v = catWeekVal(D, n, x.id, 1); return `<td class="catcol trial">${v == null ? '—' : Math.round(v * 100) + '%'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }
+  const k = CW.findIndex(p => p.includes(wk)), P = k < 0 ? [] : [CW[k]];
   const tabs = [['all', 'All subjects', '#d62828']].concat(SUBJ.map(x => [x.id, x.name, x.col])).map(([k, l, c]) => `<button class="pill${catTab === k ? ' on' : ''}" style="--c:${c}" data-cat="${k}">${l}</button>`).join('');
   const who = n => `<td><span class="who">${mascot(SUBJ[hash(n) % 4].id, 30)}${esc(n)}</span></td>`;
-  const ph = (p, i) => `<th class="catcol">Coursework ${i + 1}<small>${cwLabel(p)} · from ${ddmm(weekStart(p[0]))}${cwProv(p) ? ' · <b>so far</b>' : ''}</small></th>`;
+  const ph = (p, i) => `<th class="catcol">Coursework ${k + 1}<small>${cwLabel(p)} · from ${ddmm(weekStart(p[0]))}${cwProv(p) ? ' · <b>so far</b>' : ''}</small></th>`;
   let head, body;
   if (catTab === 'all') {
-    head = '<tr><th>Student</th>' + P.map(ph).join('') + '</tr>';
-    body = names.map(n => `<tr class="${n === S.name ? 'mine' : ''}">${who(n)}${P.map(p => isOpen(p[0])
-      ? `<td class="catcol"><div class="cw4">${SUBJ.map(x => `<span title="${x.name}"><em style="color:${x.col}">${x.name.slice(0, 3)}</em>${catPill(cwScore(D, n, x.id, p), 1)}</span>`).join('')}</div></td>`
-      : `<td class="catcol"><span class="note">opens ${ddmm(weekStart(p[0]))}</span></td>`).join('')}</tr>`).join('');
+    const p = P[0];
+    head = '<tr><th>Student</th>' + SUBJ.map(x => `<th class="catcol" style="color:${x.col}">${x.name}<small>Coursework ${k + 1} · ${cwLabel(p)}${cwProv(p) ? ' · <b>so far</b>' : ''}</small></th>`).join('') + '</tr>';
+    body = names.map(n => `<tr class="${n === S.name ? 'mine' : ''}">${who(n)}${SUBJ.map(x => `<td class="catcol">${catPill(cwScore(D, n, x.id, p))}<div class="cwk">${p.map(w => { const v = catWeekVal(D, n, x.id, w); return `<span>W${w}: ${v == null ? 'opens ' + ddmm(weekStart(w)) : catWeekTxt(D, n, x.id, w)}</span>`; }).join('')}</div></td>`).join('')}</tr>`).join('');
   } else {
     const x = SUBJ.find(y => y.id === catTab);
     head = `<tr><th>Student</th><th class="trial">Week 1<small>from ${ddmm(weekStart(1))} · trial</small></th>` + P.map(ph).join('') + '</tr>';
@@ -10122,7 +10128,7 @@ function catHtml(D, names){
         ? `<td class="catcol"><span class="note">opens ${ddmm(weekStart(p[0]))}</span></td>`
         : `<td class="catcol">${catPill(cwScore(D, n, x.id, p))}<div class="cwk">${p.map(w => { const v = catWeekVal(D, n, x.id, w); return `<span>W${w}: ${v == null ? 'opens ' + ddmm(weekStart(w)) : catWeekTxt(D, n, x.id, w)}</span>`; }).join('')}</div></td>`).join('')}</tr>`; }).join('');
   }
-  return `<div class="card catbox"><h2 style="color:#d62828">Coursework marks · CAT 2</h2>
+  return `<div class="card catbox"><h2 style="color:#d62828">Coursework marks · CAT 2 · Coursework ${k + 1} (${cwLabel(P[0])})</h2>
   <div class="catwarn"><b>⚠ EVERY 2 WEEKS = 1 COURSEWORK MARK (CAT 2) FOR EACH SUBJECT.</b><br>
   <b>Coursework 1 = Week 2 · Coursework 2 = Weeks 3–4 · then Weeks 5–6, 7–8, …</b> Each mark = the average of your week scores, out of 10. Week 1 was a trial and does not count.<br>Each week opens <b>Monday 00:00</b> and closes <b>Sunday 23:59</b> (Week 2: 16/12 – 27/12). After that the week is review only. Each mission allows <b>up to 3 attempts — your best score counts</b>. Week score = average of your best scores in the 3 missions. <b>Bonus +10%:</b> do some work on 7 different days of the week (every day Monday–Sunday).<br>
   <b>A week you do not finish lowers your mark — a week you do not start counts as 0%!</b><br>
@@ -10131,7 +10137,7 @@ function catHtml(D, names){
   <div class="scroll"><table class="lb cat"><thead>${head}</thead><tbody>${body}</tbody></table></div>
   <p class="note"><span class="cpill a">8–10</span> <span class="cpill b">6.5–7.9</span> <span class="cpill c">5–6.4</span> <span class="cpill d">below 5</span> · “so far” = some weeks of that coursework are not open yet · 🔥 = +10% bonus for working 7 days · “3d” = days worked that week.</p></div>`;
 }
-function bindCat(D, names){ app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { catTab = b.dataset.cat; $('#catwrap').innerHTML = catHtml(D, names); bindCat(D, names); }); }
+function bindCat(D, names, wk){ app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { catTab = b.dataset.cat; $('#catwrap').innerHTML = catHtml(D, names, wk); bindCat(D, names, wk); }); }
 
 const SHORT = {math: 'Maths', sci: 'Sci', eng: 'ESL', bus: 'Bus'}, LRN_WARN = 50, ACC_WARN = 60;
 function subStats(rows, names, wk){   // {name: {sid: {l: learned %, a: accuracy %}}, _tot: {l, a}} for week wk
@@ -10162,21 +10168,27 @@ async function renderBoard(){
     note = '<p class="note">Preview: other students’ scores are samples. The live site uses the whole class from Google Sheets.</p>';
     rows = SAMPLE_NAMES.filter(n => n !== S.name).slice(0, 6).map((n, i) => ({name:n, week: 96 - i * 13, stars: 210 - i * 24, streak: 6 - i, pct: 80 - i * 10, acc: 85 - i * 6, last: Date.now() - (i + 1) * 5400000}));
   }
-  const o = overall();
-  rows = rows.filter(r => r.name !== S.name && !isTester(r.name)).concat([{name:S.name, week: weekStars(curWeek()), stars: totalStars(), streak: streak(), pct: o.pct, acc: o.acc, last: Date.now(), me: true}]).sort((a, b) => b.week - a.week || b.stars - a.stars);
+  const o = overall(), wks = Array.from({length: TOTAL_WEEKS}, (_, i) => i + 1).filter(w => isOpen(w) && SUBJ.some(x => UNITS[x.id + '-' + w]));
+  const W = wks.includes(selWeek) ? selWeek : (wks.includes(curWeek()) ? curWeek() : wks[wks.length - 1] || 1);
+  const sv = {}; SUBJ.forEach(x => sv[x.vi] = x.id); const WS = {};
+  (catRows || []).forEach(r => { if (+r.w === W && sv[r.s] && r.st !== '' && r.st != null && !isNaN(+r.st)) WS[r.name] = (WS[r.name] || 0) + +r.st; });
+  rows.forEach(r => { if (WS[r.name] != null) r.week = WS[r.name]; else if (W !== curWeek()) r.week = 0; });
+  rows = rows.filter(r => r.name !== S.name && !isTester(r.name)).concat([{name:S.name, week: weekStars(W), stars: totalStars(), streak: streak(), pct: o.pct, acc: o.acc, last: Date.now(), me: true}]).sort((a, b) => b.week - a.week || b.stars - a.stars);
   const subs = ['math', 'sci', 'eng', 'bus'], num = v => v === '' || v == null || isNaN(+v) ? '—' : Math.round(+v) + '%';
-  const SS = subStats(catRows, rows.map(r => r.name), curWeek()), tot = (v, warn) => v === '' || v == null || isNaN(+v) ? '—' : `<b class="${+v < warn ? 'warnv' : ''}">${Math.round(+v)}%</b>`;
-  const main = `<h2>Leaderboard · Week ${curWeek()}</h2>${note}
-  <div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">% learned<b>${o.pct}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Accuracy<b>${o.acc == null ? '—' : o.acc + '%'}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Stars this week<b>${weekStars(curWeek())}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Day streak<b>${streak()}</b></div></div>
+  const SS = subStats(catRows, rows.map(r => r.name), W), tot = (v, warn) => v === '' || v == null || isNaN(+v) ? '—' : `<b class="${+v < warn ? 'warnv' : ''}">${Math.round(+v)}%</b>`;
+  const wtabs = `<div class="cattabs">${wks.map(w => `<button class="pill${w === W ? ' on' : ''}" style="--c:#1d2b53" data-lbw="${w}">Week ${w}${w === 1 ? ' · trial' : ''}</button>`).join('')}</div>`;
+  const main = `<h2>Leaderboard · Week ${W}</h2>${note}${wtabs}
+  <div class="counts" style="margin:10px 0 14px"><div class="count" style="border-color:var(--navy);color:var(--navy)">Learned · Week ${W}<b>${SS[S.name]._tot.l}%</b></div><div class="count" style="border-color:#2fa45a;color:#1f7a40">Accuracy · Week ${W}<b>${SS[S.name]._tot.a == null ? '—' : SS[S.name]._tot.a + '%'}</b></div><div class="count" style="border-color:#e09a00;color:#a86b00">Stars Week ${W}<b>${weekStars(W)}</b></div><div class="count" style="border-color:#f07a1a;color:#c25400">Day streak<b>${streak()}</b></div></div>
   <div class="card scroll"><table class="lb stack"><thead><tr><th>#</th><th>Student</th><th>Week stars</th><th>Learned</th><th>Accuracy</th><th>Total stars</th><th>Streak</th><th>Last seen</th></tr></thead><tbody>${rows.map((r, i) =>
     `<tr class="${r.me ? 'mine' : ''}"><td data-l="#">${i + 1}</td><td data-l="Student"><span class="who">${mascot(subs[hash(r.name) % 4], 36)}${esc(r.name)}</span></td><td data-l="Week stars">${+r.week || 0}</td><td data-l="Learned" class="subc">${tot(SS[r.name]._tot.l, LRN_WARN)}${subChips(SS[r.name], 'l', LRN_WARN)}</td><td data-l="Accuracy" class="subc">${tot(SS[r.name]._tot.a, ACC_WARN)}${subChips(SS[r.name], 'a', ACC_WARN)}</td><td data-l="Total stars">${+r.stars || 0}</td><td data-l="Streak">${+r.streak || 0} days</td><td data-l="Last seen">${r.me ? 'online now' : ago(+r.last)}</td></tr>`).join('')}</tbody></table>
-  <p class="note">This table shows <b>Week ${curWeek()} only</b> and starts again each Monday. “Learned” = missions finished this week. “Accuracy” = share of questions answered correctly this week. Top number = all subjects; chips = each subject. Coursework marks (below) are counted every 2 weeks.</p>
+  <p class="note">This table shows <b>Week ${W} only</b> (tap another week above) and starts again each Monday. “Learned” = missions finished this week. “Accuracy” = share of questions answered correctly this week. Top number = all subjects; chips = each subject. Coursework marks (below) are counted every 2 weeks.</p>
   <p class="lbwarn">⚠ Red = needs attention: Learned below ${LRN_WARN}% or Accuracy below ${ACC_WARN}% in that subject. Finish your missions and use your 3 attempts to raise your score!<br><span>Ô đỏ = cần cố gắng: môn đó học dưới ${LRN_WARN}% hoặc độ chính xác dưới ${ACC_WARN}%. Hãy hoàn thành nhiệm vụ và tận dụng 3 lần làm bài để nâng điểm!</span></p></div>
   <div id="catwrap"></div>
   ${suggestHtml(o)}`;
   $('#main').innerHTML = main; bindSuggest();
   const cnames = rows.map(r => r.name).sort((a, b) => a.localeCompare(b)), CD = catData(catRows, cnames);
-  $('#catwrap').innerHTML = catHtml(CD, cnames); bindCat(CD, cnames);
+  $('#catwrap').innerHTML = catHtml(CD, cnames, W); bindCat(CD, cnames, W);
+  app.querySelectorAll('[data-lbw]').forEach(b => b.onclick = () => { selWeek = +b.dataset.lbw; renderBoard(); });
 }
 
 /* ================= TIẾN ĐỘ ================= */
