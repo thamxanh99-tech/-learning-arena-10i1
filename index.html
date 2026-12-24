@@ -165,7 +165,7 @@ th{font-size:13px;color:var(--mut)}
 .schip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--c);border-radius:999px;padding:1px 8px 1px 2px;font-size:12.5px;font-weight:700;color:#2b2d42;background:#fff;white-space:nowrap}
 .schip i{font-style:normal;background:var(--c);color:#fff;border-radius:999px;padding:0 6px;font-size:11px;font-weight:800}
 .schip.bad{background:#ffe3e3;border-color:#d62828;color:#d62828;font-weight:900}.schip.bad i{background:#d62828}
-.subc{min-width:170px}@media(max-width:600px){.subc{min-width:0}.schips{grid-template-columns:repeat(2,minmax(0,1fr))}}.warnv{color:#d62828;font-weight:900}
+.subc{min-width:170px}@media(max-width:600px){.refs{grid-template-columns:1fr}.subc{min-width:0}.schips{grid-template-columns:repeat(2,minmax(0,1fr))}}.warnv{color:#d62828;font-weight:900}
 .lbwarn{color:#d62828;font-weight:900;margin:8px 0 0}.lbwarn span{font-weight:800;color:#9b1c1c}
 .lb td:first-child{font:800 20px 'Baloo 2',sans-serif;width:44px}
 .lb tr.mine{background:#fff4cc}
@@ -268,6 +268,7 @@ body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
 .spk{flex-wrap:wrap;gap:10px;align-items:center}.fixes{margin:6px 0 0 18px;padding:0}.fixes li{margin:2px 0}
 .stl{list-style:none;margin:6px 0;padding:0;font-weight:600}.stl li{margin:3px 0}
 .secbar{background:var(--navy,#1d2b53);color:#fff;font-weight:900;border-radius:12px;padding:8px 14px;margin:-4px 0 12px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}.refc .btn{display:inline-block;text-decoration:none}
 .hnt{background:#fff8e1;border:2px dashed #f2b705;border-radius:14px;padding:8px 12px;margin:10px 0}.hnt summary{font-weight:900;cursor:pointer;color:#8a6100}.hnt .en,.hnt .vi{margin:6px 0 0}.hnt .vi{color:#555}.hnt ol{margin:4px 0 0 18px;padding:0}
 .cv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;padding:0 6px;margin:0 2px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:9px;line-height:1.15;font-size:.95em}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.92em;line-height:1.1}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
@@ -9910,6 +9911,7 @@ const ICON = {
   trophy:'<svg viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffc928"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" stroke="#ffc928" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#e09a00"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#a86b00"/></svg>',
   chart:'<svg viewBox="0 0 24 24"><rect x="3" y="13" width="4" height="8" rx="1" fill="#ffc928"/><rect x="10" y="8" width="4" height="13" rx="1" fill="#4fc3f7"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#5fcf6c"/></svg>',
   gift:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#e85a4f"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#ff7b6e"/><path d="M12 7v14" stroke="#ffc928" stroke-width="3"/><path d="M12 7c-2-4-6-3-5 0zM12 7c2-4 6-3 5 0z" fill="#ffc928"/></svg>',
+  link:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" fill="none" stroke="#7fd3ff" stroke-width="2.4" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M2 5c4-1 7 0 10 2v13c-3-2-6-3-10-2z" fill="#fff"/><path d="M22 5c-4-1-7 0-10 2v13c3-2 6-3 10-2z" fill="#ffe7b0"/><path d="M5 9h4M5 12h4M15 9h4M15 12h4" stroke="#c98a2b" stroke-width="1.2"/></svg>',
   lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#fff"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="12" cy="15" r="1.6" fill="#7d8096"/></svg>',
   check:'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -9989,8 +9991,8 @@ const CHEST = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy
 const badgeSvg = c => `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l7 6 9-1 2 9 8 5-4 8 4 8-8 5-2 9-9-1-7 6-7-6-9 1-2-9-8-5 4-8-4-8 8-5 2-9 9 1z" fill="${c}"/><circle cx="30" cy="30" r="13" fill="#fff8"/><path d="M30 21l3 6 6 .8-4.4 4.2 1 6-5.6-3-5.6 3 1-6-4.4-4.2 6-.8z" fill="#fff"/></svg>`;
 
 /* ================= KHUNG TRANG ================= */
-const NAV = [['home','Home','home'],['chal','Weekly challenges','cal'],['board','Leaderboard','trophy'],['prog','My progress','chart'],['rew','Rewards','gift'],['guide','Roadmap','book'],['games','Game Station','play']];
-const ROUTES = {home:() => renderHome(), chal:() => renderChallenges(), board:() => renderBoard(), prog:() => renderProgress(), rew:() => renderRewards(), guide:() => renderGuide(), games:() => renderStation()};
+const NAV = [['home','Home','home'],['chal','Weekly challenges','cal'],['board','Leaderboard','trophy'],['prog','My progress','chart'],['rew','Rewards','gift'],['guide','Roadmap','book'],['refs','References','link'],['games','Game Station','play']];
+const ROUTES = {refs: () => renderRefs(), home:() => renderHome(), chal:() => renderChallenges(), board:() => renderBoard(), prog:() => renderProgress(), rew:() => renderRewards(), guide:() => renderGuide(), games:() => renderStation()};
 function favSubj(){ let b = 'math', m = -1; SUBJ.forEach(s => { let n = 0; Object.keys(S.units).forEach(u => { if (u.indexOf(s.id + '-') === 0) n += unitStars(u); }); if (n > m) { m = n; b = s.id; } }); return b; }
 function shell(main, nav){
   stop();
@@ -10218,6 +10220,17 @@ function renderRewards(){
 
 /* ================= LỘ TRÌNH ================= */
 let guideSubj = 'math';
+const REFS = [
+  {id: 'math', code: '0580', name: 'Mathematics', url: 'https://pastpapers.papacambridge.com/papers/caie/igcse-mathematics-0580', note: 'Paper 2 (non-calculator) and Paper 4 (calculator), Extended.'},
+  {id: 'sci', code: '0654', name: 'Co-ordinated Sciences (Double Award)', url: 'https://pastpapers.papacambridge.com/papers/caie/igcse-sciences-co-ordinated-double-0654', note: 'Paper 2 (multiple choice) and Paper 4 (theory), Extended; Paper 6 for practical skills.'},
+  {id: 'eng', code: '0510', name: 'English as a Second Language', url: 'https://pastpapers.papacambridge.com/papers/caie/igcse-english-0510', note: 'Paper 2 (Reading & Writing), Paper 4 (Listening), Speaking cards.'},
+  {id: 'bus', code: '0450', name: 'Business Studies', url: 'https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450', note: 'Our course is 0264; use 0450 papers — Paper 1 (short answer & data response) and Paper 2 (case study).'},
+];
+function renderRefs(){
+  const cards = REFS.map(r => { const x = SUBJ.find(y => y.id === r.id);
+    return `<div class="card refc" style="border-left:8px solid ${x.col}"><h3 style="color:${x.col};margin:0 0 4px">${x.name} · ${r.code}</h3><p style="margin:0 0 8px"><b>${r.name}</b> — past papers, mark schemes and examiner reports (PapaCambridge).</p><p class="note" style="margin:0 0 10px">${r.note}</p><a class="btn navy" href="${r.url}" target="_blank" rel="noopener">Open ${r.code} past papers ↗</a><div class="note" style="margin-top:8px;word-break:break-all">${r.url}</div></div>`; }).join('');
+  shell(`<h2>References · Tham khảo</h2><div class="dtx">Past papers for our 4 subjects, with mark schemes. Use them for extra practice after you finish your weekly missions. Always check your answers with the mark scheme (file name with <b>ms</b>); question papers have <b>qp</b> in the name.<br><span class="vi">Đề thi các năm của 4 môn, kèm đáp án. Làm thêm sau khi hoàn thành nhiệm vụ tuần. File có chữ <b>qp</b> là đề, <b>ms</b> là đáp án.</span></div><div class="refs">${cards}</div>`, 'refs');
+}
 function renderGuide(){
   const s = subj(guideSubj), ex = EXAMS[guideSubj];
   const rows = PLAN[guideSubj].map(([en, vi], k) => { const w = k + 1, has = !!UNITS[guideSubj + '-' + w];
