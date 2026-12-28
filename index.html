@@ -17318,6 +17318,7 @@ function renderTask(uid, act){
     <div class="tfoot" id="tfoot">${footHtml(act, st)}</div>`, 'home');
   $('#bk').onclick = () => renderUnit(uid);
   bindTask(uid, act);
+  if (!test && st.pend && !isClosed(un.w)) Object.keys(st.pend).forEach(k => { const i = +k; if (st.a[i] == null && st.tx[i]) runAI(uid, act, st, i, st.pend[k]); else delete st.pend[k]; });   // resume AI marking after refresh / app switch
   if (test) startTimer(uid, act);
   const go = st.cur || 0; if (go > 0) setTimeout(() => { const el = $('#q' + go); if (el) el.scrollIntoView({block: 'start'}); }, 60);
 }
@@ -17427,25 +17428,18 @@ function bindTask(uid, act){
     inp.onkeydown = e => { if (e.key === 'Enter' && !test) { const b = app.querySelector(`[data-chk="${i}"]`); if (b) b.click(); } };
   });
   app.querySelectorAll('[data-hn]').forEach(sm => sm.onclick = () => { const i = +sm.dataset.hn; st.hn = st.hn || {}; if (!st.hn[i]) { st.hn[i] = 1; st.cur = i; touch(uid); } });
-  app.querySelectorAll('textarea[data-in]').forEach(ta => { const i = +ta.dataset.in; ta.oninput = () => { st.tx[i] = ta.value; if (test) { touch(uid); $('#qnav').innerHTML = navHtml(act, st); bindNav(); } }; });
+  app.querySelectorAll('textarea[data-in]').forEach(ta => { const i = +ta.dataset.in; ta.oninput = () => { st.tx[i] = ta.value; touch(uid); if (test) { $('#qnav').innerHTML = navHtml(act, st); bindNav(); } }; });
   app.querySelectorAll('[data-chk]').forEach(b => b.onclick = () => {
     const i = +b.dataset.chk, v = st.tx[i]; if (!v || !String(v).trim() || st.a[i] != null) return;
     const ok = checkNum(act.qs[i], v); st.a[i] = ok ? 1 : 0; ok ? SFX.good() : SFX.bad(); afterAnswer(uid, act, st, i);
   });
-  app.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => {
+  app.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => {
     const i = +b.dataset.ai, v = st.tx[i]; if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return; if (!v || words(v) < 2) return toast('Write a little more first.');
-    GRD[uid + act.id + ':' + i] = 1; refreshCard(uid, act, st, i);
-    try { const r = await bgRetry(() => API.gradeShort(S.name, uid, shortItem(act.qs[i], i, v))); setAI(act, st, i, r); toastIf(uid, act, i); }
-    catch(e) { toast('The AI marker is busy right now. Press “Submit for AI marking” again later. · Máy chấm đang bận, lát bấm lại nhé.'); }
-    delete GRD[uid + act.id + ':' + i]; afterAnswer(uid, act, st, i);
+    runAI(uid, act, st, i, 's');
   });
-  app.querySelectorAll('[data-wai]').forEach(b => b.onclick = async () => {
-    const i = +b.dataset.wai, q = act.qs[i], v = st.tx[i] || ''; if (words(v) < 30) return toast('Write at least 30 words first.'); if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return;
-    GRD[uid + act.id + ':' + i] = 1; refreshCard(uid, act, st, i);
-    try { const r = await bgRetry(() => API.gradeWriting(S.name, uid, q.task || q.t, v)); toastIf(uid, act, i); const sc = Math.max(0, Math.min(10, +r.score || 0));
-      st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.fb[i] = {en: r.feedback_en || '', vi: r.feedback_vi || '', fixes: r.fixes || [], better: r.better || '', parts: `content ${r.content}/10 · organisation ${r.organisation}/10 · language ${r.language}/10`}; st.a[i] = sc >= 5 ? 1 : 0; }
-    catch(e) { toast('The AI marker is busy right now. Press “Submit for AI marking” again later. · Máy chấm đang bận, lát bấm lại nhé.'); }
-    delete GRD[uid + act.id + ':' + i]; afterAnswer(uid, act, st, i);
+  app.querySelectorAll('[data-wai]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.wai, v = st.tx[i] || ''; if (words(v) < 30) return toast('Write at least 30 words first.'); if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return;
+    runAI(uid, act, st, i, 'w');
   });
   app.querySelectorAll('[data-next]').forEach(b => b.onclick = () => { const i = +b.dataset.next, n = nQ(act);
     let k = -1; for (let d = 1; d < n; d++) { const j = (i + d) % n; if (q_empty(act, st, j) && !GRD[uid + act.id + ':' + j]) { k = j; break; } }
@@ -17481,6 +17475,17 @@ function bindTask(uid, act){
 const SREC = {i: null, rec: null};
 const GRD = {};
 const bgRetry = async f => { let e; for (let k = 0; k < 6; k++) { try { return await f(); } catch(x) { e = x; await new Promise(r => setTimeout(r, 20000)); } } throw e; };   // keep trying ~8 min in the background
+async function runAI(uid, act, st, i, kind){
+  const K = uid + act.id + ':' + i, q = act.qs[i], v = st.tx[i] || ''; if (GRD[K] || st.a[i] != null) return;
+  GRD[K] = 1; st.pend = st.pend || {}; st.pend[i] = kind; touch(uid); sync(); refreshCard(uid, act, st, i);
+  try {
+    if (kind === 'w') { const r = await bgRetry(() => API.gradeWriting(S.name, uid, q.task || q.t, v)); const sc = Math.max(0, Math.min(10, +r.score || 0));
+      st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.fb[i] = {en: r.feedback_en || '', vi: r.feedback_vi || '', fixes: r.fixes || [], better: r.better || '', parts: `content ${r.content}/10 · organisation ${r.organisation}/10 · language ${r.language}/10`}; st.a[i] = sc >= 5 ? 1 : 0; }
+    else { const r = await bgRetry(() => API.gradeShort(S.name, uid, shortItem(q, i, v))); setAI(act, st, i, r); }
+    toastIf(uid, act, i);
+  } catch(e) { toast('The AI marker is busy right now. Press “Submit for AI marking” again later. · Máy chấm đang bận, lát bấm lại nhé.'); }
+  delete GRD[K]; delete st.pend[i]; afterAnswer(uid, act, st, i); sync();
+}
 const toastIf = (uid, act, i) => toast(`✅ Question ${i + 1} has been marked – scroll back to see your score. · Câu ${i + 1} đã chấm xong.`);   // AI marking in progress (memory only, never saved)
 function bindNav(){ app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const el = $('#q' + b.dataset.go); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }); }
 function setAI(act, st, i, r){
