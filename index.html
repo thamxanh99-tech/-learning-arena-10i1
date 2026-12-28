@@ -16666,6 +16666,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
       .then(r => { if (!r.ok) throw new Error('Server error ' + r.status); return r.json(); })
@@ -16707,10 +16708,10 @@ const API = {
   board: () => LIVE ? call('getLeaderboard') : Promise.resolve(null),
   gameBoard: () => LIVE ? call('getGameBoard') : Promise.resolve(null),
   cat: () => LIVE ? call('getCAT') : Promise.resolve(null),
-  gradeWriting: (n, uid, task, text) => call('gradeWriting', n, uid, task, text),
-  gradeSpeaking: (n, uid, i, prompt, b64, mime) => call('gradeSpeaking', n, uid, i, prompt, b64, mime),
-  gradeShort: (n, uid, item) => call('gradeShort', n, uid, item),
-  gradeShortBatch: (n, uid, items) => call('gradeShortBatch', n, uid, items)
+  gradeWriting: (n, uid, task, text) => withTimeout(call('gradeWriting', n, uid, task, text), 90e3),
+  gradeSpeaking: (n, uid, i, prompt, b64, mime) => withTimeout(call('gradeSpeaking', n, uid, i, prompt, b64, mime), 120e3),
+  gradeShort: (n, uid, item) => withTimeout(call('gradeShort', n, uid, item), 45e3),
+  gradeShortBatch: (n, uid, items) => withTimeout(call('gradeShortBatch', n, uid, items), 90e3)
 };
 
 /* ================= TRẠNG THÁI ================= */
@@ -17298,7 +17299,7 @@ function renderTask(uid, act){
   CUR_ACT = act; CUR_UID = uid;
   const st = A(uid, act.id), un = UNITS[uid], s = subj(un.s);
   if (!Array.isArray(st.a) || st.a.length !== nQ(act)) st.a = Array(nQ(act)).fill(null);
-  st.tx = st.tx || {}; st.fb = st.fb || {}; st.pts = st.pts || {};
+  st.tx = st.tx || {}; st.fb = st.fb || {}; st.pts = st.pts || {}; delete st.grading;
   if (act.type === 'paper' && !st.mode && !isClosed(un.w)) return renderModePick(uid, act);
   if (act.type === 'paper' && !st.mode) st.mode = 'practice';
   const test = isTestOpen(act, st);
@@ -17363,13 +17364,13 @@ function cardHtml(uid, act, st, i){
     body += `<div class="ans"><input data-in="${i}" value="${esc(v)}" placeholder="${esc(q.ph || 'Your answer')}" ${shown ? 'disabled' : ''} autocomplete="off" inputmode="text">${test || shown ? '' : `<button class="btn" data-chk="${i}">Check</button>`}</div>`;
   } else if (q.inp === 'write') {
     const v = st.tx[i] || '', n = (v.trim().match(/\S+/g) || []).length;
-    body += `<div class="ans col"><textarea data-in="${i}" rows="10" placeholder="Write your answer here (${q.words || '120–160'} words)…" ${shown || st.grading === i ? 'disabled' : ''}>${esc(v)}</textarea><span class="note" data-wc="${i}">${n} words</span>${test || shown ? '' : `<button class="btn" data-wai="${i}">${st.grading === i ? 'Marking…' : 'Submit for AI marking'}</button>`}</div>`;
+    body += `<div class="ans col"><textarea data-in="${i}" rows="10" placeholder="Write your answer here (${q.words || '120–160'} words)…" ${shown || GRD[uid + act.id] === i ? 'disabled' : ''}>${esc(v)}</textarea><span class="note" data-wc="${i}">${n} words</span>${test || shown ? '' : `<button class="btn" data-wai="${i}">${GRD[uid + act.id] === i ? 'Marking…' : 'Submit for AI marking'}</button>`}</div>`;
   } else if (q.inp === 'speak') {
     const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
-    body += shown ? '' : `<div class="ans spk">${canRec ? `<button class="btn navy" data-rec="${i}">${SREC.i === i ? '■ Stop and send' : '● Record your answer'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Upload a recording<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}">${st.grading === i ? 'AI is listening…' : SREC.i === i ? 'Recording… speak for about ' + (q.secs || 60) + ' seconds' : ''}</span></div>`;
+    body += shown ? '' : `<div class="ans spk">${canRec ? `<button class="btn navy" data-rec="${i}">${SREC.i === i ? '■ Stop and send' : '● Record your answer'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Upload a recording<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}">${GRD[uid + act.id] === i ? 'AI is listening…' : SREC.i === i ? 'Recording… speak for about ' + (q.secs || 60) + ' seconds' : ''}</span></div>`;
   } else {
     const v = st.tx[i] || '';
-    body += `<div class="ans col"><textarea data-in="${i}" rows="4" placeholder="Write your answer…" ${shown || st.grading === i ? 'disabled' : ''}>${esc(v)}</textarea>${test || shown ? '' : `<button class="btn" data-ai="${i}">${st.grading === i ? 'Marking…' : 'Submit for AI marking'}</button>`}</div>`;
+    body += `<div class="ans col"><textarea data-in="${i}" rows="4" placeholder="Write your answer…" ${shown || GRD[uid + act.id] === i ? 'disabled' : ''}>${esc(v)}</textarea>${test || shown ? '' : `<button class="btn" data-ai="${i}">${GRD[uid + act.id] === i ? 'Marking…' : 'Submit for AI marking'}</button>`}</div>`;
   }
   if (q.hint && !test && (act.type === 'sheet' || act.type === 'lesson' || (act.type === 'paper' && st.mode === 'practice')))
     body += `<details class="hnt"${st.hn && st.hn[i] ? ' open' : ''}><summary data-hn="${i}">💡 Hint · Gợi ý</summary><div class="en">${q.hint[0]}</div><div class="vi">${q.hint[1]}</div></details>`;
@@ -17430,30 +17431,30 @@ function bindTask(uid, act){
     const ok = checkNum(act.qs[i], v); st.a[i] = ok ? 1 : 0; ok ? SFX.good() : SFX.bad(); afterAnswer(uid, act, st, i);
   });
   app.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => {
-    const i = +b.dataset.ai, v = st.tx[i]; if (!v || words(v) < 2 || st.a[i] != null || st.grading != null) return toast('Write a little more first.');
-    st.grading = i; refreshCard(uid, act, st, i);
-    try { const r = await API.gradeShort(S.name, uid, shortItem(act.qs[i], i, v)); setAI(act, st, i, r); }
-    catch(e) { toast('Could not reach the AI marker. Try again.'); }
-    st.grading = null; afterAnswer(uid, act, st, i);
+    const i = +b.dataset.ai, v = st.tx[i]; if (!v || words(v) < 2 || st.a[i] != null || GRD[uid + act.id] != null) return toast('Write a little more first.');
+    GRD[uid + act.id] = i; refreshCard(uid, act, st, i);
+    try { const r = await retry(() => API.gradeShort(S.name, uid, shortItem(act.qs[i], i, v)), 2); setAI(act, st, i, r); }
+    catch(e) { toast('The AI marker is busy. Press the button again in a minute. · Máy chấm đang bận, bấm lại sau 1 phút.'); }
+    GRD[uid + act.id] = null; afterAnswer(uid, act, st, i);
   });
   app.querySelectorAll('[data-wai]').forEach(b => b.onclick = async () => {
-    const i = +b.dataset.wai, q = act.qs[i], v = st.tx[i] || ''; if (words(v) < 30) return toast('Write at least 30 words first.'); if (st.a[i] != null || st.grading != null) return;
-    st.grading = i; refreshCard(uid, act, st, i);
+    const i = +b.dataset.wai, q = act.qs[i], v = st.tx[i] || ''; if (words(v) < 30) return toast('Write at least 30 words first.'); if (st.a[i] != null || GRD[uid + act.id] != null) return;
+    GRD[uid + act.id] = i; refreshCard(uid, act, st, i);
     try { const r = await API.gradeWriting(S.name, uid, q.task || q.t, v); const sc = Math.max(0, Math.min(10, +r.score || 0));
       st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.fb[i] = {en: r.feedback_en || '', vi: r.feedback_vi || '', fixes: r.fixes || [], better: r.better || '', parts: `content ${r.content}/10 · organisation ${r.organisation}/10 · language ${r.language}/10`}; st.a[i] = sc >= 5 ? 1 : 0; }
     catch(e) { toast('Could not reach the AI marker. Try again.'); }
-    st.grading = null; afterAnswer(uid, act, st, i);
+    GRD[uid + act.id] = null; afterAnswer(uid, act, st, i);
   });
   app.querySelectorAll('textarea[data-in]').forEach(ta => { const w = app.querySelector(`[data-wc="${ta.dataset.in}"]`); if (w) ta.addEventListener('input', () => { w.textContent = words(ta.value) + ' words'; }); });
   const sendSpeak = async (i, blob) => { const q = act.qs[i];
-    if (blob.size > 15e6) return toast('File too large'); st.grading = i; refreshCard(uid, act, st, i);
+    if (blob.size > 15e6) return toast('File too large'); GRD[uid + act.id] = i; refreshCard(uid, act, st, i);
     try { const r = await API.gradeSpeaking(S.name, uid, i, q.prompt || q.t, await blobToB64(blob), blob.type || 'audio/webm'); const sc = Math.max(0, Math.min(10, +r.score || 0));
       st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.fb[i] = {en: r.feedback_en || '', vi: r.feedback_vi || '', tr: r.transcript || '', parts: `grammar ${r.structure}/10 · vocabulary ${r.vocabulary}/10 · fluency ${r.fluency}/10 · pronunciation ${r.pronunciation}/10`}; st.a[i] = sc >= 5 ? 1 : 0; }
     catch(e) { toast('Could not reach the AI marker. Try again.'); }
-    st.grading = null; afterAnswer(uid, act, st, i); };
+    GRD[uid + act.id] = null; afterAnswer(uid, act, st, i); };
   app.querySelectorAll('[data-rec]').forEach(b => b.onclick = async () => { const i = +b.dataset.rec;
     if (SREC.i === i && SREC.rec) { SREC.rec.stop(); return; }
-    if (SREC.i != null || st.grading != null) return;
+    if (SREC.i != null || GRD[uid + act.id] != null) return;
     try { const stream = await navigator.mediaDevices.getUserMedia({audio: true}); const chunks = [], rec = new MediaRecorder(stream);
       rec.ondataavailable = e => chunks.push(e.data);
       rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); SREC.i = null; SREC.rec = null; sendSpeak(i, new Blob(chunks, {type: rec.mimeType || 'audio/webm'})); };
@@ -17472,6 +17473,7 @@ function bindTask(uid, act){
   });
 }
 const SREC = {i: null, rec: null};
+const GRD = {};   // AI marking in progress (memory only, never saved)
 function bindNav(){ app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const el = $('#q' + b.dataset.go); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }); }
 function setAI(act, st, i, r){
   const q = act.qs[i], sc = Math.max(0, Math.min(q.marks, +((r || {}).score) || 0));
