@@ -281,6 +281,7 @@ body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
 .gst{width:100%;border-collapse:collapse;font-size:14px}.gst th,.gst td{padding:6px 8px;border-bottom:1px solid #eef0f5;text-align:left}.gst tr.mine{background:#fff7d6}
 .gsbtn{display:flex;align-items:center;gap:12px;width:100%;font:inherit;border:0;cursor:pointer;border-radius:18px;padding:12px 16px;background:linear-gradient(120deg,#5b3fd6,#2f9e44);color:#fff;margin-top:12px;text-align:left}.gsbtn b{font-size:20px}.gsbtn span{opacity:.9}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.aiwait{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff7e0;border:2px dashed #f0b429;font-size:14px;line-height:1.5}.aiwait .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -17364,13 +17365,13 @@ function cardHtml(uid, act, st, i){
     body += `<div class="ans"><input data-in="${i}" value="${esc(v)}" placeholder="${esc(q.ph || 'Your answer')}" ${shown ? 'disabled' : ''} autocomplete="off" inputmode="text">${test || shown ? '' : `<button class="btn" data-chk="${i}">Check</button>`}</div>`;
   } else if (q.inp === 'write') {
     const v = st.tx[i] || '', n = (v.trim().match(/\S+/g) || []).length;
-    body += `<div class="ans col"><textarea data-in="${i}" rows="10" placeholder="Write your answer here (${q.words || '120–160'} words)…" ${shown || GRD[uid + act.id + ':' + i] ? 'disabled' : ''}>${esc(v)}</textarea><span class="note" data-wc="${i}">${n} words</span>${test || shown ? '' : `<button class="btn" data-wai="${i}">${GRD[uid + act.id + ':' + i] ? 'Marking…' : 'Submit for AI marking'}</button>`}</div>`;
+    body += `<div class="ans col"><textarea data-in="${i}" rows="10" placeholder="Write your answer here (${q.words || '120–160'} words)…" ${shown || GRD[uid + act.id + ':' + i] ? 'disabled' : ''}>${esc(v)}</textarea><span class="note" data-wc="${i}">${n} words</span>${test || shown ? '' : GRD[uid + act.id + ':' + i] ? `<div class="aiwait"><b>⏳ AI is marking this answer…</b> You can move on to other questions now – the AI keeps marking in the background. Come back later to see your score.<br><span class="vi">Em cứ làm câu khác trước nhé, AI sẽ chấm câu này sau. Lát quay lại xem điểm.</span><br><button class="btn navy" data-next="${i}">Do the next question →</button></div>` : `<button class="btn" data-wai="${i}">Submit for AI marking</button>`}</div>`;
   } else if (q.inp === 'speak') {
     const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
     body += shown ? '' : `<div class="ans spk">${canRec ? `<button class="btn navy" data-rec="${i}">${SREC.i === i ? '■ Stop and send' : '● Record your answer'}</button>` : ''}<label class="btn ghost" style="display:inline-flex;align-items:center">Upload a recording<input type="file" accept="audio/*" capture data-file="${i}" hidden></label><span class="note" data-st="${i}">${GRD[uid + act.id + ':' + i] ? 'AI is listening…' : SREC.i === i ? 'Recording… speak for about ' + (q.secs || 60) + ' seconds' : ''}</span></div>`;
   } else {
     const v = st.tx[i] || '';
-    body += `<div class="ans col"><textarea data-in="${i}" rows="4" placeholder="Write your answer…" ${shown || GRD[uid + act.id + ':' + i] ? 'disabled' : ''}>${esc(v)}</textarea>${test || shown ? '' : `<button class="btn" data-ai="${i}">${GRD[uid + act.id + ':' + i] ? 'Marking…' : 'Submit for AI marking'}</button>`}</div>`;
+    body += `<div class="ans col"><textarea data-in="${i}" rows="4" placeholder="Write your answer…" ${shown || GRD[uid + act.id + ':' + i] ? 'disabled' : ''}>${esc(v)}</textarea>${test || shown ? '' : GRD[uid + act.id + ':' + i] ? `<div class="aiwait"><b>⏳ AI is marking this answer…</b> You can move on to other questions now – the AI keeps marking in the background. Come back later to see your score.<br><span class="vi">Em cứ làm câu khác trước nhé, AI sẽ chấm câu này sau. Lát quay lại xem điểm.</span><br><button class="btn navy" data-next="${i}">Do the next question →</button></div>` : `<button class="btn" data-ai="${i}">Submit for AI marking</button>`}</div>`;
   }
   if (q.hint && !test && (act.type === 'sheet' || act.type === 'lesson' || (act.type === 'paper' && st.mode === 'practice')))
     body += `<details class="hnt"${st.hn && st.hn[i] ? ' open' : ''}><summary data-hn="${i}">💡 Hint · Gợi ý</summary><div class="en">${q.hint[0]}</div><div class="vi">${q.hint[1]}</div></details>`;
@@ -17392,6 +17393,7 @@ function revealHtml(q, st, i){
   return h + '</div>';
 }
 function refreshCard(uid, act, st, i){
+  if (CUR_ACT !== act || CUR_UID !== uid || !$('#qnav')) return;
   const el = $('#q' + i); if (el) el.innerHTML = cardHtml(uid, act, st, i);
   $('#qnav').innerHTML = navHtml(act, st); $('#tfoot').innerHTML = footHtml(act, st);
   bindTask(uid, act);
@@ -17433,18 +17435,22 @@ function bindTask(uid, act){
   app.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => {
     const i = +b.dataset.ai, v = st.tx[i]; if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return; if (!v || words(v) < 2) return toast('Write a little more first.');
     GRD[uid + act.id + ':' + i] = 1; refreshCard(uid, act, st, i);
-    try { const r = await retry(() => API.gradeShort(S.name, uid, shortItem(act.qs[i], i, v)), 2); setAI(act, st, i, r); }
-    catch(e) { toast('The AI marker is busy. Press the button again in a minute. · Máy chấm đang bận, bấm lại sau 1 phút.'); }
+    try { const r = await bgRetry(() => API.gradeShort(S.name, uid, shortItem(act.qs[i], i, v))); setAI(act, st, i, r); toastIf(uid, act, i); }
+    catch(e) { toast('The AI marker is busy right now. Press “Submit for AI marking” again later. · Máy chấm đang bận, lát bấm lại nhé.'); }
     delete GRD[uid + act.id + ':' + i]; afterAnswer(uid, act, st, i);
   });
   app.querySelectorAll('[data-wai]').forEach(b => b.onclick = async () => {
     const i = +b.dataset.wai, q = act.qs[i], v = st.tx[i] || ''; if (words(v) < 30) return toast('Write at least 30 words first.'); if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return;
     GRD[uid + act.id + ':' + i] = 1; refreshCard(uid, act, st, i);
-    try { const r = await API.gradeWriting(S.name, uid, q.task || q.t, v); const sc = Math.max(0, Math.min(10, +r.score || 0));
+    try { const r = await bgRetry(() => API.gradeWriting(S.name, uid, q.task || q.t, v)); toastIf(uid, act, i); const sc = Math.max(0, Math.min(10, +r.score || 0));
       st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.fb[i] = {en: r.feedback_en || '', vi: r.feedback_vi || '', fixes: r.fixes || [], better: r.better || '', parts: `content ${r.content}/10 · organisation ${r.organisation}/10 · language ${r.language}/10`}; st.a[i] = sc >= 5 ? 1 : 0; }
-    catch(e) { toast('Could not reach the AI marker. Try again.'); }
+    catch(e) { toast('The AI marker is busy right now. Press “Submit for AI marking” again later. · Máy chấm đang bận, lát bấm lại nhé.'); }
     delete GRD[uid + act.id + ':' + i]; afterAnswer(uid, act, st, i);
   });
+  app.querySelectorAll('[data-next]').forEach(b => b.onclick = () => { const i = +b.dataset.next, n = nQ(act);
+    let k = -1; for (let d = 1; d < n; d++) { const j = (i + d) % n; if (q_empty(act, st, j) && !GRD[uid + act.id + ':' + j]) { k = j; break; } }
+    if (k < 0) return toast('All other questions are done – wait here for the AI. · Các câu khác đã xong, em chờ AI chấm nhé.');
+    const el = $('#q' + k); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
   app.querySelectorAll('textarea[data-in]').forEach(ta => { const w = app.querySelector(`[data-wc="${ta.dataset.in}"]`); if (w) ta.addEventListener('input', () => { w.textContent = words(ta.value) + ' words'; }); });
   const sendSpeak = async (i, blob) => { const q = act.qs[i];
     if (blob.size > 15e6) return toast('File too large'); GRD[uid + act.id + ':' + i] = 1; refreshCard(uid, act, st, i);
@@ -17473,7 +17479,9 @@ function bindTask(uid, act){
   });
 }
 const SREC = {i: null, rec: null};
-const GRD = {};   // AI marking in progress (memory only, never saved)
+const GRD = {};
+const bgRetry = async f => { let e; for (let k = 0; k < 6; k++) { try { return await f(); } catch(x) { e = x; await new Promise(r => setTimeout(r, 20000)); } } throw e; };   // keep trying ~8 min in the background
+const toastIf = (uid, act, i) => toast(`✅ Question ${i + 1} has been marked – scroll back to see your score. · Câu ${i + 1} đã chấm xong.`);   // AI marking in progress (memory only, never saved)
 function bindNav(){ app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const el = $('#q' + b.dataset.go); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }); }
 function setAI(act, st, i, r){
   const q = act.qs[i], sc = Math.max(0, Math.min(q.marks, +((r || {}).score) || 0));
