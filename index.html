@@ -16711,7 +16711,7 @@ const API = {
   gradeWriting: (n, uid, task, text) => withTimeout(call('gradeWriting', n, uid, task, text), 90e3),
   gradeSpeaking: (n, uid, i, prompt, b64, mime) => withTimeout(call('gradeSpeaking', n, uid, i, prompt, b64, mime), 120e3),
   gradeShort: (n, uid, item) => withTimeout(call('gradeShort', n, uid, item), 45e3),
-  gradeShortBatch: (n, uid, items) => withTimeout(call('gradeShortBatch', n, uid, items), 90e3)
+  gradeShortBatch: (n, uid, items) => withTimeout(call('gradeShortBatch', n, uid, items), 60e3)
 };
 
 /* ================= TRẠNG THÁI ================= */
@@ -17504,17 +17504,19 @@ async function markAI(uid, act, st, only){
   const want = i => !only || only.includes(i);
   const items = act.qs.map((q, i) => q.inp === 'text' && want(i) && st.tx[i] && words(st.tx[i]) >= 2 ? shortItem(q, i, st.tx[i]) : null).filter(Boolean);
   act.qs.forEach((q, i) => { if (q.inp === 'text' && want(i) && !items.some(x => x.i === i)) { st.a[i] = 0; st.pts[i] = 0; } });
-  if (items.length) { toast('AI is marking your written answers…');
-    for (let k = 0; k < items.length; k += 10) { const ch = items.slice(k, k + 10);
-      try { const r = await retry(() => API.gradeShortBatch(S.name, uid, ch)); ch.forEach(it => setAI(act, st, it.i, (r || []).find(x => x.i === it.i) || {score: 0})); }
-      catch(e) { ch.forEach(it => { st.a[it.i] = 0; st.pts[it.i] = 0; st.fb[it.i] = {en: 'The AI marker is busy – press “Retry AI marking” below in a few minutes.', vi: 'Máy chấm AI đang bận – vài phút nữa bấm “Retry AI marking”.', failed: true}; }); } } }
+  const jobs = [];
+  if (items.length) { toast('AI is marking your answers… (about 1 minute)');
+    for (let k = 0; k < items.length; k += 5) { const ch = items.slice(k, k + 5);
+      jobs.push((async () => { try { const r = await retry(() => API.gradeShortBatch(S.name, uid, ch), 2); ch.forEach(it => setAI(act, st, it.i, (r || []).find(x => x.i === it.i) || {score: 0})); }
+      catch(e) { ch.forEach(it => { st.a[it.i] = 0; st.pts[it.i] = 0; st.fb[it.i] = {en: 'The AI marker is busy – press “Retry AI marking” below in a few minutes.', vi: 'Máy chấm AI đang bận – vài phút nữa bấm “Retry AI marking”.', failed: true}; }); } })()); } }
   const wr = act.qs.map((q, i) => q.inp === 'write' && want(i) ? i : -1).filter(i => i >= 0);
-  if (wr.length) { toast('AI is marking your writing…');
-    await Promise.all(wr.map(async i => { const q = act.qs[i], v = st.tx[i] || '';
+  if (wr.length) {
+    jobs.push(...wr.map(async i => { const q = act.qs[i], v = st.tx[i] || '';
       if (words(v) < 30) { st.a[i] = 0; st.pts[i] = 0; st.fb[i] = {en: 'Too short to mark (fewer than 30 words).', vi: 'Bài quá ngắn (dưới 30 từ).'}; return; }
-      try { const r = await retry(() => API.gradeWriting(S.name, uid, q.task || q.t, v)); const sc = Math.max(0, Math.min(10, +r.score || 0));
+      try { const r = await retry(() => API.gradeWriting(S.name, uid, q.task || q.t, v), 2); const sc = Math.max(0, Math.min(10, +r.score || 0));
         st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.fb[i] = {en: r.feedback_en || '', vi: r.feedback_vi || '', fixes: r.fixes || [], better: r.better || '', parts: `content ${r.content}/10 · organisation ${r.organisation}/10 · language ${r.language}/10`}; st.a[i] = sc >= 5 ? 1 : 0; }
       catch(e) { st.a[i] = 0; st.pts[i] = 0; st.fb[i] = {en: 'The AI marker is busy – press “Retry AI marking” below in a few minutes.', vi: 'Máy chấm AI đang bận – vài phút nữa bấm “Retry AI marking”.', failed: true}; } })); }
+  await Promise.all(jobs);
 }
 async function submitPaper(uid, act, st, forced){
   if (st.fin || st.submitting) return;
