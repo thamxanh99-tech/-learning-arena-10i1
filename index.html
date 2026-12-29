@@ -17495,7 +17495,8 @@ const stemW = w => /\d/.test(w) ? w : w.slice(0, Math.max(4, Math.min(6, w.lengt
 function localShort(q, ans){
   const guide = String(q.guide || q.ask || '').replace(/\b\d+\s*marks?\s*[:–-]?/gi, ' ').replace(/\bmax(imum)?\s*\d+\b/gi, ' ');
   const have = new Set(keyW(ans).map(stemW)), hasW = w => have.has(stemW(w)) || [...have].some(h => h.length >= 4 && (h.startsWith(stemW(w)) || stemW(w).startsWith(h)));
-  const pts = guide.split(/;|\n|\.\s+/).map(x => x.trim()).filter(x => keyW(x).length);
+  const META = new Set(['correct','formulae','formula','balanced','state','symbols','symbol','required','accept','ignore','allow','award','answer','answers','reference','working','method','units','unit','spelling','marks','mark','any','other','sensible','valid','point','points','credit','alternative','alternatives','equivalent','full','condone','penalise','reject']);
+  const pts = guide.split(/;|\n|\.\s+/).map(x => x.trim()).filter(x => keyW(x).filter(w => !META.has(w)).length);
   const hit = pt => pt.split(/\s+\/\s+|\s+or\s+|\//).some(alt => { const k = keyW(alt); if (!k.length) return false; const n = k.filter(hasW).length; return n >= Math.min(2, Math.max(1, Math.ceil(k.length * 0.3))); });
   const got = pts.filter(hit).length, M = q.marks || 1;
   let sc = pts.length >= M ? Math.min(M, got) : (pts.length ? Math.round(M * got / pts.length) : 0);
