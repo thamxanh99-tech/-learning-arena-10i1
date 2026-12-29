@@ -284,6 +284,7 @@ body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
 .aiwait{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff7e0;border:2px dashed #f0b429;font-size:14px;line-height:1.5}.aiwait .btn{margin-top:8px}
 .wchk{list-style:none;padding:0;margin:8px 0}.wchk li{padding:4px 0;font-size:14px}.wchk li.no{color:#b45309}
 .btn.pm{padding:6px 10px;font-size:15px;min-width:0}.btn.pm small{font-size:11px;font-weight:600}
+.newver{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:9999;background:#1d2b53;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:92vw}.newver .btn{padding:6px 12px}
 </style>
 </head>
 <body>
@@ -16669,6 +16670,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
+const BUILD = '1798542294';
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -17321,7 +17323,7 @@ function renderTask(uid, act){
     <div class="tfoot" id="tfoot">${footHtml(act, st)}</div>`, 'home');
   $('#bk').onclick = () => renderUnit(uid);
   bindTask(uid, act);
-  if (!test && st.pend && !isClosed(un.w)) Object.keys(st.pend).forEach(k => { const i = +k; if (st.a[i] == null && st.tx[i]) runAI(uid, act, st, i, st.pend[k]); else delete st.pend[k]; });   // resume AI marking after refresh / app switch
+  if (!isClosed(un.w)) autoMarkPending(uid, act, st, test);   // mark every answer that was written/submitted but never got a score
   if (test) startTimer(uid, act);
   const go = st.cur || 0; if (go > 0) setTimeout(() => { const el = $('#q' + go); if (el) el.scrollIntoView({block: 'start'}); }, 60);
 }
@@ -17530,6 +17532,25 @@ function applyWrite(q, st, i, r, auto){
   st.fb[i] = auto ? {en: r.feedback_en, vi: r.feedback_vi, chk: r.chk, auto: true} : {en: r.feedback_en || '', vi: r.feedback_vi || '', fixes: r.fixes || [], better: r.better || '', parts: `content ${r.content}/10 · organisation ${r.organisation}/10 · language ${r.language}/10`};
 }
 const aiOnce = (f, ms) => withTimeout(f(), ms);
+
+
+function autoMarkPending(uid, act, st, test){
+  if (!act.qs) return;
+  if (test) {   // paper already submitted: re-mark items the AI never marked
+    if (!st.fin) return;
+    const failed = Object.keys(st.fb || {}).filter(k => st.fb[k] && st.fb[k].failed).map(Number);
+    const unmarked = act.qs.map((q, i) => (q.inp === 'text' || q.inp === 'write') && st.tx[i] && st.pts[i] == null ? i : -1).filter(i => i >= 0);
+    const todo = [...new Set([...failed, ...unmarked])]; if (!todo.length) return;
+    markAI(uid, act, st, todo).then(() => { const sc = score(act, st.a); if (st.best == null || sc >= st.best) { st.best = sc; st.ba = st.a.slice(); } touch(uid); sync(); if (CUR_ACT === act) renderTask(uid, act); });
+    return;
+  }
+  let n = 0;
+  act.qs.forEach((q, i) => { if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return; const v = st.tx[i] || '';
+    if (q.inp === 'text' && words(v) >= 2) { runAI(uid, act, st, i, 's'); n++; }
+    else if (q.inp === 'write' && words(v) >= 30) { runAI(uid, act, st, i, 'w'); n++; } });
+  if (st.pend) st.pend = {};
+  if (n) toast(`✅ ${n} answer${n > 1 ? 's' : ''} you wrote earlier ${n > 1 ? 'have' : 'has'} been marked. · Đã chấm ${n} câu em làm trước đó.`);
+}
 
 async function runAI(uid, act, st, i, kind){
   const K = uid + act.id + ':' + i, q = act.qs[i], v = st.tx[i] || ''; if (GRD[K] || st.a[i] != null) return;
@@ -18899,6 +18920,19 @@ function renderResult(uid, act){
 
 renderLogin();
 }
+
+/* ---------- new version available → banner, reload keeps all work ---------- */
+(function(){
+  if (!/^https?:/.test(location.protocol)) return;
+  let shown = false;
+  const check = async () => { if (shown) return; try { const r = await fetch('version.json?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return; const j = await r.json();
+    if (j && j.build && String(j.build) !== BUILD) { shown = true; const d = document.createElement('div'); d.className = 'newver';
+      d.innerHTML = '<b>✨ New version of the Arena</b> · Có bản cập nhật mới <button class="btn">Update · Cập nhật</button>';
+      d.querySelector('button').onclick = async () => { try { if (typeof S !== 'undefined' && S && S.name) { Object.keys(S.units || {}).forEach(u => touch(u)); await sync(); } } catch(e) {} location.reload(); };
+      document.body.appendChild(d); } } catch(e) {} };
+  setTimeout(check, 20000); setInterval(check, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
 </script>
 </body>
 </html>
