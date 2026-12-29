@@ -283,6 +283,7 @@ body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .aiwait{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff7e0;border:2px dashed #f0b429;font-size:14px;line-height:1.5}.aiwait .btn{margin-top:8px}
 .wchk{list-style:none;padding:0;margin:8px 0}.wchk li{padding:4px 0;font-size:14px}.wchk li.no{color:#b45309}
+.btn.pm{padding:6px 10px;font-size:15px;min-width:0}.btn.pm small{font-size:11px;font-weight:600}
 </style>
 </head>
 <body>
@@ -17358,14 +17359,14 @@ function cardHtml(uid, act, st, i){
       return `<button class="opt${c}" data-q="${i}" data-o="${j}" ${shown ? 'disabled' : ''}><b>${LET[j]}</b>${q.o[j] === LET[j] ? '' : ` <span>${oHtml(q, j)}</span>`}</button>`; }).join('')}</div>`;
   } else if (q.inp === 'num' && q.vin) {
     const vv = String(st.tx[i] || '').split('|'), lab = q.vin.lab || [], dis = shown ? 'disabled' : '';
-    const box = k => `<input class="vb" data-vi="${i}" data-k="${k}" value="${esc(vv[k] || '')}" ${dis} autocomplete="off" inputmode="decimal" aria-label="${esc(lab[k] || (k ? 'bottom / y' : 'top / x'))}">`;
+    const box = k => `<input class="vb" data-vi="${i}" data-k="${k}" value="${esc(vv[k] || '')}" ${dis} autocomplete="off" inputmode="text" enterkeyhint="done" aria-label="${esc(lab[k] || (k ? 'bottom / y' : 'top / x'))}">`;
     const field = q.vin.k === 'col' ? `<span class="vcol">${box(0)}${box(1)}</span>`
       : q.vin.k === 'pt' ? `<span class="vpt">(${box(0)}<b>,</b>${box(1)})</span>`
       : `<span class="vlab">${lab.map((l, k) => `<label>${esc(l)} ${box(k)}</label>`).join('')}</span>`;
-    body += `<div class="ans vin">${q.vin.pre ? `<span class="vpre">${q.vin.pre}</span>` : ''}${field}${test || shown ? '' : `<button class="btn" data-chk="${i}">Check</button>`}</div>`;
+    body += `<div class="ans vin">${q.vin.pre ? `<span class="vpre">${q.vin.pre}</span>` : ''}${field}${shown ? '' : `<button class="btn ghost pm" data-pm="${i}" title="Change + / − of the box you are typing in">± <small>dấu âm</small></button>`}${test || shown ? '' : `<button class="btn" data-chk="${i}">Check</button>`}</div>`;
   } else if (q.inp === 'num') {
     const v = st.tx[i] != null ? st.tx[i] : '';
-    body += `<div class="ans"><input data-in="${i}" value="${esc(v)}" placeholder="${esc(q.ph || 'Your answer')}" ${shown ? 'disabled' : ''} autocomplete="off" inputmode="text">${test || shown ? '' : `<button class="btn" data-chk="${i}">Check</button>`}</div>`;
+    body += `<div class="ans"><input data-in="${i}" value="${esc(v)}" placeholder="${esc(q.ph || 'Your answer')}" ${shown ? 'disabled' : ''} autocomplete="off" inputmode="text">${shown ? '' : `<button class="btn ghost pm" data-pm="${i}" title="Change + / −">± <small>dấu âm</small></button>`}${test || shown ? '' : `<button class="btn" data-chk="${i}">Check</button>`}</div>`;
   } else if (q.inp === 'write') {
     const v = st.tx[i] || '', n = (v.trim().match(/\S+/g) || []).length;
     body += `<div class="ans col"><textarea data-in="${i}" rows="10" placeholder="Write your answer here (${q.words || '120–160'} words)…" ${shown || GRD[uid + act.id + ':' + i] ? 'disabled' : ''}>${esc(v)}</textarea><span class="note" data-wc="${i}">${n} words</span>${test || shown ? '' : GRD[uid + act.id + ':' + i] ? `<div class="aiwait"><b>⏳ AI is marking this answer…</b> You can move on to other questions now – the AI keeps marking in the background. Come back later to see your score.<br><span class="vi">Em cứ làm câu khác trước nhé, AI sẽ chấm câu này sau. Lát quay lại xem điểm.</span><br><button class="btn navy" data-next="${i}">Do the next question →</button></div>` : `<button class="btn" data-wai="${i}">Submit and mark</button>`}</div>`;
@@ -17429,6 +17430,10 @@ function bindTask(uid, act){
       if (test) { $('#qnav').innerHTML = navHtml(act, st); bindNav(); } };
     inp.onkeydown = e => { if (e.key === 'Enter' && !test) { const b = app.querySelector(`[data-chk="${i}"]`); if (b) b.click(); } };
   });
+  let lastBox = null; app.querySelectorAll('input[data-vi], input[data-in]').forEach(x => x.addEventListener('focus', () => { lastBox = x; }));
+  app.querySelectorAll('[data-pm]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const i = b.dataset.pm;
+    let x = lastBox && (lastBox.dataset.vi === i || lastBox.dataset.in === i) ? lastBox : app.querySelector(`input[data-vi="${i}"], input[data-in="${i}"]`); if (!x || x.disabled) return;
+    const t = x.value.trim(); x.value = /^[-−]/.test(t) ? t.replace(/^[-−]\s*/, '') : '-' + t; x.dispatchEvent(new Event('input')); x.focus(); }; });
   app.querySelectorAll('[data-hn]').forEach(sm => sm.onclick = () => { const i = +sm.dataset.hn; st.hn = st.hn || {}; if (!st.hn[i]) { st.hn[i] = 1; st.cur = i; touch(uid); } });
   app.querySelectorAll('textarea[data-in]').forEach(ta => { const i = +ta.dataset.in; ta.oninput = () => { st.tx[i] = ta.value; st.cur = i; touch(uid); if (test) { $('#qnav').innerHTML = navHtml(act, st); bindNav(); } }; });
   app.querySelectorAll('[data-chk]').forEach(b => b.onclick = () => {
@@ -17753,6 +17758,7 @@ const numVal = s => { const m = s.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))
 const vinTxt = (q, t) => { const v = String(t || '').split('|'); return q.vin.k === 'col' ? '(' + (v[0] || '?') + ' over ' + (v[1] || '?') + ')' : q.vin.k === 'pt' ? '(' + (v[0] || '?') + ', ' + (v[1] || '?') + ')' : (q.vin.lab || []).map((l, k) => l + ' ' + (v[k] || '?')).join(', '); };
 function checkNum(q, input){
   if (q.vin) { const v = String(input || '').split('|'); return q.vec.every((a, k) => v[k] != null && v[k].trim() !== '' && checkNum({ans: [].concat(a)}, v[k])); }
+  if (/\d,\d/.test(String(input || '')) && checkNum(q, String(input).replace(/(\d),(\d)/g, '$1.$2'))) return true;   // decimal comma (6,40 = 6.40)
   const n = normAns(input), v = numVal(n);
   return q.ans.some(a => { if (typeof a === 'object') return v != null && v >= a.min - 1e-9 && v <= a.max + 1e-9;
     const na = normAns(a); if (na === n) return true; const va = numVal(na); return va != null && v != null && Math.abs(va - v) < 1e-9; });
