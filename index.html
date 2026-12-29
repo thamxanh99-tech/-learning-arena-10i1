@@ -17455,17 +17455,20 @@ function bindTask(uid, act){
   app.querySelectorAll('textarea[data-in]').forEach(ta => { const w = app.querySelector(`[data-wc="${ta.dataset.in}"]`); if (w) ta.addEventListener('input', () => { w.textContent = words(ta.value) + ' words'; }); });
   const sendSpeak = async (i, blob) => { const q = act.qs[i];
     if (blob.size > 15e6) return toast('File too large'); GRD[uid + act.id + ':' + i] = 1; refreshCard(uid, act, st, i);
-    try { const r = await API.gradeSpeaking(S.name, uid, i, q.prompt || q.t, await blobToB64(blob), blob.type || 'audio/webm'); const sc = Math.max(0, Math.min(10, +r.score || 0));
+    try { const r = await withTimeout(API.gradeSpeaking(S.name, uid, i, q.prompt || q.t, await blobToB64(blob), blob.type || 'audio/webm'), 60e3); const sc = Math.max(0, Math.min(10, +r.score || 0));
       st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.fb[i] = {en: r.feedback_en || '', vi: r.feedback_vi || '', tr: r.transcript || '', parts: `grammar ${r.structure}/10 · vocabulary ${r.vocabulary}/10 · fluency ${r.fluency}/10 · pronunciation ${r.pronunciation}/10`}; st.a[i] = sc >= 5 ? 1 : 0; }
-    catch(e) { toast('Could not reach the AI marker. Try again.'); }
+    catch(e) { const dur = blob.dur || blob.size / 4000, sc = dur < 8 ? 2 : Math.min(8, Math.round((3 + 5 * Math.min(1, dur / 60)) * 10) / 10);
+      st.pts[i] = Math.round(sc * q.marks / 10 * 10) / 10; st.a[i] = sc >= 5 ? 1 : 0;
+      st.fb[i] = {auto: true, en: `Your recording (about ${Math.round(dur)} seconds) has been saved. The AI marker is busy today, so this mark is based on how long and complete your answer is. Your teacher may listen and change the mark.`, vi: `Bài nói (khoảng ${Math.round(dur)} giây) đã được lưu. Hôm nay máy chấm AI bận nên điểm tạm tính theo độ dài, độ đầy đủ của câu trả lời. Cô có thể nghe lại và điều chỉnh điểm.`,
+        chk: [[dur >= 45, `Length: about ${Math.round(dur)} s (aim for 1 minute or more)`, `Độ dài: khoảng ${Math.round(dur)} giây (nên từ 1 phút)`]]}; }
     delete GRD[uid + act.id + ':' + i]; afterAnswer(uid, act, st, i); };
   app.querySelectorAll('[data-rec]').forEach(b => b.onclick = async () => { const i = +b.dataset.rec;
     if (SREC.i === i && SREC.rec) { SREC.rec.stop(); return; }
     if (SREC.i != null || GRD[uid + act.id + ':' + i]) return;
     try { const stream = await navigator.mediaDevices.getUserMedia({audio: true}); const chunks = [], rec = new MediaRecorder(stream);
       rec.ondataavailable = e => chunks.push(e.data);
-      rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); SREC.i = null; SREC.rec = null; sendSpeak(i, new Blob(chunks, {type: rec.mimeType || 'audio/webm'})); };
-      SREC.i = i; SREC.rec = rec; rec.start(); refreshCard(uid, act, st, i); }
+      rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const dur = (Date.now() - (SREC.t0 || Date.now())) / 1000; SREC.i = null; SREC.rec = null; const bl = new Blob(chunks, {type: rec.mimeType || 'audio/webm'}); bl.dur = dur; sendSpeak(i, bl); };
+      SREC.i = i; SREC.rec = rec; SREC.t0 = Date.now(); rec.start(); refreshCard(uid, act, st, i); }
     catch(e) { toast('Microphone not available — upload a recording instead.'); } });
   app.querySelectorAll('[data-file]').forEach(f => f.onchange = () => { const i = +f.dataset.file; if (f.files[0]) sendSpeak(i, f.files[0]); });
   const sb = $('#submit'); if (sb) sb.onclick = () => submitPaper(uid, act, st);
@@ -17756,8 +17759,131 @@ function normAns(v){
 }
 const numVal = s => { const m = s.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?%?$/); return m ? (m[2] ? +m[1] / +m[2] : +m[1]) : null; };
 const vinTxt = (q, t) => { const v = String(t || '').split('|'); return q.vin.k === 'col' ? '(' + (v[0] || '?') + ' over ' + (v[1] || '?') + ')' : q.vin.k === 'pt' ? '(' + (v[0] || '?') + ', ' + (v[1] || '?') + ')' : (q.vin.lab || []).map((l, k) => l + ' ' + (v[k] || '?')).join(', '); };
+/* ---------- Flexible answer checking (accept every reasonable way of writing a correct answer) ---------- */
+const FX = {};
+FX.clean = s => String(s == null ? '' : s).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/½/g, ' 1/2').replace(/¼/g, ' 1/4').replace(/¾/g, ' 3/4').replace(/⅓/g, ' 1/3').replace(/⅔/g, ' 2/3').normalize('NFKC').replace(/⁄/g, '/').replace(/[−–—‒﹣－]/g, '-').replace(/[×✕·⋅]/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/½/g, ' 1/2').replace(/¼/g, ' 1/4').replace(/¾/g, ' 3/4').replace(/⅓/g, ' 1/3').replace(/⅔/g, ' 2/3').trim();
+FX.sup = s => s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
+// numbers -----------------------------------------------------------
+FX.num = raw => {   // -> number or null; accepts 6,40 · 1 234 · 20 000 · 35% · 3 1/2 · 4.56×10^5 · 4.56e5 · $18 · 12 cm²
+  let s = FX.sup(FX.clean(raw)).toLowerCase();
+  s = s.replace(/^[a-z]\s*=\s*/, '').replace(/^(about|approx\.?|≈)\s*/, '');
+  s = s.replace(/[$£€¥₫]/g, '').replace(/\s*(degrees?|°|cm\^?[23]?|mm\^?[23]?|km\^?[23]?|m\^?[23]?|kg|g|mg|ml|l|litres?|liters?|s|sec|seconds?|mins?|minutes?|h|hours?|hz|khz|j|kj|w|kw|n|v|a|ohms?|Ω|%|pa|kpa|mol|moles?|dm\^?3|years?|days?|units?|people|students|cm3|cm2|m2|m3)\.?$/i, m => /%/.test(m) ? '%' : '');
+  s = s.trim();
+  let pct = false; if (s.endsWith('%')) { pct = true; s = s.slice(0, -1).trim(); }
+  let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);   // mixed number 3 1/2
+  if (m) { const v = Math.abs(+m[1]) + +m[2] / +m[3]; return {v: m[1].startsWith('-') ? -v : v, pct, mixed: true}; }
+  s = s.replace(/(\d)\s+(?=\d{3}\b)/g, '$1');          // 20 000
+  if (/^-?\d+,\d{3}(,\d{3})*(\.\d+)?$/.test(s)) s = s.replace(/,/g, ''); // 1,234
+  else s = s.replace(/^(-?\d+),(\d+)$/, '$1.$2');       // 6,40
+  m = s.match(/^(-?\d*\.?\d+)\s*(?:\*|x)?\s*10\s*\^\s*\(?(-?\d+)\)?$/) || s.match(/^(-?\d*\.?\d+)e(-?\d+)$/);
+  if (m) return {v: +m[1] * Math.pow(10, +m[2]), pct, sf: true};
+  m = s.match(/^(-?\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/); if (m && +m[2]) return {v: +m[1] / +m[2], pct, frac: true};
+  if (/^-?\d*\.?\d+$/.test(s)) return {v: +s, pct, dec: (s.split('.')[1] || '').length, sig: s.replace(/^-?0*\.?0*/, '').replace('.', '').length};
+  return null;
+};
+// expressions (algebra, surds, π): compare by value at random points --------
+FX.expr = (raw, vars) => {
+  let s = FX.sup(FX.clean(raw)).toLowerCase().replace(/\s+/g, '').replace(/^[a-z]=(?=.)/, '').replace(/\*\*/g, '^');
+  if (!s || /[=<>]/.test(s) || s.length > 60) return null;
+  const toks = []; let k = 0;
+  while (k < s.length) { const c = s[k];
+    if (/[\d.]/.test(c)) { let j = k; while (j < s.length && /[\d.]/.test(s[j])) j++; toks.push({t: 'n', v: +s.slice(k, j)}); k = j; continue; }
+    if (s.startsWith('sqrt', k)) { toks.push({t: 'f'}); k += 4; continue; }
+    if (s.startsWith('pi', k)) { toks.push({t: 'n', v: Math.PI}); k += 2; continue; }
+    if (/[a-z]/.test(c)) { if (c === 'x' && !vars.has('x') && toks.length && toks[toks.length - 1].t === 'n' && /\d/.test(s[k + 1] || '')) { toks.push({t: 'o', v: '*'}); k++; continue; } toks.push({t: 'v', v: c}); k++; continue; }
+    if ('+-*/^()'.includes(c)) { toks.push({t: c === '(' || c === ')' ? c : 'o', v: c}); k++; continue; }
+    return null; }
+  const out = []; for (let j = 0; j < toks.length; j++) { const a = toks[j - 1], b = toks[j];   // implicit ×
+    if (a && (a.t === 'n' || a.t === 'v' || a.t === ')') && (b.t === 'n' || b.t === 'v' || b.t === '(' || b.t === 'f')) out.push({t: 'o', v: '*'}); out.push(b); }
+  let p = 0; const peek = () => out[p], eat = () => out[p++];
+  const prim = env => { const t = eat(); if (!t) throw 0;
+    if (t.t === 'n') return t.v; if (t.t === 'v') { if (!(t.v in env)) throw 0; return env[t.v]; }
+    if (t.t === 'f') { const v = (peek() && peek().t === '(') ? (eat(), (() => { const r = add(env); if (!eat() ) throw 0; return r; })()) : pow(env); return Math.sqrt(v); }
+    if (t.t === '(') { const v = add(env); const c = eat(); if (!c || c.t !== ')') throw 0; return v; }
+    if (t.t === 'o' && t.v === '-') return -pow(env); if (t.t === 'o' && t.v === '+') return pow(env); throw 0; };
+  const pow = env => { const b = prim(env); if (peek() && peek().v === '^') { eat(); return Math.pow(b, unary(env)); } return b; };
+  const unary = env => { if (peek() && peek().t === 'o' && (peek().v === '-' || peek().v === '+')) { const o = eat().v; const v = unary(env); return o === '-' ? -v : v; } return pow(env); };
+  const mul = env => { let v = unary(env); while (peek() && peek().t === 'o' && (peek().v === '*' || peek().v === '/')) { const o = eat().v, r = unary(env); v = o === '*' ? v * r : v / r; } return v; };
+  const add = env => { let v = mul(env); while (peek() && peek().t === 'o' && (peek().v === '+' || peek().v === '-')) { const o = eat().v, r = mul(env); v = o === '+' ? v + r : v - r; } return v; };
+  const used = new Set(out.filter(t => t.t === 'v').map(t => t.v));
+  return {used, ev: env => { p = 0; const v = add(env); if (p !== out.length) throw 0; return v; }};
+};
+FX.sameExpr = (a, b, q) => {
+  const vars = new Set((String(a) + String(b)).toLowerCase().replace(/sqrt|pi/g, '').match(/[a-z]/g) || []);
+  const ea = FX.expr(a, vars), eb = FX.expr(b, vars); if (!ea || !eb) return false;
+  const all = [...new Set([...ea.used, ...eb.used])];
+  for (let r = 0; r < 4; r++) { const env = {}; all.forEach((v, j) => env[v] = 1.3 + 0.71 * j + 0.37 * r + 0.113 * r * j);
+    let x, y; try { x = ea.ev(env); y = eb.ev(env); } catch(e) { return false; }
+    if (!isFinite(x) || !isFinite(y) || Math.abs(x - y) > 1e-6 * Math.max(1, Math.abs(x))) return false; }
+  return true;
+};
+// words (science / English) ----------------------------------------------
+FX.words = s => FX.clean(s).toLowerCase().replace(/[“”"'’.,;:!?]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(the|a|an)\s+/, '');
+FX.lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({length: a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+FX.sing = w => w.replace(/(ies)$/, 'y').replace(/(ches|shes|sses|xes)$/, m => m.slice(0, -2)).replace(/([^s])s$/, '$1');
+FX.wordOk = (exp, got) => {
+  const e = FX.words(exp), g = FX.words(got); if (!e || !g) return false; if (e === g) return true;
+  if (/\d/.test(e) && !/^[\d\s.,]+$/.test(e)) return e.replace(/\s/g, '') === g.replace(/\s/g, '');   // formulas, codes: exact apart from spaces/case
+  const ew = e.split(' ').map(FX.sing), gw = g.split(' ').map(FX.sing);
+  if (ew.join(' ') === gw.join(' ')) return true;
+  const tol = w => w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0;   // small spelling slips
+  if (ew.length === gw.length && ew.every((w, i) => w === gw[i] || (!/\d/.test(w) && FX.lev(w, gw[i]) <= tol(w)))) return true;
+  if (e.length >= 3 && gw.length <= ew.length + 3 && (' ' + gw.join(' ') + ' ').includes(' ' + ew.join(' ') + ' ')) return true;   // "his cousin" for "cousin"
+  return false;
+};
+// main ---------------------------------------------------------------------
+FX.need = q => { const t = String(q.t || q.ask || '').toLowerCase(); return {
+  fact: /factoris/.test(t), expand: /expand|multiply out/.test(t), prime: /prime factor/.test(t), std: /standard form/.test(t),
+  mixed: /mixed number/.test(t), exact: /in terms of (π|pi)|exact|surd|simplest form|rationalise|leave your answer/.test(t), frac: /as a fraction|fraction in its/.test(t), pct: /percentage|%/.test(t) }; };
+function checkFlex(q, input){
+  const raw = String(input == null ? '' : input).trim(); if (!raw) return false;
+  const need = FX.need(q), ans = (q.ans || []).filter(a => typeof a !== 'object');
+  const g = FX.num(raw);
+  for (const a of q.ans || []) {
+    if (typeof a === 'object') { if (g && !g.pct && g.v >= a.min - 1e-9 && g.v <= a.max + 1e-9) return true; if (g && g.pct && g.v / 100 >= a.min - 1e-9 && g.v / 100 <= a.max + 1e-9) return true; continue; }
+    const e = FX.num(a);
+    if (e && g) {
+      if (need.std && !g.sf && Math.abs(e.v) >= 1000) continue;     // must be in standard form
+      if (need.mixed && e.mixed && !g.mixed) continue;
+      if (need.frac && e.frac && !g.frac) continue;
+      const ev = e.pct ? e.v / 100 : e.v, gv = g.pct ? g.v / 100 : g.v;
+      const close = (x, y) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
+      if (close(gv, ev) || close(g.v, e.v)) return true;
+      if (e.pct && !g.pct && close(g.v, e.v)) return true;   // 35 for 35%
+      // student gave more or slightly fewer digits: accept if it rounds to the expected answer (at least 3 s.f.)
+      if (e.dec != null && g.dec != null && !e.frac && !!e.pct === !!g.pct) {
+        if (g.dec > e.dec && Math.abs(g.v - e.v) <= 0.5 * Math.pow(10, -e.dec) + 1e-12) return true;
+        if (g.dec < e.dec && g.sig >= 3 && /s\.?f\b|significant/i.test(String(q.t || '')) && Math.abs(g.v - e.v) <= 0.5 * Math.pow(10, -g.dec) + 1e-12) return true;
+      }
+      continue;
+    }
+    const sa = String(a);
+    if (/[a-z]/i.test(sa.replace(/sqrt|pi|π|√/gi, '')) || /sqrt|√|pi|π|\^|[()]/i.test(sa) || /\d\s*[*×x]\s*\d/.test(sa)) {   // expression answers
+      const gs = FX.sup(FX.clean(raw)).toLowerCase();
+      if (need.fact && !/\(/.test(gs)) continue;
+      if (need.expand && /\(/.test(gs)) continue;
+      if (need.exact && /sqrt|pi/.test(FX.clean(sa).toLowerCase()) && !/sqrt|pi/.test(gs)) continue;
+      if (need.prime && (gs.match(/\d+/g) || []).some((n, j, arr) => { const x = +n; const isExp = gs.indexOf('^' + n) >= 0; return !isExp && (x < 2 || [...Array(Math.floor(Math.sqrt(x)) + 1).keys()].slice(2).some(d => x % d === 0)); })) continue;
+      if (FX.sameExpr(sa, raw, q)) return true;
+    }
+    // coordinates / lists: (3, 4) = 3,4 = (3 , 4)
+    const lst = s => FX.clean(s).toLowerCase().replace(/[()\[\]{}\s]/g, '').replace(/;/g, ',');
+    if (/,/.test(sa) && lst(sa) === lst(raw)) return true;
+    // "m = 2, n = 3" in any order
+    const pairs = s => { const m = FX.clean(s).toLowerCase().replace(/\s/g, '').match(/[a-z]=-?[\d./]+/g); return m && m.length > 1 ? m.sort().join(',') : null; };
+    if (pairs(sa) && pairs(sa) === pairs(raw)) return true;
+    if (!e && !g && FX.wordOk(sa, raw)) return true;
+  }
+  return false;
+}
+
 function checkNum(q, input){
-  if (q.vin) { const v = String(input || '').split('|'); return q.vec.every((a, k) => v[k] != null && v[k].trim() !== '' && checkNum({ans: [].concat(a)}, v[k])); }
+  if (q.vin) { const v = String(input || '').split('|'); return q.vec.every((a, k) => v[k] != null && v[k].trim() !== '' && checkNum({ans: [].concat(a), t: q.t}, v[k])); }
+  try { if (checkNumStrict(q, input)) return true; } catch(e) {}
+  try { return checkFlex(q, input); } catch(e) { return false; }
+}
+function checkNumStrict(q, input){
   if (/\d,\d/.test(String(input || '')) && checkNum(q, String(input).replace(/(\d),(\d)/g, '$1.$2'))) return true;   // decimal comma (6,40 = 6.40)
   const n = normAns(input), v = numVal(n);
   return q.ans.some(a => { if (typeof a === 'object') return v != null && v >= a.min - 1e-9 && v <= a.max + 1e-9;
@@ -17767,7 +17893,7 @@ const shortItem = (q, i, answer) => ({i, ref: q.ref || q.src, ask: q.ask, marks:
 function ansLine(q, a, st, k){
   if (!q.inp) return `You chose: ${a == null ? 'blank' : esc(q.o[a])} · Answer: ${esc(q.o[q.c])}`;
   const tx = (st.tx || {})[k], fb = (st.fb || {})[k];
-  return `Your answer: ${tx ? esc(tx) : 'blank'} · ${q.inp === 'num' ? 'Answer: ' + esc(q.show) : (fb ? 'AI mark: ' + fb.score + '/' + q.marks : 'not marked')}` + (fb && fb.feedback_en ? `</small><p class="en">EN · ${esc(fb.feedback_en)}</p><p class="vi">VI · ${esc(fb.feedback_vi)}</p><small>` : '');
+  return `Your answer: ${tx ? esc(tx) : 'blank'} · ${q.inp === 'num' ? 'Answer: ' + esc(q.show) : (fb ? 'Mark: ' + fb.score + '/' + q.marks : 'not marked')}` + (fb && fb.feedback_en ? `</small><p class="en">EN · ${esc(fb.feedback_en)}</p><p class="vi">VI · ${esc(fb.feedback_vi)}</p><small>` : '');
 }
 const exHtml = qq => `<p class="en">${esc(qq.ex[0])}</p><p class="vi">${esc(qq.ex[1])}</p>`;
 
@@ -17829,7 +17955,7 @@ function renderGame(uid, act){
       if (qq.inp === 'num') return resolve(checkNum(qq, val), val, null);
       if (!LIVE) return resolve(false, val, {demo:true});
       $('#chk').disabled = true; $('#chkn').textContent = 'AI is marking…';
-      try { const r = await API.gradeShort(S.name, uid, shortItem(qq, idx, val)); resolve((+r.score || 0) >= qq.marks / 2, val, r); }
+      try { const r = localShort(qq, val); resolve((+r.score || 0) >= qq.marks / 2, val, r); }
       catch(e) { $('#chk').disabled = false; $('#chkn').textContent = 'Could not mark it: ' + (e.message || e); }
     };
   }
