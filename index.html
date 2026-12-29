@@ -17809,7 +17809,7 @@ FX.expr = (raw, vars) => {
   return {used, ev: env => { p = 0; const v = add(env); if (p !== out.length) throw 0; return v; }};
 };
 FX.sameExpr = (a, b, q) => {
-  const vars = new Set((String(a) + String(b)).toLowerCase().replace(/sqrt|pi/g, '').match(/[a-z]/g) || []);
+  const vars = new Set(FX.clean(a).toLowerCase().replace(/sqrt|pi/g, '').match(/[a-z]/g) || []);
   const ea = FX.expr(a, vars), eb = FX.expr(b, vars); if (!ea || !eb) return false;
   const all = [...new Set([...ea.used, ...eb.used])];
   for (let r = 0; r < 4; r++) { const env = {}; all.forEach((v, j) => env[v] = 1.3 + 0.71 * j + 0.37 * r + 0.113 * r * j);
