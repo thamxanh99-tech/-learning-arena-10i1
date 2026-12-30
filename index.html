@@ -16671,7 +16671,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798603268';
+const BUILD = '1798603496'; window.__BUILD = BUILD;
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -18985,17 +18985,20 @@ renderLogin();
 }
 
 
-/* ---------- new version available → banner, reload keeps all work ---------- */
+/* ---------- new version: update by itself when it is safe (not in a task), otherwise show a banner ---------- */
 (function(){
   if (!/^https?:/.test(location.protocol)) return;
-  let shown = false;
-  const check = async () => { if (shown) return; try { const r = await fetch('version.json?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return; const j = await r.json();
-    if (j && j.build && String(j.build) !== BUILD) { shown = true; const d = document.createElement('div'); d.className = 'newver';
-      d.innerHTML = '<b>✨ New version of the Arena</b> · Có bản cập nhật mới <button class="btn">Update · Cập nhật</button>';
-      d.querySelector('button').onclick = async () => { try { if (window.__arenaSave) await window.__arenaSave(); } catch(e) {} location.reload(); };
-      document.body.appendChild(d); } } catch(e) {} };
-  setTimeout(check, 20000); setInterval(check, 5 * 60 * 1000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  let ready = false, shown = false, going = false;
+  const safe = () => !document.querySelector('#qnav, #tmr') && !(document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName));
+  const update = async () => { if (going) return; going = true; try { if (window.__arenaSave) await window.__arenaSave(); } catch(e) {} location.reload(); };
+  const banner = () => { if (shown) return; shown = true; const d = document.createElement('div'); d.className = 'newver';
+    d.innerHTML = '<b>✨ New version of the Arena</b> · Có bản cập nhật mới <button class="btn">Update · Cập nhật</button>';
+    d.querySelector('button').onclick = update; document.body.appendChild(d); };
+  const check = async () => { if (ready) return; try { const r = await fetch('version.json?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return; const j = await r.json();
+    if (j && j.build && window.__BUILD && String(j.build) !== window.__BUILD) { ready = true; if (safe()) update(); else banner(); } } catch(e) {} };
+  setTimeout(check, 15000); setInterval(check, 3 * 60 * 1000);
+  setInterval(() => { if (ready && safe()) update(); }, 3000);          // finished the task / went back to the menu → update now
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (ready && safe()) update(); else check(); } });
 })();
 </script>
 </body>
