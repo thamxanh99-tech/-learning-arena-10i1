@@ -16670,7 +16670,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798542294';
+const BUILD = '1798591850';
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -16824,6 +16824,18 @@ function streak(){
 }
 const MAX_TRIES = 3, BONUS_DAYS = 7, BONUS = 10;
 const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+/* ---------- study time per day (seconds while the page is open and the student is active) ---------- */
+(function(){
+  let lastAct = Date.now(), k = 0;
+  ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart', 'wheel'].forEach(e => addEventListener(e, () => { lastAct = Date.now(); }, {passive: true, capture: true}));
+  setInterval(() => { try {
+    if (!S.name || document.hidden || Date.now() - lastAct > 120000) return;   // idle > 2 min does not count
+    const p = P(); p.mins = p.mins || {}; const d = ymd(new Date()); p.mins[d] = (p.mins[d] || 0) + 15;
+    if (++k % 4 === 0) touch('profile');
+  } catch(e) {} }, 15000);
+})();
+window.__arenaSave = async () => { if (!S.name) return; Object.keys(S.units || {}).forEach(u => touch(u)); await sync(); };
+
 const workDays = w => { const a = ymd(weekStart(w)), b = ymd(weekEnd(w)); return new Set((P().wd || []).filter(d => d >= a && d <= b)).size; };
 function actPct(act, st){   // 0..1: best attempt; while the first attempt is in progress, the answers so far
   if (!st || !isQ(act)) return st && st.done ? 1 : 0;
@@ -18921,6 +18933,7 @@ function renderResult(uid, act){
 renderLogin();
 }
 
+
 /* ---------- new version available → banner, reload keeps all work ---------- */
 (function(){
   if (!/^https?:/.test(location.protocol)) return;
@@ -18928,7 +18941,7 @@ renderLogin();
   const check = async () => { if (shown) return; try { const r = await fetch('version.json?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) return; const j = await r.json();
     if (j && j.build && String(j.build) !== BUILD) { shown = true; const d = document.createElement('div'); d.className = 'newver';
       d.innerHTML = '<b>✨ New version of the Arena</b> · Có bản cập nhật mới <button class="btn">Update · Cập nhật</button>';
-      d.querySelector('button').onclick = async () => { try { if (typeof S !== 'undefined' && S && S.name) { Object.keys(S.units || {}).forEach(u => touch(u)); await sync(); } } catch(e) {} location.reload(); };
+      d.querySelector('button').onclick = async () => { try { if (window.__arenaSave) await window.__arenaSave(); } catch(e) {} location.reload(); };
       document.body.appendChild(d); } } catch(e) {} };
   setTimeout(check, 20000); setInterval(check, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
