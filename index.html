@@ -16670,7 +16670,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798601504';
+const BUILD = '1798602171';
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -17372,7 +17372,7 @@ function cardHtml(uid, act, st, i){
   if (!q.inp) {
     body += `<div class="opts">${q.o.map((_, j) => { let c = '';
       if (shown) c = j === q.c ? ' ok' : j === a ? ' no' : ' dim'; else if (test && a === j) c = ' sel';
-      return `<button class="opt${c}" data-q="${i}" data-o="${j}" ${shown ? 'disabled' : ''}><b>${LET[j]}</b>${q.o[j] === LET[j] ? '' : ` <span>${oHtml(q, j)}</span>`}</button>`; }).join('')}</div>`;
+      return `<button class="opt${c}" data-q="${i}" data-o="${j}" ${shown ? 'disabled' : ''}><b>${LET[j]}</b>${q.o[j] === LET[j] && !q.oh ? '' : ` <span>${oHtml(q, j)}</span>`}</button>`; }).join('')}</div>`;
   } else if (q.inp === 'num' && q.vin) {
     const vv = String(st.tx[i] || '').split('|'), lab = q.vin.lab || [], dis = shown ? 'disabled' : '';
     const box = k => `<input class="vb" data-vi="${i}" data-k="${k}" value="${esc(vv[k] || '')}" ${dis} autocomplete="off" inputmode="text" enterkeyhint="done" aria-label="${esc(lab[k] || (k ? 'bottom / y' : 'top / x'))}">`;
