@@ -16670,7 +16670,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798602171';
+const BUILD = '1798602566';
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -16758,6 +16758,18 @@ setInterval(sync, SYNC_MS);
 document.addEventListener('visibilitychange', () => { if (document.hidden) sync(); });
 window.addEventListener('pagehide', () => { try { sync(); } catch(e) {} });
 
+
+// Questions that were broken for students (e.g. options not shown) → everyone who answered gets the mark.
+const CREDITS = [['sci-2', 't3', 14]];   // Science W2 Mock Q15 (nuclear equations were hidden until 30/12)
+function applyCredits(){
+  CREDITS.forEach(([uid, aid, qi]) => { const st = (S.units[uid] || {})[aid], act = UNITS[uid] && UNITS[uid].acts.find(a => a.id === aid); if (!st || !act) return;
+    const key = 'cr' + qi; if (st[key]) return; const c = act.qs[qi].c; let ch = false;
+    if (st.a && st.a[qi] != null && st.a[qi] !== c) { st.a[qi] = c; ch = true; }
+    if (st.ba && st.ba[qi] != null && st.ba[qi] !== c) { st.ba[qi] = c; ch = true; }
+    if (st.fin || st.done) { const sc = score(act, st.ba || st.a); if (st.best == null || sc > st.best) { st.best = sc; ch = true; } }
+    st[key] = 1; if (ch) { st._upd = Date.now(); dirty.add(uid); } });
+}
+
 async function enter(name){
   S.name = name; store.set('ar-last-name', name);
   app.innerHTML = '<p class="note" style="padding:20px">Loading the progress of ' + esc(name) + '…</p>';
@@ -16770,6 +16782,7 @@ async function enter(name){
     const l = local[uid];
     if (l && (!r || (l._upd || 0) > (r._upd || 0))) { S.units[uid] = l; dirty.add(uid); } else if (r) S.units[uid] = r;
   });
+  applyCredits();
   store.set('ar-local-' + name, S.units);
   selWeek = curWeek();
   renderHome();
