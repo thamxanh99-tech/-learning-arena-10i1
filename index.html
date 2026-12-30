@@ -285,6 +285,7 @@ body.dockmin #pdfdock iframe,body.dockmin .dk-pg{display:none}
 .wchk{list-style:none;padding:0;margin:8px 0}.wchk li{padding:4px 0;font-size:14px}.wchk li.no{color:#b45309}
 .btn.pm{padding:6px 10px;font-size:15px;min-width:0}.btn.pm small{font-size:11px;font-weight:600}
 .newver{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:9999;background:#1d2b53;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:92vw}.newver .btn{padding:6px 12px}
+.shortwarn{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff7e0;border:2px dashed #f0b429;font-size:14px;line-height:1.5}.shortwarn .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 </style>
 </head>
 <body>
@@ -16670,7 +16671,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798602566';
+const BUILD = '1798603268';
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -17470,11 +17471,21 @@ function bindTask(uid, act){
     const ok = checkNum(act.qs[i], v); st.a[i] = ok ? 1 : 0; ok ? SFX.good() : SFX.bad(); afterAnswer(uid, act, st, i);
   });
   app.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => {
-    const i = +b.dataset.ai, v = st.tx[i]; if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return; if (!v || words(v) < 2) return toast('Write a little more first.');
+    const i = +b.dataset.ai, v = st.tx[i] || ''; if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return;
+    if (!v.trim()) return toast('Type your answer first. · Em nhập câu trả lời trước nhé.');
+    const q = act.qs[i], M = q.marks || 1, need = /\b(explain|analy[sz]e|discuss|evaluate|justify|recommend|advise|assess|consider|describe|compare|why)\b/i.test(String(q.t || q.ask || '')) && M >= 3 ? M * 10 : 0;
+    const box = b.parentElement.querySelector('.shortwarn');
+    if (need && words(v) < need * 0.5 && !box) {
+      b.insertAdjacentHTML('afterend', `<div class="shortwarn">This ${M}-mark question usually needs about <b>${need} words</b>: make a point → explain it → use the case / an example. Your answer has <b>${words(v)}</b> words.<br><span class="vi">Câu ${M} điểm thường cần khoảng ${need} từ: nêu ý → giải thích → áp dụng tình huống/ví dụ. Bài em mới có ${words(v)} từ.</span><div class="row"><button class="btn ghost" data-more>✍️ Write more · Viết thêm</button><button class="btn" data-anyway>Submit anyway · Vẫn nộp</button></div></div>`);
+      const w = b.parentElement.querySelector('.shortwarn'); w.querySelector('[data-more]').onclick = () => { w.remove(); const ta = app.querySelector(`textarea[data-in="${i}"], input[data-in="${i}"]`); if (ta) ta.focus(); };
+      w.querySelector('[data-anyway]').onclick = () => { w.remove(); runAI(uid, act, st, i, 's'); };
+      return;
+    }
+    if (box) box.remove();
     runAI(uid, act, st, i, 's');
   });
   app.querySelectorAll('[data-wai]').forEach(b => b.onclick = () => {
-    const i = +b.dataset.wai, v = st.tx[i] || ''; if (words(v) < 30) return toast('Write at least 30 words first.'); if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return;
+    const i = +b.dataset.wai, v = st.tx[i] || ''; if (words(v) < 30) return toast(`Your writing has ${words(v)} words – write at least 30 words, then press mark. · Bài viết mới có ${words(v)} từ, em viết ít nhất 30 từ rồi bấm chấm nhé.`); if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return;
     runAI(uid, act, st, i, 'w');
   });
   app.querySelectorAll('[data-next]').forEach(b => b.onclick = () => { const i = +b.dataset.next, n = nQ(act);
@@ -17579,7 +17590,7 @@ function autoMarkPending(uid, act, st, test){
   }
   let n = 0;
   act.qs.forEach((q, i) => { if (st.a[i] != null || GRD[uid + act.id + ':' + i]) return; const v = st.tx[i] || '';
-    if (q.inp === 'text' && words(v) >= 2) { runAI(uid, act, st, i, 's'); n++; }
+    if (q.inp === 'text' && words(v) >= 1) { runAI(uid, act, st, i, 's'); n++; }
     else if (q.inp === 'write' && words(v) >= 30) { runAI(uid, act, st, i, 'w'); n++; } });
   if (st.pend) st.pend = {};
   if (n) toast(`✅ ${n} answer${n > 1 ? 's' : ''} you wrote earlier ${n > 1 ? 'have' : 'has'} been marked. · Đã chấm ${n} câu em làm trước đó.`);
@@ -17629,7 +17640,7 @@ function startTimer(uid, act){
 const retry = async (f, n = 3) => { let e; for (let k = 0; k < n; k++) { try { return await f(); } catch(x) { e = x; await new Promise(r => setTimeout(r, 3000 * (k + 1))); } } throw e; };
 async function markAI(uid, act, st, only){
   const want = i => !only || only.includes(i);
-  const items = act.qs.map((q, i) => q.inp === 'text' && want(i) && st.tx[i] && words(st.tx[i]) >= 2 ? shortItem(q, i, st.tx[i]) : null).filter(Boolean);
+  const items = act.qs.map((q, i) => q.inp === 'text' && want(i) && st.tx[i] && words(st.tx[i]) >= 1 ? shortItem(q, i, st.tx[i]) : null).filter(Boolean);
   act.qs.forEach((q, i) => { if (q.inp === 'text' && want(i) && !items.some(x => x.i === i)) { st.a[i] = 0; st.pts[i] = 0; } });
   items.forEach(it => setAI(act, st, it.i, localShort(act.qs[it.i], it.answer)));   // instant mark, no AI needed
   const wr = act.qs.map((q, i) => q.inp === 'write' && want(i) ? i : -1).filter(i => i >= 0);
