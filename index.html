@@ -16670,7 +16670,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798591850';
+const BUILD = '1798601504';
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -17252,6 +17252,7 @@ function renderGuide(){
 
 /* ================= TRANG ĐẢO (MÔN × TUẦN) ================= */
 function renderUnit(uid){
+  try { stopSpeech(); } catch(e) {}
   const un = UNITS[uid], s = subj(un.s), u = U(uid), pl = PLAN[un.s][un.w - 1];
   const cards = un.acts.map(act => { const [txt, p, cta] = actStatus(act, u[act.id]);
     return `<div class="card act"><div class="art">${ART(act.type, s.col)}</div><h3>${esc(act.name)}</h3><span class="note">${esc(act.sub)}${act.type === 'arcade' ? ' · 5 min' : isQ(act) ? ' · ' + nQ(act) + ' questions' : ''}</span>
@@ -17314,6 +17315,7 @@ let TT = null;   // timer
 let CUR_ACT = null;
 let CUR_UID = null;
 function renderTask(uid, act){
+  try { stopSpeech(); } catch(e) {}
   CUR_ACT = act; CUR_UID = uid;
   const st = A(uid, act.id), un = UNITS[uid], s = subj(un.s);
   if (!Array.isArray(st.a) || st.a.length !== nQ(act)) st.a = Array(nQ(act)).fill(null);
@@ -17494,10 +17496,16 @@ function bindTask(uid, act){
     const key = b.dataset.play, lim = act.strict && test ? 2 : 0; st.plays = st.plays || {};
     const lab = () => { if (lim) { const left = lim - (st.plays[key] || 0); b.textContent = left > 0 ? `▶ Play the recording (${left} of 2 plays left)` : 'You have heard this recording twice'; b.disabled = left <= 0; } };
     lab();
-    b.onclick = () => { const lines = act.audios[key]; if (!TTS.ok) return; if (lim && (st.plays[key] || 0) >= lim) return; if (lim) { st.plays[key] = (st.plays[key] || 0) + 1; touch(uid); } b.disabled = true; b.textContent = '🔊 Playing…'; speakLines(lines, () => { b.disabled = false; lab(); if (!lim) b.textContent = '▶ Play the recording'; }); };
+    b.onclick = () => { const lines = act.audios[key];
+      if (b.dataset.on) { stopSpeech(); return; }                       // second tap = stop
+      if (!TTS.ok) return noAudio(b);
+      if (lim && (st.plays[key] || 0) >= lim) return; if (lim) { st.plays[key] = (st.plays[key] || 0) + 1; touch(uid); }
+      b.dataset.on = 1; b.textContent = '⏹ Playing… (tap to stop)';
+      speakLines(lines, ok => { delete b.dataset.on; if (ok === false) { if (lim) { st.plays[key] = Math.max(0, (st.plays[key] || 1) - 1); touch(uid); } noAudio(b); } b.disabled = false; lab(); if (!lim) b.textContent = '▶ Play the recording'; }); };
   });
 }
 const SREC = {i: null, rec: null};
+addEventListener('pagehide', () => { try { stopSpeech(); } catch(e) {} });
 const GRD = {};
 const bgRetry = async f => { let e; for (let k = 0; k < 6; k++) { try { return await f(); } catch(x) { e = x; await new Promise(r => setTimeout(r, 20000)); } } throw e; };   // keep trying ~8 min in the background
 
@@ -17734,11 +17742,30 @@ function pickVoice(g){
   const gb = v.filter(x => /GB|AU|IE|NZ/i.test(x.lang)), pool = gb.length ? gb : v;
   return pool.find(x => g === 'F' ? fem.test(x.name) : (mal.test(x.name) && !fem.test(x.name))) || pool[g === 'F' ? 0 : Math.min(1, pool.length - 1)];
 }
+// Plays the lines one sentence at a time (Chrome on Android/iPad drops long or queued speech).
+// A watchdog makes sure the button never stays on "Playing…": onEnd(ok) always fires.
+const SPK = {run: 0, end: null};
+function stopSpeech(){ SPK.run++; try { speechSynthesis.cancel(); } catch(e) {} const f = SPK.end; SPK.end = null; if (f) f(true); }
 function speakLines(lines, onEnd){
-  speechSynthesis.cancel();
-  lines.forEach(([, g, t], i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = pickVoice(g); if (v) u.voice = v; u.pitch = g === 'F' ? 1.1 : 0.85; u.rate = 0.92; if (i === lines.length - 1) { u.onend = onEnd; u.onerror = onEnd; } speechSynthesis.speak(u); });
+  stopSpeech();
+  const run = ++SPK.run; let started = false, k = 0, wd = null, keep = null;
+  const parts = []; lines.forEach(([, g, t]) => String(t).split(/(?<=[.!?…])\s+/).forEach(x => { while (x.length > 170) { const c = x.lastIndexOf(' ', 170); parts.push([g, x.slice(0, c > 60 ? c : 170)]); x = x.slice(c > 60 ? c + 1 : 170); } if (x.trim()) parts.push([g, x]); }));
+  const finish = ok => { if (run !== SPK.run && ok !== 'stop') return; clearTimeout(wd); clearInterval(keep); SPK.end = null; if (run === SPK.run) SPK.run++; try { if (ok !== 'stop') speechSynthesis.cancel(); } catch(e) {} onEnd(ok === 'stop' ? true : ok); };
+  SPK.end = () => finish('stop');
+  keep = setInterval(() => { try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch(e) {} }, 4000);
+  const next = () => {
+    if (run !== SPK.run) return; if (k >= parts.length) return finish(true);
+    const [g, t] = parts[k++]; const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; const v = pickVoice(g); if (v) u.voice = v; u.pitch = g === 'F' ? 1.1 : 0.85; u.rate = 0.92;
+    let done = false; const go = () => { if (done) return; done = true; clearTimeout(wd); setTimeout(next, 120); };
+    u.onstart = () => { started = true; }; u.onend = go; u.onerror = e => { if (e && /interrupted|canceled/.test(e.error)) return; go(); };
+    clearTimeout(wd); wd = setTimeout(() => { if (!started) return finish(false); go(); }, started ? 4000 + t.length * 110 : 4000);   // no sound after 4 s → give up; sentence too long → move on
+    try { speechSynthesis.speak(u); } catch(e) { finish(false); }
+  };
+  next();
 }
 const PLAYS = {};
+function noAudio(b){ toast('This device could not play the recording. Read the script instead (Show the script). · Máy chưa phát được âm thanh, em bấm "Show the script" để đọc lời thoại.');
+  const q = b.closest('.qc, section, .card'); const sc = q && [...q.querySelectorAll('details, summary, button')].find(x => /script/i.test(x.textContent)); if (sc) { if (sc.tagName === 'DETAILS') sc.open = true; else if (sc.tagName === 'SUMMARY') sc.parentElement.open = true; } }
 const transcript = lines => lines.map(([n, , t]) => `<p><b>${esc(n)}:</b> ${esc(t)}</p>`).join('');
 /* ---------- Khung đề gốc nhúng ngay trên trang ---------- */
 let DOCREQ = null;
@@ -17780,7 +17807,7 @@ function bindAudio(uid, act, st){
   const id = b.dataset.au, key = uid + act.id + id + st.tries, left = () => 2 - (PLAYS[key] || 0);
   const lab = () => { $('#plays').textContent = left() > 0 ? 'Left ' + left() + ' plays (like the exam)' : 'No plays left'; b.disabled = left() <= 0; };
   lab();
-  b.onclick = () => { if (left() <= 0) return; PLAYS[key] = (PLAYS[key] || 0) + 1; b.disabled = true; b.textContent = 'Playing…'; speakLines(act.audios[id], () => { b.textContent = 'Play again'; lab(); }); lab(); };
+  b.onclick = () => { if (b.dataset.on) { stopSpeech(); return; } if (left() <= 0) return; PLAYS[key] = (PLAYS[key] || 0) + 1; b.dataset.on = 1; b.textContent = '⏹ Playing… (tap to stop)'; speakLines(act.audios[id], ok => { delete b.dataset.on; b.disabled = false; if (ok === false) { PLAYS[key] = Math.max(0, PLAYS[key] - 1); noAudio(b); } b.textContent = 'Play again'; lab(); }); lab(); };
 }
 const SUP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
 function normAns(v){
