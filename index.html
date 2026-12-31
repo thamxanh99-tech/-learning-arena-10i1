@@ -16671,7 +16671,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798694913'; window.__BUILD = BUILD;
+const BUILD = '1798696992'; window.__BUILD = BUILD;
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -16772,9 +16772,11 @@ function applyCredits(){
 }
 // Questions whose automatic marking was improved: re-mark saved answers once, keep the higher score.
 const REMARK = [['sci-2', 't2', 15]];   // balanced equation question (30/12: formula-aware marking)
+let REMARK_ALL = null;   // + every long answer (31/12: marked by levels), built on first use
 function applyRemarks(){
-  REMARK.forEach(([uid, aid, qi]) => { const st = (S.units[uid] || {})[aid], act = UNITS[uid] && UNITS[uid].acts.find(a => a.id === aid); if (!st || !act || !st.tx || !st.tx[qi]) return;
-    const key = 'rm' + qi; if (st[key]) return; st[key] = 1; const q = act.qs[qi], r = localShort(q, st.tx[qi]);
+  if (!REMARK_ALL) { REMARK_ALL = REMARK.slice(); Object.keys(UNITS).forEach(u => (UNITS[u].acts || []).forEach(a => (a.qs || []).forEach((q, i) => { if (q.inp === 'text' && (q.marks || 1) >= 4 && levelScore(q, 'x y z w v u t s') !== null) REMARK_ALL.push([u, a.id, i]); }))); }
+  REMARK_ALL.forEach(([uid, aid, qi]) => { const st = (S.units[uid] || {})[aid], act = UNITS[uid] && UNITS[uid].acts.find(a => a.id === aid); if (!st || !act || !st.tx || !st.tx[qi]) return;
+    const key = 'rm2_' + qi; if (st[key]) return; st[key] = 1; const q = act.qs[qi], r = localShort(q, st.tx[qi]);
     if (st.pts && (st.pts[qi] == null || r.score > st.pts[qi])) { st.pts[qi] = r.score; st.fb = st.fb || {}; st.fb[qi] = {en: r.feedback_en, vi: r.feedback_vi, auto: true}; st.a[qi] = r.score * 2 >= q.marks ? 1 : 0;
       if (st.ba && st.ba.length > qi) st.ba[qi] = st.a[qi]; if (st.done || st.fin) { const sc = score(act, st.ba || st.a); if (st.best == null || sc > st.best) st.best = sc; } }
     st._upd = Date.now(); dirty.add(uid); });
@@ -17576,6 +17578,25 @@ function chemScore(q, ans){
   return best;
 }
 
+
+// Business-style long answers (levels of response): knowledge + application to the case + analysis chains + evaluation.
+function levelScore(q, ans){
+  const M = q.marks || 1, T = String(q.t || q.ask || ''), A = String(ans || ''), al = ' ' + A.toLowerCase() + ' ';
+  if (M < 4 || !/explain|discuss|do you think|consider|justify|recommend|outline|evaluate|analy[sz]e|advise/i.test(T)) return null;
+  const w = words(A); if (w < 8) return 0;
+  const gk = [...new Set(keyW(String(q.guide || '').replace(/[()]/g, ' ').replace(/\b\d+\s*marks?\b/gi, ' ')).filter(x => !/^(knowledge|application|analysis|evaluation|each|way|ways|point|points|justify|judgement|decision|answer|mark|marks|max|for|per|e\.g|eg|other|valid|relevant|case|level|levels)$/.test(x)).map(stemW))];
+  const have = new Set(keyW(A).map(stemW)); const kHits = gk.filter(k => have.has(k) || [...have].some(h => h.length >= 4 && (h.startsWith(k) || k.startsWith(h)))).length;
+  const caseT = [...new Set((T.match(/\b[A-Z]{2,}\b|\b[A-Z][a-z]+(?:\s[A-Z][a-z]+)*\b|\$?\d[\d,.]*%?/g) || []).filter(x => !/^(Explain|Discuss|Do|Consider|Justify|Recommend|Outline|Evaluate|Analyse|Advise|Which|Why|How|What|The|One|Two|Use|Appendix|Identify|State|Define|Think|Your|You|In|It|Is|Are|Of|And|Or|A|An|I)$/.test(x)))];
+  const app = caseT.filter(x => al.includes(' ' + x.toLowerCase())).length + (/(their|its|the business|the company|the firm|the shop|the café|the salon|customers|employees|workers)/i.test(A) ? 1 : 0);
+  const chains = (A.match(/\b(because|so|therefore|this means|which means|as a result|leading to|leads to|lead to|resulting in|causing|hence|so that|meaning|due to|this would|this will|this could)\b|→/gi) || []).length;
+  const needEv = /do you think|which .* (most|best)|justify|recommend|advise|consider|evaluate|discuss/i.test(T);
+  const ev = /\b(i think|i believe|overall|in conclusion|to conclude|on balance|the (most|best)|should (choose|use|go)|depends on|it depends|however)\b/i.test(A) ? 1 : 0;
+  const nPts = M >= 8 ? 4 : M >= 6 ? 2 : 2;
+  let f = 0.35 * Math.min(1, kHits / (nPts * 2)) + 0.25 * Math.min(1, app / 2) + 0.25 * Math.min(1, chains / nPts) + (needEv ? 0.15 * ev : 0.15 * Math.min(1, chains / nPts));
+  if (w < M * 6) f = Math.min(f, 0.75); if (w < M * 4) f = Math.min(f, 0.5);
+  return Math.min(M, Math.round(M * f));
+}
+
 function localShort(q, ans){
   const guide = String(q.guide || q.ask || '').replace(/\b\d+\s*marks?\s*[:–-]?/gi, ' ').replace(/\bmax(imum)?\s*\d+\b/gi, ' ');
   const have = new Set(keyW(ans).map(stemW)), hasW = w => have.has(stemW(w)) || [...have].some(h => h.length >= 4 && (h.startsWith(stemW(w)) || stemW(w).startsWith(h)));
@@ -17586,6 +17607,7 @@ function localShort(q, ans){
   const ch = chemScore(q, ans); if (ch != null) return {score: ch, feedback_en: ch >= M ? 'Correct equation: right formulas and balanced.' : ch ? 'Right substances, but check the balancing.' : 'Check the formulas of the reactants and products (see the marking guide below).', feedback_vi: ch >= M ? 'Phương trình đúng: đúng công thức và đã cân bằng.' : ch ? 'Đúng chất nhưng chưa cân bằng.' : 'Em kiểm tra lại công thức chất tham gia và sản phẩm (xem đáp án bên dưới).', auto: true};
   let sc = pts.length >= M ? Math.min(M, got) : (pts.length ? Math.round(M * got / pts.length) : 0);
   if (!sc && words(ans) >= 3) { const all = keyW(guide); const n = all.filter(hasW).length; if (all.length && n / all.length >= 0.4) sc = Math.max(1, Math.round(M * n / all.length)); }
+  const lv = levelScore(q, ans); if (lv != null) sc = Math.max(lv, Math.min(sc, Math.ceil(M / 3)));   // long answers: naming points alone earns at most a third
   return {score: Math.min(M, sc), feedback_en: `Marked automatically by comparing your answer with the mark scheme (${got}/${pts.length || 1} key points found). Read the marking guide below and check what you missed.`, feedback_vi: `Chấm tự động bằng cách so với đáp án (tìm thấy ${got}/${pts.length || 1} ý chính). Em đọc phần đáp án bên dưới để xem còn thiếu ý nào.`, auto: true};
 }
 const LINKW = ['however','although','because','firstly','first of all','secondly','finally','in addition','moreover','furthermore','for example','for instance','therefore','as a result','on the other hand','in conclusion','to sum up','also','besides','while','whereas','so that','since','overall','in my opinion','i believe','unfortunately','luckily','then','after that','next'];
@@ -18078,9 +18100,9 @@ function renderGame(uid, act){
       const val = ans.value.trim(); if (!val) return;
       if (qq.inp === 'num') return resolve(checkNum(qq, val), val, null);
       if (!LIVE) return resolve(false, val, {demo:true});
-      $('#chk').disabled = true; $('#chkn').textContent = 'AI is marking…';
+      $('#chk').disabled = true; $('#chkn').textContent = 'Marking…';
       try { const r = localShort(qq, val); resolve((+r.score || 0) >= qq.marks / 2, val, r); }
-      catch(e) { $('#chk').disabled = false; $('#chkn').textContent = 'Could not mark it: ' + (e.message || e); }
+      catch(e) { $('#chk').disabled = false; $('#chkn').textContent = 'Please press Check again. · Em bấm Check lại nhé.'; }
     };
   }
   if (act.type === 'sling') slingCtl = slingGame($('#cv'), ord.map(k => ({t: qq.o[k], k})), pick);
@@ -18809,7 +18831,7 @@ function renderMock(uid, act){
         if (!LIVE) { st.sp[i] = {demo:true}; touch(uid); return renderMock(uid, act); }
         stat(i, 'Marking…'); prev.querySelector('[data-send]').disabled = true;
         try { if (blob.size > 15e6) throw new Error('File too large'); let r = null; try { r = await withTimeout(API.gradeSpeaking(S.name, uid, i, act.speak.prompts[i], await blobToB64(blob), blob.type || 'audio/webm'), 45e3); } catch(x) {} if (!r || r.score == null) { const dur = blob.size / 4000; r = {score: dur < 8 ? 2 : Math.min(8, Math.round((3 + 5 * Math.min(1, dur / 60)) * 10) / 10), auto: true, feedback_en: 'Recording saved. Mark based on length; your teacher may listen and change it.', feedback_vi: 'Đã lưu bài nói. Điểm tạm tính theo độ dài; cô có thể nghe lại và chỉnh điểm.'}; } st.sp[i] = r; touch(uid); renderMock(uid, act); }
-        catch(e) { stat(i, 'Could not send: ' + esc(e.message || e)); prev.querySelector('[data-send]').disabled = false; }
+        catch(e) { stat(i, esc(e.message === 'File too large' ? 'File too large – record less than 2 minutes. · File quá lớn, em ghi âm dưới 2 phút nhé.' : 'Please press Submit again. · Em bấm gửi lại nhé.')); prev.querySelector('[data-send]').disabled = false; }
       };
     };
     app.querySelectorAll('[data-rec]').forEach(b => b.onclick = async () => {
