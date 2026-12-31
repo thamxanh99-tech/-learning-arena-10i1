@@ -16671,7 +16671,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798725629'; window.__BUILD = BUILD;
+const BUILD = '1798726268657'; window.__BUILD = BUILD;
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -16889,10 +16889,14 @@ const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
 window.__arenaSave = async () => { if (!S.name) return; await sync(); };
 
 const workDays = w => { const a = ymd(weekStart(w)), b = ymd(weekEnd(w)); return new Set((P().wd || []).filter(d => d >= a && d <= b)).size; };
+function markPct(act, st){   // share of real marks (written answers count their partial marks), 0 if no written answers
+  if (!st || !st.pts || !act.qs.some(q => q.inp === 'text' || q.inp === 'write')) return 0;
+  let t = 0, e = 0; act.qs.forEach((q, i) => { const w = q.inp === 'text' || q.inp === 'write'; const m = w ? (+q.marks || 1) : (q.mk != null ? q.mk : 1); t += m; e += w ? Math.min(m, +st.pts[i] || 0) : (st.a && st.a[i] === q.c ? m : 0); });
+  return t ? e / t : 0; }
 function actPct(act, st){   // 0..1: best attempt; while the first attempt is in progress, the answers so far
   if (!st || !isQ(act)) return st && st.done ? 1 : 0;
   const n = nQ(act); let v = st.best != null ? st.best / n : 0;
-  if (!isTestOpen(act, st) && Array.isArray(st.a)) v = Math.max(v, score(act, st.a) / n);
+  if (!isTestOpen(act, st) && Array.isArray(st.a)) { v = Math.max(v, score(act, st.a) / n); if (st.fin || st.done) v = Math.max(v, markPct(act, st)); }
   return Math.min(1, v);
 }
 const weekScore = uid => { const un = UNITS[uid]; if (!un || !un.acts.length) return 0; const u = U(uid), G = {};
