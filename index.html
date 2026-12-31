@@ -16652,7 +16652,7 @@ ADD({
 /* ================= CẤU HÌNH ================= */
 const START_DATE = '2026-11-30';   // Thứ Hai của Tuần 1
 const TOTAL_WEEKS = 24;
-const SYNC_MS = 30000;
+const SYNC_MS = 15000;
 const WEEK_GOAL = 120;             // số sao để mở rương tuần
 const CLASS = '10I1';
 const SUBJ = [
@@ -16671,7 +16671,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798726268657'; window.__BUILD = BUILD;
+const BUILD = '1798726717189'; window.__BUILD = BUILD;
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -16733,6 +16733,7 @@ function touch(uid){
   if (UNITS[uid] && UNITS[uid].w >= 2) { p.wd = p.wd || []; if (p.wd[p.wd.length - 1] !== d) { p.wd.push(d); if (p.wd.length > 400) p.wd.shift(); } }
   p._upd = Date.now(); dirty.add('profile');
   store.set('ar-local-' + S.name, S.units); showSync();
+  clearTimeout(touch._t); touch._t = setTimeout(() => sync(), 3000);
 }
 function showSync(msg){
   const el = $('#sync'); if (!el) return;
@@ -16742,7 +16743,7 @@ function showSync(msg){
 
 // ---- never let an old tab/device overwrite newer work: merge activity by activity, keep the more advanced one ----
 function actRank(a){ if (!a || typeof a !== 'object') return [-1]; const n = (a.a || []).filter(x => x != null).length + Object.keys(a.tx || {}).filter(k => a.tx[k]).length * 0.01;
-  return [a.tries || 0, a.done || a.fin ? 1 : 0, n, a.best == null ? -1 : +a.best, (a.res || []).filter(Boolean).length]; }
+  return [(a.tries || 0) + (a.att || 0), a.fin ? 1 : 0, a.done ? 1 : 0, n, a.best == null ? -1 : +a.best, (a.res || []).filter(Boolean).length]; }
 function better(x, y){ const a = actRank(x), b = actRank(y); for (let i = 0; i < Math.max(a.length, b.length); i++) { if ((a[i] ?? -1) !== (b[i] ?? -1)) return (a[i] ?? -1) > (b[i] ?? -1) ? x : y; } return x; }
 function mergeUnit(mine, other){
   if (!other) return mine; if (!mine) return other;
@@ -16761,6 +16762,13 @@ function mergeUnit(mine, other){
   out._upd = Math.max(mine._upd || 0, other._upd || 0); return out;
 }
 
+// keep the same objects (an open task holds a reference to its state): copy the merged values into them
+function adoptInto(uid, m){ const u = S.units[uid]; if (!u || !m) { S.units[uid] = m || u; return; }
+  Object.keys(u).forEach(k => { if (!(k in m)) delete u[k]; });
+  Object.keys(m).forEach(k => { const a = u[k], b = m[k];
+    if (a && b && a !== b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) { Object.keys(a).forEach(x => { if (!(x in b)) delete a[x]; }); Object.assign(a, b); }
+    else u[k] = b; }); }
+
 async function sync(){
   if (syncing || !S.name || !dirty.size) return;
   syncing = true; showSync('Saving…');
@@ -16769,7 +16777,7 @@ async function sync(){
     let remote = {}; try { remote = await API.load(S.name) || {}; } catch(e) {}
     const local = store.get('ar-local-' + S.name) || {};
     ids.forEach(uid => { let r = null; try { r = remote[uid] ? JSON.parse(remote[uid]) : null; } catch(e) {}
-      S.units[uid] = mergeUnit(mergeUnit(S.units[uid], local[uid]), r); });
+      adoptInto(uid, mergeUnit(mergeUnit(S.units[uid], local[uid]), r)); });
     store.set('ar-local-' + S.name, S.units);
     for (const uid of ids) {
       const ev = events.filter(e => e.uid === uid);
@@ -16825,6 +16833,7 @@ async function enter(name){
   store.set('ar-local-' + name, S.units);
   selWeek = curWeek();
   renderHome();
+  if (dirty.size) setTimeout(() => sync(), 2000);
 }
 
 /* ================= ĐIỂM, SAO, HUY HIỆU ================= */
@@ -17557,7 +17566,7 @@ function bindTask(uid, act){
   const sv = $('#savebtn'); if (sv) sv.onclick = async () => { touch(uid); sv.disabled = true; sv.textContent = 'Saving…'; await sync(); sv.disabled = false; sv.textContent = '💾 Save · Lưu bài'; toast('✅ Saved – you can come back and continue any time. · Đã lưu, lúc nào vào lại cũng làm tiếp được.'); };
   const rm = $('#remark'); if (rm) rm.onclick = async () => { rm.disabled = true; rm.textContent = 'Marking…'; const failed = Object.keys(st.fb || {}).filter(k => st.fb[k] && st.fb[k].failed).map(Number);
     await markAI(uid, act, st, failed); const sc = score(act, st.a); if (st.best == null || sc >= st.best) { st.best = sc; st.ba = st.a.slice(); } touch(uid); sync(); renderTask(uid, act); };
-  const ag = $('#again'); if (ag) ag.onclick = () => { if ((st.tries || 0) >= MAX_TRIES || isClosed(UNITS[uid].w)) return; st.a = Array(nQ(act)).fill(null); st.tx = {}; st.fb = {}; st.pts = {}; st.hn = {}; if (act.type === 'paper') st.mode = null; st.fin = false; st.cur = 0; touch(uid); renderTask(uid, act); window.scrollTo(0, 0); };
+  const ag = $('#again'); if (ag) ag.onclick = () => { if ((st.tries || 0) >= MAX_TRIES || isClosed(UNITS[uid].w)) return; st.att = (st.att || 0) + 1; st.a = Array(nQ(act)).fill(null); st.tx = {}; st.fb = {}; st.pts = {}; st.hn = {}; if (act.type === 'paper') st.mode = null; st.fin = false; st.cur = 0; touch(uid); renderTask(uid, act); window.scrollTo(0, 0); };
   app.querySelectorAll('[data-play]').forEach(b => {
     const key = b.dataset.play, lim = act.strict && test ? 2 : 0; st.plays = st.plays || {};
     const lab = () => { if (lim) { const left = lim - (st.plays[key] || 0); b.textContent = left > 0 ? `▶ Play the recording (${left} of 2 plays left)` : 'You have heard this recording twice'; b.disabled = left <= 0; } };
@@ -19073,7 +19082,7 @@ function renderResult(uid, act){
   shell(`<button class="back" id="bk">← ${esc(s.name)} · Week ${un.w}</button><div style="margin-top:10px">${body}</div>`, 'home');
   $('#bk').onclick = $('#bk2').onclick = () => renderUnit(uid);
   bindSuggest();
-  $('#again').onclick = () => { st.a = act.type === 'mock' ? Array(nQ(act)).fill(null) : []; st.i = 0; st.t = 0; st.fin = false; if (act.type === 'speak') st.res = []; if (act.type === 'mock') { st.sp = []; st.wt = ''; st.wai = null; } touch(uid); openAct(uid, act.id); };
+  $('#again').onclick = () => { st.att = (st.att || 0) + 1; st.a = act.type === 'mock' ? Array(nQ(act)).fill(null) : []; st.i = 0; st.t = 0; st.fin = false; if (act.type === 'speak') st.res = []; if (act.type === 'mock') { st.sp = []; st.wt = ''; st.wai = null; } touch(uid); openAct(uid, act.id); };
 }
 
 renderLogin();
