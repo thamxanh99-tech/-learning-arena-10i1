@@ -16671,7 +16671,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798696992'; window.__BUILD = BUILD;
+const BUILD = '1798725629'; window.__BUILD = BUILD;
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -16739,11 +16739,38 @@ function showSync(msg){
   el.classList.toggle('warn', syncErr);
   el.textContent = (LIVE ? '' : 'Preview · ') + (msg || (syncErr ? 'Offline – will retry' : dirty.size ? 'Saved on this device, waiting to send' : lastSync ? 'Saved ' + lastSync.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'}) : 'Saved'));
 }
+
+// ---- never let an old tab/device overwrite newer work: merge activity by activity, keep the more advanced one ----
+function actRank(a){ if (!a || typeof a !== 'object') return [-1]; const n = (a.a || []).filter(x => x != null).length + Object.keys(a.tx || {}).filter(k => a.tx[k]).length * 0.01;
+  return [a.tries || 0, a.done || a.fin ? 1 : 0, n, a.best == null ? -1 : +a.best, (a.res || []).filter(Boolean).length]; }
+function better(x, y){ const a = actRank(x), b = actRank(y); for (let i = 0; i < Math.max(a.length, b.length); i++) { if ((a[i] ?? -1) !== (b[i] ?? -1)) return (a[i] ?? -1) > (b[i] ?? -1) ? x : y; } return x; }
+function mergeUnit(mine, other){
+  if (!other) return mine; if (!mine) return other;
+  const out = Object.assign({}, other, mine);
+  Object.keys(other).forEach(k => { const a = mine[k], b = other[k];
+    if (k === '_upd') return;
+    if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) {
+      if ('a' in a || 'a' in b || 'res' in a || 'res' in b || 'tries' in a || 'tries' in b) { const w = better(a, b); const l = w === a ? b : a; const m = Object.assign({}, w);
+        if (l.best != null && (m.best == null || +l.best > +m.best)) { m.best = l.best; if (l.ba) m.ba = l.ba; }
+        if (l.done && !m.done) m.done = l.done; out[k] = m; }
+      else if (Array.isArray(a) || Array.isArray(b)) out[k] = [...new Set([...(b || []), ...(a || [])])];
+      else out[k] = Object.assign({}, b, a);
+    } else if (a == null) out[k] = b; });
+  ['days', 'wd'].forEach(k => { if (mine[k] || other[k]) out[k] = [...new Set([...(other[k] || []), ...(mine[k] || [])])].sort(); });
+  if (mine.mins || other.mins) { out.mins = Object.assign({}, other.mins); Object.keys(mine.mins || {}).forEach(d => out.mins[d] = Math.max(out.mins[d] || 0, mine.mins[d])); }
+  out._upd = Math.max(mine._upd || 0, other._upd || 0); return out;
+}
+
 async function sync(){
   if (syncing || !S.name || !dirty.size) return;
   syncing = true; showSync('Saving…');
   const ids = [...dirty]; dirty.clear();
   try {
+    let remote = {}; try { remote = await API.load(S.name) || {}; } catch(e) {}
+    const local = store.get('ar-local-' + S.name) || {};
+    ids.forEach(uid => { let r = null; try { r = remote[uid] ? JSON.parse(remote[uid]) : null; } catch(e) {}
+      S.units[uid] = mergeUnit(mergeUnit(S.units[uid], local[uid]), r); });
+    store.set('ar-local-' + S.name, S.units);
     for (const uid of ids) {
       const ev = events.filter(e => e.uid === uid);
       const sum = uid === 'profile' ? profileSummary() : uid === 'games' ? gameSummary() : UNITS[uid] ? summary(uid, ev) : null;
@@ -16792,7 +16819,7 @@ async function enter(name){
   new Set([...Object.keys(remote), ...Object.keys(local)]).forEach(uid => {
     let r = null; try { r = remote[uid] ? JSON.parse(remote[uid]) : null; } catch(e){}
     const l = local[uid];
-    if (l && (!r || (l._upd || 0) > (r._upd || 0))) { S.units[uid] = l; dirty.add(uid); } else if (r) S.units[uid] = r;
+    S.units[uid] = mergeUnit(l, r) || r || l; if (l && r && JSON.stringify(S.units[uid]) !== JSON.stringify(r)) dirty.add(uid); else if (l && !r) dirty.add(uid);
   });
   applyCredits(); applyRemarks();
   store.set('ar-local-' + name, S.units);
@@ -16859,7 +16886,7 @@ const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0
     if (++k % 4 === 0) touch('profile');
   } catch(e) {} }, 15000);
 })();
-window.__arenaSave = async () => { if (!S.name) return; Object.keys(S.units || {}).forEach(u => touch(u)); await sync(); };
+window.__arenaSave = async () => { if (!S.name) return; await sync(); };
 
 const workDays = w => { const a = ymd(weekStart(w)), b = ymd(weekEnd(w)); return new Set((P().wd || []).filter(d => d >= a && d <= b)).size; };
 function actPct(act, st){   // 0..1: best attempt; while the first attempt is in progress, the answers so far
