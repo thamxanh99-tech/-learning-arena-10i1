@@ -16671,7 +16671,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbygFlocsUmnEEXs6RBKeXWO
 const GS = !!(window.google && google.script && google.script.run);
 const REMOTE = /^https:\/\//.test(API_URL);
 const LIVE = GS || REMOTE;
-const BUILD = '1798726717189'; window.__BUILD = BUILD;
+const BUILD = '1798881871012'; window.__BUILD = BUILD;
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const call = (fn, ...a) => REMOTE
   ? fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, args:a})})
@@ -16817,6 +16817,13 @@ function applyRemarks(){
     st._upd = Date.now(); dirty.add(uid); });
 }
 
+// answers typed in number boxes that the checker now accepts (e.g. "6000 bottles per employee per week") get their mark
+function recheckNums(){
+  Object.keys(S.units || {}).forEach(uid => { const un = UNITS[uid]; if (!un) return; (un.acts || []).forEach(act => { const st = S.units[uid][act.id]; if (!st || !st.tx || !Array.isArray(st.a) || !act.qs) return; let ch = false; const same = Array.isArray(st.ba) && JSON.stringify(st.ba) === JSON.stringify(st.a);
+    act.qs.forEach((q, i) => { const v = st.tx[i]; if (q.inp === 'num' && v && st.a[i] != null && st.a[i] !== q.c && /\d/.test(String([].concat(q.ans || [])[0] || ''))) { let ok = false; try { ok = checkNum(q, v); } catch(e) {} if (ok) { st.a[i] = q.c; if (same) st.ba[i] = q.c; ch = true; } } });
+    if (!ch) return; if (st.done || st.fin) { const sc = score(act, st.a); if (st.best == null || sc > st.best) { st.best = sc; st.ba = st.a.slice(); } }
+    st._upd = Date.now(); dirty.add(uid); }); });
+}
 async function enter(name){
   S.name = name; store.set('ar-last-name', name);
   app.innerHTML = '<p class="note" style="padding:20px">Loading the progress of ' + esc(name) + '…</p>';
@@ -16829,7 +16836,7 @@ async function enter(name){
     const l = local[uid];
     S.units[uid] = mergeUnit(l, r) || r || l; if (l && r && JSON.stringify(S.units[uid]) !== JSON.stringify(r)) dirty.add(uid); else if (l && !r) dirty.add(uid);
   });
-  applyCredits(); applyRemarks();
+  applyCredits(); applyRemarks(); try { recheckNums(); } catch(e) {}
   store.set('ar-local-' + name, S.units);
   selWeek = curWeek();
   renderHome();
@@ -18067,7 +18074,22 @@ function checkFlex(q, input){
 function checkNum(q, input){
   if (q.vin) { const v = String(input || '').split('|'); return q.vec.every((a, k) => v[k] != null && v[k].trim() !== '' && checkNum({ans: [].concat(a), t: q.t}, v[k])); }
   try { if (checkNumStrict(q, input)) return true; } catch(e) {}
-  try { return checkFlex(q, input); } catch(e) { return false; }
+  try { if (checkFlex(q, input)) return true; } catch(e) {}
+  try { return checkUnitWords(q, input); } catch(e) { return false; }
+}
+// "6000 bottles per employee per week": the number is right and every extra word comes from the model answer / question
+function checkUnitWords(q, input){
+  const nz = x => String(x || '').toLowerCase().replace(/[\u2212\u2013]/g, '-').replace(/\s+/g, ' ').trim();
+  const s = nz(input); if (!s) return false;
+  if (q.show && s === nz(q.show)) return true;
+  const m = s.match(/^([-+]?[£$€]?\s?[\d][\d.,\s]*%?)\s*([a-z][a-z\s\/.-]*)$/); if (!m) return false;
+  const num = m[1].trim(), rest = m[2].replace(/[.\/-]/g, ' ').split(' ').filter(Boolean);
+  const pool = new Set(nz((q.show || '') + ' ' + (q.t || '') + ' ' + [].concat(q.ans || []).join(' ')).replace(/[^a-z\s]/g, ' ').split(' ').filter(Boolean));
+  const skip = new Set(['per', 'a', 'an', 'each', 'of', 'the', 'in', 'units', 'unit']);
+  if (!rest.length || !rest.every(w => skip.has(w) || pool.has(w) || pool.has(w.replace(/s$/, '')) || pool.has(w + 's'))) return false;
+  if (rest.every(w => skip.has(w))) return false;
+  try { if (checkNumStrict(q, num)) return true; } catch(e) {}
+  try { return checkFlex(q, num); } catch(e) { return false; }
 }
 function checkNumStrict(q, input){
   if (/\d,\d/.test(String(input || '')) && checkNum(q, String(input).replace(/(\d),(\d)/g, '$1.$2'))) return true;   // decimal comma (6,40 = 6.40)
